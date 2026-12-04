@@ -145,15 +145,23 @@ export default async (req) => {
     let ok = false;
     let upstreamStatus = 400;
 
+    const signupPayload = {
+      name: body?.name,
+      email: body?.email,
+      password: body?.password,
+      coupon: body?.coupon,
+      portal: body?.portal,
+      accountType: body?.accountType,
+      plan: body?.plan,
+      orgName: body?.orgName || body?.gymName
+    };
+
     if (COACH_OS_URL) {
       try {
         const upstream = await fetch(`${COACH_OS_URL}/api/auth/signup`, {
           method: 'POST',
           headers: { 'content-type': 'application/json', 'x-forwarded-for': ipOf(req) },
-          body: JSON.stringify({
-            name: body?.name, email: body?.email,
-            password: body?.password, coupon: body?.coupon
-          })
+          body: JSON.stringify(signupPayload)
         });
         upstreamStatus = upstream.status;
         d = await upstream.json().catch(() => null);
@@ -165,10 +173,7 @@ export default async (req) => {
       const inReq = new Request(req.url, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({
-          name: body?.name, email: body?.email,
-          password: body?.password, coupon: body?.coupon
-        })
+        body: JSON.stringify(signupPayload)
       });
       const inRes = await authSignup(inReq, store());
       d = await inRes.json().catch(() => null);

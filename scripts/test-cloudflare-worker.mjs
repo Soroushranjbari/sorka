@@ -57,6 +57,7 @@ const env = {
   DB: makeMockD1(memDb),
   ASSETS: mockAssets,
   NODE_ENV: 'production',
+  ALLOW_DEMO_CHECKOUT: '1',
   ADMIN_API_KEY: 'cf-test-admin-key',
   COACH_OS_URL: 'https://formadock.example'
 };

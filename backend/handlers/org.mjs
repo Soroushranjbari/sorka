@@ -7,6 +7,7 @@
 //   POST   /api/org/reassign   (Bearer, { clientIds, toCoachId, toBranchId? }) -> { ok, reassignedCount }
 //   POST   /api/org/machine    (Bearer, { code, name, branchId, ex, brand, adjustments, cues }) -> { ok, machine, org }
 //   DELETE /api/org/machine    (Bearer, { machineId }) -> { ok, org }
+import { randomBytes } from 'node:crypto';
 import {
   store, j, bearerOf, sessionOf, accountById, normEmail, hashPassword,
   createOrg, getOrg, getOrgByCoach, addOrgBranch, addOrgStaff, removeOrgStaff, reassignOrgClients,
@@ -27,7 +28,8 @@ async function readSmall(req) {
 
 export default async function handle(req) {
   const ip = ipOf(req);
-  if (!rateLimit('org', ip, 60, 60000)) return tooMany(60);
+  const lim = rateLimit(`org:${ip}`, 60, 60_000);
+  if (!lim.ok) return tooMany(lim.retryAfter);
 
   const url = new URL(req.url);
   const action = url.pathname.replace(/^\/api\/org\/?/, '').replace(/\/+$/, '');
@@ -48,8 +50,9 @@ export default async function handle(req) {
       const newOrg = await createOrg(st, {
         ownerCoachId: s.coachId,
         ownerEmail: acct.email,
+        ownerName: acct.name,
         name: gymTitle,
-        primaryBranchName: 'شعبه اصلی (مرکزی)',
+        primaryBranchName: 'Main Branch (HQ)',
         planId: isGymPlan(acct.plan) ? acct.plan : 'gym_studio'
       });
       orgData = { org: newOrg, staffRecord: newOrg.staff[0] };
@@ -70,7 +73,10 @@ export default async function handle(req) {
         name: org.name,
         plan: org.plan,
         branches: org.branches || [],
-        staff: org.staff || [],
+        staff: (org.staff || []).map(stf => ({
+          ...stf,
+          name: stf.name || (stf.coachId === org.ownerCoachId ? (ownerAcct?.name || ownerAcct?.email || 'Owner') : (stf.email || 'Staff'))
+        })),
         machines: org.machines || [],
         workspaceCode: ownerWs?.code || null,
         workspaceId: ownerWs?.id || null,
@@ -107,6 +113,7 @@ export default async function handle(req) {
     const org = await createOrg(st, {
       ownerCoachId: s.coachId,
       ownerEmail: acct.email,
+      ownerName: acct.name,
       name: data?.name || `${acct.name || 'Coach'}'s Gym`,
       primaryBranchName: data?.primaryBranchName,
       planId: acct.plan
@@ -146,7 +153,7 @@ export default async function handle(req) {
 
     // Look up existing coach account if present, or auto-provision full coach account
     let targetAcct = await st.get(`acct:${email}`, { type: 'json' });
-    const initialPass = data?.password ? String(data.password).trim() : 'Coach1234!';
+    const initialPass = data?.password ? String(data.password).trim() : randomBytes(9).toString('base64url');
     let targetCoachId = targetAcct?.id;
     let newlyProvisioned = false;
 

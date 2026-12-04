@@ -446,10 +446,9 @@ function applyLang(){
   try{localStorage.setItem('coach-os-locale',lang)}catch(e){}
   if(TOKEN)loadDash();
 }
+let TOKEN='';try{TOKEN=localStorage.getItem('coach-os-shop-token')||''}catch(e){}
 setupLangPickers();
 applyLang();
-
-let TOKEN='';try{TOKEN=localStorage.getItem('coach-os-shop-token')||''}catch(e){}
 const showErr=m=>{const e=$('err');e.textContent=t(m);e.classList.add('show')};
 /* t() returns the key unchanged in English, and the key is the raw plan id
    ('professional', 'club'), so the dashboard used to show lowercase names. */

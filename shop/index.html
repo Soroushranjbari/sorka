@@ -1668,7 +1668,7 @@ html.fx-fallback :is(.f1,.f2,.f-cta,.f-brand,#nutNote,#weekPlan,.statement,.call
 <div id="loader" aria-hidden="true">
   <div class="l-inner">
     <div class="l-row">
-      <img class="l-mark" src="assets/formadock-logo-transparent.png" alt="FormaDock">
+      <img class="l-mark" src="/icons/formadock-logo-4k-transparent.png" alt="FormaDock">
       <div class="l-word">FORMADOCK</div>
     </div>
     <div class="l-tag">HYBRID ATHLETIC OS &amp; GYM HUB</div>
@@ -3072,7 +3072,7 @@ function boot(){
   safeFeature('pricing-toggles', function(){
     var bills=$$('.bill'), priceEls=$$('[data-m]'), billNotes=$$('.bill-note');
     function setBill(mode){bills.forEach(function(b){b.classList.toggle('on',b.getAttribute('data-bill')===mode);});
-      priceEls.forEach(function(p){p.textContent=p.getAttribute('data-'+mode);});
+      priceEls.forEach(function(p){p.textContent=p.getAttribute('data-'+mode);var per=p.parentElement&&p.parentElement.querySelector('.per');if(per)per.textContent=mode==='m'?'/ month':'/ year';});
       billNotes.forEach(function(n){n.textContent=mode==='m'?'Billed monthly. Cancel anytime.':'Billed yearly — 2 months free.';});}
     bills.forEach(function(b){b.addEventListener('click',function(){setBill(b.getAttribute('data-bill'));});});
     var tierTabs = $$('.tier-tab');

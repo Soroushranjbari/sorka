@@ -2840,7 +2840,9 @@ async function authApi(path,opts){
   let d=null;try{d=await r.json()}catch(e){}
   return {status:r.status,ok:r.ok,d};
 }
+let _authBusy=false;
 async function authSignup(){
+  if(_authBusy)return;
   const isOrg = S.loginPortal === 'org';
   const name=($('su-name')?.value||'').trim();
   const gymName=($('su-gym-name')?.value||'').trim();
@@ -2849,6 +2851,7 @@ async function authSignup(){
   const coupon=($('su-coupon')?.value||'').trim();
   if(!name||!email||pw.length<8){toast(t('Enter name, valid email, password 8+ chars'));return}
   if(isOrg && !gymName){toast(t('Please enter gym name'));return}
+  _authBusy=true;
   toast(t('Creating your account…'));
   try{
     const bodyPayload = {
@@ -2877,24 +2880,28 @@ async function authSignup(){
     if(isOrg){
       S.workspaceMode='executive';S.view='org';S.orgTab='overview';
       try{localStorage.setItem('co-ws-mode','executive')}catch(e){}
+      try{history.replaceState(null,'',location.pathname+'#org-overview')}catch(e){}
       ONBOARD.done=true;
     }else{
       S.workspaceMode='coach';
       try{localStorage.setItem('co-ws-mode','coach')}catch(e){}
       S.view=ONBOARD.done?landingView():'dash';
+      try{history.replaceState(null,'',location.pathname+'#'+S.view)}catch(e){}
     }
     render();
     toast(d.redeemed?t('Plan activated ✓ — welcome to ')+planLbl(d.billing.plan)
       :d.redeemError?t(billErr({error:d.redeemError}))
       :t('Welcome')+', '+d.coach.name.split(' ')[0]+' ✓');
     cloudEnsure();maybeOnboard();
-  }catch(e){toast(t('Could not reach server'))}
+  }catch(e){toast(t('Could not reach server'))}finally{_authBusy=false}
 }
 async function authLogin(){
+  if(_authBusy)return;
   const isOrg = S.loginPortal === 'org';
   const email=($('li-email')?.value||'').trim();
   const pw=$('li-pass')?.value||'';
   if(!email||!pw){toast(t('Enter email and password'));return}
+  _authBusy=true;
   toast(t('Signing in…'));
   try{
     // Login with portal distinction: solo coach vs gym & organization
@@ -2956,7 +2963,7 @@ async function authLogin(){
       toast(t('Welcome back')+', '+d.coach.name.split(' ')[0]+' ✓');
     }
     cloudEnsure();maybeOnboard();
-  }catch(e){toast(t('Could not reach server'))}
+  }catch(e){toast(t('Could not reach server'))}finally{_authBusy=false}
 }
 async function authLogout(){
   // Flush pending local edits BEFORE tearing down the sync target — a quick
@@ -3084,7 +3091,8 @@ const isGymWorkspace = () => {
 
 const currentOrg = () => {
   if (S.org && S.org.id !== 'org_demo') return S.org;
-  return getDemoOrg(lang);
+  if (!AUTH.token) return getDemoOrg(lang);
+  return null;
 };
 
 const branchNameOf = (brid) => {
@@ -3880,34 +3888,39 @@ async function handleOrgStaffSubmit(){
   }
 }
 
+let _reassignBusy = false;
 async function handleOrgReassignSingleSubmit(){
+  if (_reassignBusy) return;
   const cid = +($('ore-cid')?.value || 0);
   const targetCoachId = $('ore-coach')?.value;
   const targetBranchId = $('ore-branch')?.value || null;
   if(!cid || !targetCoachId){ toast(t('Please select coach and client')); return; }
+  _reassignBusy = true;
+  try {
+    const c = CLIENTS.find(x => x.id === cid);
+    if(c){
+      c.assignedCoachId = targetCoachId;
+      if(targetBranchId) c.branchId = targetBranchId;
+    }
 
-  const c = CLIENTS.find(x => x.id === cid);
-  if(c){
-    c.assignedCoachId = targetCoachId;
-    if(targetBranchId) c.branchId = targetBranchId;
-  }
+    if(AUTH.token){
+      try {
+        await authApi('/api/org/reassign', {
+          method: 'POST',
+          body: JSON.stringify({ clientIds: [cid], targetCoachId, targetBranchId })
+        });
+      } catch(e){}
+    }
 
-  if(AUTH.token){
-    try {
-      await authApi('/api/org/reassign', {
-        method: 'POST',
-        body: JSON.stringify({ clientIds: [cid], targetCoachId, targetBranchId })
-      });
-    } catch(e){}
-  }
-
-  saveData();
-  closeModal();
-  toast(t('Athletes reassigned successfully ✓'));
-  render();
+    saveData();
+    closeModal();
+    toast(t('Athletes reassigned successfully ✓'));
+    render();
+  } finally { _reassignBusy = false; }
 }
 
 async function handleOrgReassignBatchSubmit(){
+  if (_reassignBusy) return;
   const targetCoachId = $('org-reassign-target-coach')?.value;
   const targetBranchId = $('org-reassign-target-branch')?.value || null;
   const checkboxes = document.querySelectorAll ? document.querySelectorAll('.org-reassign-chk:checked') : [];
@@ -3915,27 +3928,29 @@ async function handleOrgReassignBatchSubmit(){
 
   if(!clientIds.length){ toast(t('Please select at least one athlete to transfer')); return; }
   if(!targetCoachId){ toast(t('Please select a target coach')); return; }
+  _reassignBusy = true;
+  try {
+    clientIds.forEach(cid => {
+      const c = CLIENTS.find(x => x.id === cid);
+      if(c){
+        c.assignedCoachId = targetCoachId;
+        if(targetBranchId) c.branchId = targetBranchId;
+      }
+    });
 
-  clientIds.forEach(cid => {
-    const c = CLIENTS.find(x => x.id === cid);
-    if(c){
-      c.assignedCoachId = targetCoachId;
-      if(targetBranchId) c.branchId = targetBranchId;
+    if(AUTH.token){
+      try {
+        await authApi('/api/org/reassign', {
+          method: 'POST',
+          body: JSON.stringify({ clientIds, targetCoachId, targetBranchId })
+        });
+      } catch(e){}
     }
-  });
 
-  if(AUTH.token){
-    try {
-      await authApi('/api/org/reassign', {
-        method: 'POST',
-        body: JSON.stringify({ clientIds, targetCoachId, targetBranchId })
-      });
-    } catch(e){}
-  }
-
-  saveData();
-  toast(t('Athletes reassigned successfully ✓'));
-  render();
+    saveData();
+    toast(t('Athletes reassigned successfully ✓'));
+    render();
+  } finally { _reassignBusy = false; }
 }
 
 async function handleOrgCreateSubmit(){
@@ -4823,9 +4838,9 @@ const picOf=name=>{
   const c=CLIENTS.find(x=>x.name===name||t(x.name)===name);
   return (c&&c.pic)||'';
 };
-const av=(name,s=36,hi)=>{const p=picOf(name);
+const av=(name,s=36,hi)=>{const n=String(name||'').trim()||'?';const p=picOf(n);
   if(p)return `<div class="av" style="width:${s}px;height:${s}px;overflow:hidden;padding:0"><img src="${p}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></div>`;
-  const i=(hi??[...name].reduce((a,c)=>a+c.charCodeAt(0),0))%HUES.length;const init=name.split(' ').map(w=>w[0]).slice(0,2).join('');return `<div class="av" style="width:${s}px;height:${s}px;font-size:${Math.round(s*.36)}px;background:${HUES[i%HUES.length]}">${init}</div>`};
+  const i=(hi??[...n].reduce((a,c)=>a+c.charCodeAt(0),0))%HUES.length;const init=n.split(/\s+/).map(w=>w[0]).slice(0,2).join('');return `<div class="av" style="width:${s}px;height:${s}px;font-size:${Math.round(s*.36)}px;background:${HUES[i%HUES.length]}">${init}</div>`};
 /* Square-crop + downscale any picked image to a 128px JPEG data-URL. */
 function pickPic(cb){
   const inp=document.createElement('input');inp.type='file';inp.accept='image/*';
@@ -4854,7 +4869,8 @@ const avPlus=(name,s,hi,has)=>`<span style="position:relative;display:inline-blo
 const stBdg=s=>({Active:`<span class="bdg bdg-green">● ${t('Active')}</span>`,Inactive:`<span class="bdg bdg-gray">● ${t('Inactive')}</span>`,'On Hold':`<span class="bdg bdg-amber">● ${t('On Hold')}</span>`,Paused:`<span class="bdg bdg-amber">● ${t('Paused')}</span>`,Archived:`<span class="bdg bdg-gray">📦 ${t('Archived')}</span>`,Pending:`<span class="bdg bdg-lime">⏳ ${t('Pending')}</span>`})[s];
 const fmtT=s=>String(Math.floor(s)).padStart(2,'0')+':'+(s%1?'30':'00');
 const fmtMS=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
-const toast=m=>{const d=document.createElement('div');d.className='toast';d.innerHTML=`${ic('check',16)}${esc(t(m))}`;$('toasts').appendChild(d);setTimeout(()=>{d.classList.add('out');setTimeout(()=>d.remove(),150)},2600)};
+const _ERR_TOAST_RE=/limit reached|already registered|wrong email|could not|invalid|failed|error|required|expired|suspended|please enter|enter name|enter email|enter your|not configured|not found|nothing to|check and retry|cannot|can't|must be|mismatch|denied|blocked|forbidden|quota|unavailable|سقف|خطا|تکراری|نامعتبر|برقرار نشد|اشتباه|الزامی|منقضی|یافت نشد|پیدا نشد|وارد کن|مجاز نیست/i;
+const toast=(m,kind)=>{const msg=t(m);const isErr=kind==='err'||(kind!=='ok'&&_ERR_TOAST_RE.test(String(m)+' '+String(msg)));const d=document.createElement('div');d.className='toast'+(isErr?' toast-err':'');d.innerHTML=`<span style="display:inline-flex;color:${isErr?'var(--bad,#f87171)':'inherit'}">${ic(isErr?'alert':'check',16)}</span>${esc(msg)}`;$('toasts').appendChild(d);setTimeout(()=>{d.classList.add('out');setTimeout(()=>d.remove(),150)},2600)};
 /* Safe stand-in for "there is no client yet" (brand-new coach account).
    client() used to return CLIENTS[0] — i.e. undefined on an empty roster — and
    views like vBuilder/vMeasure/measModal immediately did `c.name` and
@@ -8238,7 +8254,8 @@ function vMessages(){
     <button class="btn btn-outline" data-act="msgtpl-open">${ic('edit',15)} ${t('Templates')}</button>
   </div></div>
   ${need.length?`<div class="card" style="margin-bottom:14px"><div class="card-h"><span class="card-t">${ic('bell',14)} ${t('Needs your reply')}</span><span class="bdg bdg-amber">${nf(need.length)}</span></div>${need.map(row).join('')}</div>`:''}
-  ${rest.length?`<div class="card"><div class="card-h"><span class="card-t">${ic('mail',14)} ${t('All conversations')}</span></div>${rest.map(row).join('')}</div>`:''}`;
+  ${rest.length?`<div class="card"><div class="card-h"><span class="card-t">${ic('mail',14)} ${t('All conversations')}</span></div>${rest.map(row).join('')}</div>`:''}
+  ${!need.length&&!rest.length?`<div class="card"><div class="empty" style="margin:24px 20px"><div>${ic('mail',24)}</div><b>${t('No conversations yet')}</b><span class="muted">${t('Start a chat with a client or send an announcement.')}</span>${CLIENTS.filter(c=>c.status!=='Archived').length?`<div class="row" style="gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px">${CLIENTS.filter(c=>c.status!=='Archived').slice(0,5).map(c=>`<button class="btn btn-outline btn-sm" data-act="open-thread" data-c="${esc(c.name)}">${ic('mail',13)} ${esc(c.name)}</button>`).join('')}</div>`:`<button class="btn btn-primary btn-sm" data-act="announce-open">${ic('bell',14)} ${t('Announce')}</button>`}</div></div>`:''}`;
 }
 
 /* ================= NUTRITION WORKSPACE ================= */
@@ -13159,7 +13176,7 @@ function vClient(){
     :`<div class="cnav">${tabs.map(([k,l,i])=>`<button class="cnav-it ${S.ptab===k?'on':''}" data-act="cnav" data-t="${k}">${ic(i,20)}<span>${t(l)}</span>${k==='chat'&&cunread?'<span class="cdot"></span>':''}</button>`).join('')}</div>`;
   return `
   <div class="clientwrap">
-    <button class="btn btn-outline btn-sm" style="position:fixed;top:18px;inset-inline-start:18px;z-index:10" data-act="exitdemo">${ic('x',14)} ${t('Exit demo')}</button>
+    <button class="btn btn-outline btn-sm" style="position:fixed;top:18px;inset-inline-start:18px;z-index:10" data-act="exitdemo">${ic('x',14)} ${t((AUTH.token||CLOUD.code)?'Sign out':'Exit demo')}</button>
     ${fbBtn('top:18px;inset-inline-end:18px;')}
     <div class="phone" data-skin="${esc(PREFS.phoneSkin||'fitflow')}"><div class="notch"></div>
       <div class="capp${S.ptab==='assistant'?' na':''}${full?' fs':''}" id="capp">
@@ -17132,8 +17149,8 @@ function printMachineQrSheet() {
           <div style="border:2px dashed #444;border-radius:10px;padding:12px;background:#111;text-align:center">
             <div style="font-size:10px;letter-spacing:1px;color:var(--accent);font-weight:800">COACHMINT GYM OS</div>
             <div style="font-size:13px;font-weight:700;margin:3px 0;color:#fff">${lang==='fa' ? (m.nameFa||m.name) : m.name}</div>
-            <div style="width:90px;height:90px;margin:8px auto;background:#fff;border-radius:6px;display:grid;place-items:center;color:#000">
-              <svg width="74" height="74" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 15h2v2h-2zM19 19h2v2h-2zM15 19h2v2h-2zM19 15h2v2h-2z"/></svg>
+            <div style="width:90px;height:90px;margin:8px auto;background:#fff;border-radius:6px;display:grid;place-items:center;color:#000;padding:4px">
+              ${qrSvg(`${location.origin}/index.html#machine=${encodeURIComponent(m.code)}`, 82)}
             </div>
             <span class="bdg bdg-lime" style="font-family:var(--font-mono);font-size:12px;font-weight:800">${m.code}</span>
             <div class="muted" style="font-size:10px;margin-top:4px">NFC TAP & QR SCAN</div>
@@ -18380,7 +18397,7 @@ document.addEventListener('click',e=>{
         S.role = 'coach';
         S.view = 'org';
         S.orgTab = S.orgTab || 'overview';
-        S.org = S.org || getDemoOrg(lang);
+        if (!AUTH.token) S.org = S.org || getDemoOrg(lang);
         S.isGymOwner = true;
         S.orgRole = 'gym_owner';
         try{history.replaceState(null,'',location.pathname+'#org-'+S.orgTab)}catch(e){}
@@ -19248,7 +19265,9 @@ document.addEventListener('click',e=>{
     case 'palette':openPal();break;
     case 'pal-x':closePal();break;
     case 'open-thread':S.msgThread=el.dataset.c;MSGS.forEach(m=>{if(m.client===S.msgThread&&m.from==='client')m.read=true});
-      if(isNarrow()){S.mview='tabs';S.mtab='messages'}render();break;
+      if(isNarrow()){S.mview='tabs';S.mtab='messages'}
+      else{S.view='messages';try{history.replaceState(null,'',location.pathname+'#messages')}catch(e){}}
+      render();break;
     case 'back-inbox':S.msgThread=null;render();break;
     case 'send-coach':sendCoachMsg(el.dataset.c);break;
     case 'send-client':sendClientMsg();break;
@@ -20155,11 +20174,12 @@ document.addEventListener('click',e=>{
         category: 'Equipment', adjustments: adj, adjustmentsFa: adj,
         cues: 'Perform with control', cuesFa: 'اجرا با تمرکز و کنترل کامل'
       };
-      MACHINES.push(newM);
       const org = currentOrg();
       if (org) {
         org.machines = org.machines || [];
-        org.machines.push(newM);
+        if (!org.machines.some(m => m.code === code)) org.machines.push(newM);
+      } else {
+        if (!MACHINES.some(m => m.code === code)) MACHINES.push(newM);
       }
       if (AUTH.token) {
         authApi('/api/org/machine', {
@@ -20740,6 +20760,7 @@ document.addEventListener('keydown',e=>{
   if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){if(S.role!=='coach')return;e.preventDefault();$('pal-root').innerHTML?closePal():openPal()}
   if(e.key==='Escape'){
     closePal();closeModal();
+    if(S.aiOpen)aiChatClose();
     document.querySelectorAll('.mwrap.open').forEach(m=>m.classList.remove('open'));
     if(S.role==='client'&&S.player){S.player=null;clearInterval(restIv);render()}
     if(S.role==='coach'&&S.msgThread){S.msgThread=null;render()}

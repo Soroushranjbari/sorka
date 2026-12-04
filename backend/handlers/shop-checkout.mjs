@@ -117,6 +117,9 @@ const j = (status, obj) => secure(new Response(JSON.stringify(obj), {
 
 export default async (req) => {
   if (req.method !== 'POST') return j(405, { ok: false, error: 'method not allowed' });
+  if (process.env.NODE_ENV === 'production' && !/^(1|true|yes)$/i.test(process.env.ALLOW_DEMO_CHECKOUT || '')) {
+    return j(503, { ok: false, error: 'payment-gateway-not-configured' });
+  }
   // Order creation is a public endpoint (the buyer is not signed in yet) — cap it.
   const lim = rateLimit(`shopcheckout:${ipOf(req)}`, 20, 60_000);
   if (!lim.ok) return tooMany(lim.retryAfter);

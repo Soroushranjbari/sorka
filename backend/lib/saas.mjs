@@ -135,7 +135,7 @@ export function pushAudit(org, action, detail = '') {
 }
 
 /** Organization (Gym / Club) Management */
-export async function createOrg(st, { ownerCoachId, ownerEmail, name, primaryBranchName, planId }) {
+export async function createOrg(st, { ownerCoachId, ownerEmail, ownerName, name, primaryBranchName, planId }) {
   const orgId = newId('org');
   const org = {
     id: orgId,
@@ -149,7 +149,7 @@ export async function createOrg(st, { ownerCoachId, ownerEmail, name, primaryBra
       { id: 'br_hq', name: String(primaryBranchName || 'Main Branch (HQ)').trim(), isHQ: true, createdAt: Date.now() }
     ],
     staff: [
-      { coachId: ownerCoachId, email: normEmail(ownerEmail), role: 'gym_owner', branches: ['*'], addedAt: Date.now() }
+      { coachId: ownerCoachId, name: String(ownerName || ownerEmail || 'Owner').trim(), email: normEmail(ownerEmail), role: 'gym_owner', branches: ['*'], addedAt: Date.now() }
     ]
   };
   pushAudit(org, 'org.create', org.name);

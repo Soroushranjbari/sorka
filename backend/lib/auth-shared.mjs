@@ -209,8 +209,9 @@ export async function signup(req, st) {
         await createOrg(st, {
           ownerCoachId: acct.id,
           ownerEmail: acct.email,
+          ownerName: acct.name,
           name: gymTitle,
-          primaryBranchName: 'شعبه اصلی (مرکزی)',
+          primaryBranchName: 'Main Branch (HQ)',
           planId: acct.plan
         });
       } catch (err) {
