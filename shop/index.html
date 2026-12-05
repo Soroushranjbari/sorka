@@ -974,6 +974,12 @@ html[dir="rtl"] .sc-head::after,html[dir="rtl"] #probHead::after,html[dir="rtl"]
   .gym-pods-grid{grid-template-columns: 1fr;}
 }
 @media(max-width:640px){
+  #bg3d{opacity:.55}
+  #s1{height:125vh}
+  #s2,#s3{height:130vh}
+  #s4,#s5,#s6,#s7,#s9,#s10,#s11,#s12{height:145vh}
+  #s8{height:185vh}
+  #s17{height:120vh}
   .gym-pod{padding:16px}
   .gym-pod-h{flex-wrap:wrap;gap:8px;align-items:flex-start}
   .gym-pod-h .bdg{white-space:nowrap;flex-shrink:0;font-size:10px;padding:4px 8px}
@@ -3437,20 +3443,23 @@ function boot(){
 
     
     /* SCENE 11 - ON THE FLOOR (3D Phone Parallax & Rest Countdown) */
+    var isPhone = innerWidth <= 640;
     var p12m = prog(S.s12m);
     var flPhone = $('#floorPhone');
     if (flPhone) {
       var in11 = eo(map(p12m, .04, .32));
-      var mx11 = DESK() ? (GLST.mx - .5) * 12 : Math.sin(p12m * Math.PI) * 5, my11 = DESK() ? (GLST.my - .5) * -8 : (p12m - .5) * -6;
-      flPhone.style.transform = 'translate3d(0,' + ((1 - in11) * 36) + 'px,0) rotateY(' + (-8 + mx11) + 'deg) rotateX(' + (6 + my11) + 'deg)';
+      var mx11 = DESK() ? (GLST.mx - .5) * 12 : 0, my11 = DESK() ? (GLST.my - .5) * -8 : 0;
+      flPhone.style.transform = isPhone
+        ? 'translate3d(0,' + ((1 - in11) * 20) + 'px,0)'
+        : 'translate3d(0,' + ((1 - in11) * 36) + 'px,0) rotateY(' + (-8 + mx11) + 'deg) rotateX(' + (6 + my11) + 'deg)';
       var ringCirc = $('#floorRingCircle');
       if (ringCirc) {
         var off11 = lerp(540, 180, c01(p12m * 1.8));
         ringCirc.style.strokeDashoffset = String(off11);
       }
       var sat1 = $('#satRest'), sat2 = $('#satSignal');
-      if (sat1) sat1.style.transform = 'translate3d(' + (-15 * (1 - in11) + mx11 * .6) + 'px,' + (my11 * .6) + 'px,35px)';
-      if (sat2) sat2.style.transform = 'translate3d(' + (15 * (1 - in11) - mx11 * .6) + 'px,' + (-my11 * .6) + 'px,25px)';
+      if (sat1) sat1.style.transform = isPhone ? 'none' : 'translate3d(' + (-15 * (1 - in11) + mx11 * .6) + 'px,' + (my11 * .6) + 'px,35px)';
+      if (sat2) sat2.style.transform = isPhone ? 'none' : 'translate3d(' + (15 * (1 - in11) - mx11 * .6) + 'px,' + (-my11 * .6) + 'px,25px)';
     }
 
     /* SCENE 12 - ENDURANCE TELEMETRY DECK (Elevation Wave Parallax) */
@@ -3458,8 +3467,10 @@ function boot(){
     var endDeck = $('#enduranceDeck');
     if (endDeck) {
       var in12 = eo(map(p12a, .04, .32));
-      var mx12 = DESK() ? (GLST.mx - .5) * 8 : Math.sin(p12a * Math.PI) * 4, my12 = DESK() ? (GLST.my - .5) * -6 : (p12a - .5) * -5;
-      endDeck.style.transform = 'translate3d(0,' + ((1 - in12) * 40) + 'px,0) rotateX(' + (7 + my12) + 'deg) rotateY(' + (-6 + mx12) + 'deg)';
+      var mx12 = DESK() ? (GLST.mx - .5) * 8 : 0, my12 = DESK() ? (GLST.my - .5) * -6 : 0;
+      endDeck.style.transform = isPhone
+        ? 'translate3d(0,' + ((1 - in12) * 20) + 'px,0)'
+        : 'translate3d(0,' + ((1 - in12) * 40) + 'px,0) rotateX(' + (7 + my12) + 'deg) rotateY(' + (-6 + mx12) + 'deg)';
       var rDot = $('#runnerDot');
       if (rDot) {
         var dotX = lerp(20, 380, eio(c01(p12a * 1.4)));
@@ -3472,8 +3483,10 @@ function boot(){
     var gymCon = $('#gymConsoleStage');
     if (gymCon) {
       var in13g = eo(map(p12g, .04, .28));
-      var mx13 = DESK() ? (GLST.mx - .5) * 7 : Math.sin(p12g * Math.PI) * 4, my13 = DESK() ? (GLST.my - .5) * -5 : (p12g - .5) * -4;
-      gymCon.style.transform = 'translate3d(0,' + ((1 - in13g) * 38) + 'px,0) rotateX(' + (5 + my13) + 'deg) rotateY(' + (mx13 * .5) + 'deg)';
+      var mx13 = DESK() ? (GLST.mx - .5) * 7 : 0, my13 = DESK() ? (GLST.my - .5) * -5 : 0;
+      gymCon.style.transform = isPhone
+        ? 'translate3d(0,' + ((1 - in13g) * 20) + 'px,0)'
+        : 'translate3d(0,' + ((1 - in13g) * 38) + 'px,0) rotateX(' + (5 + my13) + 'deg) rotateY(' + (mx13 * .5) + 'deg)';
       
       if (!window.__gymManualTabClick || Date.now() - window.__gymManualTabClick > 7000) {
         var bIdx = p12g < .35 ? 1 : (p12g < .65 ? 2 : 3);
