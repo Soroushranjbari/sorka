@@ -179,7 +179,10 @@ export default async (req) => {
       ref: pay.ref, email,
       name: String(body?.name || '').trim().slice(0, 80),
       phone: String(body?.phone || '').replace(/[^\d+]/g, '').slice(0, 16),
-      planId, amount: PRICES[planId], currency: 'USD',
+      country: String(body?.country || '').trim().slice(0, 80),
+      address: String(body?.address || '').trim().slice(0, 200),
+      postalCode: String(body?.postalCode || '').trim().slice(0, 24),
+      planId, amount: PRICES[planId], currency: 'EUR',
       coupon: out.coupons[0], durationDays: 30, status: out.demo ? 'demo' : 'paid',
       demo: !!out.demo, ...(attribution ? { attribution } : {}), createdAt: Date.now()
     };

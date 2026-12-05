@@ -240,7 +240,6 @@ footer{border-top:1px solid var(--line);padding:18px 28px;display:flex;justify-c
     <span class="wm">FORMA<span style="color:var(--acc)">DOCK</span></span>
   </a>
   <div style="display:flex;align-items:center;gap:14px">
-    
     <div class="lang-picker" data-no-translate="true">
       <button id="langToggle" class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Select language">
         <svg class="globe-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20M12 2a14.5 14.5 0 0 1 0 20M2 12h20"/></svg>
@@ -256,15 +255,15 @@ footer{border-top:1px solid var(--line);padding:18px 28px;display:flex;justify-c
           <span class="lang-flag-pill">EN</span>
           <span class="lang-text">
             <span class="lang-name">English</span>
-            <span class="lang-sub">English</span>
+            <span class="lang-sub">Global</span>
           </span>
           <svg class="lang-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
         </button>
-        <button class="lang-opt" type="button" data-lang="tr" role="menuitem">
-          <span class="lang-flag-pill">TR</span>
+        <button class="lang-opt" type="button" data-lang="es" role="menuitem">
+          <span class="lang-flag-pill">ES</span>
           <span class="lang-text">
-            <span class="lang-name">Türkçe</span>
-            <span class="lang-sub">Turkey</span>
+            <span class="lang-name">Español</span>
+            <span class="lang-sub">Europe &amp; Americas</span>
           </span>
           <svg class="lang-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
         </button>
@@ -290,7 +289,7 @@ footer{border-top:1px solid var(--line);padding:18px 28px;display:flex;justify-c
         <button type="button" id="mode-in" class="on"><span id="t-mode-in">Sign in</span></button>
         <button type="button" id="mode-up"><span id="t-mode-up">Create account</span></button>
       </div>
-      <div class="field" id="su-name"><label id="t-suname" for="sname">Full name</label><input id="sname" type="text" placeholder="Sara Ahmadi" autocomplete="name"></div>
+      <div class="field" id="su-name"><label id="t-suname" for="sname">Full name</label><input id="sname" type="text" placeholder="Sofia Morales" autocomplete="name"></div>
       <div class="field"><label id="t-email" for="email">Email</label><input id="email" type="email" placeholder="coach@studio.com" autocomplete="email"></div>
       <div class="field"><label id="t-pass" for="pass">Password</label><input id="pass" type="password" placeholder="••••••••" autocomplete="current-password"></div>
       <div class="field" id="su-coupon"><label id="t-sucoupon" for="scoupon">Activation code (optional)</label><input id="scoupon" type="text" placeholder="PRO-XXXXXXXXXX" autocomplete="off" dir="ltr"></div>
@@ -380,18 +379,36 @@ const TR={
   'basic':'Temel','professional':'Profesyonel','club':'Kulüp','trial':'Deneme'
 };
 
+const ES={
+  'My account':'Mi cuenta','Sign in to your account':'Inicia sesión en tu cuenta','Create your account':'Crea tu cuenta',
+  'Use the same email and password as the CoachMint app.':'Usa el mismo correo y contraseña que en la app.',
+  'Have an activation code? It is applied automatically — your plan unlocks instantly.':'¿Tienes un código de activación? Se aplica automáticamente — tu plan se desbloquea al instante.',
+  'Sign in':'Iniciar sesión','Create account':'Crear cuenta','Full name':'Nombre completo',
+  'Activation code (optional)':'Código de activación (opcional)',
+  'Redeems with signup — a used or invalid code never blocks the account.':'Se canjea al registrarte — un código inválido nunca bloquea la cuenta.',
+  'Email':'Correo electrónico','Password':'Contraseña',
+  'No account yet? Create one in the app, or buy a plan — the code links to your email automatically.':'¿Aún no tienes cuenta? Créala en la app o compra un plan — el código se vincula a tu correo.',
+  'Subscription':'Suscripción','days remaining':'días restantes','Valid until':'Válido hasta','Clients':'Atletas','Workspace code':'Código de espacio','Renew':'Renovar',
+  'Purchase history':'Historial de compras','Date':'Fecha','Plan':'Plan','Amount':'Importe','Code':'Código','No purchases yet':'Aún no hay compras',
+  'Codes are single-use. Redeem in the app: Settings → Account → Coupon.':'Los códigos son de un solo uso. Canjéalos en la app: Ajustes → Cuenta → Cupón.',
+  'Open the app':'Abrir la app','Log out':'Cerrar sesión','🔒 Secure':'🔒 Seguro',
+  'Enter email and password':'Ingresa correo y contraseña','Wrong email or password':'Correo o contraseña incorrectos','Could not reach server':'No se pudo conectar con el servidor',
+  'Active':'Activo','Trial':'Prueba','Expired':'Expirado','Suspended':'Suspendido',
+  'basic':'Básico','professional':'Profesional','club':'Club','trial':'Prueba'
+};
+
 const $=id=>document.getElementById(id);
-let lang='en';try{lang=localStorage.getItem('coach-os-locale')||'en'}catch(e){} if(lang!=='tr') lang='en';
-const t=k=>lang==='tr'?(TR[k]??k):(lang==='fa'?(FA[k]??k):k);
-const nf=v=>lang==='fa'?String(v).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[+d]):String(v);
+let lang='en';try{lang=localStorage.getItem('coach-os-locale')||'en'}catch(e){} if(!['en','es'].includes(lang)) lang='en';
+const t=k=>lang==='es'?(ES[k]??k):k;
+const nf=v=>String(v);
 function updateLangUI(locale){
-  const isTr=locale==='tr';
-  const name=isTr?'Türkçe':'English';
-  const title=isTr?'Dil Seçimi':'Select Language';
+  const isEs=locale==='es';
+  const name=isEs?'Español':'English';
+  const title=isEs?'Seleccionar idioma':'Select Language';
   document.querySelectorAll('.cur-lang-name').forEach(el=>{el.textContent=name});
   document.querySelectorAll('.lang-menu-title').forEach(el=>{el.textContent=title});
   document.querySelectorAll('.lang-opt').forEach(btn=>{
-    const match=btn.getAttribute('data-lang')===(isTr?'tr':'en');
+    const match=btn.getAttribute('data-lang')===(isEs?'es':'en');
     btn.classList.toggle('active',match);
   });
 }
@@ -434,8 +451,7 @@ function setupLangPickers(){
   });
 }
 function applyLang(){
-  if(lang!=='tr') lang='en';
-  const tr=lang==='tr';
+  if(!['en','es'].includes(lang)) lang='en';
   document.documentElement.lang=lang;
   document.documentElement.dir='ltr';
   updateLangUI(lang);
@@ -453,7 +469,7 @@ const showErr=m=>{const e=$('err');e.textContent=t(m);e.classList.add('show')};
 /* t() returns the key unchanged in English, and the key is the raw plan id
    ('professional', 'club'), so the dashboard used to show lowercase names. */
 const EN_PLAN={trial:'Trial',basic:'Basic',professional:'Professional',club:'Club'};
-const planName=p=>lang==='tr'?(TR[p]||EN_PLAN[p]||EN_PLAN.trial):(lang==='fa'?t(p||'trial'):(EN_PLAN[p]||EN_PLAN.trial));
+const planName=p=>lang==='es'?(ES[p]||EN_PLAN[p]||EN_PLAN.trial):(EN_PLAN[p]||EN_PLAN.trial);
 const daysLeftOf=b=>{if(!b)return null;const end=b.subEndsAt||b.trialEndsAt;return end?Math.max(0,Math.ceil((end-Date.now())/86400000)):null};
 
 function renderDash(d){
@@ -493,8 +509,8 @@ function renderOrders(orders){
     const td=()=>{const x=document.createElement('td');tr.appendChild(x);return x};
     td().textContent=new Date(o.createdAt).toLocaleDateString(lang==='fa'?'fa-IR':'en-US');
     td().textContent=planName(o.planId);
-    const cur=o.currency||'USD';
-    td().textContent=cur==='USD'?`$${nf((o.amount||0).toLocaleString('en-US'))} USD`:`${nf((o.amount||0).toLocaleString('en-US'))} ${cur}`;
+    const cur=o.currency||'EUR';
+    td().textContent=cur==='EUR'?`€${nf((o.amount||0).toLocaleString('en-US'))} EUR`:(cur==='USD'?`$${nf((o.amount||0).toLocaleString('en-US'))} USD`:`${nf((o.amount||0).toLocaleString('en-US'))} ${cur}`);
     const code=td();code.className='code';code.textContent=o.coupon||'—';
     tb.appendChild(tr);
   });

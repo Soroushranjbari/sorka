@@ -60,6 +60,9 @@ h1{font-family:var(--disp);font-weight:700;text-transform:uppercase;letter-spaci
 .plan .pr b{font-family:var(--disp);font-size:17px}
 .plan .pr span{display:block;font-size:11px;color:var(--dim)}
 .field{margin-top:18px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.field-row .field{margin-top:0}
+@media(max-width:520px){.field-row{grid-template-columns:1fr;gap:18px}}
 .field label{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
 .field input{width:100%;background:var(--bg2);border:1px solid var(--line2);border-radius:12px;padding:13px 15px;color:var(--txt);font-size:14px;font-family:inherit;outline:none;transition:border-color .25s}
 .field input:focus{border-color:var(--acc-line)}
@@ -236,7 +239,6 @@ html[dir="rtl"] .lang-opt{
     <span class="wm">FORMA<span style="color:var(--acc)">DOCK</span></span>
   </a>
   <div style="display:flex;align-items:center;gap:14px">
-    
     <div class="lang-picker" data-no-translate="true">
       <button id="langToggle" class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Select language">
         <svg class="globe-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20M12 2a14.5 14.5 0 0 1 0 20M2 12h20"/></svg>
@@ -246,29 +248,21 @@ html[dir="rtl"] .lang-opt{
       <div class="lang-menu" role="menu">
         <div class="lang-menu-head">
           <span class="lang-menu-title">Select Language</span>
-          <span class="lang-menu-badge">3</span>
+          <span class="lang-menu-badge">2</span>
         </div>
-        <button class="lang-opt" type="button" data-lang="fa" role="menuitem">
-          <span class="lang-flag-pill">FA</span>
-          <span class="lang-text">
-            <span class="lang-name">فارسی</span>
-            <span class="lang-sub">Iran</span>
-          </span>
-          <svg class="lang-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-        </button>
         <button class="lang-opt" type="button" data-lang="en" role="menuitem">
           <span class="lang-flag-pill">EN</span>
           <span class="lang-text">
             <span class="lang-name">English</span>
-            <span class="lang-sub">English</span>
+            <span class="lang-sub">Global</span>
           </span>
           <svg class="lang-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
         </button>
-        <button class="lang-opt" type="button" data-lang="tr" role="menuitem">
-          <span class="lang-flag-pill">TR</span>
+        <button class="lang-opt" type="button" data-lang="es" role="menuitem">
+          <span class="lang-flag-pill">ES</span>
           <span class="lang-text">
-            <span class="lang-name">Türkçe</span>
-            <span class="lang-sub">Turkey</span>
+            <span class="lang-name">Español</span>
+            <span class="lang-sub">Europe &amp; Americas</span>
           </span>
           <svg class="lang-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
         </button>
@@ -302,7 +296,7 @@ html[dir="rtl"] .lang-opt{
         <div class="plans" id="plans"></div>
         <div class="field">
           <label id="t-name" for="cname">Full name</label>
-          <input id="cname" type="text" placeholder="Sara Ahmadi" autocomplete="name">
+          <input id="cname" type="text" placeholder="Sofia Morales" autocomplete="name">
         </div>
         <div class="field">
           <label id="t-phone" for="cphone">Mobile number</label>
@@ -312,6 +306,20 @@ html[dir="rtl"] .lang-opt{
           <label id="t-email" for="email">Email (the code will be linked to it)</label>
           <input id="email" type="email" placeholder="coach@studio.com" autocomplete="email">
         </div>
+        <div class="field-row">
+          <div class="field">
+            <label id="t-country" for="ccountry">Country</label>
+            <input id="ccountry" type="text" placeholder="Germany" autocomplete="country-name">
+          </div>
+          <div class="field">
+            <label id="t-postal" for="cpostal">Postal code</label>
+            <input id="cpostal" type="text" placeholder="10115" autocomplete="postal-code" dir="ltr">
+          </div>
+        </div>
+        <div class="field">
+          <label id="t-address" for="caddress">Address</label>
+          <input id="caddress" type="text" placeholder="Street, building, unit" autocomplete="street-address">
+        </div>
         <div class="field">
           <label id="t-pass" for="cpass">Password (optional — creates your account)</label>
           <input id="cpass" type="password" placeholder="••••••••" autocomplete="new-password">
@@ -320,7 +328,7 @@ html[dir="rtl"] .lang-opt{
         <button class="btn acc" id="payBtn">
           <span class="spin"></span><span id="t-pay">Pay & get code</span>
         </button>
-        <p class="note" id="t-note">Demo gateway — no real charge. In production this step hands off to ZarinPal/… and the code is issued by the payment callback.</p>
+        <p class="note" id="t-note">Demo gateway — no real charge. In production this step hands off to Stripe/… and the code is issued by the payment callback.</p>
       </div>
       <div class="card summary">
         <h2 id="t-sum">Order summary</h2>
@@ -376,19 +384,61 @@ const PLANS={
   /* trial: the shop's "Start Free" card lands here (?plan=trial) — the
      checkout form becomes a pure signup (no payment, no coupon) and the
      14-day trial is started server-side by /api/auth/signup (TRIAL_DAYS). */
-  trial:{name:'Free Trial',nameFa:'آزمایشی رایگان',nameTr:'Ücretsiz Deneme',amount:0,max:5},
-  basic:{name:'Basic',nameFa:'پایه',nameTr:'Temel',amount:5,max:5},
-  professional:{name:'Professional',nameFa:'حرفه‌ای',nameTr:'Profesyonel',amount:14,max:30},
-  gym_trial:{name:'Club Free Trial',nameFa:'آزمایش رایگان باشگاه',nameTr:'Kulüp Ücretsiz Deneme',amount:0,max:25},
-  club:{name:'Club',nameFa:'باشگاه',nameTr:'Kulüp',amount:45,max:200},
-  gym_studio:{name:'Gym Studio',nameFa:'استودیو ورزشی (تک‌شعبه)',nameTr:'Spor Stüdyosu',amount:35,max:100},
-  gym_chain:{name:'Gym Chain',nameFa:'باشگاه زنجیره‌ای (تا ۵ شعبه)',nameTr:'Zincir Kulüp',amount:85,max:600},
-  gym_enterprise:{name:'Enterprise',nameFa:'سازمانی و زنجیره‌ای بزرگ',nameTr:'Kurumsal',amount:170,max:3000}
+  trial:{name:'Free Trial',nameEs:'Prueba gratuita',amount:0,max:5},
+  basic:{name:'Basic',nameEs:'Básico',amount:5,max:5},
+  professional:{name:'Professional',nameEs:'Profesional',amount:14,max:30},
+  gym_trial:{name:'Club Free Trial',nameEs:'Prueba gratuita Club',amount:0,max:25},
+  club:{name:'Club',nameEs:'Club',amount:45,max:200},
+  gym_studio:{name:'Gym Studio',nameEs:'Gym Studio',amount:35,max:100},
+  gym_chain:{name:'Gym Chain',nameEs:'Gym Chain',amount:85,max:600},
+  gym_enterprise:{name:'Enterprise',nameEs:'Enterprise',amount:170,max:3000}
+};
+const ES={
+  'Complete your purchase':'Completa tu compra',
+  'Pay securely, then receive your activation code instantly.':'Paga de forma segura y recibe tu código de activación al instante.',
+  '1 — Choose your plan':'1 — Elige tu plan',
+  'Email (the code will be linked to it)':'Correo electrónico (el código se vinculará a él)',
+  'Pay & get code':'Pagar y obtener código',
+  'Demo gateway — no real charge. In production this step hands off to Stripe/… and the code is issued by the payment callback.':'Pasarela de demostración — no se realiza ningún cargo real.',
+  'Order summary':'Resumen del pedido',
+  'Plan':'Plan','Duration':'Duración','1 month':'1 mes','Clients':'Atletas','Total':'Total',
+  'The activation code is single-use and valid for 1 year. Enter a password to create your account with the plan already active — or leave it empty if you already have one and redeem the code later.':'El código de activación es de un solo uso y válido por 1 año. Ingresa una contraseña para crear tu cuenta con el plan activo, o déjala vacía si ya tienes cuenta.',
+  'Payment successful':'Pago exitoso',
+  'This is your activation code — keep it safe. It activates your plan inside the app.':'Este es tu código de activación — guárdalo. Activa tu plan dentro de la app.',
+  'Activation code':'Código de activación','Copy':'Copiar','Open the app':'Abrir la app','Sign in':'Iniciar sesión',
+  'Sign in to the app with this email':'Inicia sesión en la app con este correo',
+  'Redeem the code in Settings → Account':'Canjea el código en Ajustes → Cuenta',
+  'Your plan unlocks instantly':'Tu plan se desbloquea al instante',
+  'Password (optional — creates your account)':'Contraseña (opcional — crea tu cuenta)',
+  'Pay & create account':'Pagar y crear cuenta',
+  'Account created — your plan is active. “Open the app” signs you straight in.':'Cuenta creada — tu plan está activo. “Abrir la app” te inicia sesión directamente.',
+  'Redirecting to the app in':'Redirigiendo a la app en',
+  'This email already has an account — sign in and redeem the code in Settings → Account.':'Este correo ya tiene una cuenta — inicia sesión y canjea el código en Ajustes → Cuenta.',
+  'Code saved — sign in with this email and redeem it in Settings → Account.':'Código guardado — inicia sesión con este correo y canjéalo en Ajustes → Cuenta.',
+  'Password must be at least 8 characters':'La contraseña debe tener al menos 8 caracteres',
+  'Enter a valid email':'Ingresa un correo electrónico válido','Enter your full name':'Ingresa tu nombre completo',
+  'Could not reach server':'No se pudo conectar con el servidor','Processing…':'Procesando…',
+  '🔒 Secure checkout':'🔒 Pago seguro','Full name':'Nombre completo','Mobile number':'Número de teléfono',
+  'Enter a valid mobile number':'Ingresa un número de teléfono válido','My account':'Mi cuenta',
+  'Copied ✓':'Copiado ✓','month':'mes','Press Ctrl+C to copy':'Pulsa Ctrl+C para copiar',
+  'Start free trial':'Iniciar prueba gratuita','14 days':'14 días','Free':'Gratis',
+  'Start free club trial':'Iniciar prueba gratuita Club',
+  'Create your free account':'Crea tu cuenta gratuita','14 days of full access — no credit card required.':'14 días de acceso completo — sin tarjeta de crédito.',
+  'Create your free club account':'Crea tu cuenta gratuita de club','14 days of full club management — no credit card required.':'14 días de gestión completa del club — sin tarjeta de crédito.',
+  'No payment needed — fill in your details and your 14-day free account is created instantly.':'No se requiere pago — completa tus datos y tu cuenta gratuita de 14 días se creará al instante.',
+  'No payment needed — enter your club details and your 14-day free executive account is created instantly.':'No se requiere pago — ingresa los datos de tu club y tu cuenta ejecutiva gratuita de 14 días se creará al instante.',
+  'Password':'Contraseña','Account created':'Cuenta creada',
+  'Solo Coach':'Entrenador independiente','Gym & Club':'Gimnasio y Club','Gym / Club Name':'Nombre del gimnasio / club',
+  'Your 14-day free trial is active — full access, up to 5 clients. Open the app to start coaching.':'Tu prueba gratuita de 14 días está activa — acceso completo, hasta 5 atletas. Abre la app para empezar.',
+  'Your 14-day free club trial is active — full executive console access. Open the app to start managing.':'Tu prueba gratuita de club de 14 días está activa — acceso completo a la consola ejecutiva.',
+  'This email already has an account — sign in instead.':'Este correo ya tiene una cuenta — inicia sesión.',
+  'Country':'País','Address':'Dirección','Postal code':'Código postal',
+  'Enter your country':'Ingresa tu país','Enter your address':'Ingresa tu dirección','Enter a valid postal code':'Ingresa un código postal válido'
 };
 const FA={
   'Complete your purchase':'تکمیل خرید','Pay securely, then receive your activation code instantly.':'پرداخت امن، سپس کد فعال‌سازی بلافاصله دریافت می‌شود.',
   '1 — Choose your plan':'۱ — انتخاب پلن','Email (the code will be linked to it)':'ایمیل (کد به آن متصل می‌شود)','Pay & get code':'پرداخت و دریافت کد',
-  'Demo gateway — no real charge. In production this step hands off to ZarinPal/… and the code is issued by the payment callback.':'درگاه نمایشی است — پرداخت واقعی نمی‌شود. در نسخه نهایی این مرحله به زرین‌پال/… واگذار می‌شود و کد در callback پرداخت صادر می‌شود.',
+  'Demo gateway — no real charge. In production this step hands off to Stripe/… and the code is issued by the payment callback.':'درگاه نمایشی است — پرداخت واقعی نمی‌شود. در نسخه نهایی این مرحله به زرین‌پال/… واگذار می‌شود و کد در callback پرداخت صادر می‌شود.',
   'Order summary':'خلاصه سفارش','Plan':'پلن','Duration':'مدت','1 month':'۱ ماه','Clients':'شاگردان','Total':'مجموع',
   'The activation code is single-use and valid for 1 year. Enter a password to create your account with the plan already active — or leave it empty if you already have one and redeem the code later.':'کد فعال‌سازی تک‌مصرف است و یک سال اعتبار دارد. رمز عبور وارد کنید تا حسابتان با پلن فعال ساخته شود — یا اگر قبلاً حساب دارید خالی بگذارید و کد را بعداً ریدیم کنید.',
   'Payment successful':'پرداخت موفق','This is your activation code — keep it safe. It activates your plan inside the app.':'این کد فعال‌سازی شماست — آن را نگه دارید. پلن شما را در اپ فعال می‌کند.',
@@ -424,7 +474,9 @@ const FA={
   'Gym / Club Name':'نام باشگاه / مجموعه ورزشی',
   'Your 14-day free trial is active — full access, up to 5 clients. Open the app to start coaching.':'آزمایش ۱۴ روزه رایگان شما فعال است — دسترسی کامل، تا ۵ شاگرد. برای شروع، اپ را باز کنید.',
   'Your 14-day free club trial is active — full executive console access. Open the app to start managing.':'آزمایش ۱۴ روزه رایگان باشگاه شما فعال است — دسترسی کامل به کنسول مدیریتی. برای شروع، اپ را باز کنید.',
-  'This email already has an account — sign in instead.':'این ایمیل قبلاً ثبت شده — وارد حساب خود شوید.'
+  'This email already has an account — sign in instead.':'این ایمیل قبلاً ثبت شده — وارد حساب خود شوید.',
+  'Country':'کشور','Address':'آدرس','Postal code':'کد پستی',
+  'Enter your country':'نام کشور را وارد کنید','Enter your address':'آدرس کامل را وارد کنید','Enter a valid postal code':'کد پستی معتبر وارد کنید'
 };
 const TR={
   'Complete your purchase':'Satın almayı tamamlayın',
@@ -432,7 +484,7 @@ const TR={
   '1 — Choose your plan':'1 — Planınızı seçin',
   'Email (the code will be linked to it)':'E-posta (kod bu adrese bağlanacak)',
   'Pay & get code':'Öde ve kodu al',
-  'Demo gateway — no real charge. In production this step hands off to ZarinPal/… and the code is issued by the payment callback.':'Demo ödeme — gerçek ücret tahsil edilmez.',
+  'Demo gateway — no real charge. In production this step hands off to Stripe/… and the code is issued by the payment callback.':'Demo ödeme — gerçek ücret tahsil edilmez.',
   'Order summary':'Sipariş özeti',
   'Plan':'Plan',
   'Duration':'Süre',
@@ -485,7 +537,9 @@ const TR={
   'Gym / Club Name':'Spor Kulübü / Salon Adı',
   'Your 14-day free trial is active — full access, up to 5 clients. Open the app to start coaching.':'14 günlük ücretsiz denemeniz aktif — tam erişim, 5 danışana kadar. Antrenörlüğe başlamak için uygulamayı açın.',
   'Your 14-day free club trial is active — full executive console access. Open the app to start managing.':'14 günlük ücretsiz kulüp denemeniz aktif — tam yönetici konsolu erişimi. Yönetime başlamak için uygulamayı açın.',
-  'This email already has an account — sign in instead.':'Bu e-posta zaten kayıtlı — bunun yerine giriş yapın.'
+  'This email already has an account — sign in instead.':'Bu e-posta zaten kayıtlı — bunun yerine giriş yapın.',
+  'Country':'Ülke','Address':'Adres','Postal code':'Posta kodu',
+  'Enter your country':'Ülkenizi girin','Enter your address':'Adresinizi girin','Enter a valid postal code':'Geçerli bir posta kodu girin'
 };
 
 const $=id=>document.getElementById(id);
@@ -495,10 +549,10 @@ const GYM_PLANS=['gym_trial','gym_studio','gym_chain','gym_enterprise','club'];
 let initialPlan=PLANS[params.get('plan')]?params.get('plan'):'professional';
 let currentPortal=params.get('portal') || (GYM_PLANS.includes(initialPlan)?'org':'coach');
 let plan=initialPlan;
-let lang='fa';try{lang=localStorage.getItem('coach-os-locale')||'fa'}catch(e){} if(!['fa','tr','en'].includes(lang)) lang='fa';
-const nf=v=>lang==='fa'?String(v).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[+d]):String(v);
+let lang='en';try{lang=localStorage.getItem('coach-os-locale')||'en'}catch(e){} if(!['en','es'].includes(lang)) lang='en';
+const nf=v=>String(v);
 const money=v=>nf(v.toLocaleString('en-US'));
-const t=k=>lang==='tr'?(TR[k]??k):(lang==='fa'?(FA[k]??k):k);
+const t=k=>lang==='es'?(ES[k]??k):k;
 /* setT updates a t-* hook AND its cached data-k — the applyLang loop translates
    dataset.k, so changing only textContent would be reverted on language toggle. */
 const setT=(el,key)=>{if(el){el.dataset.k=key;el.textContent=t(key)}};
@@ -522,8 +576,8 @@ function renderPlans(){
   $('plans').innerHTML=planList.map(([id,p])=>`
     <div class="plan ${id===plan?'on':''}" data-plan="${id}" role="button" tabindex="0">
       <span class="dot"></span>
-      <span class="nm"><b>${lang==='tr'?p.nameTr:(lang==='fa'?p.nameFa:p.name)}</b><span>${nf(p.max)} ${lang==='tr'?'danışan':(lang==='fa'?'شاگرد':'clients')}</span></span>
-      <span class="pr"><b>${p.amount?'$'+money(p.amount):t('Free')}</b><span>${p.amount?nf('USD')+' / '+t('month'):t('14 days')}</span></span>
+      <span class="nm"><b>${lang==='es'?(p.nameEs||p.name):p.name}</b><span>${nf(p.max)} ${lang==='es'?'atletas':'clients'}</span></span>
+      <span class="pr"><b>${p.amount?'€'+money(p.amount):t('Free')}</b><span>${p.amount?nf('EUR')+' / '+t('month'):t('14 days')}</span></span>
     </div>`).join('');
   document.querySelectorAll('.plan').forEach(el=>el.addEventListener('click',()=>{plan=el.dataset.plan;renderPlans();renderSummary()}));
   renderSummary();
@@ -532,9 +586,9 @@ $('subtab-coach')?.addEventListener('click', ()=>{ currentPortal='coach'; render
 $('subtab-org')?.addEventListener('click', ()=>{ currentPortal='org'; renderPlans(); });
 function renderSummary(){
   const p=PLANS[plan],trial=isTrialPlan(plan),isGym=currentPortal==='org'||plan==='gym_trial';
-  $('s-plan').textContent=lang==='tr'?p.nameTr:(lang==='fa'?p.nameFa:p.name);
+  $('s-plan').textContent=lang==='es'?(p.nameEs||p.name):p.name;
   $('s-max').textContent=nf(p.max);
-  $('s-total').textContent=p.amount?'$'+money(p.amount)+' USD':t('Free');
+  $('s-total').textContent=p.amount?'€'+money(p.amount)+' EUR':t('Free');
   // The trial IS the signup: the password becomes required, the gateway note
   // and the coupon wording no longer apply, and the button says "start" not "pay".
   setT($('t-1m'),trial?'14 days':'1 month');
@@ -549,9 +603,9 @@ function renderSummary(){
   $('t-pay').textContent=payLabel();
 }
 function updateLangUI(locale){
-  const isTr=locale==='tr', isFa=locale==='fa';
-  const name=isFa?'فارسی':(isTr?'Türkçe':'English');
-  const title=isFa?'انتخاب زبان':(isTr?'Dil Seçimi':'Select Language');
+  const isEs=locale==='es';
+  const name=isEs?'Español':'English';
+  const title=isEs?'Seleccionar idioma':'Select Language';
   document.querySelectorAll('.cur-lang-name').forEach(el=>{el.textContent=name});
   document.querySelectorAll('.lang-menu-title').forEach(el=>{el.textContent=title});
   document.querySelectorAll('.lang-opt').forEach(btn=>{
@@ -598,10 +652,9 @@ function setupLangPickers(){
   });
 }
 function applyLang(){
-  if(!['fa','tr','en'].includes(lang)) lang='fa';
-  const isFa=lang==='fa';
+  if(!['en','es'].includes(lang)) lang='en';
   document.documentElement.lang=lang;
-  document.documentElement.dir=isFa?'rtl':'ltr';
+  document.documentElement.dir='ltr';
   updateLangUI(lang);
   document.querySelectorAll('[id^="t-"]').forEach(el=>{
     const key=el.dataset.k||(el.dataset.k=el.textContent.trim());
@@ -624,10 +677,16 @@ $('payBtn').addEventListener('click',async()=>{
   const name=$('cname').value.trim();
   const phone=$('cphone').value.replace(/[\s-]/g,'');
   const email=$('email').value.trim();
+  const country=$('ccountry').value.trim();
+  const postalCode=$('cpostal').value.trim();
+  const address=$('caddress').value.trim();
   const pw=$('cpass').value;
   if(name.length<3){showErr(t('Enter your full name'));return}
   if(!/^\+?\d{10,13}$/.test(phone)){showErr(t('Enter a valid mobile number'));return}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){showErr(t('Enter a valid email'));return}
+  if(country.length<2){showErr(t('Enter your country'));return}
+  if(!/^[A-Za-z0-9\s-]{3,16}$/.test(postalCode)){showErr(t('Enter a valid postal code'));return}
+  if(address.length<5){showErr(t('Enter your address'));return}
   // Paid plans: password is OPTIONAL (filled = create the account in this same
   // click; empty = code-only purchase). Trial: password is REQUIRED — the
   // account IS what the trial creates, there is no code to redeem later.
@@ -657,7 +716,10 @@ $('payBtn').addEventListener('click',async()=>{
           portal: isOrg ? 'org' : 'coach',
           accountType: isOrg ? 'org' : 'solo',
           gymName: gymName,
-          plan: plan
+          plan: plan,
+          country: country,
+          address: address,
+          postalCode: postalCode
         })
       });
       const sd=await sr.json().catch(()=>null);
@@ -703,10 +765,10 @@ $('payBtn').addEventListener('click',async()=>{
        payment callback (server-side, see shop/api/checkout.mjs). Demo: call
        the checkout API directly to simulate a successful payment. */
     if(window.fdTrack)window.fdTrack('begin_checkout',{plan_id:plan});
-    const r=await fetch((API_BASE||'')+'/shop/api/checkout',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({planId:plan,email,name,phone,attribution:window.fdAttribution?window.fdAttribution():undefined})});
+    const r=await fetch((API_BASE||'')+'/shop/api/checkout',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({planId:plan,email,name,phone,country,address,postalCode,attribution:window.fdAttribution?window.fdAttribution():undefined})});
     const d=await r.json().catch(()=>null);
     if(!r.ok||!d||!d.ok)throw new Error(d&&d.error||'failed');
-    if(window.fdTrack)window.fdTrack('purchase',{transaction_id:d.ref,plan_id:plan,currency:'IRR'});
+    if(window.fdTrack)window.fdTrack('purchase',{transaction_id:d.ref,plan_id:plan,currency:'EUR'});
     $('code').textContent=d.coupons[0];
     try{localStorage.setItem('coach-os-coupon',d.coupons[0])}catch(e){}
     // ONE-STEP signup: a filled password creates the account WITH the code in

@@ -70,9 +70,12 @@ async function quotaOf(st, acct) {
   return { key, used, max, plan: plan.id };
 }
 
+const aiLangOf = (v) => (v === 'fa' ? 'fa' : (v === 'es' ? 'es' : 'en'));
+const aiLangName = (l) => (l === 'fa' ? 'Persian (Farsi)' : (l === 'es' ? 'Spanish' : 'English'));
+
 /* ---------- prompt ---------- */
 function buildPrompt(ctx, catalog) {
-  const lang = ctx.lang === 'fa' ? 'fa' : 'en';
+  const lang = aiLangOf(ctx.lang);
   const sys =
     'You are the drafting assistant inside CoachMint, a workout-planning app for human coaches. ' +
     'You DRAFT ONLY: the coach always reviews, edits and decides — never imply automatic publication, ' +
@@ -86,7 +89,7 @@ function buildPrompt(ctx, catalog) {
     `- Training frequency: ${ctx.freq || '3x / week'}`,
     `- Session duration: ${ctx.durMin} minutes`,
     `- Limitations / focus: ${ctx.focus || 'none stated'}`,
-    `- Language for the "note" fields: ${lang === 'fa' ? 'Persian (Farsi)' : 'English'}`,
+    `- Language for the "note" fields: ${aiLangName(lang)}`,
     '',
     'Exercise catalog — pick ONLY from these, referencing each choice by its "i" index:',
     JSON.stringify(catalog),
@@ -391,7 +394,7 @@ async function draft(req, st) {
     freq: String(ctxIn.freq || '3x / week').slice(0, 30),
     durMin: Math.min(180, Math.max(20, Math.round(Number(ctxIn.durMin) || 60))),
     focus: String(ctxIn.focus || '').slice(0, 300),
-    lang: ctxIn.lang === 'fa' ? 'fa' : 'en'
+    lang: aiLangOf(ctxIn.lang)
   };
   // Quota is a check-then-increment — serialize per coach so two concurrent
   // drafts cannot both slip past the last remaining credit.
@@ -486,7 +489,7 @@ async function insight(req, st) {
      protein gaps, logging consistency) over the workspace food logs. */
   const kind = ['reply', 'nutrition'].includes(body?.kind) ? body.kind : 'weekly';
   const clientName = String(body?.client || '').trim().slice(0, 80);
-  const lang = body?.lang === 'fa' ? 'fa' : 'en';
+  const lang = aiLangOf(body?.lang);
   if (kind === 'reply' && !clientName) return j(400, { ok: false, error: 'bad-client' });
   const catalog = (Array.isArray(body?.catalog) ? body.catalog : [])
     .map((c) => ({ i: Math.round(Number(c && c.i)), n: String((c && c.n) || '').slice(0, 60), m: String((c && c.m) || '').slice(0, 30), e: String((c && c.e) || '').slice(0, 30) }))
@@ -507,7 +510,7 @@ async function insight(req, st) {
         '3) Highlights — clients doing well (consistent logging, protein on target).',
         '4) Suggestions — up to 3 concrete, food-level actions for the coach (e.g. which client to message about what).',
         'You observe and suggest; the COACH decides and remains in control of every official plan. Never present estimates as medical facts.',
-        'Cite real names/numbers from the data. Never invent. Answer in ' + (lang === 'fa' ? 'Persian (Farsi)' : 'English') + '.'
+        'Cite real names/numbers from the data. Never invent. Answer in ' + aiLangName(lang) + '.'
       ].join('\n')
       : kind === 'weekly'
       ? [
@@ -518,7 +521,7 @@ async function insight(req, st) {
         '3) Highlights — streaks, completed workouts, measurements logged.',
         '4) This week — exactly 3 concrete suggested actions for the coach.',
         'Cite real names/numbers from the data. Never invent. If the workspace is empty, say so and suggest the first step.',
-        'You advise; the coach decides. Answer in ' + (lang === 'fa' ? 'Persian (Farsi)' : 'English') + '.'
+        'You advise; the coach decides. Answer in ' + aiLangName(lang) + '.'
       ].join('\n')
       : [
         'You are the built-in AI assistant of CoachMint. Draft ONE reply message from the COACH to their client, based on the live data below.',
@@ -527,7 +530,7 @@ async function insight(req, st) {
         '- Reference something SPECIFIC from the client\'s data (their latest message, workout status, streak, check-in) when it exists.',
         '- Output ONLY the reply text — no quotes, no preamble, no signature.',
         '- You are drafting for the coach to review and send; never claim anything was already done.',
-        '- Write in ' + (lang === 'fa' ? 'Persian (Farsi)' : 'English') + '.'
+        '- Write in ' + aiLangName(lang) + '.'
       ].join('\n');
     const user = kind === 'weekly'
       ? 'Generate this week\'s report now.'
@@ -609,7 +612,7 @@ async function analyze(req, st) {
   if (bad) return badJson();
   const clientName = String(body?.client || '').trim().slice(0, 80);
   if (!clientName) return j(400, { ok: false, error: 'bad-client' });
-  const lang = body?.lang === 'fa' ? 'fa' : 'en';
+  const lang = aiLangOf(body?.lang);
   const catalog = (Array.isArray(body?.catalog) ? body.catalog : [])
     .map((c) => ({ i: Math.round(Number(c && c.i)), n: String((c && c.n) || '').slice(0, 60), m: String((c && c.m) || '').slice(0, 30), e: String((c && c.e) || '').slice(0, 30) }))
     .filter((c) => Number.isInteger(c.i) && c.i >= 0 && c.n)
@@ -641,7 +644,7 @@ async function analyze(req, st) {
       ' "nutrition":{"summary":"...","changes":["..."]},',
       ' "workout":{"summary":"...","changes":["..."]},',
       ' "actions":["..."]} ',
-      'All text values in ' + (lang === 'fa' ? 'Persian (Farsi)' : 'English') + '.'
+      'All text values in ' + aiLangName(lang) + '.'
     ].join('\n');
     const user = [
       'Client to assess: ' + clientName,
@@ -881,7 +884,7 @@ async function aiAction(req, st) {
   if (bad) return badJson();
   const request = String(body?.request || '').trim().slice(0, 4000);
   if (!request) return j(400, { ok: false, error: 'bad-question' });
-  const lang = body?.lang === 'fa' ? 'fa' : 'en';
+  const lang = aiLangOf(body?.lang);
   const catalog = (Array.isArray(body?.catalog) ? body.catalog : [])
     .map((c) => ({ i: Math.round(Number(c && c.i)), n: String((c && c.n) || '').slice(0, 60), m: String((c && c.m) || '').slice(0, 30), e: String((c && c.e) || '').slice(0, 30) }))
     .filter((c) => Number.isInteger(c.i) && c.i >= 0 && c.n)
@@ -990,7 +993,7 @@ async function challengeDraft(req, st) {
   if (bad) return badJson();
   const idea = String(body?.idea || '').trim().slice(0, 600);
   if (!idea) return j(400, { ok: false, error: 'bad-request' });
-  const lang = body?.lang === 'fa' ? 'fa' : 'en';
+  const lang = aiLangOf(body?.lang);
   const sys =
     'You are the challenge builder inside CoachMint, a coaching app. You DRAFT ONLY: the coach reviews ' +
     'and edits before anything is created. Output STRICT JSON only — no markdown fences, no commentary. ' +
@@ -1001,7 +1004,7 @@ async function challengeDraft(req, st) {
     '"reward":{"pts":integer 0..1000,"be":string(<=2 chars),"bn":string(<=32)}}. ' +
     'Pick sensible defaults from the idea. For type "streak" set metric "workouts" and unit "days"; ' +
     'for type "habit" set metric "checkins". ' +
-    (lang === 'fa' ? 'Write name, desc and stage names in Persian (Farsi).' : 'Write name, desc and stage names in English.');
+    `Write name, desc and stage names in ${aiLangName(lang)}.`;
   const parse = (raw) => {
     try {
       const t = String(raw).replace(/```json|```/g, '').trim();
@@ -1146,7 +1149,7 @@ async function nutri(req, st) {
   const code = String(body?.code || '').trim().toUpperCase().slice(0, 24);
   const message = String(body?.message || '').trim().slice(0, 1500);
   const clientName = String(body?.client || '').trim().slice(0, 80);
-  const lang = body?.lang === 'fa' ? 'fa' : 'en';
+  const lang = aiLangOf(body?.lang);
   /* photo: ONLY a data: image URL, hard-capped — never a remote URL (SSRF). */
   const photo = (typeof body?.photo === 'string' &&
     /^data:image\/(?:jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$/u.test(body.photo) &&
@@ -1189,7 +1192,7 @@ async function nutri(req, st) {
     '- If the student did not give quantities, do not guess — ask.',
     '- Respect allergies/dislikes from the engine. Never suggest a food containing a stated allergen.',
     '- You are NOT a doctor or dietitian: no diagnosis, no medical claims, no supplement megadoses. For medical topics recommend a qualified professional.',
-    '- Keep the reply SHORT (1-3 sentences), warm, practical, in ' + (lang === 'fa' ? 'Persian (Farsi)' : 'English') + '.',
+    '- Keep the reply SHORT (1-3 sentences), warm, practical, in ' + aiLangName(lang) + '.',
     'Respond with STRICT JSON only — no markdown fences:',
     '{"reply":"...","log":{"meal":"Breakfast|Snack|Lunch|Pre-Workout|Dinner|Before Bed","items":[{"food":"<exact library name>","g":150}]}}',
     'Omit "log" entirely when the student is just asking a question.'

@@ -715,8 +715,52 @@ Object.assign(FA, {
   "Start form check": "شروع بررسی فرم"
 });
 
+const ES = {
+  "Dashboard":"Panel","Clients":"Atletas","Workouts":"Entrenamientos","Calendar":"Calendario","Progress":"Progreso",
+  "Measurements":"Medidas","Nutrition":"Nutrición","Templates":"Plantillas","Exercise Library":"Biblioteca de ejercicios",
+  "Notes":"Notas","Messages":"Mensajes","Settings":"Ajustes","Help":"Ayuda","Collapse":"Contraer",
+  "Workspace":"Espacio","Manage":"Gestionar","More":"Más","Overview":"Resumen","Gym & Staff":"Gimnasio y Equipo",
+  "All Branches":"Todas las sedes","Gym Branches":"Sedes","Search clients, foods, plans, meals…":"Buscar atletas, alimentos, planes…",
+  "Quick Add":"Añadir rápido","Create":"Crear","Mark all read":"Marcar todo leído","Switch language":"Cambiar idioma",
+  "Coach":"Entrenador","Client":"Atleta","Switch to light theme":"Cambiar a tema claro","Switch to dark theme":"Cambiar a tema oscuro",
+  "Dark theme":"Tema oscuro","Light theme":"Tema claro","Sign out":"Cerrar sesión","Signed out":"Sesión cerrada",
+  "Welcome back, Coach":"Bienvenido de nuevo, Coach","Done":"Listo","Switch role":"Cambiar rol","Exit demo":"Salir de demo",
+  "Reply":"Responder","Save":"Guardar","Cancel":"Cancelar","Delete":"Eliminar","Edit":"Editar","Add":"Añadir",
+  "Add Client":"Añadir atleta","Create Workout":"Crear rutina","Create Challenge":"Crear reto",
+  "Schedule Session":"Programar sesión","Add Measurement":"Añadir medida","Create Template":"Crear plantilla",
+  "Add Exercise":"Añadir ejercicio","Create Note":"Crear nota","Create Nutrition Plan":"Crear plan nutricional",
+  "Welcome":"Bienvenido","Enter your name":"Ingresa tu nombre","Email":"Correo electrónico","Password":"Contraseña",
+  "AI Draft":"Borrador IA","AI Workout Assistant":"Asistente IA de rutinas","Generate draft":"Generar borrador","Generating…":"Generando…",
+  "AI credits this month":"Créditos IA este mes","AI monthly quota reached":"Cuota mensual de IA alcanzada",
+  "AI is not configured on the server":"IA no configurada en el servidor","AI service unavailable — try again":"Servicio IA no disponible",
+  "Start form check":"Iniciar análisis técnico","Rest Timer":"Temporizador de descanso","Reset":"Reiniciar",
+  "Switch to Stopwatch":"Cambiar a cronómetro","Switch to Rest Timer":"Cambiar a temporizador","Minimize":"Minimizar",
+  "Language":"Idioma","Print / Save as PDF":"Imprimir / Guardar PDF","Share via WhatsApp":"Compartir por WhatsApp",
+  "Sets":"Series","Reps":"Reps","Weight":"Peso","Rest":"Descanso","Tempo":"Tempo","RPE":"RPE","Notes":"Notas",
+  "Active":"Activo","Trial":"Prueba","Paused":"Pausado","Archived":"Archivado","Scheduled":"Programado","Completed":"Completado",
+  "Subscription":"Suscripción","Account":"Cuenta","Coupon":"Cupón","Profile":"Perfil","Preferences":"Preferencias",
+  "View in Workouts":"Ver en Entrenamientos","Frequency":"Frecuencia","Sport":"Deporte","Athlete":"Atleta",
+  "Before":"Antes","After":"Después","Warmup":"Calentamiento","Cool-down":"Vuelta a la calma",
+  "Training load":"Carga de entrenamiento","Personal Bests":"Marcas personales","Races":"Carreras","Phases":"Fases"
+};
+const ES_MUSCLE = {
+  'Back':'Espalda','Chest':'Pecho','Shoulders':'Hombros','Biceps':'Bíceps','Triceps':'Tríceps',
+  'Quadriceps':'Cuádriceps','Hamstrings':'Isquiotibiales','Glutes':'Glúteos',
+  'Calves':'Gemelos','Core':'Core / Abdomen','Full Body':'Cuerpo completo','Forearms':'Antebrazos'
+};
+
 const t=s=>{
   if(!s&&s!==0)return '';
+  if(lang==='es'){
+    if(ES[s]!==undefined)return ES[s];
+    if(typeof s==='string'){
+      if(s.startsWith('Today · '))return 'Hoy · '+s.slice(8);
+      if(s.startsWith('Tomorrow · '))return 'Mañana · '+s.slice(11);
+      if(s.startsWith('Phase '))return 'Fase '+s.slice(6);
+      if(s.startsWith('Week '))return 'Semana '+s.slice(5);
+    }
+    return s;
+  }
   if(lang==='tr'){
     if(TR[s]!==undefined)return TR[s];
     if(typeof s==='string'){
@@ -756,7 +800,7 @@ const TR_MUSCLE={
   'Quadriceps':'Kuadriseps (Ön Bacak)','Hamstrings':'Hamstring (Arka Bacak)','Glutes':'Glute (Kalça)',
   'Calves':'Kalf (Baldır)','Core':'Karın / Core','Full Body':'Tüm Vücut','Forearms':'Ön Kol'
 };
-const tmus=m=>lang==='tr'?(TR_MUSCLE[m]??TR[m]??m):(lang==='fa'?(m==='Back'?'پشت':(FA[m]??m)):m);
+const tmus=m=>lang==='es'?(ES_MUSCLE[m]??ES[m]??m):(lang==='tr'?(TR_MUSCLE[m]??TR[m]??m):(lang==='fa'?(m==='Back'?'پشت':(FA[m]??m)):m));
 const nf=v=>{v=String(v);return lang==='fa'?v.replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[+d]):v};
 const pct=n=>lang==='tr'?('%'+n):(nf(n)+(lang==='fa'?'٪':'%'));
 Object.assign(FA, {
@@ -1258,10 +1302,10 @@ Object.assign(TR, {
 
 function applyLang(){
   const saved=(function(){try{return localStorage.getItem('co-lang')||localStorage.getItem('coach-os-locale')}catch(e){return null}})();
-  if(!lang||lang==='en') lang=(saved==='tr'||saved==='fa')?saved:(lang||'en');
+  if(!lang||lang==='en') lang=(saved==='es'||saved==='tr'||saved==='fa')?saved:(lang||'en');
   document.documentElement.lang=lang;
   document.documentElement.dir=lang==='fa'?'rtl':'ltr';
-  document.title=lang==='tr'?'CoachMint — Antrenör ve Danışan Çalışma Alanı':(lang==='fa'?'CoachMint — فضای کاری مربیان':'CoachMint — Coach & Client Workspace');
+  document.title=lang==='es'?'FormaDock — Espacio de Entrenamiento':(lang==='tr'?'CoachMint — Antrenör ve Danışan Çalışma Alanı':(lang==='fa'?'CoachMint — فضای کاری مربیان':'CoachMint — Coach & Client Workspace'));
   try{localStorage.setItem('co-lang',lang);localStorage.setItem('coach-os-locale',lang)}catch(e){}
 }
 
@@ -2009,7 +2053,7 @@ const fmtNum=d=>nf(String(isJal()?jOf(d).jd:d.getDate()));
 const dayLbl=i=>`${t(WDN[i])} ${fmtNum(dayDate(i))}`;
 /* Locale for Intl date formatting. fa-IR defaults to the Persian calendar,
    so an explicit Gregorian choice must force -u-ca-gregory. */
-const dLoc=()=>lang==='tr'?'tr-TR':(lang==='fa'?(isJal()?'fa-IR':'fa-IR-u-ca-gregory'):'en-US');
+const dLoc=()=>lang==='es'?'es-ES':(lang==='tr'?'tr-TR':(lang==='fa'?(isJal()?'fa-IR':'fa-IR-u-ca-gregory'):'en-US'));
 function weekRange(){
   const a=dayDate(0),b=dayDate(6);
   if(isJal()){
@@ -5288,7 +5332,7 @@ function packCharge(ev,was){
     ev.packId=undefined;
   }
 }
-const langBtn=cls=>`<button class="btn ${cls||'btn-outline btn-sm'}" data-act="lang-cycle" title="${t('Switch language')}">${ic('globe',13)} ${lang==='tr'?'TR':lang==='fa'?'FA':'EN'}</button>`;
+const langBtn=cls=>`<button class="btn ${cls||'btn-outline btn-sm'}" data-act="lang-cycle" title="${t('Switch language')}">${ic('globe',13)} ${lang==='es'?'ES':(lang==='tr'?'TR':lang==='fa'?'FA':'EN')}</button>`;
 /* v18.12 — one-tap theme switch: shows the theme you'll GET (sun in dark mode,
    moon in light mode), like GitHub/Linear. System pref stays available in
    Settings → Appearance; this button flips Light↔Dark directly. */
@@ -8070,7 +8114,7 @@ function vSettings(){
     </div>
     <div class="set-row"><div><span class="t">${t('Coupon / payment code')}</span><div class="d">${t('Redeem a coupon from support or your payment tracking code')}</div></div><div class="row" style="gap:8px"><input class="inp" id="coupon-inp" placeholder="PRO-XXXXXXXXXX" value="${esc(shopCoupon())}" style="width:170px"><button class="btn btn-primary btn-sm" data-act="bill-redeem">${t('Activate')}</button></div></div>`:''}
     <div class="fs-t" style="margin-top:18px">${t('Preferences')}</div>
-    <div class="set-row"><div><span class="t">${t('Language')}</span></div><select class="sel" style="width:160px" data-change="lang"><option value="en" ${lang==='en'?'selected':''}>English</option><option value="tr" ${lang==='tr'?'selected':''}>Türkçe</option><option value="fa" ${lang==='fa'?'selected':''}>فارسی</option></select></div>
+    <div class="set-row"><div><span class="t">${t('Language')}</span></div><select class="sel" style="width:160px" data-change="lang"><option value="en" ${lang==='en'?'selected':''}>English</option><option value="es" ${lang==='es'?'selected':''}>Español</option><option value="tr" ${lang==='tr'?'selected':''}>Türkçe</option><option value="fa" ${lang==='fa'?'selected':''}>فارسی</option></select></div>
     <div class="set-row"><div><span class="t">${t('Connection code')}</span><div class="d">${t('Each client has a personal code — share only theirs')}</div></div>
       ${wsCode()?`<div class="row" style="gap:8px"><button class="btn btn-outline btn-sm" data-act="qa-item" data-item="Connect Client (Code)">${ic('copy',13)} ${t('Client connection codes')}</button></div>`:`<span class="bdg bdg-gray">${t('Demo — not signed in')}</span>`}</div>
     <div class="set-row"><div><span class="t">${t('Timezone')}</span></div><select class="sel" style="width:220px"><option>(GMT+3:30) ${lang==='fa'?'تهران':'Tehran'}</option></select></div>
@@ -14409,7 +14453,7 @@ function cProfile(){
       <div class="setrow"><span class="si">${ic('globe',15)}</span><div class="t"><b>${t('Language')}</b><span>${t('App language')}</span></div>
         <div style="display:flex;align-items:center;gap:8px">
           ${langBtn('btn-outline btn-sm')}
-          <select class="sel" style="width:110px" data-change="lang"><option value="en" ${lang==='en'?'selected':''}>English</option><option value="tr" ${lang==='tr'?'selected':''}>Türkçe</option><option value="fa" ${lang==='fa'?'selected':''}>فارسی</option></select>
+          <select class="sel" style="width:110px" data-change="lang"><option value="en" ${lang==='en'?'selected':''}>English</option><option value="es" ${lang==='es'?'selected':''}>Español</option><option value="tr" ${lang==='tr'?'selected':''}>Türkçe</option><option value="fa" ${lang==='fa'?'selected':''}>فارسی</option></select>
         </div></div>
       <div class="setrow" data-act="units-tog" style="cursor:pointer"><span class="si">${ic('ruler',15)}</span><div class="t"><b>${t('Units')}</b><span>${PREFS.units==='Imperial'?'Imperial · lb · in':'Metric · kg · cm'}</span></div><span class="chev">${ic('chevR',15)}</span></div>
       <div class="setrow" data-act="push-enable" style="cursor:pointer"><span class="si">${ic('bell',15)}</span><div class="t"><b>${t('Notifications')}</b><span>${t('Workout · message · reminder')}</span></div><span class="chev">${ic('chevR',15)}</span></div>
@@ -17855,7 +17899,7 @@ function whisperStartListening(){
   }
   const recog = new SpeechRec();
   WHISPER_RECOG = recog;
-  recog.lang = lang === 'fa' ? 'fa-IR' : (lang === 'tr' ? 'tr-TR' : 'en-US');
+  recog.lang = lang === 'es' ? 'es-ES' : (lang === 'fa' ? 'fa-IR' : (lang === 'tr' ? 'tr-TR' : 'en-US'));
   recog.continuous = false;
   recog.interimResults = true;
 
@@ -18475,7 +18519,7 @@ document.addEventListener('click',e=>{
     case 'timer-sound': COACH_TIMER.sound = !COACH_TIMER.sound; updateTimerUI(); break;
     case 'lang':
     case 'lang-cycle':{
-      const next=lang==='en'?'tr':(lang==='tr'?'fa':'en');
+      const next=lang==='en'?'es':(lang==='es'?'tr':(lang==='tr'?'fa':'en'));
       lang=next;
       /* persist BEFORE applyLang: it re-reads the saved locale and would
          snap lang straight back to 'fa' the moment we set it to 'en' —
@@ -18483,7 +18527,7 @@ document.addEventListener('click',e=>{
       try{localStorage.setItem('co-lang',next);localStorage.setItem('coach-os-locale',next)}catch(e){}
       if(S.org && S.org.id === 'org_demo') S.org = getDemoOrg(next);
       applyLang();render();
-      toast(lang==='tr'?'Dil Türkçe olarak değiştirildi':(lang==='fa'?'زبان به فارسی تغییر کرد':'Language switched to English'));
+      toast(lang==='es'?'Idioma cambiado a Español':(lang==='tr'?'Dil Türkçe olarak değiştirildi':(lang==='fa'?'زبان به فارسی تغییر کرد':'Language switched to English')));
       break;
     }
     case 'client-entry':S.loginRole='client';S.demoPick=false;render();break;
