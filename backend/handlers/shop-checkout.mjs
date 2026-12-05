@@ -21,13 +21,15 @@ import { normCoupon } from '../lib/billing.mjs';
 
 const COACH_OS_URL = (process.env.COACH_OS_URL || '').replace(/\/+$/, '');
 const ADMIN_API_KEY = process.env.ADMIN_API_KEY || '';
+const CYCLE_DAYS = { '1m': 30, '3m': 90, '6m': 180, '12m': 365 };
 const PRICES = {
-  basic: 5,
-  professional: 14,
-  club: 45,
-  gym_studio: 35,
-  gym_chain: 85,
-  gym_enterprise: 170
+  basic:          { '1m': 5,   '3m': 14,  '6m': 26,  '12m': 50 },
+  professional:   { '1m': 14,  '3m': 38,  '6m': 72,  '12m': 140 },
+  elite:          { '1m': 24,  '3m': 65,  '6m': 125, '12m': 240 },
+  club:           { '1m': 45,  '3m': 122, '6m': 234, '12m': 450 },
+  gym_studio:     { '1m': 35,  '3m': 95,  '6m': 180, '12m': 350 },
+  gym_chain:      { '1m': 85,  '3m': 230, '6m': 440, '12m': 850 },
+  gym_enterprise: { '1m': 170, '3m': 460, '6m': 880, '12m': 1700 }
 };
 /* Checkout bodies are tiny (plan id + contact fields) — 16 KB is generous. */
 const MAX_BYTES = 16_000;
@@ -39,12 +41,13 @@ const orders = kv('shop-orders');
  *  ref is derived deterministically from email+plan+seq so retries of the same
  *  order map to the same payment reference (and thus the same coupon), while a
  *  REPEAT purchase (renewal) gets a fresh reference and a fresh code. */
-function simulatePayment({ planId, email, name, phone, seq }) {
-  if (!PRICES[planId]) return { ok: false, error: 'bad-plan' };
+function simulatePayment({ planId, cycle = '1m', email, name, phone, seq }) {
+  if (!PRICES[planId] || !PRICES[planId][cycle]) return { ok: false, error: 'bad-plan' };
   if (String(name || '').trim().length < 3) return { ok: false, error: 'bad-name' };
   if (!/^\+?\d{10,13}$/.test(String(phone || '').replace(/[\s-]/g, ''))) return { ok: false, error: 'bad-phone' };
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(email || ''))) return { ok: false, error: 'bad-email' };
-  const base = createHash('sha256').update(`${email}:${planId}`).digest('hex').slice(0, 12).toUpperCase();
+  const key = cycle === '1m' ? `${email}:${planId}` : `${email}:${planId}:${cycle}`;
+  const base = createHash('sha256').update(key).digest('hex').slice(0, 12).toUpperCase();
   // seq 0 keeps the historical ref format; renewals append -1, -2, …
   const ref = seq > 0 ? `DEMO-${base}-${seq}` : `DEMO-${base}`;
   return { ok: true, ref };
@@ -60,13 +63,13 @@ function codeFor(ref, planId) {
   return `${planId.slice(0, 3).toUpperCase()}-${s}`;
 }
 
-async function issueCoupon(planId, code) {
+async function issueCoupon(planId, code, durationDays = 30) {
   if (COACH_OS_URL && ADMIN_API_KEY) {
     try {
       const r = await fetch(`${COACH_OS_URL}/api/billing/issue-coupon`, {
         method: 'POST',
         headers: { 'x-api-key': ADMIN_API_KEY, 'content-type': 'application/json' },
-        body: JSON.stringify({ planId, durationDays: 30, maxUses: 1, count: 1, code })
+        body: JSON.stringify({ planId, durationDays, maxUses: 1, count: 1, code })
       });
       const d = await r.json().catch(() => null);
       if (r.status === 409 && d && d.error === 'code-exists') {
@@ -87,7 +90,7 @@ async function issueCoupon(planId, code) {
       await st.setJSON(`coupon:${cleanCode}`, {
         code: cleanCode,
         planId,
-        durationDays: 30,
+        durationDays,
         maxUses: 1,
         usedCount: 0,
         isActive: true,
@@ -127,6 +130,8 @@ export default async (req) => {
   if (big) return tooLarge(MAX_BYTES);
   if (bad) return badJson();
   const planId = String(body?.planId || '');
+  const cycle = CYCLE_DAYS[body?.cycle] ? body.cycle : '1m';
+  const durationDays = CYCLE_DAYS[cycle];
   const email = String(body?.email || '').trim().toLowerCase();
   // Purchase sequence per email+plan: a repeat purchase (renewal) must mint a
   // FRESH reference (and thus a fresh single-use code) — the deterministic ref
@@ -139,15 +144,16 @@ export default async (req) => {
   // ref and the 409 retry path stays intact.
   let seq = 0;
   try {
-    const base = createHash('sha256').update(`${email}:${planId}`).digest('hex').slice(0, 12).toUpperCase();
+    const key = cycle === '1m' ? `${email}:${planId}` : `${email}:${planId}:${cycle}`;
+    const base = createHash('sha256').update(key).digest('hex').slice(0, 12).toUpperCase();
     const idx = (await orders.get(`idx:${email}`, { type: 'json' })) || [];
     for (const ref of idx.slice(0, 200)) {
       if (ref === `DEMO-${base}` || ref.startsWith(`DEMO-${base}-`)) seq++;
     }
   } catch {}
-  const pay = simulatePayment({ planId, email, name: body?.name, phone: body?.phone, seq });
+  const pay = simulatePayment({ planId, cycle, email, name: body?.name, phone: body?.phone, seq });
   if (!pay.ok) return j(400, { ok: false, error: pay.error });
-  const out = await issueCoupon(planId, codeFor(pay.ref, planId));
+  const out = await issueCoupon(planId, codeFor(pay.ref, planId), durationDays);
   if (!out.ok) return j(502, { ok: false, error: out.error });
   // Purchase confirmation with the activation code — the buyer keeps the code
   // even if they close the tab. Real email only when RESEND_API_KEY is set
@@ -156,6 +162,7 @@ export default async (req) => {
     const planLabel = {
       basic: 'Basic',
       professional: 'Professional',
+      elite: 'Elite',
       club: 'Club',
       gym_studio: 'Gym Studio',
       gym_chain: 'Gym Chain',
@@ -175,6 +182,7 @@ export default async (req) => {
       }
       if (Object.keys(cleanAttr).length) attribution = cleanAttr;
     }
+    const currency = body?.currency === 'USD' ? 'USD' : 'EUR';
     const order = {
       ref: pay.ref, email,
       name: String(body?.name || '').trim().slice(0, 80),
@@ -182,8 +190,8 @@ export default async (req) => {
       country: String(body?.country || '').trim().slice(0, 80),
       address: String(body?.address || '').trim().slice(0, 200),
       postalCode: String(body?.postalCode || '').trim().slice(0, 24),
-      planId, amount: PRICES[planId], currency: 'EUR',
-      coupon: out.coupons[0], durationDays: 30, status: out.demo ? 'demo' : 'paid',
+      planId, cycle, amount: PRICES[planId][cycle], currency,
+      coupon: out.coupons[0], durationDays, status: out.demo ? 'demo' : 'paid',
       demo: !!out.demo, ...(attribution ? { attribution } : {}), createdAt: Date.now()
     };
     await orders.setJSON(`order:${pay.ref}`, order);

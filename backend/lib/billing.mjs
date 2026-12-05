@@ -13,6 +13,7 @@ export const PLANS = {
   trial:          { id: 'trial',          name: 'Trial',          tier: 'solo', maxClients: 5,   maxCoaches: 1,  maxBranches: 1, maxStorageMB: 100 },
   basic:          { id: 'basic',          name: 'Basic',          tier: 'solo', maxClients: 5,   maxCoaches: 1,  maxBranches: 1, maxStorageMB: 100 },
   professional:   { id: 'professional',   name: 'Professional',   tier: 'solo', maxClients: 30,  maxCoaches: 1,  maxBranches: 1, maxStorageMB: 2048 },
+  elite:          { id: 'elite',          name: 'Elite',          tier: 'solo', maxClients: 500, maxCoaches: 1,  maxBranches: 1, maxStorageMB: 5120 },
   club:           { id: 'club',           name: 'Club',           tier: 'gym',  maxClients: 200, maxCoaches: 5,  maxBranches: 1, maxStorageMB: 10240 },
 
   // Gym & Multi-Branch Enterprise tiers

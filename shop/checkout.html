@@ -278,7 +278,21 @@ html[dir="rtl"] .lang-opt{
     <p class="sub" id="t-sub">Pay securely, then receive your activation code instantly.</p>
     <div class="grid">
       <div class="card">
-        <h2 id="t-plan">1 — Choose your plan</h2>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:16px">
+          <h2 id="t-plan" style="margin-bottom:0">1 — Choose your plan</h2>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <div style="display:inline-flex;border:1px solid var(--line2);border-radius:99px;padding:3px;background:var(--bg2)" role="group" aria-label="Billing cycle">
+              <button type="button" class="cyc-pill on" data-cycle="1m" style="padding:5px 10px;border-radius:99px;font-size:11px;font-weight:700;border:0;background:var(--txt);color:var(--bg);cursor:pointer">1 mo</button>
+              <button type="button" class="cyc-pill" data-cycle="3m" style="padding:5px 10px;border-radius:99px;font-size:11px;font-weight:700;border:0;background:none;color:var(--mut);cursor:pointer">3 mo</button>
+              <button type="button" class="cyc-pill" data-cycle="6m" style="padding:5px 10px;border-radius:99px;font-size:11px;font-weight:700;border:0;background:none;color:var(--mut);cursor:pointer">6 mo</button>
+              <button type="button" class="cyc-pill" data-cycle="12m" style="padding:5px 10px;border-radius:99px;font-size:11px;font-weight:700;border:0;background:none;color:var(--mut);cursor:pointer">1 yr</button>
+            </div>
+            <div style="display:inline-flex;border:1px solid var(--line2);border-radius:99px;padding:3px;background:var(--bg2)" role="group" aria-label="Currency">
+              <button type="button" class="cur-pill on" data-cur="EUR" style="padding:5px 11px;border-radius:99px;font-size:11px;font-weight:700;border:0;background:var(--acc);color:var(--acc-ink);cursor:pointer">EUR €</button>
+              <button type="button" class="cur-pill" data-cur="USD" style="padding:5px 11px;border-radius:99px;font-size:11px;font-weight:700;border:0;background:none;color:var(--mut);cursor:pointer">USD $</button>
+            </div>
+          </div>
+        </div>
         <div class="checkout-portal-tabs" id="portalTabs">
           <button type="button" class="btn-subtab" id="subtab-coach" data-portal="coach">
             <svg style="width:13px;height:13px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
@@ -384,14 +398,15 @@ const PLANS={
   /* trial: the shop's "Start Free" card lands here (?plan=trial) — the
      checkout form becomes a pure signup (no payment, no coupon) and the
      14-day trial is started server-side by /api/auth/signup (TRIAL_DAYS). */
-  trial:{name:'Free Trial',nameEs:'Prueba gratuita',amount:0,max:5},
-  basic:{name:'Basic',nameEs:'Básico',amount:5,max:5},
-  professional:{name:'Professional',nameEs:'Profesional',amount:14,max:30},
-  gym_trial:{name:'Club Free Trial',nameEs:'Prueba gratuita Club',amount:0,max:25},
-  club:{name:'Club',nameEs:'Club',amount:45,max:200},
-  gym_studio:{name:'Gym Studio',nameEs:'Gym Studio',amount:35,max:100},
-  gym_chain:{name:'Gym Chain',nameEs:'Gym Chain',amount:85,max:600},
-  gym_enterprise:{name:'Enterprise',nameEs:'Enterprise',amount:170,max:3000}
+  trial:{name:'Free Trial',nameEs:'Prueba gratuita',prices:{'1m':0,'3m':0,'6m':0,'12m':0},max:5},
+  basic:{name:'Basic',nameEs:'Básico',prices:{'1m':5,'3m':14,'6m':26,'12m':50},max:5},
+  professional:{name:'Professional',nameEs:'Profesional',prices:{'1m':14,'3m':38,'6m':72,'12m':140},max:30},
+  elite:{name:'Elite',nameEs:'Élite',prices:{'1m':24,'3m':65,'6m':125,'12m':240},max:'50+'},
+  gym_trial:{name:'Club Free Trial',nameEs:'Prueba gratuita Club',prices:{'1m':0,'3m':0,'6m':0,'12m':0},max:25},
+  club:{name:'Club',nameEs:'Club',prices:{'1m':45,'3m':122,'6m':234,'12m':450},max:200},
+  gym_studio:{name:'Gym Studio',nameEs:'Gym Studio',prices:{'1m':35,'3m':95,'6m':180,'12m':350},max:100},
+  gym_chain:{name:'Gym Chain',nameEs:'Gym Chain',prices:{'1m':85,'3m':230,'6m':440,'12m':850},max:600},
+  gym_enterprise:{name:'Enterprise',nameEs:'Enterprise',prices:{'1m':170,'3m':460,'6m':880,'12m':1700},max:3000}
 };
 const ES={
   'Complete your purchase':'Completa tu compra',
@@ -401,7 +416,7 @@ const ES={
   'Pay & get code':'Pagar y obtener código',
   'Demo gateway — no real charge. In production this step hands off to Stripe/… and the code is issued by the payment callback.':'Pasarela de demostración — no se realiza ningún cargo real.',
   'Order summary':'Resumen del pedido',
-  'Plan':'Plan','Duration':'Duración','1 month':'1 mes','Clients':'Atletas','Total':'Total',
+  'Plan':'Plan','Duration':'Duración','1 month':'1 mes','3 months':'3 meses','6 months':'6 meses','1 year':'1 año','Clients':'Atletas','Total':'Total',
   'The activation code is single-use and valid for 1 year. Enter a password to create your account with the plan already active — or leave it empty if you already have one and redeem the code later.':'El código de activación es de un solo uso y válido por 1 año. Ingresa una contraseña para crear tu cuenta con el plan activo, o déjala vacía si ya tienes cuenta.',
   'Payment successful':'Pago exitoso',
   'This is your activation code — keep it safe. It activates your plan inside the app.':'Este es tu código de activación — guárdalo. Activa tu plan dentro de la app.',
@@ -420,7 +435,7 @@ const ES={
   'Could not reach server':'No se pudo conectar con el servidor','Processing…':'Procesando…',
   '🔒 Secure checkout':'🔒 Pago seguro','Full name':'Nombre completo','Mobile number':'Número de teléfono',
   'Enter a valid mobile number':'Ingresa un número de teléfono válido','My account':'Mi cuenta',
-  'Copied ✓':'Copiado ✓','month':'mes','Press Ctrl+C to copy':'Pulsa Ctrl+C para copiar',
+  'Copied ✓':'Copiado ✓','month':'mes','year':'año','1 mo':'1 mes','3 mo':'3 m','6 mo':'6 m','1 yr':'1 año','Press Ctrl+C to copy':'Pulsa Ctrl+C para copiar',
   'Start free trial':'Iniciar prueba gratuita','14 days':'14 días','Free':'Gratis',
   'Start free club trial':'Iniciar prueba gratuita Club',
   'Create your free account':'Crea tu cuenta gratuita','14 days of full access — no credit card required.':'14 días de acceso completo — sin tarjeta de crédito.',
@@ -544,11 +559,17 @@ const TR={
 
 const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
-const SOLO_PLANS=['trial','basic','professional'];
+const SOLO_PLANS=['trial','basic','professional','elite'];
 const GYM_PLANS=['gym_trial','gym_studio','gym_chain','gym_enterprise','club'];
 let initialPlan=PLANS[params.get('plan')]?params.get('plan'):'professional';
 let currentPortal=params.get('portal') || (GYM_PLANS.includes(initialPlan)?'org':'coach');
 let plan=initialPlan;
+let cycle=['1m','3m','6m','12m'].includes(params.get('cycle'))?params.get('cycle'):'1m';
+let currency=(params.get('cur')||(function(){try{return localStorage.getItem('coach-os-currency')}catch(e){return ''}})()||'EUR').toUpperCase()==='USD'?'USD':'EUR';
+const priceOf=id=>{const p=PLANS[id];return p&&p.prices?(p.prices[cycle]??p.prices['1m']):0;};
+const cycleLabel=()=>cycle==='3m'?t('3 months'):cycle==='6m'?t('6 months'):cycle==='12m'?t('1 year'):t('1 month');
+const cyclePer=()=>cycle==='3m'?t('3 months'):cycle==='6m'?t('6 months'):cycle==='12m'?t('year'):t('month');
+const curSym=()=>currency==='USD'?'$':'€';
 let lang='en';try{lang=localStorage.getItem('coach-os-locale')||'en'}catch(e){} if(!['en','es'].includes(lang)) lang='en';
 const nf=v=>String(v);
 const money=v=>nf(v.toLocaleString('en-US'));
@@ -573,25 +594,48 @@ function renderPlans(){
     plan = planList[0][0];
   }
 
-  $('plans').innerHTML=planList.map(([id,p])=>`
+  $('plans').innerHTML=planList.map(([id,p])=>{const amt=priceOf(id);return`
     <div class="plan ${id===plan?'on':''}" data-plan="${id}" role="button" tabindex="0">
       <span class="dot"></span>
       <span class="nm"><b>${lang==='es'?(p.nameEs||p.name):p.name}</b><span>${nf(p.max)} ${lang==='es'?'atletas':'clients'}</span></span>
-      <span class="pr"><b>${p.amount?'€'+money(p.amount):t('Free')}</b><span>${p.amount?nf('EUR')+' / '+t('month'):t('14 days')}</span></span>
-    </div>`).join('');
+      <span class="pr"><b>${amt?curSym()+money(amt):t('Free')}</b><span>${amt?nf(currency)+' / '+cyclePer():t('14 days')}</span></span>
+    </div>`;}).join('');
   document.querySelectorAll('.plan').forEach(el=>el.addEventListener('click',()=>{plan=el.dataset.plan;renderPlans();renderSummary()}));
   renderSummary();
 }
 $('subtab-coach')?.addEventListener('click', ()=>{ currentPortal='coach'; renderPlans(); });
 $('subtab-org')?.addEventListener('click', ()=>{ currentPortal='org'; renderPlans(); });
+function setCycle(c){
+  cycle=['1m','3m','6m','12m'].includes(c)?c:'1m';
+  document.querySelectorAll('.cyc-pill').forEach(b=>{
+    const on=b.getAttribute('data-cycle')===cycle;
+    b.style.background=on?'var(--txt)':'none';
+    b.style.color=on?'var(--bg)':'var(--mut)';
+  });
+  renderPlans();
+}
+document.querySelectorAll('.cyc-pill').forEach(b=>b.addEventListener('click',()=>setCycle(b.getAttribute('data-cycle'))));
+function setCurrency(c){
+  currency=c==='USD'?'USD':'EUR';
+  document.querySelectorAll('.cur-pill').forEach(b=>{
+    const on=b.getAttribute('data-cur')===currency;
+    b.style.background=on?'var(--acc)':'none';
+    b.style.color=on?'var(--acc-ink)':'var(--mut)';
+  });
+  try{localStorage.setItem('coach-os-currency',currency);}catch(e){}
+  renderPlans();
+}
+document.querySelectorAll('.cur-pill').forEach(b=>b.addEventListener('click',()=>setCurrency(b.getAttribute('data-cur'))));
+setCycle(cycle);
+setCurrency(currency);
 function renderSummary(){
-  const p=PLANS[plan],trial=isTrialPlan(plan),isGym=currentPortal==='org'||plan==='gym_trial';
+  const p=PLANS[plan],amt=priceOf(plan),trial=isTrialPlan(plan),isGym=currentPortal==='org'||plan==='gym_trial';
   $('s-plan').textContent=lang==='es'?(p.nameEs||p.name):p.name;
   $('s-max').textContent=nf(p.max);
-  $('s-total').textContent=p.amount?'€'+money(p.amount)+' EUR':t('Free');
+  $('s-total').textContent=amt?curSym()+money(amt)+' '+currency:t('Free');
   // The trial IS the signup: the password becomes required, the gateway note
   // and the coupon wording no longer apply, and the button says "start" not "pay".
-  setT($('t-1m'),trial?'14 days':'1 month');
+  setT($('t-1m'),trial?'14 days':(cycle==='3m'?'3 months':cycle==='6m'?'6 months':cycle==='12m'?'1 year':'1 month'));
   setT($('t-title'),trial?(isGym?'Create your free club account':'Create your free account'):'Complete your purchase');
   setT($('t-sub'),trial?(isGym?'14 days of full club management — no credit card required.':'14 days of full access — no credit card required.'):'Pay securely, then receive your activation code instantly.');
   setT($('t-pass'),trial?'Password':'Password (optional — creates your account)');
@@ -765,10 +809,10 @@ $('payBtn').addEventListener('click',async()=>{
        payment callback (server-side, see shop/api/checkout.mjs). Demo: call
        the checkout API directly to simulate a successful payment. */
     if(window.fdTrack)window.fdTrack('begin_checkout',{plan_id:plan});
-    const r=await fetch((API_BASE||'')+'/shop/api/checkout',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({planId:plan,email,name,phone,country,address,postalCode,attribution:window.fdAttribution?window.fdAttribution():undefined})});
+    const r=await fetch((API_BASE||'')+'/shop/api/checkout',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({planId:plan,cycle,currency,email,name,phone,country,address,postalCode,attribution:window.fdAttribution?window.fdAttribution():undefined})});
     const d=await r.json().catch(()=>null);
     if(!r.ok||!d||!d.ok)throw new Error(d&&d.error||'failed');
-    if(window.fdTrack)window.fdTrack('purchase',{transaction_id:d.ref,plan_id:plan,currency:'EUR'});
+    if(window.fdTrack)window.fdTrack('purchase',{transaction_id:d.ref,plan_id:plan,currency});
     $('code').textContent=d.coupons[0];
     try{localStorage.setItem('coach-os-coupon',d.coupons[0])}catch(e){}
     // ONE-STEP signup: a filled password creates the account WITH the code in

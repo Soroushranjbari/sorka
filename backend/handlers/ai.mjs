@@ -49,7 +49,7 @@ const UPSTREAM_TIMEOUT_MS = 45_000;
 const MAX_TOKENS = 3000;
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 /* Monthly draft credits per plan. Kept generous: a draft costs fractions of a cent. */
-const QUOTA = { trial: 20, basic: 20, professional: 100, club: 400 };
+const QUOTA = { trial: 20, basic: 20, professional: 100, elite: 250, club: 400 };
 /* Chat questions per coach per DAY. The models are free, so this is generous —
    it only exists to stop a runaway script from hammering the upstream. */
 const CHAT_DAILY = Math.max(50, Number(process.env.AI_CHAT_DAILY) || 300);

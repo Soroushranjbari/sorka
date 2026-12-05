@@ -1100,7 +1100,7 @@ html[dir="rtl"] .sc-head::after,html[dir="rtl"] #probHead::after,html[dir="rtl"]
 @keyframes nfcWavePulse{0%{box-shadow:0 0 0 0 rgba(200,255,0,.4)}70%{box-shadow:0 0 0 16px rgba(200,255,0,0)}100%{box-shadow:0 0 0 0 rgba(200,255,0,0)}}
 
 #s16{padding:140px 0}
-.bill-toggle{display:inline-flex;border:1px solid var(--line2);border-radius:99px;padding:4px;margin-top:34px}
+.bill-toggle{display:inline-flex;flex-wrap:wrap;justify-content:center;max-width:100%;border:1px solid var(--line2);border-radius:99px;padding:4px;margin-top:34px}
 .tier-nav{display:inline-flex;gap:6px;margin:22px 0 6px;background:rgba(255,255,255,0.04);padding:4px;border-radius:99px;border:1px solid var(--line2)}
 .tier-tab{background:none;border:none;padding:9px 22px;border-radius:99px;font-size:13px;font-weight:700;letter-spacing:.05em;color:var(--mut);cursor:pointer;transition:all .2s ease;display:inline-flex;align-items:center;gap:6px}
 .tier-tab:hover{color:var(--txt)}
@@ -1138,16 +1138,22 @@ html[dir="rtl"] .sc-head::after,html[dir="rtl"] #probHead::after,html[dir="rtl"]
   text-decoration:none;transition:color .2s;
 }
 .pcard-sublink:hover{color:var(--acc)}
-#pgrid-solo{grid-template-columns:repeat(3,1fr)}
+#pgrid-solo{grid-template-columns:repeat(4,1fr)}
 #pgrid-gym{grid-template-columns:repeat(4,1fr)}
 .nav-portals{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.04);padding:3px;border-radius:99px;border:1px solid var(--line)}
 .nav-portal-pill{font-size:11.5px;font-weight:600;padding:5px 12px;border-radius:99px;color:var(--mut);text-decoration:none;transition:all .2s ease}
 .nav-portal-pill:hover{color:#fff;background:rgba(255,255,255,.08)}
 .nav-portal-pill.solo{color:var(--txt)}
 .nav-portal-pill.org{color:var(--acc);font-weight:700}
+.bill-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:34px}
+.bill-row .bill-toggle{margin-top:0}
+.cur-toggle{display:inline-flex;border:1px solid var(--line2);border-radius:99px;padding:4px;background:rgba(255,255,255,.02)}
+.cur-opt{padding:10px 16px;border-radius:99px;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--mut);transition:all .2s ease}
+.cur-opt.on{background:var(--acc);color:#0a0b0d}
 .bill{padding:10px 22px;border-radius:99px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
 .bill.on{background:var(--txt);color:#0a0b0d}
 .bill-note{font-size:12px;color:var(--dim);margin-top:12px}
+@media(max-width:640px){.bill-toggle{border-radius:20px}.bill{padding:8px 13px;font-size:11px;letter-spacing:.06em}}
 .pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:50px;align-items:stretch}
 .pcard{border:1px solid var(--line);border-radius:20px;padding:30px 26px;display:flex;flex-direction:column;gap:6px;background:rgba(255,255,255,.02);transition:transform .4s var(--e),border-color .4s}
 .pcard:hover{transform:translateY(-4px)}
@@ -1791,7 +1797,7 @@ html.fx-fallback :is(.f1,.f2,.f-cta,.f-brand,#nutNote,#weekPlan,.statement,.call
     'Founder, PulseLab Studio · 3 Branches':'Fundador de PulseLab Studio · 3 Sedes',
     'Trusted by independent coaches, endurance specialists, and multi-branch studios across 12+ countries':'Confiado por entrenadores independientes, especialistas en resistencia y estudios multisede en más de 12 países.',
     '18 — Pricing':'18 — Precios','Simple pricing':'Precios simples','No surprises':'Sin sorpresas',
-    'Monthly':'Mensual','Yearly':'Anual','Billed monthly. Cancel anytime':'Facturación mensual. Cancela cuando quieras',
+    'Monthly':'Mensual','3 Months':'3 meses','6 Months':'6 meses','Yearly':'Anual','Billed monthly. Cancel anytime':'Facturación mensual. Cancela cuando quieras','Billed every 3 months — save up to 10%.':'Facturación cada 3 meses — ahorra hasta un 10%.','Billed every 6 months — save up to 14%.':'Facturación cada 6 meses — ahorra hasta un 14%.','Billed yearly — 2 months free.':'Facturación anual — 2 meses gratis.','/ month':'/ mes','/ 3 months':'/ 3 meses','/ 6 months':'/ 6 meses','/ year':'/ año',
     'Solo Coaches':'Entrenadores','Gyms & Organizations':'Gimnasios y Clubes',
     'Free Trial':'Prueba gratuita','Basic':'Básico','Professional':'Profesional','Buy Now':'Comprar ahora','Buy Studio':'Comprar Studio','Buy Chain':'Comprar Chain','Buy Enterprise':'Comprar Enterprise',
     'Start Free Club':'Empezar Club gratis','Already coaching on CoachMint?':'¿Ya entrenas con nosotros?','Sign In to Solo Coach Desk':'Acceso Entrenador','Sign In to Executive Console':'Acceso Consola Club',
@@ -1801,6 +1807,8 @@ html.fx-fallback :is(.f1,.f2,.f-cta,.f-brand,#nutNote,#weekPlan,.statement,.call
     '14 days · full access':'14 días · acceso completo','Free':'Gratis','/ 14 days':'/ 14 días','/ month':'/ mes','/ year':'/ año',
     'For independent coaches':'Para entrenadores independientes','For professional coaches':'Para entrenadores profesionales','Recommended':'Recomendado',
     'Everything in Basic':'Todo lo de Básico','Advanced templates':'Plantillas avanzadas','Payment tracking':'Control de pagos','Priority support':'Soporte prioritario',
+    'Elite':'Élite','For high-volume solo coaches':'Para entrenadores de alto volumen','50+ clients (up to 500)':'50+ atletas (hasta 500)',
+    'Everything in Professional':'Todo lo de Profesional','AI Copilot & Form Check':'Copiloto IA y Análisis Técnico','250 AI drafts / month':'250 borradores IA / mes','Dedicated priority support':'Soporte prioritario dedicado',
     'Sign In to Solo Desk':'Entrar a Entrenador','Executive Console Sign In':'Entrar a Consola Club',
     'Prices shown are launch placeholders — final pricing to be confirmed':'Precios de lanzamiento sujetos a confirmación final.'
   };
@@ -3146,7 +3154,13 @@ html.fx-fallback :is(.f1,.f2,.f-cta,.f-brand,#nutNote,#weekPlan,.statement,.call
   <div class="wrap">
     <div data-reveal><span class="eyebrow">18 — Pricing</span>
       <h2 class="display" style="font-size:clamp(30px,4.2vw,58px);margin-top:18px">Simple pricing.<br>No surprises.</h2>
-      <div class="bill-toggle"><button class="bill on" data-bill="m">Monthly</button><button class="bill" data-bill="y">Yearly</button></div>
+      <div class="bill-row">
+        <div class="bill-toggle"><button class="bill on" data-bill="m">Monthly</button><button class="bill" data-bill="q">3 Months</button><button class="bill" data-bill="h">6 Months</button><button class="bill" data-bill="y">Yearly</button></div>
+        <div class="cur-toggle" data-no-translate="true" role="group" aria-label="Currency">
+          <button type="button" class="cur-opt on" data-cur="EUR">EUR €</button>
+          <button type="button" class="cur-opt" data-cur="USD">USD $</button>
+        </div>
+      </div>
       <div class="bill-note">Billed monthly. Cancel anytime.</div>
 
       <div class="tier-nav" data-reveal>
@@ -3200,14 +3214,14 @@ html.fx-fallback :is(.f1,.f2,.f-cta,.f-brand,#nutNote,#weekPlan,.statement,.call
     <div class="pgrid" id="pgrid-solo">
       <div class="pcard" data-reveal>
         <h3>Free Trial</h3><p class="for">14 days · full access</p>
-        <div class="price"><span class="num" data-m="Free" data-y="Free">Free</span><span class="per">/ 14 days</span></div>
+        <div class="price"><span class="num" data-m="Free" data-q="Free" data-h="Free" data-y="Free">Free</span><span class="per">/ 14 days</span></div>
         <ul><li><svg class="ic"><use href="#i-check"/></svg>Every feature unlocked</li><li><svg class="ic"><use href="#i-check"/></svg>Up to 5 clients</li><li><svg class="ic"><use href="#i-check"/></svg>No credit card required</li></ul>
         <a class="btn acc" href="/shop/checkout.html?plan=trial&portal=coach" data-checkout="trial">Start Free</a>
         <a class="pcard-sublink" href="/index.html#coach-login&portal=coach">Sign In to Solo Desk</a>
       </div>
       <div class="pcard" data-reveal style="transition-delay:.08s">
         <h3>Basic</h3><p class="for">For independent coaches.</p>
-        <div class="price"><span class="cur">€</span><span class="num" data-m="5" data-y="50">5</span><span class="per">/ month</span></div>
+        <div class="price"><span class="cur">€</span><span class="num" data-m="5" data-q="14" data-h="26" data-y="50">5</span><span class="per">/ month</span></div>
         <ul><li><svg class="ic"><use href="#i-check"/></svg>Up to 5 clients</li><li><svg class="ic"><use href="#i-check"/></svg>Workout Builder</li><li><svg class="ic"><use href="#i-check"/></svg>Nutrition Planner</li><li><svg class="ic"><use href="#i-check"/></svg>Progress Tracking</li><li><svg class="ic"><use href="#i-check"/></svg>Calendar</li><li><svg class="ic"><use href="#i-check"/></svg>Templates</li><li><svg class="ic"><use href="#i-check"/></svg>Notes</li></ul>
         <a class="btn ghost" href="/shop/checkout.html?plan=basic&portal=coach" data-checkout="basic">Buy Now</a>
         <a class="pcard-sublink" href="/index.html#coach-login&portal=coach">Sign In to Solo Desk</a>
@@ -3215,9 +3229,16 @@ html.fx-fallback :is(.f1,.f2,.f-cta,.f-brand,#nutNote,#weekPlan,.statement,.call
       <div class="pcard rec" data-reveal style="transition-delay:.16s">
         <span class="rec-chip">Recommended</span>
         <h3>Professional</h3><p class="for">For professional coaches.</p>
-        <div class="price"><span class="cur">€</span><span class="num" data-m="14" data-y="140">14</span><span class="per">/ month</span></div>
+        <div class="price"><span class="cur">€</span><span class="num" data-m="14" data-q="38" data-h="72" data-y="140">14</span><span class="per">/ month</span></div>
         <ul><li><svg class="ic"><use href="#i-check"/></svg>Up to 30 clients</li><li><svg class="ic"><use href="#i-check"/></svg>Everything in Basic</li><li><svg class="ic"><use href="#i-check"/></svg>Advanced templates</li><li><svg class="ic"><use href="#i-check"/></svg>Payment tracking</li><li><svg class="ic"><use href="#i-check"/></svg>Priority support</li></ul>
         <a class="btn acc" href="/shop/checkout.html?plan=professional&portal=coach" data-checkout="professional">Buy Now</a>
+        <a class="pcard-sublink" href="/index.html#coach-login&portal=coach">Sign In to Solo Desk</a>
+      </div>
+      <div class="pcard" data-reveal style="transition-delay:.24s">
+        <h3>Elite</h3><p class="for">For high-volume solo coaches.</p>
+        <div class="price"><span class="cur">€</span><span class="num" data-m="24" data-q="65" data-h="125" data-y="240">24</span><span class="per">/ month</span></div>
+        <ul><li><svg class="ic"><use href="#i-check"/></svg>50+ clients (up to 500)</li><li><svg class="ic"><use href="#i-check"/></svg>Everything in Professional</li><li><svg class="ic"><use href="#i-check"/></svg>AI Copilot &amp; Form Check</li><li><svg class="ic"><use href="#i-check"/></svg>250 AI drafts / month</li><li><svg class="ic"><use href="#i-check"/></svg>Dedicated priority support</li></ul>
+        <a class="btn ghost" href="/shop/checkout.html?plan=elite&portal=coach" data-checkout="elite">Buy Now</a>
         <a class="pcard-sublink" href="/index.html#coach-login&portal=coach">Sign In to Solo Desk</a>
       </div>
     </div>
@@ -3226,7 +3247,7 @@ html.fx-fallback :is(.f1,.f2,.f-cta,.f-brand,#nutNote,#weekPlan,.statement,.call
     <div class="pgrid" id="pgrid-gym" style="display:none">
       <div class="pcard" data-reveal>
         <h3>Club Free Trial</h3><p class="for">14 days · full executive access</p>
-        <div class="price"><span class="num" data-m="Free" data-y="Free">Free</span><span class="per">/ 14 days</span></div>
+        <div class="price"><span class="num" data-m="Free" data-q="Free" data-h="Free" data-y="Free">Free</span><span class="per">/ 14 days</span></div>
         <ul>
           <li><svg class="ic"><use href="#i-check"/></svg>Executive Console unlocked</li>
           <li><svg class="ic"><use href="#i-check"/></svg>1 dedicated branch (HQ)</li>
@@ -3240,7 +3261,7 @@ html.fx-fallback :is(.f1,.f2,.f-cta,.f-brand,#nutNote,#weekPlan,.statement,.call
       </div>
       <div class="pcard" data-reveal style="transition-delay:.08s">
         <h3>Gym Studio</h3><p class="for">For single-location fitness studios.</p>
-        <div class="price"><span class="cur">€</span><span class="num" data-m="35" data-y="350">35</span><span class="per">/ month</span></div>
+        <div class="price"><span class="cur">€</span><span class="num" data-m="35" data-q="95" data-h="180" data-y="350">35</span><span class="per">/ month</span></div>
         <ul>
           <li><svg class="ic"><use href="#i-check"/></svg>1 dedicated branch</li>
           <li><svg class="ic"><use href="#i-check"/></svg>Up to 5 coaches &amp; trainers</li>
@@ -3255,7 +3276,7 @@ html.fx-fallback :is(.f1,.f2,.f-cta,.f-brand,#nutNote,#weekPlan,.statement,.call
       <div class="pcard rec" data-reveal style="transition-delay:.16s">
         <span class="rec-chip">Recommended</span>
         <h3>Gym Chain</h3><p class="for">For multi-branch fitness centers &amp; chains.</p>
-        <div class="price"><span class="cur">€</span><span class="num" data-m="85" data-y="850">85</span><span class="per">/ month</span></div>
+        <div class="price"><span class="cur">€</span><span class="num" data-m="85" data-q="230" data-h="440" data-y="850">85</span><span class="per">/ month</span></div>
         <ul>
           <li><svg class="ic"><use href="#i-check"/></svg>Up to 5 branches with HQ tagging</li>
           <li><svg class="ic"><use href="#i-check"/></svg>Up to 20 personal trainers &amp; head coaches</li>
@@ -3270,7 +3291,7 @@ html.fx-fallback :is(.f1,.f2,.f-cta,.f-brand,#nutNote,#weekPlan,.statement,.call
       </div>
       <div class="pcard" data-reveal style="transition-delay:.24s">
         <h3>Enterprise</h3><p class="for">For franchise gyms &amp; athletic academies.</p>
-        <div class="price"><span class="cur">€</span><span class="num" data-m="170" data-y="1,700">170</span><span class="per">/ month</span></div>
+        <div class="price"><span class="cur">€</span><span class="num" data-m="170" data-q="460" data-h="880" data-y="1,700">170</span><span class="per">/ month</span></div>
         <ul>
           <li><svg class="ic"><use href="#i-check"/></svg>Up to 25 branches (custom scalable)</li>
           <li><svg class="ic"><use href="#i-check"/></svg>Up to 100 coaches &amp; branch managers</li>
@@ -3423,10 +3444,51 @@ function boot(){
   });
   safeFeature('pricing-toggles', function(){
     var bills=$$('.bill'), priceEls=$$('[data-m]'), billNotes=$$('.bill-note');
-    function setBill(mode){bills.forEach(function(b){b.classList.toggle('on',b.getAttribute('data-bill')===mode);});
-      priceEls.forEach(function(p){p.textContent=p.getAttribute('data-'+mode);var per=p.parentElement&&p.parentElement.querySelector('.per');if(per)per.textContent=mode==='m'?'/ month':'/ year';});
-      billNotes.forEach(function(n){n.textContent=mode==='m'?'Billed monthly. Cancel anytime.':'Billed yearly — 2 months free.';});}
+    var curBtns=$$('.cur-opt'), curSyms=$$('.price .cur'), checkoutLinks=$$('a[data-checkout]');
+    var cycleMap={m:'1m',q:'3m',h:'6m',y:'12m'};
+    var perEn={m:'/ month',q:'/ 3 months',h:'/ 6 months',y:'/ year'};
+    var perEs={m:'/ mes',q:'/ 3 meses',h:'/ 6 meses',y:'/ año'};
+    var noteEn={m:'Billed monthly. Cancel anytime.',q:'Billed every 3 months — save up to 10%.',h:'Billed every 6 months — save up to 14%.',y:'Billed yearly — 2 months free.'};
+    var noteEs={m:'Facturación mensual. Cancela cuando quieras.',q:'Facturación cada 3 meses — ahorra hasta un 10%.',h:'Facturación cada 6 meses — ahorra hasta un 14%.',y:'Facturación anual — 2 meses gratis.'};
+    function setBill(mode){
+      if(!cycleMap[mode])mode='m';
+      var isEs=document.documentElement.lang==='es';
+      bills.forEach(function(b){b.classList.toggle('on',b.getAttribute('data-bill')===mode);});
+      priceEls.forEach(function(p){
+        var val=p.getAttribute('data-'+mode)||p.getAttribute('data-m');
+        p.textContent=val;
+        if(p.getAttribute('data-m')==='Free')return;
+        var per=p.parentElement&&p.parentElement.querySelector('.per');
+        if(per)per.textContent=(isEs?perEs:perEn)[mode];
+      });
+      billNotes.forEach(function(n){n.textContent=(isEs?noteEs:noteEn)[mode];});
+      checkoutLinks.forEach(function(a){
+        var plan=a.getAttribute('data-checkout');
+        if(plan==='trial'||plan==='gym_trial')return;
+        try{
+          var u=new URL(a.getAttribute('href'),location.origin);
+          u.searchParams.set('cycle',cycleMap[mode]);
+          a.setAttribute('href',u.pathname+u.search);
+        }catch(e){}
+      });
+    }
     bills.forEach(function(b){b.addEventListener('click',function(){setBill(b.getAttribute('data-bill'));});});
+    function setCur(cur){
+      var c=(cur==='USD')?'USD':'EUR', sym=(c==='USD')?'$':'€';
+      curBtns.forEach(function(b){b.classList.toggle('on',b.getAttribute('data-cur')===c);});
+      curSyms.forEach(function(el){el.textContent=sym;});
+      checkoutLinks.forEach(function(a){
+        try{
+          var u=new URL(a.getAttribute('href'),location.origin);
+          u.searchParams.set('cur',c);
+          a.setAttribute('href',u.pathname+u.search);
+        }catch(e){}
+      });
+      try{localStorage.setItem('coach-os-currency',c);}catch(e){}
+    }
+    var initCur='EUR';try{initCur=localStorage.getItem('coach-os-currency')||'EUR';}catch(e){}
+    setCur(initCur);
+    curBtns.forEach(function(b){b.addEventListener('click',function(){setCur(b.getAttribute('data-cur'));});});
     var tierTabs = $$('.tier-tab');
     tierTabs.forEach(function(tb){
       tb.addEventListener('click', function(){

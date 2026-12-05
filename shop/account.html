@@ -394,7 +394,7 @@ const ES={
   'Open the app':'Abrir la app','Log out':'Cerrar sesión','🔒 Secure':'🔒 Seguro',
   'Enter email and password':'Ingresa correo y contraseña','Wrong email or password':'Correo o contraseña incorrectos','Could not reach server':'No se pudo conectar con el servidor',
   'Active':'Activo','Trial':'Prueba','Expired':'Expirado','Suspended':'Suspendido',
-  'basic':'Básico','professional':'Profesional','club':'Club','trial':'Prueba'
+  'basic':'Básico','professional':'Profesional','elite':'Élite','club':'Club','trial':'Prueba'
 };
 
 const $=id=>document.getElementById(id);
@@ -468,7 +468,7 @@ applyLang();
 const showErr=m=>{const e=$('err');e.textContent=t(m);e.classList.add('show')};
 /* t() returns the key unchanged in English, and the key is the raw plan id
    ('professional', 'club'), so the dashboard used to show lowercase names. */
-const EN_PLAN={trial:'Trial',basic:'Basic',professional:'Professional',club:'Club'};
+const EN_PLAN={trial:'Trial',basic:'Basic',professional:'Professional',elite:'Elite',club:'Club'};
 const planName=p=>lang==='es'?(ES[p]||EN_PLAN[p]||EN_PLAN.trial):(EN_PLAN[p]||EN_PLAN.trial);
 const daysLeftOf=b=>{if(!b)return null;const end=b.subEndsAt||b.trialEndsAt;return end?Math.max(0,Math.ceil((end-Date.now())/86400000)):null};
 
