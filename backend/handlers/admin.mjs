@@ -413,16 +413,22 @@ async function getDashboard(st) {
   const orderSummary = summarizeOrders(shopOrders);
   const pendingManualRequests = manualRequests.filter((m) => m.status === 'pending').length;
 
-  let openSupportTickets = 0, unassignedSupportTickets = 0;
+  let openSupportTickets = 0, unassignedSupportTickets = 0, csatSum = 0, ratedSupportTickets = 0;
   try {
     const supIdx = (await st.get('index:support', { type: 'json' })) || [];
     for (const id of supIdx.slice(0, 500)) {
       const tk = await st.get(`ticket:${id}`, { type: 'json' });
-      if (!tk || tk.status === 'resolved' || tk.status === 'closed') continue;
+      if (!tk) continue;
+      if (tk.csat && tk.csat.rating >= 1 && tk.csat.rating <= 5) {
+        ratedSupportTickets++;
+        csatSum += tk.csat.rating;
+      }
+      if (tk.status === 'resolved' || tk.status === 'closed') continue;
       openSupportTickets++;
       if (!tk.assignedTo) unassignedSupportTickets++;
     }
   } catch {}
+  const avgSupportCsat = ratedSupportTickets > 0 ? Math.round((csatSum / ratedSupportTickets) * 10) / 10 : null;
 
   return j(200, {
     ok: true,
@@ -436,6 +442,8 @@ async function getDashboard(st) {
       supportStaffCount,
       openSupportTickets,
       unassignedSupportTickets,
+      avgSupportCsat,
+      ratedSupportTickets,
       totalAthletes,
       totalOrgs: orgs.length,
       totalBranches: orgs.reduce((s, o) => s + o.branchesCount, 0),

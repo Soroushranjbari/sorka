@@ -234,7 +234,8 @@
     var headers = { 'content-type': 'application/json' };
     var tok = authToken();
     if (tok) headers.authorization = 'Bearer ' + tok;
-    var cleanMsg = String(message || '').trim() || (state.chat.slice(-1)[0] && state.chat.slice(-1)[0].content) || 'Support request from website';
+    var lastUser = state.chat.filter(function (m) { return m.role === 'user'; }).slice(-1)[0];
+    var cleanMsg = String(message || '').trim() || (lastUser && lastUser.content) || 'Support request from website';
     var cleanSubj = cleanMsg.slice(0, 72);
     fetch('/api/support/ticket', {
       method: 'POST',
@@ -274,9 +275,9 @@
       });
   }
 
-  function sendMessage(q) {
+  function sendMessage(q, att) {
     var text = String(q || '').trim();
-    if (!text || state.waiting) return;
+    if ((!text && !att) || state.waiting) return;
 
     // If already connected to a human ticket, continue seamlessly in that thread
     if (state.ticket) {
@@ -292,7 +293,8 @@
           id: state.ticket.id,
           code: state.ticket.code,
           token: state.guestToken,
-          message: text
+          message: text,
+          attachment: att || undefined
         })
       })
         .then(function (r) { return r.json(); })
@@ -368,11 +370,12 @@
       msgsHtml += (state.ticket.messages || []).map(function (m) {
         var cls = m.authorType === 'customer' ? 'u' : 'h';
         var who = m.authorType === 'customer' ? '' : '<div style="font-size:10.5px;opacity:.75;margin-bottom:2px;font-weight:700">' + esc(m.authorName) + '</div>';
-        return '<div class="fds-msg ' + cls + '">' + who + esc(m.body) + '</div>';
+        var img = (m.attachment && m.attachment.dataUrl) ? '<img src="' + esc(m.attachment.dataUrl) + '" style="max-width:190px;max-height:140px;border-radius:8px;margin-top:5px;display:block;border:1px solid rgba(255,255,255,.15)" alt="screenshot">' : '';
+        return '<div class="fds-msg ' + cls + '">' + who + esc(m.body) + img + '</div>';
       }).join('');
     } else if (state.askContact) {
       var preEmail = '';
-      try { preEmail = localStorage.getItem('coach-os-email') || ''; } catch (e) {}
+      if (authToken()) { try { preEmail = localStorage.getItem('coach-os-email') || ''; } catch (e) {} }
       msgsHtml +=
         '<div class="fds-card">' +
         '<div>' + esc(L.handoffTitle) + '</div>' +
@@ -391,7 +394,9 @@
       '<div class="fds-hd"><div><b>' + esc(L.title) + '</b><span>' + esc(L.sub) + '</span></div>' +
       '<button type="button" class="fds-lnk" id="fds-close">✕</button></div>' +
       '<div class="fds-body" id="fds-body">' + msgsHtml + '</div>' +
-      '<div class="fds-ft"><input class="fds-inp" id="fds-inp" placeholder="' + esc(L.ph) + '"><button type="button" class="fds-btn" id="fds-send">' + esc(L.send) + '</button></div>';
+      '<div class="fds-ft">' +
+      (state.ticket ? '<input type="file" id="fds-file" accept="image/*" style="display:none"><button type="button" class="fds-lnk" id="fds-att" title="Attach screenshot" style="padding:6px">📎</button>' : '') +
+      '<input class="fds-inp" id="fds-inp" placeholder="' + esc(L.ph) + '"><button type="button" class="fds-btn" id="fds-send">' + esc(L.send) + '</button></div>';
 
     var b = document.getElementById('fds-body');
     if (b) b.scrollTop = b.scrollHeight;
@@ -425,11 +430,40 @@
       render();
       return;
     }
+    if (t.id === 'fds-att') {
+      var fi = document.getElementById('fds-file');
+      if (fi) fi.click();
+      return;
+    }
     if (t.id === 'fds-c-go') {
       var name = (document.getElementById('fds-c-name') || {}).value || '';
       var email = (document.getElementById('fds-c-email') || {}).value || '';
       createHumanTicket(name, email, state.pendingText);
     }
+  });
+
+  panel.addEventListener('change', function (e) {
+    if (!e.target || e.target.id !== 'fds-file') return;
+    var f = e.target.files && e.target.files[0];
+    if (!f || !f.type || f.type.indexOf('image/') !== 0) return;
+    var r = new FileReader();
+    r.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var maxD = 900, w = img.width, h = img.height;
+        if (w > maxD || h > maxD) {
+          if (w >= h) { h = Math.round(h * maxD / w); w = maxD; }
+          else { w = Math.round(w * maxD / h); h = maxD; }
+        }
+        var cv = document.createElement('canvas');
+        cv.width = w; cv.height = h;
+        cv.getContext('2d').drawImage(img, 0, 0, w, h);
+        var dataUrl = cv.toDataURL('image/jpeg', 0.75);
+        sendMessage((document.getElementById('fds-inp') || {}).value || '', { name: f.name || 'screenshot.jpg', dataUrl: dataUrl });
+      };
+      img.src = r.result;
+    };
+    r.readAsDataURL(f);
   });
 
   panel.addEventListener('keydown', function (e) {

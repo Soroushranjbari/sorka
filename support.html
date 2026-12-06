@@ -19,7 +19,7 @@
   --mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{min-height:100%;background:var(--bg);color:var(--txt);font-family:var(--font);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+html,body{min-height:100%;max-width:100%;overflow-x:hidden;background:var(--bg);color:var(--txt);font-family:var(--font);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit;color:inherit}
 a{color:inherit;text-decoration:none}
 
@@ -31,7 +31,7 @@ a{color:inherit;text-decoration:none}
 .brand-txt span{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:700}
 .top-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 
-.wrap{max-width:1360px;width:100%;margin:0 auto;padding:24px;display:flex;flex-direction:column;gap:18px;flex:1}
+.wrap{max-width:1360px;width:100%;margin:0 auto;padding:24px;display:flex;flex-direction:column;gap:18px;flex:1;min-width:0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 13px;border-radius:10px;font-size:12.5px;font-weight:600;border:1px solid var(--line2);background:var(--card2);color:var(--txt);cursor:pointer;transition:all .15s;white-space:nowrap}
 .btn:hover{border-color:rgba(255,255,255,.32);background:#222b3d}
 .btn:disabled{opacity:.45;cursor:not-allowed}
@@ -40,11 +40,11 @@ a{color:inherit;text-decoration:none}
 .btn-sm{padding:6px 10px;font-size:11.5px;border-radius:8px}
 .btn-ghost{background:transparent;border-color:var(--line)}
 
-.inp,.sel,.ta{width:100%;padding:9px 12px;border-radius:10px;border:1px solid var(--line2);background:var(--bg);color:var(--txt);font-size:13px;outline:none}
+.inp,.sel,.ta{width:100%;padding:9px 12px;border-radius:10px;border:1px solid var(--line2);background:var(--bg);color:var(--txt);font-size:13px;outline:none;min-width:0}
 .inp:focus,.sel:focus,.ta:focus{border-color:var(--acc)}
 .ta{min-height:92px;resize:vertical}
 .lbl{display:block;font-size:11.5px;font-weight:600;color:var(--dim);margin-bottom:5px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;min-width:0;max-width:100%;overflow-wrap:anywhere;word-break:break-word}
 .card-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
 .card-h h2{font-size:15px;font-weight:700}
 .bdg{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:700;white-space:nowrap}
@@ -62,11 +62,12 @@ a{color:inherit;text-decoration:none}
 
 /* Customer Hub Grid */
 .cgrid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}
+.cgrid>*,.desk>*{min-width:0}
 .faq-chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
-.fchip{padding:6px 11px;border-radius:99px;border:1px solid var(--line2);background:var(--bg2);color:var(--dim);font-size:11.5px;cursor:pointer;text-align:start}
+.fchip{padding:6px 11px;border-radius:99px;border:1px solid var(--line2);background:var(--bg2);color:var(--dim);font-size:11.5px;cursor:pointer;text-align:start;max-width:100%}
 .fchip:hover{border-color:var(--acc-line);color:var(--txt)}
 .chat-box{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px;height:360px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
-.msg{max-width:85%;padding:10px 13px;border-radius:12px;font-size:13px;line-height:1.5;white-space:pre-wrap}
+.msg{max-width:85%;padding:10px 13px;border-radius:12px;font-size:13px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
 .msg.u{align-self:flex-end;background:var(--acc);color:var(--acc-ink);font-weight:500}
 .msg.a{align-self:flex-start;background:var(--card2);border:1px solid var(--line)}
 .msg.staff{align-self:flex-start;background:rgba(96,165,250,.12);border:1px solid rgba(96,165,250,.32)}
@@ -74,30 +75,37 @@ a{color:inherit;text-decoration:none}
 .msg-meta{font-size:10.5px;opacity:.75;margin-bottom:4px;font-weight:700}
 
 /* Agent Desk Split Layout */
-.kstrip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.kstrip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
 .kmini{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .kmini span{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);font-weight:700}
 .kmini b{display:block;font-size:22px;font-weight:800;margin-top:2px}
-.desk{display:grid;grid-template-columns:360px 1fr;gap:16px;align-items:start}
+.att-img{max-width:240px;max-height:180px;border-radius:10px;border:1px solid var(--line2);margin-top:6px;display:block;cursor:pointer;object-fit:cover}
+.att-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;background:var(--acc-dim);border:1px solid var(--acc-line);font-size:11.5px;font-weight:600}
+.csat-box{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--bg2);border:1px solid var(--line2)}
+.star-btn{font-size:22px;line-height:1;background:none;border:0;cursor:pointer;padding:2px 4px;color:var(--mut);transition:transform .12s,color .12s}
+.star-btn.on,.star-btn:hover{color:var(--amber);transform:scale(1.12)}
+.desk{display:grid;grid-template-columns:360px minmax(0,1fr);gap:16px;align-items:start}
 .qlist{display:flex;flex-direction:column;gap:8px;max-height:680px;overflow-y:auto}
-.qitem{padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);cursor:pointer;transition:border-color .15s;text-align:start}
+.qitem{padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);cursor:pointer;transition:border-color .15s;text-align:start;overflow-wrap:anywhere;word-break:break-word}
 .qitem:hover{border-color:var(--line2)}
 .qitem.on{border-color:var(--acc-line);background:var(--acc-dim)}
 .thread-box{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px;max-height:380px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
-.toast{position:fixed;bottom:20px;inset-inline-end:20px;padding:11px 16px;border-radius:11px;background:var(--card2);border:1px solid var(--acc-line);color:var(--txt);font-size:12.5px;font-weight:600;z-index:80;display:none}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);padding:10px 16px;border-radius:11px;background:var(--card2);border:1px solid var(--acc-line);box-shadow:0 10px 30px rgba(0,0,0,.45);color:var(--txt);font-size:12.5px;font-weight:600;z-index:80;display:none;pointer-events:none;max-width:calc(100vw - 32px);text-align:center}
 .toast.show{display:block}
 .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
 .modal-bg.open{display:flex}
 .modal{background:var(--card);border:1px solid var(--line2);border-radius:16px;max-width:440px;width:100%;padding:22px;display:flex;flex-direction:column;gap:12px}
 
 @media(max-width:980px){
-  .cgrid,.desk{grid-template-columns:1fr}
+  .cgrid,.desk{grid-template-columns:minmax(0,1fr)}
   .kstrip{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:600px){
-  .wrap{padding:14px}
-  .topbar{padding:12px 14px}
+  .wrap{padding:12px}
+  .topbar{padding:10px 14px}
+  .card{padding:14px}
+  #sf-q{width:100%!important}
 }
 </style>
 </head>
@@ -124,7 +132,22 @@ const I18N = {
     submitTicket: 'Submit Ticket to Human Support',
     openTicketMsg: 'Our support specialists respond with full context of your account and AI chat.',
     trackHelp: 'Sign in or enter your ticket code to view replies and post updates.',
-    canned: ['Activation Steps', 'Client Join Code', 'Billing Check', 'Issue Escalated']
+    canned: ['Activation Steps', 'Client Join Code', 'Billing Check', 'Issue Escalated'],
+    wsApp: 'Workspace App', website: 'Website', staffSignIn: 'Staff / Account Sign In',
+    subheadGuest: 'Instant AI guidance + verified human specialists',
+    kbBadge: 'Grounded KB + AI',
+    aiWelcome: 'Hi! Ask me anything about FormaDock plans, EUR/USD pricing, activation codes, athletes, or gym tools.',
+    nameLbl: 'Your Name', emailLbl: 'Email', catLbl: 'Category', priLbl: 'Priority', subjLbl: 'Subject', detailsLbl: 'Details',
+    subjPh: 'Short summary of your question or issue', detailsPh: 'Describe how our team can help you...',
+    cats: { general:'General Question', billing:'Billing & Activation Code', technical:'Technical / App Help', account:'Account Access', sales:'Gym / Enterprise Sales' },
+    pris: { normal:'Normal', high:'High (Urgent Billing / Access)', urgent:'Urgent (Service Down)', low:'Low' },
+    refresh: 'Refresh', find: 'Find', reply: 'Reply', replyPh: 'Write a follow-up reply...',
+    noTickets: 'No tickets yet. Submit one anytime from Human Team tab.',
+    selectTicket: 'Select a ticket to view conversation history.',
+    trackTokPh: 'Tracking token', copy: 'Copy', copied: 'Copied ✓', trackingTokLbl: 'Tracking Token',
+    statuses: { open:'Open', in_progress:'In Progress', waiting_user:'Waiting User', resolved:'Resolved', closed:'Closed' },
+    attach: 'Attach Screenshot', csatAsk: 'How was our support?', csatThanks: 'Thank you for your feedback!', csatCommentPh: 'Optional comment...', submitRate: 'Submit Rating',
+    fwd: '→', back: '←'
   },
   es: {
     subTitle: 'Centro de Soporte 24/7 IA + Equipo Humano',
@@ -140,7 +163,22 @@ const I18N = {
     submitTicket: 'Enviar Ticket al Equipo Humano',
     openTicketMsg: 'Nuestros especialistas responden con el contexto completo de tu cuenta y chat.',
     trackHelp: 'Inicia sesión o ingresa el código de tu ticket para ver respuestas.',
-    canned: ['Pasos de activación', 'Código del atleta', 'Revisión de pago', 'Caso escalado']
+    canned: ['Pasos de activación', 'Código del atleta', 'Revisión de pago', 'Caso escalado'],
+    wsApp: 'App', website: 'Sitio web', staffSignIn: 'Iniciar sesión',
+    subheadGuest: 'Guía instantánea con IA + especialistas humanos verificados',
+    kbBadge: 'Base + IA',
+    aiWelcome: '¡Hola! Pregúntame sobre planes de FormaDock, precios en EUR/USD, códigos de activación, atletas o gimnasios.',
+    nameLbl: 'Tu nombre', emailLbl: 'Correo electrónico', catLbl: 'Categoría', priLbl: 'Prioridad', subjLbl: 'Asunto', detailsLbl: 'Detalles',
+    subjPh: 'Resumen breve de tu consulta o problema', detailsPh: 'Cuéntanos cómo podemos ayudarte...',
+    cats: { general:'Consulta general', billing:'Facturación y código', technical:'Ayuda técnica / App', account:'Acceso a la cuenta', sales:'Gimnasios / Empresas' },
+    pris: { normal:'Normal', high:'Alta (Pago / Acceso urgente)', urgent:'Urgente (Servicio caído)', low:'Baja' },
+    refresh: 'Actualizar', find: 'Buscar', reply: 'Responder', replyPh: 'Escribe una respuesta...',
+    noTickets: 'Aún no hay tickets. Puedes enviar uno desde la pestaña Equipo Humano.',
+    selectTicket: 'Selecciona un ticket para ver la conversación.',
+    trackTokPh: 'Token de seguimiento', copy: 'Copiar', copied: 'Copiado ✓', trackingTokLbl: 'Token de seguimiento',
+    statuses: { open:'Abierto', in_progress:'En proceso', waiting_user:'Esperando respuesta', resolved:'Resuelto', closed:'Cerrado' },
+    attach: 'Adjuntar captura', csatAsk: '¿Cómo fue nuestro soporte?', csatThanks: '¡Gracias por tu valoración!', csatCommentPh: 'Comentario opcional...', submitRate: 'Enviar valoración',
+    fwd: '→', back: '←'
   },
   de: {
     subTitle: '24/7 KI + Menschliches Support-Center',
@@ -156,7 +194,22 @@ const I18N = {
     submitTicket: 'Ticket an den menschlichen Support senden',
     openTicketMsg: 'Unsere Support-Spezialisten antworten mit vollem Kontext deines Kontos und KI-Chats.',
     trackHelp: 'Melde dich an oder gib deinen Ticket-Code ein, um Antworten zu sehen.',
-    canned: ['Aktivierungsschritte', 'Athleten-Code', 'Zahlungsprüfung', 'Fall eskaliert']
+    canned: ['Aktivierungsschritte', 'Athleten-Code', 'Zahlungsprüfung', 'Fall eskaliert'],
+    wsApp: 'Workspace-App', website: 'Website', staffSignIn: 'Anmelden',
+    subheadGuest: 'Sofortige KI-Hilfe + verifizierte Support-Spezialisten',
+    kbBadge: 'Wissensbasis + KI',
+    aiWelcome: 'Hallo! Frag mich alles zu FormaDock-Tarifen, EUR/USD-Preisen, Aktivierungscodes, Athleten oder Studios.',
+    nameLbl: 'Dein Name', emailLbl: 'E-Mail', catLbl: 'Kategorie', priLbl: 'Priorität', subjLbl: 'Betreff', detailsLbl: 'Details',
+    subjPh: 'Kurze Zusammenfassung deiner Frage', detailsPh: 'Beschreibe, wie unser Team helfen kann...',
+    cats: { general:'Allgemeine Frage', billing:'Abrechnung & Aktivierungscode', technical:'Technik / App-Hilfe', account:'Kontozugriff', sales:'Studio / Enterprise' },
+    pris: { normal:'Normal', high:'Hoch (Dringende Zahlung / Zugang)', urgent:'Dringend (Störung)', low:'Niedrig' },
+    refresh: 'Aktualisieren', find: 'Suchen', reply: 'Antworten', replyPh: 'Antwort schreiben...',
+    noTickets: 'Noch keine Tickets. Erstelle jederzeit eines im Tab Menschliches Team.',
+    selectTicket: 'Wähle ein Ticket aus, um den Verlauf zu sehen.',
+    trackTokPh: 'Tracking-Token', copy: 'Kopieren', copied: 'Kopiert ✓', trackingTokLbl: 'Tracking-Token',
+    statuses: { open:'Offen', in_progress:'In Bearbeitung', waiting_user:'Wartet auf Antwort', resolved:'Gelöst', closed:'Geschlossen' },
+    attach: 'Screenshot anhängen', csatAsk: 'Wie zufrieden warst du mit dem Support?', csatThanks: 'Vielen Dank für dein Feedback!', csatCommentPh: 'Optionaler Kommentar...', submitRate: 'Bewertung senden',
+    fwd: '→', back: '←'
   },
   fr: {
     subTitle: 'Centre de Support 24/7 IA + Équipe Humaine',
@@ -172,7 +225,22 @@ const I18N = {
     submitTicket: 'Envoyer le Ticket au Support Humain',
     openTicketMsg: 'Nos spécialistes répondent avec tout le contexte de votre compte et de votre chat IA.',
     trackHelp: 'Connectez-vous ou saisissez votre code de ticket pour voir les réponses.',
-    canned: ['Étapes d’activation', 'Code Athlète', 'Vérification Paiement', 'Cas escaladé']
+    canned: ['Étapes d’activation', 'Code Athlète', 'Vérification Paiement', 'Cas escaladé'],
+    wsApp: 'Application', website: 'Site web', staffSignIn: 'Connexion',
+    subheadGuest: 'Aide IA instantanée + spécialistes humains vérifiés',
+    kbBadge: 'Base + IA',
+    aiWelcome: 'Bonjour ! Posez vos questions sur les forfaits FormaDock, tarifs EUR/USD, codes d’activation, athlètes ou salles.',
+    nameLbl: 'Votre nom', emailLbl: 'E-mail', catLbl: 'Catégorie', priLbl: 'Priorité', subjLbl: 'Objet', detailsLbl: 'Détails',
+    subjPh: 'Résumé court de votre question', detailsPh: 'Décrivez comment notre équipe peut vous aider...',
+    cats: { general:'Question générale', billing:'Facturation & Code d’activation', technical:'Aide technique / App', account:'Accès au compte', sales:'Salles / Entreprise' },
+    pris: { normal:'Normale', high:'Élevée (Paiement / Accès)', urgent:'Urgente (Service indisponible)', low:'Basse' },
+    refresh: 'Actualiser', find: 'Rechercher', reply: 'Répondre', replyPh: 'Écrire une réponse...',
+    noTickets: 'Aucun ticket pour le moment. Créez-en un depuis l’onglet Équipe Humaine.',
+    selectTicket: 'Sélectionnez un ticket pour voir la conversation.',
+    trackTokPh: 'Jeton de suivi', copy: 'Copier', copied: 'Copié ✓', trackingTokLbl: 'Jeton de suivi',
+    statuses: { open:'Ouvert', in_progress:'En cours', waiting_user:'En attente', resolved:'Résolu', closed:'Fermé' },
+    attach: 'Joindre une capture', csatAsk: 'Comment s’est passé notre support ?', csatThanks: 'Merci pour votre avis !', csatCommentPh: 'Commentaire optionnel...', submitRate: 'Envoyer l’avis',
+    fwd: '→', back: '←'
   },
   fa: {
     subTitle: 'مرکز پشتیبانی ۲۴ ساعته (هوش مصنوعی + تیم انسانی)',
@@ -188,7 +256,22 @@ const I18N = {
     submitTicket: 'ارسال تیکت به پشتیبانی انسانی',
     openTicketMsg: 'کارشناسان پشتیبانی با مشاهده تاریخچه چت و اطلاعات حساب شما سریع‌تر پاسخ می‌دهند.',
     trackHelp: 'برای مشاهده پاسخ کارشناسان وارد شوید یا کد تیکت را وارد کنید.',
-    canned: ['راهنمای فعال‌سازی کد', 'اتصال شاگرد با کد', 'بررسی مالی/تمدید', 'ارجاع به تیم فنی']
+    canned: ['راهنمای فعال‌سازی کد', 'اتصال شاگرد با کد', 'بررسی مالی/تمدید', 'ارجاع به تیم فنی'],
+    wsApp: 'ورود به اپلیکیشن', website: 'وب‌سایت', staffSignIn: 'ورود کارشناس / کاربر',
+    subheadGuest: 'پاسخ فوری هوش مصنوعی + کارشناسان انسانی تاییدشده',
+    kbBadge: 'دانشنامه + AI',
+    aiWelcome: 'سلام! درباره پلن‌ها، قیمت‌های دوره‌ای، فعال‌سازی یا استفاده از سیستم هر سوالی دارید بپرسید.',
+    nameLbl: 'نام شما', emailLbl: 'ایمیل', catLbl: 'دسته‌بندی', priLbl: 'اولویت', subjLbl: 'موضوع', detailsLbl: 'توضیحات',
+    subjPh: 'خلاصه کوتاهی از سوال یا مشکل خود بنویسید', detailsPh: 'توضیح دهید چطور می‌توانیم کمکتان کنیم...',
+    cats: { general:'سوال عمومی', billing:'مالی و کد فعال‌سازی', technical:'فنی و کار با اپلیکیشن', account:'دسترسی به حساب کاربری', sales:'باشگاه‌ها و فروش سازمانی' },
+    pris: { normal:'عادی', high:'بالا (مشکل مالی / دسترسی)', urgent:'فوری (اختلال سرویس)', low:'کم' },
+    refresh: 'بروزرسانی', find: 'جستجو', reply: 'ارسال پاسخ', replyPh: 'پاسخ یا توضیح تکمیلی خود را بنویسید...',
+    noTickets: 'هنوز تیکتی ثبت نشده است. از تب تیکت پشتیبانی انسانی پیام ارسال کنید.',
+    selectTicket: 'یک تیکت را انتخاب کنید تا تاریخچه گفتگو نمایش داده شود.',
+    trackTokPh: 'توکن پیگیری', copy: 'کپی', copied: 'کپی شد ✓', trackingTokLbl: 'توکن پیگیری',
+    statuses: { open:'باز', in_progress:'در حال بررسی', waiting_user:'منتظر پاسخ کاربر', resolved:'حل‌شده', closed:'بسته' },
+    attach: 'پیوست اسکرین‌شات', csatAsk: 'از پشتیبانی ما چقدر رضایت داشتید؟', csatThanks: 'ممنون از ثبت امتیاز شما!', csatCommentPh: 'نظر اختیاری شما...', submitRate: 'ثبت امتیاز',
+    fwd: '←', back: '→'
   }
 };
 
@@ -267,8 +350,46 @@ const S = {
   selectedTicketId: null,
   activeTicket: null,
   activeCustomer: null,
-  replyInternal: false
+  replyInternal: false,
+  pendingAtt: { ticket: null, my: null, staff: null },
+  draftRating: 0,
+  lastSnap: ''
 };
+
+function compressImageToDataUrl(file){
+  return new Promise((resolve, reject) => {
+    if (!file || !file.type || !file.type.startsWith('image/')) return reject(new Error('invalid-image'));
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('read-error'));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('img-error'));
+      img.onload = () => {
+        const maxDim = 1000;
+        let w = img.width, h = img.height;
+        if (w > maxDim || h > maxDim) {
+          if (w >= h) { h = Math.round(h * maxDim / w); w = maxDim; }
+          else { w = Math.round(w * maxDim / h); h = maxDim; }
+        }
+        const cv = document.createElement('canvas');
+        cv.width = w; cv.height = h;
+        const ctx = cv.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        let q = 0.78;
+        let out = cv.toDataURL('image/jpeg', q);
+        if (out.length > 420000) out = cv.toDataURL('image/jpeg', 0.55);
+        resolve({ name: file.name || 'screenshot.jpg', dataUrl: out });
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function renderAtt(att){
+  if (!att || !att.dataUrl) return '';
+  return `<img class="att-img" src="${esc(att.dataUrl)}" alt="${esc(att.name||'screenshot')}" data-act="view-att">`;
+}
 
 function readToken(){
   try { return sessionStorage.getItem('fd-admin-token') || localStorage.getItem('co-auth') || localStorage.getItem('coach-os-shop-token') || ''; }
@@ -328,10 +449,16 @@ async function loadMyTickets(){
     const res = await api('/api/support/my-tickets');
     if (res.ok && res.d?.ok) S.myTickets = res.d.tickets || [];
   } else {
-    const guests = S.guestLookup.code && S.guestLookup.token ? [S.guestLookup] : readGuestTickets();
+    const stored = readGuestTickets();
+    const merged = [];
+    const seen = new Set();
+    for (const g of [S.guestLookup, ...stored]) {
+      if (!g || !g.code || !g.token || seen.has(g.code)) continue;
+      seen.add(g.code);
+      merged.push(g);
+    }
     const out = [];
-    for (const g of guests.slice(0, 5)) {
-      if (!g.code || !g.token) continue;
+    for (const g of merged.slice(0, 8)) {
       const res = await api(`/api/support/my-tickets?code=${encodeURIComponent(g.code)}&token=${encodeURIComponent(g.token)}`);
       if (res.ok && res.d?.tickets?.[0]) {
         const tk = res.d.tickets[0];
@@ -393,15 +520,9 @@ async function boot(){
 }
 
 function stBadge(st){
-  const map = {
-    open:['bdg-lime','Open'],
-    in_progress:['bdg-blue','In Progress'],
-    waiting_user:['bdg-amber','Waiting User'],
-    resolved:['bdg-green','Resolved'],
-    closed:['bdg-gray','Closed']
-  };
-  const [cls, lbl] = map[st] || ['bdg-gray', st];
-  return `<span class="bdg ${cls}">${lbl}</span>`;
+  const stMap = (I18N[lang] && I18N[lang].statuses) || I18N.en.statuses;
+  const clsMap = { open:'bdg-lime', in_progress:'bdg-blue', waiting_user:'bdg-amber', resolved:'bdg-green', closed:'bdg-gray' };
+  return `<span class="bdg ${clsMap[st]||'bdg-gray'}">${esc(stMap[st]||st)}</span>`;
 }
 function prBadge(p){
   const map = { low:'bdg-gray', normal:'bdg-blue', high:'bdg-amber', urgent:'bdg-red' };
@@ -417,7 +538,7 @@ function renderCustomer(){
   <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
     <div>
       <h1 style="font-size:20px;font-weight:800">${L.subTitle}</h1>
-      <div style="font-size:12.5px;color:var(--dim)">${S.me ? `Signed in as ${esc(S.me.email)} (${esc(S.me.plan||'trial')})` : 'Instant AI guidance + verified human specialists'}</div>
+      <div style="font-size:12.5px;color:var(--dim)">${S.me ? `${esc(S.me.email)} (${esc(S.me.plan||'trial')})` : L.subheadGuest}</div>
     </div>
     <div class="tabs">
       <button class="tab ${S.cTab==='ai'?'on':''}" data-act="c-tab" data-tab="ai">${L.aiTab}</button>
@@ -429,7 +550,7 @@ function renderCustomer(){
   ${S.cTab === 'ai' ? `
   <div class="cgrid">
     <div class="card">
-      <div class="card-h"><h2>${L.aiTab}</h2><span class="bdg bdg-green">Grounded KB + AI</span></div>
+      <div class="card-h"><h2>${L.aiTab}</h2><span class="bdg bdg-green">${L.kbBadge}</span></div>
       <div class="faq-chips">
         ${chips.map((q) => `<button class="fchip" data-act="faq-ask" data-q="${esc(q)}">${esc(q)}</button>`).join('')}
       </div>
@@ -438,8 +559,8 @@ function renderCustomer(){
           <div class="msg ${m.role==='user'?'u':'a'}">
             ${m.role!=='user'?`<div class="msg-meta">FormaDock AI ${m.source==='kb'?'(Instant KB)':''}</div>`:''}${esc(m.content)}
           </div>`).join('')
-        : `<div class="msg a"><div class="msg-meta">FormaDock AI</div>${lang==='fa'?'سلام! درباره پلن‌ها، قیمت‌های دوره‌ای، فعال‌سازی یا استفاده از سیستم هر سوالی دارید بپرسید.':'Hi! Ask me anything about FormaDock plans, EUR/USD pricing, activation codes, athletes, or gym tools.'}</div>`}
-        ${S.aiWaiting ? `<div class="msg a">Thinking…</div>` : ''}
+        : `<div class="msg a"><div class="msg-meta">FormaDock AI</div>${esc(L.aiWelcome)}</div>`}
+        ${S.aiWaiting ? `<div class="msg a">…</div>` : ''}
       </div>
       <div style="display:flex;gap:8px;margin-top:12px">
         <input class="inp" id="sup-ai-inp" placeholder="${esc(L.askPh)}">
@@ -454,44 +575,49 @@ function renderCustomer(){
       <div style="border-top:1px solid var(--line);padding-top:12px">
         <div class="lbl">${L.trackTab}</div>
         <p style="font-size:12px;color:var(--dim);margin-bottom:8px">${L.trackHelp}</p>
-        <button class="btn btn-sm" data-act="c-tab" data-tab="track">${L.trackTab} (${S.myTickets.length}) →</button>
+        <button class="btn btn-sm" data-act="c-tab" data-tab="track">${L.trackTab} (${S.myTickets.length}) ${L.fwd}</button>
       </div>
     </div>
   </div>` : ''}
 
   ${S.cTab === 'ticket' ? `
   <div class="card" style="max-width:740px">
-    <div class="card-h"><h2>${L.submitTicket}</h2>${S.aiHistory.length?`<span class="bdg bdg-lime">${S.aiHistory.length} AI messages attached</span>`:''}</div>
+    <div class="card-h"><h2>${L.submitTicket}</h2>${S.aiHistory.length?`<span class="bdg bdg-lime">${S.aiHistory.length} AI</span>`:''}</div>
     <div class="fgrid">
-      <div><label class="lbl">Your Name</label><input class="inp" id="tk-name" value="${esc(S.me?.name||'')}" placeholder="Sofia Morales"></div>
-      <div><label class="lbl">Email</label><input class="inp" id="tk-email" type="email" value="${esc(S.me?.email||'')}" ${S.me?'readonly style="opacity:.75"':''} placeholder="you@studio.com"></div>
-      <div><label class="lbl">Category</label><select class="sel" id="tk-cat"><option value="general">General Question</option><option value="billing">Billing & Activation Code</option><option value="technical">Technical / App Help</option><option value="account">Account Access</option><option value="sales">Gym / Enterprise Sales</option></select></div>
-      <div><label class="lbl">Priority</label><select class="sel" id="tk-pri"><option value="normal">Normal</option><option value="high">High (Urgent Billing / Access)</option><option value="urgent">Urgent (Service Down)</option><option value="low">Low</option></select></div>
+      <div><label class="lbl">${L.nameLbl}</label><input class="inp" id="tk-name" value="${esc(S.me?.name||'')}" placeholder="Alex / Sara"></div>
+      <div><label class="lbl">${L.emailLbl}</label><input class="inp" id="tk-email" type="email" dir="ltr" value="${esc(S.me?.email||'')}" ${S.me?'readonly style="opacity:.75"':''} placeholder="you@example.com"></div>
+      <div><label class="lbl">${L.catLbl}</label><select class="sel" id="tk-cat">${['general','billing','technical','account','sales'].map((k)=>`<option value="${k}">${esc(L.cats[k])}</option>`).join('')}</select></div>
+      <div><label class="lbl">${L.priLbl}</label><select class="sel" id="tk-pri">${['normal','high','urgent','low'].map((k)=>`<option value="${k}">${esc(L.pris[k])}</option>`).join('')}</select></div>
     </div>
-    <div style="margin-top:12px"><label class="lbl">Subject</label><input class="inp" id="tk-subj" placeholder="Short summary of your question or issue"></div>
-    <div style="margin-top:12px"><label class="lbl">Details</label><textarea class="ta" id="tk-msg" placeholder="Describe how our team can help you..."></textarea></div>
+    <div style="margin-top:12px"><label class="lbl">${L.subjLbl}</label><input class="inp" id="tk-subj" placeholder="${esc(L.subjPh)}"></div>
+    <div style="margin-top:12px"><label class="lbl">${L.detailsLbl}</label><textarea class="ta" id="tk-msg" placeholder="${esc(L.detailsPh)}"></textarea></div>
+    <div style="margin-top:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <input type="file" id="tk-file" accept="image/*" style="display:none">
+      <button type="button" class="btn btn-sm" data-act="att-pick" data-target="tk-file">📎 ${esc(L.attach)}</button>
+      ${S.pendingAtt.ticket ? `<span class="att-pill">${esc(S.pendingAtt.ticket.name)} <button type="button" style="background:none;border:0;cursor:pointer;color:var(--red);font-weight:700" data-act="att-clear" data-slot="ticket">✕</button></span>` : ''}
+    </div>
     <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
       <button class="btn btn-acc" data-act="create-ticket">${L.submitTicket}</button>
-      <button class="btn" data-act="c-tab" data-tab="ai">← ${L.aiTab}</button>
+      <button class="btn" data-act="c-tab" data-tab="ai">${L.back} ${L.aiTab}</button>
     </div>
   </div>` : ''}
 
   ${S.cTab === 'track' ? `
   <div class="cgrid">
     <div class="card">
-      <div class="card-h"><h2>${L.trackTab}</h2><button class="btn btn-sm" data-act="refresh-my">Refresh</button></div>
-      ${!S.token ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
-        <input class="inp mono" id="gl-code" value="${esc(S.guestLookup.code)}" placeholder="SUP-1001" style="flex:1;min-width:120px">
-        <input class="inp mono" id="gl-tok" value="${esc(S.guestLookup.token)}" placeholder="Tracking token" style="flex:1;min-width:150px">
-        <button class="btn btn-acc btn-sm" data-act="guest-find">Find</button>
+      <div class="card-h"><h2>${L.trackTab}</h2><button class="btn btn-sm" data-act="refresh-my">${L.refresh}</button></div>
+      ${(!S.token || S.isStaff) ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+        <input class="inp mono" id="gl-code" dir="ltr" value="${esc(S.guestLookup.code)}" placeholder="SUP-1001" style="flex:1;min-width:110px">
+        <input class="inp mono" id="gl-tok" dir="ltr" value="${esc(S.guestLookup.token)}" placeholder="${esc(L.trackTokPh)}" style="flex:1;min-width:140px">
+        <button class="btn btn-acc btn-sm" data-act="guest-find">${L.find}</button>
       </div>` : ''}
       <div class="qlist">
         ${S.myTickets.length ? S.myTickets.map((tk) => `
           <div class="qitem ${activeTk?.id===tk.id?'on':''}" data-act="pick-my" data-id="${esc(tk.id)}">
             <div style="display:flex;justify-content:space-between;gap:8px"><b class="mono">${esc(tk.code)}</b>${stBadge(tk.status)}</div>
             <div style="font-weight:600;margin-top:4px">${esc(tk.subject)}</div>
-            <div style="font-size:11.5px;color:var(--dim);margin-top:3px">${fmtDate(tk.updatedAt)} · ${esc(tk.category)}</div>
-          </div>`).join('') : `<div style="color:var(--dim)">No tickets yet. Submit one anytime from Human Team tab.</div>`}
+            <div style="font-size:11.5px;color:var(--dim);margin-top:3px">${fmtDate(tk.updatedAt)} · ${esc(L.cats[tk.category]||tk.category)}</div>
+          </div>`).join('') : `<div style="color:var(--dim)">${esc(L.noTickets)}</div>`}
       </div>
     </div>
 
@@ -501,16 +627,42 @@ function renderCustomer(){
           <div><b class="mono">${esc(activeTk.code)}</b><h2>${esc(activeTk.subject)}</h2></div>
           ${stBadge(activeTk.status)}
         </div>
+        ${activeTk._guestToken ? `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 12px;border-radius:10px;background:var(--bg2);border:1px solid var(--line);margin-bottom:12px;font-size:11.5px">
+          <span><b>${esc(L.trackingTokLbl)}:</b> <span class="mono" dir="ltr">${esc(activeTk._guestToken)}</span></span>
+          <button class="btn btn-sm" data-act="copy-tok" data-v="${esc(activeTk._guestToken)}">${esc(L.copy)}</button>
+        </div>` : ''}
         <div class="thread-box" id="my-thread">
           ${(activeTk.messages || []).map((m) => `
             <div class="msg ${m.authorType==='customer'?'u':'staff'}">
-              <div class="msg-meta">${esc(m.authorName)} · ${fmtDate(m.at)}</div>${esc(m.body)}
+              <div class="msg-meta">${esc(m.authorName)} · ${fmtDate(m.at)}</div>${esc(m.body)}${renderAtt(m.attachment)}
             </div>`).join('')}
         </div>
-        <div style="display:flex;gap:8px;margin-top:12px">
-          <input class="inp" id="my-rep-inp" placeholder="Write a follow-up reply...">
-          <button class="btn btn-acc" data-act="my-reply" data-id="${esc(activeTk.id)}" data-code="${esc(activeTk.code)}" data-gtok="${esc(activeTk._guestToken||'')}">Reply</button>
-        </div>` : `<div style="color:var(--dim)">Select a ticket to view conversation history.</div>`}
+        ${(activeTk.status === 'resolved' || activeTk.status === 'closed') ? `
+          <div class="csat-box">
+            ${activeTk.csat ? `
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+                <b style="font-size:13px">${esc(L.csatThanks)}</b>
+                <span class="bdg bdg-amber">★ ${activeTk.csat.rating}/5</span>
+              </div>
+              ${activeTk.csat.comment ? `<div style="font-size:12px;color:var(--dim);margin-top:4px">${esc(activeTk.csat.comment)}</div>` : ''}
+            ` : `
+              <div style="font-size:12.5px;font-weight:700;margin-bottom:6px">${esc(L.csatAsk)}</div>
+              <div style="display:flex;align-items:center;gap:4px;margin-bottom:8px">
+                ${[1,2,3,4,5].map((n) => `<button type="button" class="star-btn ${S.draftRating>=n?'on':''}" data-act="pick-star" data-r="${n}">★</button>`).join('')}
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <input class="inp" id="csat-comment" placeholder="${esc(L.csatCommentPh)}" style="flex:1;min-width:160px">
+                <button class="btn btn-acc btn-sm" data-act="send-csat" data-id="${esc(activeTk.id)}" data-code="${esc(activeTk.code)}" data-gtok="${esc(activeTk._guestToken||'')}">${esc(L.submitRate)}</button>
+              </div>
+            `}
+          </div>` : ''}
+        <div style="display:flex;gap:8px;margin-top:12px;align-items:center;flex-wrap:wrap">
+          <input type="file" id="my-file" accept="image/*" style="display:none">
+          <button type="button" class="btn btn-sm" data-act="att-pick" data-target="my-file" title="${esc(L.attach)}">📎</button>
+          <input class="inp" id="my-rep-inp" placeholder="${esc(L.replyPh)}" style="flex:1;min-width:160px">
+          <button class="btn btn-acc" data-act="my-reply" data-id="${esc(activeTk.id)}" data-code="${esc(activeTk.code)}" data-gtok="${esc(activeTk._guestToken||'')}">${L.reply}</button>
+        </div>
+        ${S.pendingAtt.my ? `<div style="margin-top:6px"><span class="att-pill">${esc(S.pendingAtt.my.name)} <button type="button" style="background:none;border:0;cursor:pointer;color:var(--red);font-weight:700" data-act="att-clear" data-slot="my">✕</button></span></div>` : ''}` : `<div style="color:var(--dim)">${esc(L.selectTicket)}</div>`}
     </div>
   </div>` : ''}`;
 }
@@ -531,9 +683,27 @@ function filteredStaffQueue(){
   });
 }
 
+function renderStaffQueueHtml(){
+  const queue = filteredStaffQueue();
+  const tk = S.activeTicket;
+  return `
+    <div style="font-size:12px;font-weight:700;color:var(--dim);margin-bottom:10px">TICKETS (${queue.length} / ${S.staffQueue.length}) · ${S.agents.length} STAFF</div>
+    <div class="qlist">
+      ${queue.length ? queue.map((item) => `
+        <div class="qitem ${tk?.id===item.id?'on':''}" data-act="pick-staff-tk" data-id="${esc(item.id)}">
+          <div style="display:flex;justify-content:space-between;gap:6px;align-items:center">
+            <span class="mono" style="font-weight:700">${esc(item.code)}</span>
+            <div style="display:flex;gap:4px">${item.csat?`<span class="bdg bdg-amber">★${item.csat.rating}</span>`:''}${prBadge(item.priority)}${stBadge(item.status)}</div>
+          </div>
+          <div style="font-weight:700;margin-top:5px">${esc(item.subject)}</div>
+          <div style="font-size:11.5px;color:var(--dim);margin-top:2px">${esc(item.name)} · ${esc(item.plan)} · ${item.assignedToName ? `→ ${esc(item.assignedToName)}` : 'Unassigned'}</div>
+          <div style="font-size:11.5px;color:var(--mut);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(item.lastMessagePreview)}</div>
+        </div>`).join('') : `<div style="color:var(--dim);padding:12px">No tickets in this queue.</div>`}
+    </div>`;
+}
+
 function renderStaffDesk(){
   const st = S.staffStats || {};
-  const queue = filteredStaffQueue();
   const tk = S.activeTicket;
   const cust = S.activeCustomer;
   const L = I18N[lang];
@@ -545,6 +715,7 @@ function renderStaffDesk(){
     <div class="kmini"><span>In Progress</span><b>${st.in_progress || 0}</b></div>
     <div class="kmini"><span>Urgent</span><b style="color:var(--red)">${st.urgent || 0}</b></div>
     <div class="kmini"><span>Resolved Total</span><b style="color:var(--green)">${st.resolved || 0}</b></div>
+    <div class="kmini"><span>Avg CSAT</span><b style="color:var(--amber)">${st.avgCsat!=null ? st.avgCsat + ' ★' : '—'}</b></div>
   </div>
 
   <div class="card" style="padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
@@ -553,27 +724,15 @@ function renderStaffDesk(){
         `<button class="tab ${S.fStatus===k?'on':''}" data-act="sf-status" data-v="${k}">${lbl}</button>`
       ).join('')}
     </div>
-    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-      <input class="inp" id="sf-q" value="${esc(S.qStaff)}" placeholder="Search SUP-..., email, subject..." style="width:230px">
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;max-width:100%;flex:1;justify-content:flex-end">
+      <input class="inp" id="sf-q" value="${esc(S.qStaff)}" placeholder="Search SUP-..., email, subject..." style="width:230px;max-width:100%">
       <button class="btn btn-sm" data-act="staff-refresh">Refresh</button>
     </div>
   </div>
 
   <div class="desk">
-    <div class="card" style="padding:14px">
-      <div style="font-size:12px;font-weight:700;color:var(--dim);margin-bottom:10px">TICKETS (${queue.length} / ${S.staffQueue.length}) · ${S.agents.length} STAFF</div>
-      <div class="qlist">
-        ${queue.length ? queue.map((item) => `
-          <div class="qitem ${tk?.id===item.id?'on':''}" data-act="pick-staff-tk" data-id="${esc(item.id)}">
-            <div style="display:flex;justify-content:space-between;gap:6px;align-items:center">
-              <span class="mono" style="font-weight:700">${esc(item.code)}</span>
-              <div style="display:flex;gap:4px">${prBadge(item.priority)}${stBadge(item.status)}</div>
-            </div>
-            <div style="font-weight:700;margin-top:5px">${esc(item.subject)}</div>
-            <div style="font-size:11.5px;color:var(--dim);margin-top:2px">${esc(item.name)} · ${esc(item.plan)} · ${item.assignedToName ? `→ ${esc(item.assignedToName)}` : 'Unassigned'}</div>
-            <div style="font-size:11.5px;color:var(--mut);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(item.lastMessagePreview)}</div>
-          </div>`).join('') : `<div style="color:var(--dim);padding:12px">No tickets in this queue.</div>`}
-      </div>
+    <div class="card" style="padding:14px" id="sf-queue-wrap">
+      ${renderStaffQueueHtml()}
     </div>
 
     <div class="card">
@@ -619,7 +778,7 @@ function renderStaffDesk(){
         <div class="thread-box" id="sf-thread">
           ${(tk.messages || []).map((m) => `
             <div class="msg ${m.internal?'note':(m.authorType==='customer'?'a':'staff')}">
-              <div class="msg-meta">${m.internal?'INTERNAL STAFF NOTE (HIDDEN FROM CUSTOMER)':esc(m.authorName)} · ${fmtDate(m.at)}</div>${esc(m.body)}
+              <div class="msg-meta">${m.internal?'INTERNAL STAFF NOTE (HIDDEN FROM CUSTOMER)':esc(m.authorName)} · ${fmtDate(m.at)}</div>${esc(m.body)}${renderAtt(m.attachment)}
             </div>`).join('')}
         </div>
 
@@ -635,9 +794,16 @@ function renderStaffDesk(){
             </div>
           </div>
           <textarea class="ta" id="sf-rep-txt" placeholder="${S.replyInternal?'Write private internal note for support teammates only...':'Write reply to customer...'}"></textarea>
-          <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px">
-            <button class="btn btn-sm" data-act="staff-resolve" data-id="${esc(tk.id)}">Mark Resolved ✓</button>
-            <button class="btn btn-acc" data-act="staff-send" data-id="${esc(tk.id)}">${S.replyInternal?'Save Internal Note':'Send Public Reply'}</button>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <input type="file" id="sf-file" accept="image/*" style="display:none">
+              <button type="button" class="btn btn-sm" data-act="att-pick" data-target="sf-file">📎 ${esc(L.attach)}</button>
+              ${S.pendingAtt.staff ? `<span class="att-pill">${esc(S.pendingAtt.staff.name)} <button type="button" style="background:none;border:0;cursor:pointer;color:var(--red);font-weight:700" data-act="att-clear" data-slot="staff">✕</button></span>` : ''}
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-sm" data-act="staff-resolve" data-id="${esc(tk.id)}">Mark Resolved ✓</button>
+              <button class="btn btn-acc" data-act="staff-send" data-id="${esc(tk.id)}">${S.replyInternal?'Save Internal Note':'Send Public Reply'}</button>
+            </div>
           </div>
         </div>
       ` : `<div style="color:var(--dim)">Select a ticket from the queue on the left to inspect and reply.</div>`}
@@ -667,9 +833,9 @@ function render(){
           ${['en','es','de','fr','fa'].map((l) => `<button class="tab ${lang===l?'on':''}" data-act="set-lang" data-l="${l}">${l.toUpperCase()}</button>`).join('')}
         </div>
         ${S.me?.role==='admin' ? `<a class="btn btn-sm" href="/admin">Admin HQ ↗</a>` : ''}
-        <a class="btn btn-sm" href="/app">Workspace App</a>
-        <a class="btn btn-sm btn-ghost" href="/">Website</a>
-        ${S.me ? `<button class="btn btn-sm" data-act="logout">${esc(S.me.email)} · Out</button>` : `<button class="btn btn-acc btn-sm" data-act="open-login">Staff / Account Sign In</button>`}
+        <a class="btn btn-sm" href="/app">${L.wsApp}</a>
+        <a class="btn btn-sm btn-ghost" href="/">${L.website}</a>
+        ${S.me ? `<button class="btn btn-sm" data-act="logout">${esc(S.me.email)} · Out</button>` : `<button class="btn btn-acc btn-sm" data-act="open-login">${L.staffSignIn}</button>`}
       </div>
     </header>
     <main class="wrap">
@@ -747,10 +913,12 @@ document.addEventListener('click', async (e) => {
       message: ($('tk-msg')?.value || '').trim(),
       lang,
       origin: 'support_portal',
-      aiHistory: S.aiHistory
+      aiHistory: S.aiHistory,
+      ...(S.pendingAtt.ticket ? { attachment: S.pendingAtt.ticket } : {})
     };
     const res = await api('/api/support/ticket', { method: 'POST', body: JSON.stringify(body) });
     if (!res.ok || !res.d?.ok) { toast((res.d && res.d.error) || 'Please fill in email, subject, and details'); return; }
+    S.pendingAtt.ticket = null;
     if (res.d.trackingToken) {
       saveGuestTicket(res.d.ticket.code, res.d.trackingToken);
       S.guestLookup = { code: res.d.ticket.code, token: res.d.trackingToken };
@@ -772,15 +940,47 @@ document.addEventListener('click', async (e) => {
   }
   else if (act === 'my-reply') {
     const msg = ($('my-rep-inp')?.value || '').trim();
-    if (!msg) return;
+    const att = S.pendingAtt.my;
+    if (!msg && !att) return;
     const res = await api('/api/support/reply', {
       method: 'POST',
-      body: JSON.stringify({ id: el.getAttribute('data-id'), code: el.getAttribute('data-code'), token: el.getAttribute('data-gtok'), message: msg })
+      body: JSON.stringify({ id: el.getAttribute('data-id'), code: el.getAttribute('data-code'), token: el.getAttribute('data-gtok'), message: msg, ...(att ? { attachment: att } : {}) })
     });
     if (!res.ok || !res.d?.ok) { toast('Reply failed'); return; }
+    S.pendingAtt.my = null;
     await loadMyTickets();
     render();
     toast('Reply sent ✓');
+  }
+  else if (act === 'pick-star') {
+    S.draftRating = +el.getAttribute('data-r') || 5;
+    render();
+  }
+  else if (act === 'send-csat') {
+    const rating = S.draftRating || 5;
+    const comment = ($('csat-comment')?.value || '').trim();
+    const res = await api('/api/support/rate', {
+      method: 'POST',
+      body: JSON.stringify({ id: el.getAttribute('data-id'), code: el.getAttribute('data-code'), token: el.getAttribute('data-gtok'), rating, comment })
+    });
+    if (!res.ok || !res.d?.ok) { toast('Could not save rating'); return; }
+    S.draftRating = 0;
+    await loadMyTickets();
+    if (S.isStaff) await loadStaffDesk();
+    render();
+    toast((I18N[lang] && I18N[lang].csatThanks) || 'Thank you!');
+  }
+  else if (act === 'att-pick') {
+    const inp = $(el.getAttribute('data-target'));
+    if (inp) inp.click();
+  }
+  else if (act === 'att-clear') {
+    S.pendingAtt[el.getAttribute('data-slot')] = null;
+    render();
+  }
+  else if (act === 'view-att') {
+    const src = el.getAttribute('src');
+    if (src) { const w = window.open(); if (w) w.document.write(`<img src="${src}" style="max-width:100%;height:auto">`); }
   }
   else if (act === 'sf-status') { S.fStatus = el.getAttribute('data-v'); render(); }
   else if (act === 'staff-refresh') { await loadStaffDesk(); render(); toast('Updated ✓'); }
@@ -801,12 +1001,14 @@ document.addEventListener('click', async (e) => {
   }
   else if (act === 'staff-send') {
     const msg = ($('sf-rep-txt')?.value || '').trim();
-    if (!msg) return;
+    const att = S.pendingAtt.staff;
+    if (!msg && !att) return;
     const res = await api('/api/support/staff/reply', {
       method: 'POST',
-      body: JSON.stringify({ id: el.getAttribute('data-id'), message: msg, internal: S.replyInternal })
+      body: JSON.stringify({ id: el.getAttribute('data-id'), message: msg, internal: S.replyInternal, ...(att ? { attachment: att } : {}) })
     });
     if (!res.ok || !res.d?.ok) { toast('Failed to send'); return; }
+    S.pendingAtt.staff = null;
     await loadStaffDesk();
     render();
     toast(S.replyInternal ? 'Internal note saved ✓' : 'Public reply sent ✓');
@@ -817,6 +1019,11 @@ document.addEventListener('click', async (e) => {
       body: JSON.stringify({ id: el.getAttribute('data-id'), status: 'resolved' })
     });
     if (res.ok && res.d?.ok) { await loadStaffDesk(); render(); toast('Ticket resolved ✓'); }
+  }
+  else if (act === 'copy-tok') {
+    const v = el.getAttribute('data-v') || '';
+    if (v && navigator.clipboard) navigator.clipboard.writeText(v).catch(() => {});
+    toast((I18N[lang] && I18N[lang].copied) || 'Copied ✓');
   }
   else if (act === 'open-login') openLoginModal();
   else if (act === 'close-login') closeLoginModal();
@@ -839,6 +1046,17 @@ document.addEventListener('click', async (e) => {
 });
 
 document.addEventListener('change', async (e) => {
+  if (['tk-file','my-file','sf-file'].includes(e.target.id)) {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    try {
+      const att = await compressImageToDataUrl(file);
+      const slot = e.target.id === 'tk-file' ? 'ticket' : (e.target.id === 'my-file' ? 'my' : 'staff');
+      S.pendingAtt[slot] = att;
+      render();
+    } catch { toast('Please choose a valid image'); }
+    return;
+  }
   if (!S.activeTicket) return;
   if (e.target.id === 'st-assign') {
     await api('/api/support/staff/assign', { method: 'POST', body: JSON.stringify({ id: S.activeTicket.id, assignedTo: e.target.value }) });
@@ -854,10 +1072,9 @@ document.addEventListener('change', async (e) => {
 
 document.addEventListener('input', (e) => {
   if (e.target.id === 'sf-q') {
-    const pos = e.target.selectionStart;
     S.qStaff = e.target.value;
-    render();
-    const n = $('sf-q'); if (n) { n.focus(); try{n.setSelectionRange(pos,pos)}catch(err){} }
+    const wrap = $('sf-queue-wrap');
+    if (wrap) wrap.innerHTML = renderStaffQueueHtml();
   }
 });
 
@@ -866,6 +1083,23 @@ document.addEventListener('keydown', (e) => {
 });
 
 boot();
+setInterval(async () => {
+  if (document.visibilityState !== 'visible') return;
+  if ($('login-modal')?.classList.contains('open')) return;
+  const ae = document.activeElement;
+  if (ae && ['INPUT','TEXTAREA','SELECT'].includes(ae.tagName)) return;
+  if (S.mode === 'staff' && S.isStaff) {
+    const prev = JSON.stringify({ q: S.staffQueue.map((x) => [x.id, x.updatedAt, x.status, x.assignedTo]), m: S.activeTicket?.messages?.length || 0, c: S.activeTicket?.csat?.rating || 0 });
+    await loadStaffDesk();
+    const next = JSON.stringify({ q: S.staffQueue.map((x) => [x.id, x.updatedAt, x.status, x.assignedTo]), m: S.activeTicket?.messages?.length || 0, c: S.activeTicket?.csat?.rating || 0 });
+    if (prev !== next) render();
+  } else if (S.cTab === 'track') {
+    const prev = JSON.stringify(S.myTickets.map((x) => [x.id, x.updatedAt, x.status, (x.messages||[]).length, x.csat?.rating || 0]));
+    await loadMyTickets();
+    const next = JSON.stringify(S.myTickets.map((x) => [x.id, x.updatedAt, x.status, (x.messages||[]).length, x.csat?.rating || 0]));
+    if (prev !== next) render();
+  }
+}, 12000);
 })();
 </script>
 </body>

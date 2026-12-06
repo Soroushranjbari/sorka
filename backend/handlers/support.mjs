@@ -29,7 +29,17 @@ import { planOf, countSeats, adminEmails } from '../lib/billing.mjs';
 import { sendMail } from '../lib/mail.mjs';
 import { readJsonCapped, tooLarge, badJson, rateLimit, ipOf, tooMany, secure, withLock } from '../lib/guard.mjs';
 
-const SUP_MAX_BYTES = 64_000;
+const SUP_MAX_BYTES = 650_000;
+const IMG_DATA_RE = /^data:image\/(png|jpeg|jpg|webp);base64,[A-Za-z0-9+/=]+$/;
+function sanitizeAttachment(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const dataUrl = String(raw.dataUrl || '').trim();
+  if (!IMG_DATA_RE.test(dataUrl) || dataUrl.length > 480_000) return null;
+  return {
+    name: String(raw.name || 'screenshot.jpg').replace(/[^\w.\- ]+/g, '').slice(0, 64) || 'screenshot.jpg',
+    dataUrl
+  };
+}
 const AI_KEY = (process.env.AI_API_KEY || process.env.OPENROUTER_API_KEY || '').trim();
 const AI_BASE = (process.env.AI_BASE_URL || 'https://openrouter.ai/api/v1').replace(/\/+$/, '');
 const AI_MODELS = (process.env.AI_MODELS || 'openrouter/free,qwen/qwen3.8-27b:free,google/gemma-4-31b-it:free')
@@ -50,7 +60,7 @@ const KB = [
   {
     id: 'free_trial',
     category: 'billing',
-    tags: ['free', 'trial', '14', 'card', 'credit', 'start', 'test', 'prueba', 'gratis', 'tarjeta', 'kostenlos', 'testphase', 'kreditkarte', 'testen', 'essai', 'gratuit', 'carte', 'رایگان', 'آزمایشی', 'کارت'],
+    tags: ['free', 'trial', '14', 'card', 'credit', 'prueba', 'gratis', 'tarjeta', 'kostenlos', 'testphase', 'kreditkarte', 'essai', 'gratuit', 'carte', 'رایگان', 'آزمایشی', 'کارت'],
     en: 'Yes — both 14-day Free Trials require NO credit card and activate immediately upon signup. Solo Free Trial unlocks all coaching features for up to 5 clients. Club Free Trial unlocks the Executive Console, 1 HQ branch, up to 3 coaches, and 25 athletes. Your data stays safe if you upgrade later.',
     es: 'Sí — ambas pruebas gratuitas de 14 días NO requieren tarjeta de crédito y se activan al instante. La prueba Solo incluye hasta 5 atletas y la prueba Club desbloquea la Consola Ejecutiva con 1 sede, 3 entrenadores y 25 atletas.',
     de: 'Ja — beide 14-tägigen Testphasen erfordern KEINE Kreditkarte und werden sofort aktiviert. Die Solo-Testphase schaltet alle Coaching-Funktionen für bis zu 5 Athleten frei. Die Club-Testphase bietet die Executive Console mit 1 Standort, bis zu 3 Trainern und 25 Athleten.',
@@ -250,12 +260,14 @@ function sanitizeTicketForUser(tk) {
     lang: tk.lang || 'en',
     origin: tk.origin || 'web',
     assignedToName: tk.assignedToName || '',
+    csat: tk.csat || null,
     messages: (tk.messages || []).filter((m) => !m.internal).map((m) => ({
       id: m.id,
       at: m.at,
       authorType: m.authorType,
       authorName: m.authorName,
-      body: m.body
+      body: m.body,
+      attachment: m.attachment || null
     })),
     createdAt: tk.createdAt,
     updatedAt: tk.updatedAt
@@ -362,14 +374,15 @@ async function postTicket(req, st) {
   const email = normEmail(acct?.email || body.email);
   const name = String(acct?.name || body.name || '').trim().slice(0, 80);
   const subject = String(body.subject || '').trim().slice(0, 140);
-  const message = String(body.message || '').trim().slice(0, 4000);
+  const attachment = sanitizeAttachment(body.attachment);
+  const message = String(body.message || '').trim().slice(0, 4000) || (attachment ? `[Screenshot: ${attachment.name}]` : '');
   const category = VALID_CATEGORY.has(body.category) ? body.category : 'general';
   const priority = VALID_PRIORITY.has(body.priority) ? body.priority : (ESCALATE_RE.test(`${subject} ${message}`) ? 'high' : 'normal');
   const lang = normLang(body.lang, `${subject} ${message}`);
 
   if (!EMAIL_RE.test(email)) return j(400, { ok: false, error: 'bad-email' });
   if (subject.length < 3) return j(400, { ok: false, error: 'bad-subject' });
-  if (message.length < 5) return j(400, { ok: false, error: 'bad-message' });
+  if (message.length < 5 && !attachment) return j(400, { ok: false, error: 'bad-message' });
 
   let workspaceCode = null;
   if (acct?.workspaceId) {
@@ -420,7 +433,8 @@ async function postTicket(req, st) {
           authorName: name || email,
           authorEmail: email,
           internal: false,
-          body: message
+          body: message,
+          ...(attachment ? { attachment } : {})
         }
       ],
       createdAt: now,
@@ -482,8 +496,9 @@ async function getMyTickets(req, st) {
 async function postUserReply(req, st) {
   const { data: body, err } = await readSmall(req);
   if (err) return err;
-  const msg = String(body.message || '').trim().slice(0, 4000);
-  if (msg.length < 2) return j(400, { ok: false, error: 'bad-message' });
+  const attachment = sanitizeAttachment(body.attachment);
+  const msg = String(body.message || '').trim().slice(0, 4000) || (attachment ? `[Screenshot: ${attachment.name}]` : '');
+  if (msg.length < 2 && !attachment) return j(400, { ok: false, error: 'bad-message' });
 
   let acct = null;
   const tok = bearerOf(req);
@@ -519,12 +534,53 @@ async function postUserReply(req, st) {
       authorName: acct?.name || tk.name || tk.email,
       authorEmail: acct?.email || tk.email,
       internal: false,
-      body: msg
+      body: msg,
+      ...(attachment ? { attachment } : {})
     });
     if (tk.status === 'waiting_user' || tk.status === 'resolved' || tk.status === 'closed') {
       tk.status = 'open';
     }
     tk.updatedAt = now;
+    await st.setJSON(`ticket:${ticketId}`, tk);
+    return j(200, { ok: true, ticket: sanitizeTicketForUser(tk) });
+  });
+}
+
+async function postRate(req, st) {
+  const { data: body, err } = await readSmall(req);
+  if (err) return err;
+  const rating = Math.round(Number(body.rating));
+  if (!Number.isFinite(rating) || rating < 1 || rating > 5) return j(400, { ok: false, error: 'bad-rating' });
+
+  let acct = null;
+  const tok = bearerOf(req);
+  if (tok) {
+    const s = await sessionOf(st, tok);
+    if (s) acct = await accountById(st, s.coachId);
+  }
+  const code = String(body.code || '').trim().toUpperCase();
+  const idParam = String(body.id || '').trim();
+  const gTok = String(body.token || '').trim();
+  let ticketId = idParam;
+  if (!ticketId && code) {
+    const ptr = await st.get(`ticket-code:${code}`, { type: 'json' });
+    ticketId = ptr?.id || '';
+  }
+  if (!ticketId) return j(404, { ok: false, error: 'ticket-not-found' });
+
+  return withLock(`ticket:${ticketId}`, async () => {
+    const tk = await st.get(`ticket:${ticketId}`, { type: 'json' });
+    if (!tk) return j(404, { ok: false, error: 'ticket-not-found' });
+    const ownerMatch = acct && (tk.coachId === acct.id || tk.email === acct.email);
+    const guestMatch = gTok && tk.trackingToken === gTok;
+    if (!ownerMatch && !guestMatch) return j(403, { ok: false, error: 'forbidden' });
+
+    tk.csat = {
+      rating,
+      comment: String(body.comment || '').trim().slice(0, 500),
+      at: Date.now()
+    };
+    tk.updatedAt = Date.now();
     await st.setJSON(`ticket:${ticketId}`, tk);
     return j(200, { ok: true, ticket: sanitizeTicketForUser(tk) });
   });
@@ -541,12 +597,18 @@ async function requireStaff(req, st) {
 
 async function staffListTickets(st) {
   const [tickets, agents] = await Promise.all([loadTickets(st), listSupportAgents(st)]);
-  const stats = { total: tickets.length, open: 0, in_progress: 0, waiting_user: 0, resolved: 0, unassigned: 0, urgent: 0 };
+  const stats = { total: tickets.length, open: 0, in_progress: 0, waiting_user: 0, resolved: 0, unassigned: 0, urgent: 0, ratedCount: 0, avgCsat: null };
+  let csatSum = 0;
   for (const tk of tickets) {
     if (stats[tk.status] !== undefined) stats[tk.status]++;
     if (!tk.assignedTo && tk.status !== 'resolved' && tk.status !== 'closed') stats.unassigned++;
     if (tk.priority === 'urgent' && tk.status !== 'resolved' && tk.status !== 'closed') stats.urgent++;
+    if (tk.csat && tk.csat.rating >= 1 && tk.csat.rating <= 5) {
+      stats.ratedCount++;
+      csatSum += tk.csat.rating;
+    }
   }
+  if (stats.ratedCount > 0) stats.avgCsat = Math.round((csatSum / stats.ratedCount) * 10) / 10;
   return j(200, {
     ok: true,
     stats,
@@ -566,6 +628,7 @@ async function staffListTickets(st) {
       origin: tk.origin,
       assignedTo: tk.assignedTo || '',
       assignedToName: tk.assignedToName || '',
+      csat: tk.csat || null,
       msgCount: (tk.messages || []).filter((m) => !m.internal).length,
       lastMessagePreview: (tk.messages || []).slice(-1)[0]?.body?.slice(0, 90) || '',
       createdAt: tk.createdAt,
@@ -620,9 +683,10 @@ async function staffReply(req, st, staff) {
   const { data: body, err } = await readSmall(req);
   if (err) return err;
   const id = String(body.id || '').trim();
-  const message = String(body.message || '').trim().slice(0, 4000);
+  const attachment = sanitizeAttachment(body.attachment);
+  const message = String(body.message || '').trim().slice(0, 4000) || (attachment ? `[Screenshot: ${attachment.name}]` : '');
   const internal = !!body.internal;
-  if (!id || message.length < 1) return j(400, { ok: false, error: 'bad-request' });
+  if (!id || (message.length < 1 && !attachment)) return j(400, { ok: false, error: 'bad-request' });
 
   return withLock(`ticket:${id}`, async () => {
     const tk = await st.get(`ticket:${id}`, { type: 'json' });
@@ -637,7 +701,8 @@ async function staffReply(req, st, staff) {
       authorEmail: staff.email,
       authorRole: staff.role === 'support' ? 'support' : 'admin',
       internal,
-      body: message
+      body: message,
+      ...(attachment ? { attachment } : {})
     });
     if (!internal) {
       tk.status = VALID_STATUS.has(body.nextStatus) ? body.nextStatus : 'waiting_user';
@@ -718,13 +783,24 @@ async function staffAiDraft(req, st) {
   if (!tk) return j(404, { ok: false, error: 'ticket-not-found' });
 
   const lastCustomer = [...(tk.messages || [])].reverse().find((m) => m.authorType === 'customer')?.body || tk.subject;
-  const kb = kbMatch(`${tk.subject} ${lastCustomer}`, tk.lang || 'en');
+  const tLang = normLang(tk.lang, `${tk.subject} ${lastCustomer}`);
+  const kb = kbMatch(`${tk.subject} ${lastCustomer}`, tLang);
   const aiRes = await callSupportAI({
     question: `Draft a helpful human agent reply for this ticket (${tk.code}, subject: "${tk.subject}"). Customer wrote: "${lastCustomer}"`,
-    lang: tk.lang || 'en',
+    lang: tLang,
     userCtx: `Customer=${tk.name} (${tk.email}), Plan=${tk.plan}, Category=${tk.category}`
   });
-  return j(200, { ok: true, draft: aiRes?.answer || kb.answer, source: aiRes ? 'ai' : 'kb' });
+  const genericStaff = tLang === 'es'
+    ? `Hola ${tk.name || ''},\n\nGracias por contactarnos sobre "${tk.subject}". Estamos revisando tu caso (${tk.code}) y te responderemos con los detalles a la brevedad.`
+    : tLang === 'de'
+    ? `Hallo ${tk.name || ''},\n\nvielen Dank für deine Nachricht zu „${tk.subject}“. Wir prüfen dein Anliegen (${tk.code}) und melden uns in Kürze mit einem Update.`
+    : tLang === 'fr'
+    ? `Bonjour ${tk.name || ''},\n\nMerci pour votre message concernant « ${tk.subject} ». Nous examinons votre demande (${tk.code}) et revenons vers vous très rapidement.`
+    : tLang === 'fa'
+    ? `سلام ${tk.name || 'دوست عزیز'}،\n\nممنون از پیام شما درباره «${tk.subject}». تیم پشتیبانی تیکت ${tk.code} را بررسی می‌کند و به‌زودی نتیجه را به شما اطلاع می‌دهد.`
+    : `Hi ${tk.name || 'there'},\n\nThanks for reaching out about "${tk.subject}". I'm reviewing your ticket (${tk.code}) now and will follow up shortly with the next steps.`;
+  const draft = aiRes?.answer || (kb.matches.length ? kb.answer : genericStaff);
+  return j(200, { ok: true, draft, source: aiRes ? 'ai' : (kb.matches.length ? 'kb' : 'template') });
 }
 
 export default async (req) => {
@@ -739,6 +815,7 @@ export default async (req) => {
     if (req.method === 'POST' && sub === 'ticket') return secure(await postTicket(req, st));
     if (req.method === 'GET' && sub === 'my-tickets') return secure(await getMyTickets(req, st));
     if (req.method === 'POST' && sub === 'reply') return secure(await postUserReply(req, st));
+    if (req.method === 'POST' && sub === 'rate') return secure(await postRate(req, st));
 
     if (sub === 'staff') {
       const auth = await requireStaff(req, st);
