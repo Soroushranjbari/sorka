@@ -248,7 +248,7 @@ html[dir="rtl"] .lang-opt{
       <div class="lang-menu" role="menu">
         <div class="lang-menu-head">
           <span class="lang-menu-title">Select Language</span>
-          <span class="lang-menu-badge">2</span>
+          <span class="lang-menu-badge">4</span>
         </div>
         <button class="lang-opt" type="button" data-lang="en" role="menuitem">
           <span class="lang-flag-pill">EN</span>
@@ -263,6 +263,22 @@ html[dir="rtl"] .lang-opt{
           <span class="lang-text">
             <span class="lang-name">Español</span>
             <span class="lang-sub">Europe &amp; Americas</span>
+          </span>
+          <svg class="lang-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        </button>
+        <button class="lang-opt" type="button" data-lang="de" role="menuitem">
+          <span class="lang-flag-pill">DE</span>
+          <span class="lang-text">
+            <span class="lang-name">Deutsch</span>
+            <span class="lang-sub">DACH &amp; Europe</span>
+          </span>
+          <svg class="lang-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        </button>
+        <button class="lang-opt" type="button" data-lang="fr" role="menuitem">
+          <span class="lang-flag-pill">FR</span>
+          <span class="lang-text">
+            <span class="lang-name">Français</span>
+            <span class="lang-sub">France &amp; Francophonie</span>
           </span>
           <svg class="lang-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
         </button>
@@ -398,15 +414,15 @@ const PLANS={
   /* trial: the shop's "Start Free" card lands here (?plan=trial) — the
      checkout form becomes a pure signup (no payment, no coupon) and the
      14-day trial is started server-side by /api/auth/signup (TRIAL_DAYS). */
-  trial:{name:'Free Trial',nameEs:'Prueba gratuita',prices:{'1m':0,'3m':0,'6m':0,'12m':0},max:5},
-  basic:{name:'Basic',nameEs:'Básico',prices:{'1m':5,'3m':14,'6m':26,'12m':50},max:5},
-  professional:{name:'Professional',nameEs:'Profesional',prices:{'1m':14,'3m':38,'6m':72,'12m':140},max:30},
-  elite:{name:'Elite',nameEs:'Élite',prices:{'1m':24,'3m':65,'6m':125,'12m':240},max:'50+'},
-  gym_trial:{name:'Club Free Trial',nameEs:'Prueba gratuita Club',prices:{'1m':0,'3m':0,'6m':0,'12m':0},max:25},
-  club:{name:'Club',nameEs:'Club',prices:{'1m':45,'3m':122,'6m':234,'12m':450},max:200},
-  gym_studio:{name:'Gym Studio',nameEs:'Gym Studio',prices:{'1m':35,'3m':95,'6m':180,'12m':350},max:100},
-  gym_chain:{name:'Gym Chain',nameEs:'Gym Chain',prices:{'1m':85,'3m':230,'6m':440,'12m':850},max:600},
-  gym_enterprise:{name:'Enterprise',nameEs:'Enterprise',prices:{'1m':170,'3m':460,'6m':880,'12m':1700},max:3000}
+  trial:{name:'Free Trial',nameEs:'Prueba gratuita',nameDe:'Kostenlose Testphase',nameFr:'Essai gratuit',prices:{'1m':0,'3m':0,'6m':0,'12m':0},max:5},
+  basic:{name:'Basic',nameEs:'Básico',nameDe:'Basic',nameFr:'Basic',prices:{'1m':5,'3m':14,'6m':26,'12m':50},max:5},
+  professional:{name:'Professional',nameEs:'Profesional',nameDe:'Professional',nameFr:'Professional',prices:{'1m':14,'3m':38,'6m':72,'12m':140},max:30},
+  elite:{name:'Elite',nameEs:'Élite',nameDe:'Elite',nameFr:'Elite',prices:{'1m':24,'3m':65,'6m':125,'12m':240},max:'50+'},
+  gym_trial:{name:'Club Free Trial',nameEs:'Prueba gratuita Club',nameDe:'Club-Testphase',nameFr:'Essai gratuit Club',prices:{'1m':0,'3m':0,'6m':0,'12m':0},max:25},
+  club:{name:'Club',nameEs:'Club',nameDe:'Club',nameFr:'Club',prices:{'1m':45,'3m':122,'6m':234,'12m':450},max:200},
+  gym_studio:{name:'Gym Studio',nameEs:'Gym Studio',nameDe:'Gym Studio',nameFr:'Gym Studio',prices:{'1m':35,'3m':95,'6m':180,'12m':350},max:100},
+  gym_chain:{name:'Gym Chain',nameEs:'Gym Chain',nameDe:'Gym Chain',nameFr:'Gym Chain',prices:{'1m':85,'3m':230,'6m':440,'12m':850},max:600},
+  gym_enterprise:{name:'Enterprise',nameEs:'Enterprise',nameDe:'Enterprise',nameFr:'Enterprise',prices:{'1m':170,'3m':460,'6m':880,'12m':1700},max:3000}
 };
 const ES={
   'Complete your purchase':'Completa tu compra',
@@ -449,6 +465,90 @@ const ES={
   'This email already has an account — sign in instead.':'Este correo ya tiene una cuenta — inicia sesión.',
   'Country':'País','Address':'Dirección','Postal code':'Código postal',
   'Enter your country':'Ingresa tu país','Enter your address':'Ingresa tu dirección','Enter a valid postal code':'Ingresa un código postal válido'
+};
+const DE={
+  'Complete your purchase':'Schließe deinen Kauf ab',
+  'Pay securely, then receive your activation code instantly.':'Bezahle sicher und erhalte sofort deinen Aktivierungscode.',
+  '1 — Choose your plan':'1 — Tarif wählen',
+  'Email (the code will be linked to it)':'E-Mail (der Code wird damit verknüpft)',
+  'Pay & get code':'Bezahlen & Code erhalten',
+  'Demo gateway — no real charge. In production this step hands off to Stripe/… and the code is issued by the payment callback.':'Demo-Zahlung — keine echte Abbuchung.',
+  'Order summary':'Bestellübersicht',
+  'Plan':'Tarif','Duration':'Laufzeit','1 month':'1 Monat','3 months':'3 Monate','6 months':'6 Monate','1 year':'1 Jahr','Clients':'Athleten','Total':'Gesamt',
+  'The activation code is single-use and valid for 1 year. Enter a password to create your account with the plan already active — or leave it empty if you already have one and redeem the code later.':'Der Aktivierungscode ist einmalig einlösbar und 1 Jahr gültig. Gib ein Passwort ein, um dein Konto direkt aktiv zu erstellen — oder lasse es leer, falls du schon ein Konto hast.',
+  'Payment successful':'Zahlung erfolgreich',
+  'This is your activation code — keep it safe. It activates your plan inside the app.':'Das ist dein Aktivierungscode — bewahre ihn sicher auf. Er aktiviert deinen Tarif in der App.',
+  'Activation code':'Aktivierungscode','Copy':'Kopieren','Open the app':'App öffnen','Sign in':'Anmelden',
+  'Sign in to the app with this email':'Melde dich mit dieser E-Mail in der App an',
+  'Redeem the code in Settings → Account':'Löse den Code unter Einstellungen → Konto ein',
+  'Your plan unlocks instantly':'Dein Tarif wird sofort freigeschaltet',
+  'Password (optional — creates your account)':'Passwort (optional — erstellt dein Konto)',
+  'Pay & create account':'Bezahlen & Konto erstellen',
+  'Account created — your plan is active. “Open the app” signs you straight in.':'Konto erstellt — dein Tarif ist aktiv. „App öffnen“ meldet dich direkt an.',
+  'Redirecting to the app in':'Weiterleitung zur App in',
+  'This email already has an account — sign in and redeem the code in Settings → Account.':'Diese E-Mail hat bereits ein Konto — melde dich an und löse den Code unter Einstellungen → Konto ein.',
+  'Code saved — sign in with this email and redeem it in Settings → Account.':'Code gespeichert — melde dich mit dieser E-Mail an und löse ihn unter Einstellungen → Konto ein.',
+  'Password must be at least 8 characters':'Das Passwort muss mindestens 8 Zeichen lang sein',
+  'Enter a valid email':'Bitte gib eine gültige E-Mail-Adresse ein','Enter your full name':'Bitte gib deinen vollständigen Namen ein',
+  'Could not reach server':'Server nicht erreichbar','Processing…':'Wird verarbeitet…',
+  '🔒 Secure checkout':'🔒 Sicherer Checkout','Full name':'Vollständiger Name','Mobile number':'Telefonnummer',
+  'Enter a valid mobile number':'Bitte gib eine gültige Telefonnummer ein','My account':'Mein Konto',
+  'Copied ✓':'Kopiert ✓','month':'Monat','year':'Jahr','1 mo':'1 Mon.','3 mo':'3 Mon.','6 mo':'6 Mon.','1 yr':'1 Jahr','Press Ctrl+C to copy':'Zum Kopieren Strg+C drücken',
+  'Start free trial':'Kostenlose Testphase starten','14 days':'14 Tage','Free':'Gratis',
+  'Start free club trial':'Club-Testphase starten',
+  'Create your free account':'Kostenloses Konto erstellen','14 days of full access — no credit card required.':'14 Tage voller Zugriff — keine Kreditkarte erforderlich.',
+  'Create your free club account':'Kostenloses Club-Konto erstellen','14 days of full club management — no credit card required.':'14 Tage volle Studio-Verwaltung — keine Kreditkarte erforderlich.',
+  'No payment needed — fill in your details and your 14-day free account is created instantly.':'Keine Zahlung erforderlich — gib deine Daten ein und dein kostenloses 14-Tage-Konto wird sofort erstellt.',
+  'No payment needed — enter your club details and your 14-day free executive account is created instantly.':'Keine Zahlung erforderlich — gib deine Club-Daten ein und dein kostenloses 14-Tage-Executive-Konto wird sofort erstellt.',
+  'Password':'Passwort','Account created':'Konto erstellt',
+  'Solo Coach':'Solo-Trainer','Gym & Club':'Studio & Club','Gym / Club Name':'Name des Studios / Clubs',
+  'Your 14-day free trial is active — full access, up to 5 clients. Open the app to start coaching.':'Deine 14-tägige Testphase ist aktiv — voller Zugriff für bis zu 5 Athleten. Öffne die App, um zu starten.',
+  'Your 14-day free club trial is active — full executive console access. Open the app to start managing.':'Deine 14-tägige Club-Testphase ist aktiv — voller Zugriff auf die Executive Console.',
+  'This email already has an account — sign in instead.':'Diese E-Mail hat bereits ein Konto — bitte anmelden.',
+  'Country':'Land','Address':'Adresse','Postal code':'Postleitzahl',
+  'Enter your country':'Bitte gib dein Land ein','Enter your address':'Bitte gib deine Adresse ein','Enter a valid postal code':'Bitte gib eine gültige Postleitzahl ein'
+};
+const FR={
+  'Complete your purchase':'Finalisez votre achat',
+  'Pay securely, then receive your activation code instantly.':'Payez en toute sécurité et recevez votre code d’activation instantanément.',
+  '1 — Choose your plan':'1 — Choisissez votre forfait',
+  'Email (the code will be linked to it)':'E-mail (le code y sera associé)',
+  'Pay & get code':'Payer & obtenir le code',
+  'Demo gateway — no real charge. In production this step hands off to Stripe/… and the code is issued by the payment callback.':'Passerelle de démo — aucun débit réel.',
+  'Order summary':'Récapitulatif',
+  'Plan':'Forfait','Duration':'Durée','1 month':'1 mois','3 months':'3 mois','6 months':'6 mois','1 year':'1 an','Clients':'Athlètes','Total':'Total',
+  'The activation code is single-use and valid for 1 year. Enter a password to create your account with the plan already active — or leave it empty if you already have one and redeem the code later.':'Le code d’activation est à usage unique et valable 1 an. Saisissez un mot de passe pour créer votre compte avec le forfait actif — ou laissez vide si vous avez déjà un compte.',
+  'Payment successful':'Paiement réussi',
+  'This is your activation code — keep it safe. It activates your plan inside the app.':'Voici votre code d’activation — conservez-le. Il active votre forfait dans l’application.',
+  'Activation code':'Code d’activation','Copy':'Copier','Open the app':'Ouvrir l’app','Sign in':'Se connecter',
+  'Sign in to the app with this email':'Connectez-vous à l’app avec cet e-mail',
+  'Redeem the code in Settings → Account':'Activez le code dans Paramètres → Compte',
+  'Your plan unlocks instantly':'Votre forfait se débloque instantanément',
+  'Password (optional — creates your account)':'Mot de passe (optionnel — crée votre compte)',
+  'Pay & create account':'Payer & créer le compte',
+  'Account created — your plan is active. “Open the app” signs you straight in.':'Compte créé — votre forfait est actif. « Ouvrir l’app » vous connecte directement.',
+  'Redirecting to the app in':'Redirection vers l’app dans',
+  'This email already has an account — sign in and redeem the code in Settings → Account.':'Cet e-mail a déjà un compte — connectez-vous et activez le code dans Paramètres → Compte.',
+  'Code saved — sign in with this email and redeem it in Settings → Account.':'Code enregistré — connectez-vous avec cet e-mail et activez-le dans Paramètres → Compte.',
+  'Password must be at least 8 characters':'Le mot de passe doit contenir au moins 8 caractères',
+  'Enter a valid email':'Saisissez un e-mail valide','Enter your full name':'Saisissez votre nom complet',
+  'Could not reach server':'Serveur inaccessible','Processing…':'Traitement…',
+  '🔒 Secure checkout':'🔒 Paiement sécurisé','Full name':'Nom complet','Mobile number':'Numéro de téléphone',
+  'Enter a valid mobile number':'Saisissez un numéro valide','My account':'Mon compte',
+  'Copied ✓':'Copié ✓','month':'mois','year':'an','1 mo':'1 mois','3 mo':'3 mois','6 mo':'6 mois','1 yr':'1 an','Press Ctrl+C to copy':'Appuyez sur Ctrl+C pour copier',
+  'Start free trial':'Démarrer l’essai gratuit','14 days':'14 jours','Free':'Gratuit',
+  'Start free club trial':'Démarrer l’essai Club gratuit',
+  'Create your free account':'Créez votre compte gratuit','14 days of full access — no credit card required.':'14 jours d’accès complet — sans carte bancaire.',
+  'Create your free club account':'Créez votre compte Club gratuit','14 days of full club management — no credit card required.':'14 jours de gestion complète de salle — sans carte bancaire.',
+  'No payment needed — fill in your details and your 14-day free account is created instantly.':'Aucun paiement requis — remplissez vos informations et votre compte gratuit de 14 jours est créé instantanément.',
+  'No payment needed — enter your club details and your 14-day free executive account is created instantly.':'Aucun paiement requis — saisissez les infos de votre salle pour créer votre compte exécutif gratuit de 14 jours.',
+  'Password':'Mot de passe','Account created':'Compte créé',
+  'Solo Coach':'Coach Solo','Gym & Club':'Salle & Club','Gym / Club Name':'Nom de la salle / club',
+  'Your 14-day free trial is active — full access, up to 5 clients. Open the app to start coaching.':'Votre essai gratuit de 14 jours est actif — accès complet, jusqu’à 5 athlètes.',
+  'Your 14-day free club trial is active — full executive console access. Open the app to start managing.':'Votre essai Club de 14 jours est actif — accès complet à la Console Exécutive.',
+  'This email already has an account — sign in instead.':'Cet e-mail a déjà un compte — connectez-vous.',
+  'Country':'Pays','Address':'Adresse','Postal code':'Code postal',
+  'Enter your country':'Saisissez votre pays','Enter your address':'Saisissez votre adresse','Enter a valid postal code':'Saisissez un code postal valide'
 };
 const FA={
   'Complete your purchase':'تکمیل خرید','Pay securely, then receive your activation code instantly.':'پرداخت امن، سپس کد فعال‌سازی بلافاصله دریافت می‌شود.',
@@ -570,10 +670,10 @@ const priceOf=id=>{const p=PLANS[id];return p&&p.prices?(p.prices[cycle]??p.pric
 const cycleLabel=()=>cycle==='3m'?t('3 months'):cycle==='6m'?t('6 months'):cycle==='12m'?t('1 year'):t('1 month');
 const cyclePer=()=>cycle==='3m'?t('3 months'):cycle==='6m'?t('6 months'):cycle==='12m'?t('year'):t('month');
 const curSym=()=>currency==='USD'?'$':'€';
-let lang='en';try{lang=localStorage.getItem('coach-os-locale')||'en'}catch(e){} if(!['en','es'].includes(lang)) lang='en';
+let lang='en';try{lang=localStorage.getItem('coach-os-locale')||'en'}catch(e){} if(!['en','es','de','fr'].includes(lang)) lang='en';
 const nf=v=>String(v);
 const money=v=>nf(v.toLocaleString('en-US'));
-const t=k=>lang==='es'?(ES[k]??k):k;
+const t=k=>lang==='es'?(ES[k]??k):(lang==='de'?(DE[k]??k):(lang==='fr'?(FR[k]??k):k));
 /* setT updates a t-* hook AND its cached data-k — the applyLang loop translates
    dataset.k, so changing only textContent would be reverted on language toggle. */
 const setT=(el,key)=>{if(el){el.dataset.k=key;el.textContent=t(key)}};
@@ -597,7 +697,7 @@ function renderPlans(){
   $('plans').innerHTML=planList.map(([id,p])=>{const amt=priceOf(id);return`
     <div class="plan ${id===plan?'on':''}" data-plan="${id}" role="button" tabindex="0">
       <span class="dot"></span>
-      <span class="nm"><b>${lang==='es'?(p.nameEs||p.name):p.name}</b><span>${nf(p.max)} ${lang==='es'?'atletas':'clients'}</span></span>
+      <span class="nm"><b>${lang==='es'?(p.nameEs||p.name):(lang==='de'?(p.nameDe||p.name):(lang==='fr'?(p.nameFr||p.name):p.name))}</b><span>${nf(p.max)} ${lang==='es'?'atletas':(lang==='de'?'Athleten':(lang==='fr'?'athlètes':'clients'))}</span></span>
       <span class="pr"><b>${amt?curSym()+money(amt):t('Free')}</b><span>${amt?nf(currency)+' / '+cyclePer():t('14 days')}</span></span>
     </div>`;}).join('');
   document.querySelectorAll('.plan').forEach(el=>el.addEventListener('click',()=>{plan=el.dataset.plan;renderPlans();renderSummary()}));
@@ -647,9 +747,8 @@ function renderSummary(){
   $('t-pay').textContent=payLabel();
 }
 function updateLangUI(locale){
-  const isEs=locale==='es';
-  const name=isEs?'Español':'English';
-  const title=isEs?'Seleccionar idioma':'Select Language';
+  const name=locale==='es'?'Español':(locale==='de'?'Deutsch':(locale==='fr'?'Français':'English'));
+  const title=locale==='es'?'Seleccionar idioma':(locale==='de'?'Sprache wählen':(locale==='fr'?'Choisir la langue':'Select Language'));
   document.querySelectorAll('.cur-lang-name').forEach(el=>{el.textContent=name});
   document.querySelectorAll('.lang-menu-title').forEach(el=>{el.textContent=title});
   document.querySelectorAll('.lang-opt').forEach(btn=>{
@@ -696,7 +795,7 @@ function setupLangPickers(){
   });
 }
 function applyLang(){
-  if(!['en','es'].includes(lang)) lang='en';
+  if(!['en','es','de','fr'].includes(lang)) lang='en';
   document.documentElement.lang=lang;
   document.documentElement.dir='ltr';
   updateLangUI(lang);
@@ -937,5 +1036,6 @@ if($('signInLink')){
 
 applyLang();
 </script>
+<script src="/shop/support-widget.js" defer></script>
 </body>
 </html>

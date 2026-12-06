@@ -20,6 +20,8 @@ import chatHandler from './backend/handlers/chat.mjs';
 import shopCheckout from './backend/handlers/shop-checkout.mjs';
 import shopAccount from './backend/handlers/shop-account.mjs';
 import orgHandler from './backend/handlers/org.mjs';
+import adminHandler from './backend/handlers/admin.mjs';
+import supportHandler from './backend/handlers/support.mjs';
 
 const json = (status, obj) => secure(new Response(JSON.stringify(obj), {
   status,
@@ -96,6 +98,8 @@ export default {
         const clean = pathname.replace(/\/+$/, '');
         if (pathname.startsWith('/api/auth/')) return await authHandler(apiReq);
         if (pathname.startsWith('/api/billing/')) return await billingHandler(apiReq);
+        if (clean === '/api/admin' || pathname.startsWith('/api/admin/')) return await adminHandler(apiReq);
+        if (clean === '/api/support' || pathname.startsWith('/api/support/')) return await supportHandler(apiReq);
         if (pathname.startsWith('/api/ai/')) return await aiHandler(apiReq);
         if (pathname.startsWith('/api/push/')) return await pushHandler(apiReq);
         if (pathname.startsWith('/api/export/')) return await exportHandler(apiReq);
@@ -167,6 +171,12 @@ export default {
       }
       if (pathname === '/app.js') {
         return await serveRewrittenAsset(request, env, '/client/app.js', { csp: CSP, noCache: true });
+      }
+      if (pathname === '/admin' || pathname === '/admin/') {
+        return await serveRewrittenAsset(request, env, '/admin.html', { csp: CSP, noCache: true });
+      }
+      if (pathname === '/support' || pathname === '/support/') {
+        return await serveRewrittenAsset(request, env, '/support.html', { csp: CSP, noCache: true });
       }
       if (pathname === '/' || pathname === '/shop' || pathname === '/shop/') {
         return await serveRewrittenAsset(request, env, '/shop/index.html', { csp: CSP_SHOP, noCache: true });

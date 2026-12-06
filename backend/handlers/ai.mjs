@@ -70,8 +70,8 @@ async function quotaOf(st, acct) {
   return { key, used, max, plan: plan.id };
 }
 
-const aiLangOf = (v) => (v === 'fa' ? 'fa' : (v === 'es' ? 'es' : 'en'));
-const aiLangName = (l) => (l === 'fa' ? 'Persian (Farsi)' : (l === 'es' ? 'Spanish' : 'English'));
+const aiLangOf = (v) => (v === 'fa' ? 'fa' : (v === 'es' ? 'es' : (v === 'de' ? 'de' : (v === 'fr' ? 'fr' : 'en'))));
+const aiLangName = (l) => (l === 'fa' ? 'Persian (Farsi)' : (l === 'es' ? 'Spanish' : (l === 'de' ? 'German' : (l === 'fr' ? 'French' : 'English'))));
 
 /* ---------- prompt ---------- */
 function buildPrompt(ctx, catalog) {

@@ -267,8 +267,9 @@ export async function login(req, st) {
   const out = await withLock(`acct:${email}`, async () => {
     if (acct.role !== 'admin' && adminEmails().includes(email)) {
       acct.role = 'admin';
-      await st.setJSON(`acct:${email}`, acct);
     }
+    acct.lastLoginAt = Date.now();
+    await st.setJSON(`acct:${email}`, acct);
     const ws = await ensureWorkspace(st, acct);
     const token = await issueSession(st, acct);
     return { token, coach: publicCoach(acct), workspace: publicWs(ws), acct };

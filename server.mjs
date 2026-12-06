@@ -79,12 +79,16 @@ const chatFn = await import('./backend/handlers/chat.mjs');
 /* Athletics — Strava activity provider and OAuth handler */
 const stravaFn = await import('./backend/handlers/strava.mjs');
 const orgFn = await import('./backend/handlers/org.mjs');
+const adminFn = await import('./backend/handlers/admin.mjs');
+const supportFn = await import('./backend/handlers/support.mjs');
 
 // Vercel maps "/api/auth/signup" -> handler URL "/api/auth/signup" (rewrite),
 // so the handler sees the full path. Reproduce that here.
 const ROUTES = [
   { re: /^\/api\/auth\/(.*)$/, fn: authFn.default },
   { re: /^\/api\/billing\/(.*)$/, fn: billingFn.default },
+  { re: /^\/api\/admin\/?(.*)$/, fn: adminFn.default },
+  { re: /^\/api\/support\/?(.*)$/, fn: supportFn.default },
   { re: /^\/api\/ai\/(.*)$/, fn: aiFn.default },
   { re: /^\/api\/push\/(.*)$/, fn: pushFn.default },
   { re: /^\/api\/export\/(.*)$/, fn: exportFn.default },
@@ -204,6 +208,8 @@ async function serveStatic(req, res, url) {
   try { p = decodeURIComponent(url.pathname); }
   catch { res.statusCode = 400; res.end('bad request'); return; }
   if (p === '/') p = '/shop/index.html';
+  if (p === '/admin' || p === '/admin/') p = '/admin.html';
+  if (p === '/support' || p === '/support/') p = '/support.html';
   if (p === '/app' || p === '/app/') p = '/index.html';
   if (p === '/app.js') p = '/client/app.js';
   // The shop landing page lives under /shop with a long filename — make /shop
@@ -249,7 +255,7 @@ async function serveStatic(req, res, url) {
     // vercel.json set Cache-Control for these paths on Vercel).
     // Keyed off the RESOLVED file, not url.pathname — otherwise a request to "/"
     // (which maps to index.html) skipped the no-cache header entirely.
-    if (['index.html', 'shop/index.html', 'sw.js', 'manifest.json'].includes(rel)) {
+    if (['index.html', 'admin.html', 'support.html', 'shop/index.html', 'sw.js', 'manifest.json'].includes(rel)) {
       res.setHeader('cache-control', 'public, max-age=0, must-revalidate');
     }
     res.end(req.method === 'HEAD' ? undefined : body);

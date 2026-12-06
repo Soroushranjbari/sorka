@@ -748,6 +748,74 @@ const ES_MUSCLE = {
   'Quadriceps':'Cuádriceps','Hamstrings':'Isquiotibiales','Glutes':'Glúteos',
   'Calves':'Gemelos','Core':'Core / Abdomen','Full Body':'Cuerpo completo','Forearms':'Antebrazos'
 };
+const DE = {
+  "Dashboard":"Dashboard","Clients":"Athleten","Workouts":"Workouts","Calendar":"Kalender","Progress":"Fortschritt",
+  "Measurements":"Messungen","Nutrition":"Ernährung","Templates":"Vorlagen","Exercise Library":"Übungsbibliothek",
+  "Notes":"Notizen","Messages":"Nachrichten","Settings":"Einstellungen","Help":"Hilfe","Collapse":"Einklappen",
+  "Workspace":"Workspace","Manage":"Verwalten","More":"Mehr","Overview":"Übersicht","Gym & Staff":"Studio & Team",
+  "All Branches":"Alle Standorte","Gym Branches":"Standorte","Search clients, foods, plans, meals…":"Athleten, Lebensmittel, Pläne suchen…",
+  "Quick Add":"Schnell hinzufügen","Create":"Erstellen","Mark all read":"Alle gelesen","Switch language":"Sprache wechseln",
+  "Coach":"Trainer","Client":"Athlet","Switch to light theme":"Zu hellem Design wechseln","Switch to dark theme":"Zu dunklem Design wechseln",
+  "Dark theme":"Dunkles Design","Light theme":"Helles Design","Sign out":"Abmelden","Signed out":"Abgemeldet",
+  "Welcome back, Coach":"Willkommen zurück, Coach","Done":"Fertig","Switch role":"Rolle wechseln","Exit demo":"Demo beenden",
+  "Reply":"Antworten","Save":"Speichern","Cancel":"Abbrechen","Delete":"Löschen","Edit":"Bearbeiten","Add":"Hinzufügen",
+  "Add Client":"Athlet hinzufügen","Create Workout":"Workout erstellen","Create Challenge":"Challenge erstellen",
+  "Schedule Session":"Termin planen","Add Measurement":"Messung hinzufügen","Create Template":"Vorlage erstellen",
+  "Add Exercise":"Übung hinzufügen","Create Note":"Notiz erstellen","Create Nutrition Plan":"Ernährungsplan erstellen",
+  "Welcome":"Willkommen","Enter your name":"Gib deinen Namen ein","Email":"E-Mail","Password":"Passwort",
+  "AI Draft":"KI-Entwurf","AI Workout Assistant":"KI-Trainingsassistent","Generate draft":"Entwurf generieren","Generating…":"Wird generiert…",
+  "AI credits this month":"KI-Guthaben diesen Monat","AI monthly quota reached":"Monatliches KI-Limit erreicht",
+  "AI is not configured on the server":"KI auf dem Server nicht konfiguriert","AI service unavailable — try again":"KI-Dienst nicht verfügbar",
+  "Start form check":"Form-Check starten","Rest Timer":"Pausentimer","Reset":"Zurücksetzen",
+  "Switch to Stopwatch":"Zur Stoppuhr wechseln","Switch to Rest Timer":"Zum Pausentimer wechseln","Minimize":"Minimieren",
+  "Language":"Sprache","Print / Save as PDF":"Drucken / Als PDF speichern","Share via WhatsApp":"Per WhatsApp teilen",
+  "Sets":"Sätze","Reps":"Wdh.","Weight":"Gewicht","Rest":"Pause","Tempo":"Tempo","RPE":"RPE","Notes":"Notizen",
+  "Active":"Aktiv","Trial":"Testphase","Paused":"Pausiert","Archived":"Archiviert","Scheduled":"Geplant","Completed":"Abgeschlossen",
+  "Subscription":"Abonnement","Account":"Konto","Coupon":"Gutschein","Profile":"Profil","Preferences":"Einstellungen",
+  "View in Workouts":"In Workouts ansehen","Frequency":"Häufigkeit","Sport":"Sportart","Athlete":"Athlet",
+  "Before":"Vorher","After":"Nachher","Warmup":"Aufwärmen","Cool-down":"Abwärmen",
+  "Training load":"Trainingsbelastung","Personal Bests":"Bestzeiten","Races":"Wettkämpfe","Phases":"Phasen",
+  "Back":"Zurück","Units":"Einheiten","Message sent":"Nachricht gesendet","Photo":"Foto","Working hours updated":"Arbeitszeiten aktualisiert"
+};
+const DE_MUSCLE = {
+  'Back':'Rücken','Chest':'Brust','Shoulders':'Schultern','Biceps':'Bizeps','Triceps':'Trizeps',
+  'Quadriceps':'Quadrizeps','Hamstrings':'Beinbeuger','Glutes':'Gesäß',
+  'Calves':'Waden','Core':'Core / Bauch','Full Body':'Ganzkörper','Forearms':'Unterarme'
+};
+const FR = {
+  "Dashboard":"Tableau de bord","Clients":"Athlètes","Workouts":"Séances","Calendar":"Calendrier","Progress":"Progrès",
+  "Measurements":"Mesures","Nutrition":"Nutrition","Templates":"Modèles","Exercise Library":"Bibliothèque d’exercices",
+  "Notes":"Notes","Messages":"Messages","Settings":"Paramètres","Help":"Aide","Collapse":"Réduire",
+  "Workspace":"Espace","Manage":"Gérer","More":"Plus","Overview":"Aperçu","Gym & Staff":"Salle & Équipe",
+  "All Branches":"Tous les sites","Gym Branches":"Sites","Search clients, foods, plans, meals…":"Rechercher athlètes, aliments, plans…",
+  "Quick Add":"Ajout rapide","Create":"Créer","Mark all read":"Tout marquer lu","Switch language":"Changer de langue",
+  "Coach":"Coach","Client":"Athlète","Switch to light theme":"Passer au thème clair","Switch to dark theme":"Passer au thème sombre",
+  "Dark theme":"Thème sombre","Light theme":"Thème clair","Sign out":"Se déconnecter","Signed out":"Déconnecté",
+  "Welcome back, Coach":"Bon retour, Coach","Done":"Terminé","Switch role":"Changer de rôle","Exit demo":"Quitter la démo",
+  "Reply":"Répondre","Save":"Enregistrer","Cancel":"Annuler","Delete":"Supprimer","Edit":"Modifier","Add":"Ajouter",
+  "Add Client":"Ajouter un athlète","Create Workout":"Créer une séance","Create Challenge":"Créer un défi",
+  "Schedule Session":"Planifier une séance","Add Measurement":"Ajouter une mesure","Create Template":"Créer un modèle",
+  "Add Exercise":"Ajouter un exercice","Create Note":"Créer une note","Create Nutrition Plan":"Créer un plan nutrition",
+  "Welcome":"Bienvenue","Enter your name":"Saisissez votre nom","Email":"E-mail","Password":"Mot de passe",
+  "AI Draft":"Brouillon IA","AI Workout Assistant":"Assistant IA d’entraînement","Generate draft":"Générer un brouillon","Generating…":"Génération…",
+  "AI credits this month":"Crédits IA ce mois-ci","AI monthly quota reached":"Quota IA mensuel atteint",
+  "AI is not configured on the server":"IA non configurée sur le serveur","AI service unavailable — try again":"Service IA indisponible",
+  "Start form check":"Lancer l’analyse technique","Rest Timer":"Minuteur de repos","Reset":"Réinitialiser",
+  "Switch to Stopwatch":"Passer au chronomètre","Switch to Rest Timer":"Passer au minuteur","Minimize":"Réduire",
+  "Language":"Langue","Print / Save as PDF":"Imprimer / Enregistrer en PDF","Share via WhatsApp":"Partager sur WhatsApp",
+  "Sets":"Séries","Reps":"Rép.","Weight":"Charge","Rest":"Repos","Tempo":"Tempo","RPE":"RPE","Notes":"Notes",
+  "Active":"Actif","Trial":"Essai","Paused":"En pause","Archived":"Archivé","Scheduled":"Planifié","Completed":"Terminé",
+  "Subscription":"Abonnement","Account":"Compte","Coupon":"Coupon","Profile":"Profil","Preferences":"Préférences",
+  "View in Workouts":"Voir dans Séances","Frequency":"Fréquence","Sport":"Sport","Athlete":"Athlète",
+  "Before":"Avant","After":"Après","Warmup":"Échauffement","Cool-down":"Retour au calme",
+  "Training load":"Charge d’entraînement","Personal Bests":"Records personnels","Races":"Courses","Phases":"Phases",
+  "Back":"Retour","Units":"Unités","Message sent":"Message envoyé","Photo":"Photo","Working hours updated":"Horaires mis à jour"
+};
+const FR_MUSCLE = {
+  'Back':'Dos','Chest':'Pectoraux','Shoulders':'Épaules','Biceps':'Biceps','Triceps':'Triceps',
+  'Quadriceps':'Quadriceps','Hamstrings':'Ischio-jambiers','Glutes':'Fessiers',
+  'Calves':'Mollets','Core':'Gainage / Abdos','Full Body':'Corps complet','Forearms':'Avant-bras'
+};
 
 const t=s=>{
   if(!s&&s!==0)return '';
@@ -758,6 +826,26 @@ const t=s=>{
       if(s.startsWith('Tomorrow · '))return 'Mañana · '+s.slice(11);
       if(s.startsWith('Phase '))return 'Fase '+s.slice(6);
       if(s.startsWith('Week '))return 'Semana '+s.slice(5);
+    }
+    return s;
+  }
+  if(lang==='de'){
+    if(DE[s]!==undefined)return DE[s];
+    if(typeof s==='string'){
+      if(s.startsWith('Today · '))return 'Heute · '+s.slice(8);
+      if(s.startsWith('Tomorrow · '))return 'Morgen · '+s.slice(11);
+      if(s.startsWith('Phase '))return 'Phase '+s.slice(6);
+      if(s.startsWith('Week '))return 'Woche '+s.slice(5);
+    }
+    return s;
+  }
+  if(lang==='fr'){
+    if(FR[s]!==undefined)return FR[s];
+    if(typeof s==='string'){
+      if(s.startsWith('Today · '))return 'Aujourd’hui · '+s.slice(8);
+      if(s.startsWith('Tomorrow · '))return 'Demain · '+s.slice(11);
+      if(s.startsWith('Phase '))return 'Phase '+s.slice(6);
+      if(s.startsWith('Week '))return 'Semaine '+s.slice(5);
     }
     return s;
   }
@@ -800,7 +888,7 @@ const TR_MUSCLE={
   'Quadriceps':'Kuadriseps (Ön Bacak)','Hamstrings':'Hamstring (Arka Bacak)','Glutes':'Glute (Kalça)',
   'Calves':'Kalf (Baldır)','Core':'Karın / Core','Full Body':'Tüm Vücut','Forearms':'Ön Kol'
 };
-const tmus=m=>lang==='es'?(ES_MUSCLE[m]??ES[m]??m):(lang==='tr'?(TR_MUSCLE[m]??TR[m]??m):(lang==='fa'?(m==='Back'?'پشت':(FA[m]??m)):m));
+const tmus=m=>lang==='es'?(ES_MUSCLE[m]??ES[m]??m):(lang==='de'?(DE_MUSCLE[m]??DE[m]??m):(lang==='fr'?(FR_MUSCLE[m]??FR[m]??m):(lang==='tr'?(TR_MUSCLE[m]??TR[m]??m):(lang==='fa'?(m==='Back'?'پشت':(FA[m]??m)):m))));
 const nf=v=>{v=String(v);return lang==='fa'?v.replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[+d]):v};
 const pct=n=>lang==='tr'?('%'+n):(nf(n)+(lang==='fa'?'٪':'%'));
 Object.assign(FA, {
@@ -1302,10 +1390,10 @@ Object.assign(TR, {
 
 function applyLang(){
   const saved=(function(){try{return localStorage.getItem('co-lang')||localStorage.getItem('coach-os-locale')}catch(e){return null}})();
-  if(!lang||lang==='en') lang=(saved==='es'||saved==='tr'||saved==='fa')?saved:(lang||'en');
+  if(!lang||lang==='en') lang=(saved==='es'||saved==='de'||saved==='fr'||saved==='tr'||saved==='fa')?saved:(lang||'en');
   document.documentElement.lang=lang;
   document.documentElement.dir=lang==='fa'?'rtl':'ltr';
-  document.title=lang==='es'?'FormaDock — Espacio de Entrenamiento':(lang==='tr'?'CoachMint — Antrenör ve Danışan Çalışma Alanı':(lang==='fa'?'CoachMint — فضای کاری مربیان':'CoachMint — Coach & Client Workspace'));
+  document.title=lang==='es'?'FormaDock — Espacio de Entrenamiento':(lang==='de'?'FormaDock — Trainer- & Athleten-Workspace':(lang==='fr'?'FormaDock — Espace Coach & Athlète':(lang==='tr'?'CoachMint — Antrenör ve Danışan Çalışma Alanı':(lang==='fa'?'CoachMint — فضای کاری مربیان':'CoachMint — Coach & Client Workspace'))));
   try{localStorage.setItem('co-lang',lang);localStorage.setItem('coach-os-locale',lang)}catch(e){}
 }
 
@@ -2053,7 +2141,7 @@ const fmtNum=d=>nf(String(isJal()?jOf(d).jd:d.getDate()));
 const dayLbl=i=>`${t(WDN[i])} ${fmtNum(dayDate(i))}`;
 /* Locale for Intl date formatting. fa-IR defaults to the Persian calendar,
    so an explicit Gregorian choice must force -u-ca-gregory. */
-const dLoc=()=>lang==='es'?'es-ES':(lang==='tr'?'tr-TR':(lang==='fa'?(isJal()?'fa-IR':'fa-IR-u-ca-gregory'):'en-US'));
+const dLoc=()=>lang==='es'?'es-ES':(lang==='de'?'de-DE':(lang==='fr'?'fr-FR':(lang==='tr'?'tr-TR':(lang==='fa'?(isJal()?'fa-IR':'fa-IR-u-ca-gregory'):'en-US'))));
 function weekRange(){
   const a=dayDate(0),b=dayDate(6);
   if(isJal()){
@@ -4107,7 +4195,7 @@ const authErrMsg=(d,st)=>{
    separate shop domain put the full URL (https://shop.example.com).
    Leave '' to use the legacy manual flow (in-app request + tracking code). */
 const SHOP_URL='/shop/checkout.html';
-const BILL={info:null,quota:null,redeemCode:'',adminCoaches:null,adminLoaded:false,adminError:null};
+const BILL={info:null,quota:null,redeemCode:'',adminCoaches:null,adminLoaded:false,adminError:null,announcement:null};
 /* Shop hand-off (contract in shop/README.md): the checkout page stores the
    buyer's email (coach-os-email) and the issued activation code
    (coach-os-coupon) so the app can prefill signup and the coupon box — after
@@ -4115,7 +4203,8 @@ const BILL={info:null,quota:null,redeemCode:'',adminCoaches:null,adminLoaded:fal
 const shopEmail=()=>{try{return String(localStorage.getItem('coach-os-email')||'').trim()}catch(e){return ''}};
 const shopCoupon=()=>{try{return String(localStorage.getItem('coach-os-coupon')||'').trim()}catch(e){return ''}};
 /* Plan ids arrive raw from the API ('professional') — always show the label. */
-const PLAN_LABEL={trial:'Trial',basic:'Basic',professional:'Professional',club:'Club'};
+const PLAN_LABEL={trial:'Trial',basic:'Basic',professional:'Professional',elite:'Elite',gym_trial:'Club Trial',gym_studio:'Gym Studio',gym_chain:'Gym Chain',gym_enterprise:'Enterprise',club:'Club'};
+const PAID_ADMIN_PLANS=['basic','professional','elite','gym_studio','gym_chain','gym_enterprise','club'];
 const planLbl=p=>t(PLAN_LABEL[p]||p||'Trial');
 const billExpiryLbl=()=>{
   const b=BILL.info||{};
@@ -4138,7 +4227,7 @@ function admGrantModal(email,plan){
   <div class="modal-b">
     <div class="muted" style="font-size:12.5px;margin-bottom:12px">${esc(email)}</div>
     <div class="fgrid">
-      <div class="field"><label class="lbl">${t('Plan')}</label><select class="sel" id="ag-plan">${['basic','professional','club'].map(p=>`<option value="${p}" ${p===plan?'selected':''}>${t(p==='basic'?'Basic':p==='professional'?'Professional':'Club')}</option>`).join('')}</select></div>
+      <div class="field"><label class="lbl">${t('Plan')}</label><select class="sel" id="ag-plan">${PAID_ADMIN_PLANS.map(p=>`<option value="${p}" ${p===plan?'selected':''}>${t(PLAN_LABEL[p]||p)}</option>`).join('')}</select></div>
       <div class="field"><label class="lbl">${t('Days')}</label><select class="sel" id="ag-days">${[7,14,30,60,90,180,365].map(d=>`<option value="${d}" ${d===30?'selected':''}>${nf(d)}</option>`).join('')}</select></div>
     </div>
     <div class="muted" style="font-size:11.5px">${t('Days stack on top of any remaining time — granting also restores suspended access')}</div>
@@ -4166,7 +4255,7 @@ function admCouponModal(){
   <div class="modal-h"><h3>${t('Create coupon')}</h3><button class="btn btn-ghost btn-icon" data-act="modal-x">${ic('x',17)}</button></div>
   <div class="modal-b">
     <div class="fgrid">
-      <div class="field"><label class="lbl">${t('Plan')}</label><select class="sel" id="ac-plan">${['basic','professional','club'].map(p=>`<option value="${p}">${t(p==='basic'?'Basic':p==='professional'?'Professional':'Club')}</option>`).join('')}</select></div>
+      <div class="field"><label class="lbl">${t('Plan')}</label><select class="sel" id="ac-plan">${PAID_ADMIN_PLANS.map(p=>`<option value="${p}">${t(PLAN_LABEL[p]||p)}</option>`).join('')}</select></div>
       <div class="field"><label class="lbl">${t('Days')}</label><select class="sel" id="ac-days">${[30,60,90,180,365].map(d=>`<option value="${d}">${nf(d)}</option>`).join('')}</select></div>
       <div class="field"><label class="lbl">${t('Max uses')}</label><input class="inp" id="ac-uses" type="number" value="1" min="1" max="1000"></div>
       <div class="field"><label class="lbl">${t('Code (optional)')}</label><input class="inp" id="ac-code" placeholder="${t('Auto-generated')}" style="text-transform:uppercase"></div>
@@ -4193,6 +4282,7 @@ async function billRefresh(){
     const {ok,d}=await authApi('/api/billing/me');
     if(ok&&d&&d.ok){
       BILL.info=d.billing;
+      BILL.announcement=d.announcement||null;
       // Prefer the server's seat count (it's authoritative and counts the
       // STORED workspace payload). The local re-computation is only a fallback
       // for the very first render before /api/billing/me has answered.
@@ -4202,7 +4292,7 @@ async function billRefresh(){
   }catch(e){}
 }
 const billSeats=()=>CLIENTS.filter(c=>c&&c.status!=='Archived').length;
-const planMaxClients=()=>({trial:5,basic:5,professional:30,club:200}[(AUTH.access&&AUTH.access.plan)||'trial']||5);
+const planMaxClients=()=>({trial:5,basic:5,professional:30,elite:500,gym_trial:25,gym_studio:100,gym_chain:600,gym_enterprise:3000,club:200}[(AUTH.access&&AUTH.access.plan)||'trial']||5);
 /* 'suspended' is a distinct access status (admin freeze) that the server also
    enforces with 402 sub-suspended — it must count as read-only here too, or the
    coach gets no warning before editing and then a misleading quota toast. */
@@ -5332,7 +5422,7 @@ function packCharge(ev,was){
     ev.packId=undefined;
   }
 }
-const langBtn=cls=>`<button class="btn ${cls||'btn-outline btn-sm'}" data-act="lang-cycle" title="${t('Switch language')}">${ic('globe',13)} ${lang==='es'?'ES':(lang==='tr'?'TR':lang==='fa'?'FA':'EN')}</button>`;
+const langBtn=cls=>`<button class="btn ${cls||'btn-outline btn-sm'}" data-act="lang-cycle" title="${t('Switch language')}">${ic('globe',13)} ${lang==='es'?'ES':(lang==='de'?'DE':(lang==='fr'?'FR':(lang==='tr'?'TR':lang==='fa'?'FA':'EN')))}</button>`;
 /* v18.12 — one-tap theme switch: shows the theme you'll GET (sun in dark mode,
    moon in light mode), like GitHub/Linear. System pref stays available in
    Settings → Appearance; this button flips Light↔Dark directly. */
@@ -8114,7 +8204,7 @@ function vSettings(){
     </div>
     <div class="set-row"><div><span class="t">${t('Coupon / payment code')}</span><div class="d">${t('Redeem a coupon from support or your payment tracking code')}</div></div><div class="row" style="gap:8px"><input class="inp" id="coupon-inp" placeholder="PRO-XXXXXXXXXX" value="${esc(shopCoupon())}" style="width:170px"><button class="btn btn-primary btn-sm" data-act="bill-redeem">${t('Activate')}</button></div></div>`:''}
     <div class="fs-t" style="margin-top:18px">${t('Preferences')}</div>
-    <div class="set-row"><div><span class="t">${t('Language')}</span></div><select class="sel" style="width:160px" data-change="lang"><option value="en" ${lang==='en'?'selected':''}>English</option><option value="es" ${lang==='es'?'selected':''}>Español</option><option value="tr" ${lang==='tr'?'selected':''}>Türkçe</option><option value="fa" ${lang==='fa'?'selected':''}>فارسی</option></select></div>
+    <div class="set-row"><div><span class="t">${t('Language')}</span></div><select class="sel" style="width:160px" data-change="lang"><option value="en" ${lang==='en'?'selected':''}>English</option><option value="es" ${lang==='es'?'selected':''}>Español</option><option value="de" ${lang==='de'?'selected':''}>Deutsch</option><option value="fr" ${lang==='fr'?'selected':''}>Français</option><option value="tr" ${lang==='tr'?'selected':''}>Türkçe</option><option value="fa" ${lang==='fa'?'selected':''}>فارسی</option></select></div>
     <div class="set-row"><div><span class="t">${t('Connection code')}</span><div class="d">${t('Each client has a personal code — share only theirs')}</div></div>
       ${wsCode()?`<div class="row" style="gap:8px"><button class="btn btn-outline btn-sm" data-act="qa-item" data-item="Connect Client (Code)">${ic('copy',13)} ${t('Client connection codes')}</button></div>`:`<span class="bdg bdg-gray">${t('Demo — not signed in')}</span>`}</div>
     <div class="set-row"><div><span class="t">${t('Timezone')}</span></div><select class="sel" style="width:220px"><option>(GMT+3:30) ${lang==='fa'?'تهران':'Tehran'}</option></select></div>
@@ -8187,7 +8277,16 @@ function vSettings(){
     <div class="set-row"><div><span class="t">${t('Active sessions')}</span><div class="d">${AUTH.coach?esc(AUTH.coach.email):t('Demo — not signed in')} · ${t('this device')}</div></div><button class="btn btn-outline btn-sm" data-act="pw-others" ${AUTH.coach?'':'disabled style="opacity:.5"'}>${t('Sign out others')}</button></div></div>`,
   admin:(()=>{const q=(S.admQ||'').toLowerCase();
     const list=(BILL.adminCoaches||[]).filter(c=>!q||(c.email||'').toLowerCase().includes(q)||(c.name||'').toLowerCase().includes(q));
-    return `<div class="card" style="padding:16px 22px">
+    return `<div class="card" style="padding:16px 22px;margin-bottom:14px;border-color:var(--acc-line);background:linear-gradient(135deg,var(--accent-soft),transparent)">
+      <div class="row" style="justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>
+          <b style="font-size:14.5px">${t('Admin Command Center')}</b>
+          <div class="muted" style="font-size:12px;margin-top:2px">${t('Full-screen war room: MRR analytics, gyms & branches, orders, batch coupons, audit log & announcements')}</div>
+        </div>
+        <a class="btn btn-primary btn-sm" href="/admin.html" target="_blank" rel="noopener">${t('Open Command Center')} ↗</a>
+      </div>
+    </div>
+    <div class="card" style="padding:16px 22px">
     <div class="card-t" style="margin-bottom:2px">${t('Platform admin')}</div>
     <div class="sub" style="margin:0 0 12px">${t('All coaches on this platform — plans, remaining days & access control')}</div>
     ${
@@ -9658,12 +9757,104 @@ function helpModal(){
   openModal(`
   <div class="modal-h"><h3>${t('Help')}</h3><button class="btn btn-ghost btn-icon" data-act="modal-x">${ic('x',17)}</button></div>
   <div class="modal-b">
+    <div class="card" style="padding:12px 14px;margin-bottom:10px;border-color:var(--acc-line);background:var(--accent-soft);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+      <div><b style="font-size:13px">${t('24/7 AI & Human Support')}</b><div class="muted" style="font-size:11.5px">${t('Instant answers from AI or create a ticket for our support team')}</div></div>
+      <div class="row" style="gap:6px"><button class="btn btn-primary btn-sm" data-act="support-open">${t('Open Support')}</button><a class="btn btn-outline btn-sm" href="/support" target="_blank" rel="noopener">${t('Full Portal')} ↗</a></div>
+    </div>
     ${rows.map(([i2,k2,d2])=>`<div class="row" style="gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line2)">
       <span class="icw" style="flex:none">${ic(i2,16)}</span>
       <div><b style="font-size:13px">${t(k2)}</b><div class="muted" style="font-size:12px;margin-top:2px">${t(d2)}</div></div></div>`).join('')}
     <div class="muted" style="font-size:11.5px;margin-top:10px">${t('Data syncs live across every signed-in device — offline edits merge automatically')}</div>
   </div>
   <div class="modal-f"><button class="btn btn-primary" data-act="modal-x">${t('Close')}</button></div>`);
+}
+const SUP={tab:'ai',waiting:false,chat:[],tickets:[],loadingTk:false};
+function supportModalRender(){
+  const body=$('sup-mod-b');if(!body)return;
+  const tabBtns=['ai','ticket','track'].map(k=>`<button class="btn btn-sm ${SUP.tab===k?'btn-primary':'btn-outline'}" data-act="sup-tab" data-k="${k}">${t(k==='ai'?'AI Support':k==='ticket'?'Human Ticket':'My Tickets')} ${k==='track'?`(${SUP.tickets.length})`:''}</button>`).join('');
+  let inner='';
+  if(SUP.tab==='ai'){
+    inner=`<div style="display:flex;flex-direction:column;gap:8px;max-height:260px;overflow-y:auto;padding:10px;border:1px solid var(--line2);border-radius:10px;background:var(--bg2)" id="sup-mod-chat">
+      <div class="card" style="padding:9px 12px;font-size:12.5px;align-self:flex-start;max-width:90%"><b>FormaDock Support AI</b><div style="margin-top:2px">${t('Ask anything about plans, billing, activation codes, clients, or gyms.')}</div></div>
+      ${SUP.chat.map(m=>`<div class="card" style="padding:9px 12px;font-size:12.5px;align-self:${m.role==='user'?'flex-end':'flex-start'};max-width:90%;${m.role==='user'?'background:var(--accent-soft);border-color:var(--acc-line)':''}">${esc(m.content)}</div>`).join('')}
+      ${SUP.waiting?`<div class="muted" style="font-size:12px">${t('Checking…')}</div>`:''}
+    </div>
+    <div class="row" style="gap:8px;margin-top:10px">
+      <input class="inp" id="sup-mod-inp" placeholder="${t('Ask a support question…')}" onkeydown="if(event.key==='Enter')supAsk()">
+      <button class="btn btn-primary" data-act="sup-ask">${t('Send')}</button>
+    </div>
+    <div class="row" style="justify-content:space-between;margin-top:10px;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-outline btn-sm" data-act="sup-tab" data-k="ticket">${t('Need a human? Submit Ticket with Chat')}</button>
+      <a class="lnk" style="font-size:12px" href="/support" target="_blank" rel="noopener">${t('Open Full Support Portal')} ↗</a>
+    </div>`;
+  }else if(SUP.tab==='ticket'){
+    inner=`<div class="fgrid">
+      <div class="field"><label class="lbl">${t('Name')}</label><input class="inp" id="supt-name" value="${esc(coachName())}"></div>
+      <div class="field"><label class="lbl">${t('Email')}</label><input class="inp" id="supt-email" value="${esc(coachEmail())}" ${AUTH.coach?'readonly style="opacity:.75"':''}></div>
+    </div>
+    <div class="fgrid">
+      <div class="field"><label class="lbl">${t('Category')}</label><select class="sel" id="supt-cat"><option value="technical">${t('Technical / App Help')}</option><option value="billing">${t('Billing & Plans')}</option><option value="account">${t('Account Access')}</option><option value="general">${t('General')}</option></select></div>
+      <div class="field"><label class="lbl">${t('Subject')}</label><input class="inp" id="supt-subj" placeholder="${t('Short summary…')}"></div>
+    </div>
+    <div class="field"><label class="lbl">${t('Details')}</label><textarea class="ta" id="supt-msg" placeholder="${t('Describe your question or issue…')}"></textarea></div>
+    <button class="btn btn-primary" data-act="sup-submit">${t('Send to Human Support')}</button>`;
+  }else{
+    inner=SUP.loadingTk?`<div class="muted">${t('Loading…')}</div>`:(SUP.tickets.length?SUP.tickets.map(tk=>{
+      const last=tk.messages&&tk.messages[tk.messages.length-1];
+      return `<div class="card" style="padding:11px 14px;margin-bottom:8px">
+        <div class="row" style="justify-content:space-between;gap:8px"><b style="font-size:12.5px">${esc(tk.code)} · ${esc(tk.subject)}</b><span class="bdg bdg-gray">${esc(tk.status)}</span></div>
+        ${last?`<div class="muted" style="font-size:12px;margin-top:4px">${esc(last.authorName)}: ${esc(String(last.body||'').slice(0,120))}</div>`:''}
+      </div>`;
+    }).join(''):`<div class="muted" style="font-size:12.5px">${t('No support tickets submitted yet.')}</div>`)
+    +`<div style="margin-top:8px"><a class="btn btn-outline btn-sm" href="/support?tab=track" target="_blank" rel="noopener">${t('Open Full Ticket Thread & Reply')} ↗</a></div>`;
+  }
+  body.innerHTML=`<div class="row" style="gap:6px;margin-bottom:12px;flex-wrap:wrap">${tabBtns}</div>${inner}`;
+  const box=$('sup-mod-chat');if(box)box.scrollTop=box.scrollHeight;
+}
+function supportModal(tab){
+  if(tab)SUP.tab=tab;
+  openModal(`<div class="modal-h"><h3>${t('FormaDock Support Center')}</h3><button class="btn btn-ghost btn-icon" data-act="modal-x">${ic('x',17)}</button></div>
+  <div class="modal-b" id="sup-mod-b"></div>
+  <div class="modal-f"><a class="btn btn-outline btn-sm" href="/support" target="_blank" rel="noopener">${t('Full Support Portal')} ↗</a><button class="btn btn-primary" data-act="modal-x">${t('Close')}</button></div>`);
+  supportModalRender();
+  if(SUP.tab==='track')supLoadMy();
+}
+async function supAsk(){
+  const inp=$('sup-mod-inp');const q=(inp&&inp.value||'').trim();if(!q||SUP.waiting)return;
+  SUP.chat.push({role:'user',content:q});SUP.waiting=true;supportModalRender();
+  try{
+    const {ok,d}=await authApi('/api/support/ask',{method:'POST',body:JSON.stringify({question:q,lang,history:SUP.chat.slice(-6)})});
+    SUP.chat.push({role:'assistant',content:(ok&&d&&d.answer)||t('Please switch to Human Ticket to reach our team.')});
+  }catch(e){SUP.chat.push({role:'assistant',content:t('Could not reach server')})}
+  SUP.waiting=false;supportModalRender();
+}
+window.supAsk=supAsk;
+async function supSubmit(){
+  const body={name:($('supt-name')?.value||'').trim(),email:($('supt-email')?.value||'').trim(),category:$('supt-cat')?.value||'technical',subject:($('supt-subj')?.value||'').trim(),message:($('supt-msg')?.value||'').trim(),lang,origin:'app',aiHistory:SUP.chat};
+  try{
+    const {ok,d}=await authApi('/api/support/ticket',{method:'POST',body:JSON.stringify(body)});
+    if(!ok||!d||!d.ok){toast(t((d&&d.error)||'Fill email, subject & details'));return}
+    if(d.trackingToken){try{const a=JSON.parse(localStorage.getItem('fd-guest-tickets')||'[]')||[];a.unshift({code:d.ticket.code,token:d.trackingToken});localStorage.setItem('fd-guest-tickets',JSON.stringify(a.slice(0,8)))}catch(e){}}
+    SUP.chat=[];SUP.tab='track';toast(t('Ticket submitted')+' · '+d.ticket.code);await supLoadMy();
+  }catch(e){toast(t('Could not reach server'))}
+}
+async function supLoadMy(){
+  SUP.loadingTk=true;supportModalRender();
+  try{
+    if(AUTH.token){
+      const {ok,d}=await authApi('/api/support/my-tickets');
+      if(ok&&d&&d.ok)SUP.tickets=d.tickets||[];
+    }else{
+      const g=JSON.parse(localStorage.getItem('fd-guest-tickets')||'[]')||[];
+      const out=[];
+      for(const x of g.slice(0,4)){
+        const r=await fetch('/api/support/my-tickets?code='+encodeURIComponent(x.code)+'&token='+encodeURIComponent(x.token)).then(z=>z.json()).catch(()=>null);
+        if(r&&r.ok&&r.tickets&&r.tickets[0])out.push(r.tickets[0]);
+      }
+      SUP.tickets=out;
+    }
+  }catch(e){}
+  SUP.loadingTk=false;supportModalRender();
 }
 /* v18.9 — chat photo attachments render full-size in a modal (both sides). */
 function imgModal(src,cap){
@@ -9928,7 +10119,7 @@ function renderAiChat(){
   root.innerHTML=`<div class="ai-ovl" data-act="ai-chat-close"></div>
   <div class="ai-panel">
     <div class="ai-hd"><div class="row" style="gap:8px">${ic('zap',16)}<b>${t('AI Assistant')}</b><span class="muted" style="font-size:11px">${t('Knows your workspace')}</span></div>
-      <div class="row" style="gap:2px"><button class="btn btn-ghost btn-icon" title="${t('Weekly report')}" data-act="ai-weekly">${ic('chart',15)}</button><button class="btn btn-ghost btn-icon" title="${t('Clear chat')}" data-act="ai-chat-clear">${ic('trash',15)}</button><button class="btn btn-ghost btn-icon" data-act="ai-chat-close">${ic('x',17)}</button></div></div>
+      <div class="row" style="gap:2px"><button class="btn btn-outline btn-sm" style="padding:3px 8px;font-size:11px" data-act="support-open">${t('Support')}</button><button class="btn btn-ghost btn-icon" title="${t('Weekly report')}" data-act="ai-weekly">${ic('chart',15)}</button><button class="btn btn-ghost btn-icon" title="${t('Clear chat')}" data-act="ai-chat-clear">${ic('trash',15)}</button><button class="btn btn-ghost btn-icon" data-act="ai-chat-close">${ic('x',17)}</button></div></div>
     <div class="ai-msgs" id="ai-msgs">${msgs||`<div class="ai-m a" style="max-width:100%">${t('Hi coach! I can see your whole workspace — clients, workouts, meals, measurements and messages. Ask me anything, or tap 📊 for this week\'s report.')}</div>`}</div>
     <div class="ai-in">
       <button class="ai-apply ${S.aiApply?'on':''}" data-act="ai-apply-toggle" title="${t('Let the AI apply changes')}">${ic('edit',13)}<span>${t('Apply')}</span></button>
@@ -12689,6 +12880,13 @@ function mLogSave(){
   ACTIVITY.length=Math.min(ACTIVITY.length,60);
   saveData();S.msheet=false;render();toast(t('Session logged'));
 }
+const announcementBanner=()=>{
+  const a=BILL.announcement;
+  if(!a||(!a.title&&!a.message))return '';
+  try{if(sessionStorage.getItem('fd-ann-dismissed')===String(a.updatedAt||''))return ''}catch(e){}
+  const c={promo:'border-color:var(--acc-line);background:var(--accent-soft)',warn:'border-color:var(--amber);background:var(--amber-soft,rgba(251,191,36,.12))',info:'border-color:var(--blue);background:var(--blue-soft,rgba(96,165,250,.12))'}[a.tone||'info']||'';
+  return `<div class="card" style="padding:11px 16px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;${c}"><div style="min-width:0"><b style="font-size:13px">${esc(a.title)}</b>${a.message?`<div class="muted" style="font-size:12px;margin-top:2px">${esc(a.message)}</div>`:''}</div><button class="btn btn-ghost btn-icon" data-act="ann-dismiss" aria-label="${t('Dismiss')}">${ic('x',15)}</button></div>`;
+};
 function renderMobile(){
   const unreadN=MSGS.filter(m=>m.from==='client'&&!m.read).length;
   let body='';
@@ -12754,7 +12952,7 @@ function renderMobile(){
         <div style="cursor:pointer" data-act="mtab" data-t="more">${av(coachName(),40,3)}</div>
       </div>
     </div>
-    <div class="mmain ${(S.mview==='tabs'&&S.mtab==='messages'&&S.msgThread)?'chatmode':''}">${body}</div>
+    <div class="mmain ${(S.mview==='tabs'&&S.mtab==='messages'&&S.msgThread)?'chatmode':''}">${announcementBanner()}${body}</div>
     <div class="cnav">
       ${[['today','Today','home'],['clients','Athletes','users']].map(([k,l,i])=>`
       <button class="cnav-it ${S.mview==='tabs'&&S.mtab===k?'on':''}" data-act="mtab" data-t="${k}">${ic(i,20)}<span>${t(l)}</span></button>`).join('')}
@@ -13017,6 +13215,8 @@ function mMore(){
       ${(org && isOwnerOrMgr) ? acctRow(isExec ? 'user' : 'building', isExec ? 'Switch to Coach Desk' : 'Switch to Executive Console', isExec ? 'Personal training workspace' : 'Multi-branch command center', 'set-ws-mode', `data-mode="${isExec ? 'coach' : 'executive'}"`) : ''}
       ${acctRow('copy','Connect Client (Code)','Share code or QR','qa-item','data-item="Connect Client (Code)"')}
       ${acctRow('gear','Settings','Language · Sport · Payments','msettings')}
+      ${acctRow('help','Support Center (AI + Human)','Instant AI help & support tickets','support-open')}
+      ${(AUTH.coach&&(AUTH.coach.role==='support'||AUTH.coach.role==='admin'))?`<a class="mrow" href="/support" target="_blank" rel="noopener"><span class="macc-ic">${ic('mail',17)}</span><div style="flex:1;min-width:0"><div style="font-weight:650;font-size:13.5px">${t('Support Desk')} ↗</div><div class="muted" style="font-size:11.5px;margin-top:2px">${t('Agent ticket queue')}</div></div></a>`:''}
       ${acctRow('trash','Reset demo data','','reset-demo')}
       ${acctRow('users','Switch role','','switch-role')}
       ${acctRow('x','Sign out','','signout','', 'var(--bad)')}
@@ -14453,7 +14653,7 @@ function cProfile(){
       <div class="setrow"><span class="si">${ic('globe',15)}</span><div class="t"><b>${t('Language')}</b><span>${t('App language')}</span></div>
         <div style="display:flex;align-items:center;gap:8px">
           ${langBtn('btn-outline btn-sm')}
-          <select class="sel" style="width:110px" data-change="lang"><option value="en" ${lang==='en'?'selected':''}>English</option><option value="es" ${lang==='es'?'selected':''}>Español</option><option value="tr" ${lang==='tr'?'selected':''}>Türkçe</option><option value="fa" ${lang==='fa'?'selected':''}>فارسی</option></select>
+          <select class="sel" style="width:110px" data-change="lang"><option value="en" ${lang==='en'?'selected':''}>English</option><option value="es" ${lang==='es'?'selected':''}>Español</option><option value="de" ${lang==='de'?'selected':''}>Deutsch</option><option value="fr" ${lang==='fr'?'selected':''}>Français</option><option value="tr" ${lang==='tr'?'selected':''}>Türkçe</option><option value="fa" ${lang==='fa'?'selected':''}>فارسی</option></select>
         </div></div>
       <div class="setrow" data-act="units-tog" style="cursor:pointer"><span class="si">${ic('ruler',15)}</span><div class="t"><b>${t('Units')}</b><span>${PREFS.units==='Imperial'?'Imperial · lb · in':'Metric · kg · cm'}</span></div><span class="chev">${ic('chevR',15)}</span></div>
       <div class="setrow" data-act="push-enable" style="cursor:pointer"><span class="si">${ic('bell',15)}</span><div class="t"><b>${t('Notifications')}</b><span>${t('Workout · message · reminder')}</span></div><span class="chev">${ic('chevR',15)}</span></div>
@@ -16261,12 +16461,17 @@ function shell(inner){
     ${wsSwitcher}
     ${navHtml}
     <div class="side-foot">
+      ${AUTH.coach&&AUTH.coach.role==='admin'?`<a class="nav-it" href="/admin.html" target="_blank" rel="noopener" style="color:var(--accent-text)">${ic('zap',17)}<span class="txt">${t('Command Center')} ↗</span></a>`:''}
+      ${AUTH.coach&&(AUTH.coach.role==='admin'||AUTH.coach.role==='support')?`<a class="nav-it" href="/support" target="_blank" rel="noopener" style="color:var(--accent-text)">${ic('mail',17)}<span class="txt">${t('Support Desk')} ↗</span></a>`:''}
       <div class="nav-it" data-act="sb">${ic('chevL',17)}<span class="txt">${t('Collapse')}</span></div>
       <div class="nav-it ${S.view==='settings'?'on':''}" data-act="nav" data-view="settings">${ic('gear',17)}<span class="txt">${t('Settings')}</span></div>
+      <div class="nav-it" data-act="support-open">${ic('mail',17)}<span class="txt">${t('Support')}</span></div>
       <div class="nav-it" data-act="help-open">${ic('help',17)}<span class="txt">${t('Help')}</span></div>
       <div class="mwrap" data-mw>
         <div class="sprof" data-act="mw">${av(coachName(),34,3)}<div><div class="n">${esc(coachName())}</div><div class="p">${roleSubtitle}</div></div></div>
         <div class="menu">
+          ${AUTH.coach&&AUTH.coach.role==='admin'?`<a class="menu-it" href="/admin.html" target="_blank" rel="noopener" style="color:var(--accent-text)">${ic('zap',15)} ${t('Command Center')} ↗</a>`:''}
+          ${AUTH.coach&&(AUTH.coach.role==='admin'||AUTH.coach.role==='support')?`<a class="menu-it" href="/support" target="_blank" rel="noopener" style="color:var(--accent-text)">${ic('mail',15)} ${t('Support Desk')} ↗</a>`:''}
           ${(hasOrg && isOwnerOrMgr) ? `<div class="menu-it" data-act="set-ws-mode" data-mode="${isExec ? 'coach' : 'executive'}">${ic(isExec ? 'user' : 'building', 15)} ${isExec ? t('Switch to Coach Desk') : t('Switch to Executive Console')}</div>` : ''}
           <div class="menu-it" data-act="nav" data-view="settings">${ic('gear',15)} ${t('Settings')}</div>
           <div class="menu-it" data-act="switch-role">${ic('users',15)} ${t('Switch role')}</div>
@@ -16284,6 +16489,7 @@ function shell(inner){
       ${execQuotaBadge}
       ${themeBtn('btn-outline btn-sm')}
       ${langBtn('btn-outline btn-sm')}
+      <button class="btn btn-outline btn-sm" data-act="support-open" title="${t('Support')}">${ic('help',14)} <span class="hide-sm">${t('Support')}</span></button>
       ${isExec ? `<span class="bdg bdg-lime hide-sm">${ic('building',12)} ${t('Executive')}</span>` : `${timerBtn('btn-outline btn-sm')}<span class="bdg bdg-gray">${ic('dumbbell',12)} ${ONBOARD.sport?t(ONBOARD.sport):t('Coach')}</span>`}
       <div class="mwrap" data-mw>
         <button class="btn btn-dark" data-act="mw">${ic('plus',16)} <span class="txt">${t('Quick Add')}</span> ${ic('chevD',13)}</button>
@@ -16299,7 +16505,7 @@ function shell(inner){
       </div>
       ${av(coachName(),34,3)}
     </div>
-    <div class="content">${inner}</div>
+    <div class="content">${announcementBanner()}${inner}</div>
     ${aiFab()}
   </div></div>`;
 }
@@ -18519,7 +18725,7 @@ document.addEventListener('click',e=>{
     case 'timer-sound': COACH_TIMER.sound = !COACH_TIMER.sound; updateTimerUI(); break;
     case 'lang':
     case 'lang-cycle':{
-      const next=lang==='en'?'es':(lang==='es'?'tr':(lang==='tr'?'fa':'en'));
+      const next=lang==='en'?'es':(lang==='es'?'de':(lang==='de'?'fr':(lang==='fr'?'tr':(lang==='tr'?'fa':'en'))));
       lang=next;
       /* persist BEFORE applyLang: it re-reads the saved locale and would
          snap lang straight back to 'fa' the moment we set it to 'en' —
@@ -18527,7 +18733,7 @@ document.addEventListener('click',e=>{
       try{localStorage.setItem('co-lang',next);localStorage.setItem('coach-os-locale',next)}catch(e){}
       if(S.org && S.org.id === 'org_demo') S.org = getDemoOrg(next);
       applyLang();render();
-      toast(lang==='es'?'Idioma cambiado a Español':(lang==='tr'?'Dil Türkçe olarak değiştirildi':(lang==='fa'?'زبان به فارسی تغییر کرد':'Language switched to English')));
+      toast(lang==='es'?'Idioma cambiado a Español':(lang==='de'?'Sprache auf Deutsch geändert':(lang==='fr'?'Langue passée en Français':(lang==='tr'?'Dil Türkçe olarak değiştirildi':(lang==='fa'?'زبان به فارسی تغییر کرد':'Language switched to English')))));
       break;
     }
     case 'client-entry':S.loginRole='client';S.demoPick=false;render();break;
@@ -18709,6 +18915,10 @@ document.addEventListener('click',e=>{
     case 'pwa-install':{const b=$('pwa-banner');if(b)b.remove();if(PWA.deferred){PWA.deferred.prompt();PWA.deferred=null}else showIosInstall();break}
     case 'pwa-hide':{try{localStorage.setItem('co-pwa-hide','1')}catch(e){}const pb=$('pwa-banner');if(pb)pb.remove();break}
     case 'help-open':helpModal();break;
+    case 'support-open':supportModal();break;
+    case 'sup-tab':{SUP.tab=el.dataset.k||'ai';supportModalRender();if(SUP.tab==='track')supLoadMy();break}
+    case 'sup-ask':supAsk();break;
+    case 'sup-submit':supSubmit();break;
     case 'notif-open':{const txt=el.dataset.t||'';const cc=CLIENTS.find(x=>txt.includes(x.name));
       NOTIFS.forEach(n2=>{if(n2.t===txt)n2.un=false});
       if(cc){closeModal();S.tab='overview';if(isNarrow()){S.mClient=cc.id;S.mview='client'}else{S.view='wspace';S.cid=cc.id}loadClientProgram(cc.id);render()}
@@ -20425,6 +20635,7 @@ document.addEventListener('click',e=>{
     case 'adm-suspend':admSuspendToggle(el.dataset.email,el.dataset.s==='1');break;
     case 'adm-coupon':admCouponModal();break;
     case 'adm-coupon-do':admCouponDo();break;
+    case 'ann-dismiss':{try{sessionStorage.setItem('fd-ann-dismissed',String(BILL.announcement?.updatedAt||''))}catch(e){}render();break}
     /* v15.7 — persisted preference handlers */
     case 'pref-sw':{setP(PREFS,el.dataset.k,el.checked);savePrefs();toast('Setting saved');break}
     case 'theme':{PREFS.theme=el.dataset.v;savePrefs();applyTheme();render();toast('Theme applied');break}
@@ -20437,7 +20648,7 @@ document.addEventListener('click',e=>{
     case 'units-tog':{PREFS.units=PREFS.units==='Imperial'?'Metric':'Imperial';savePrefs();render();
       toast(t('Units')+': '+(PREFS.units==='Imperial'?'lb · in':'kg · cm'));break}
     case 'lang-set':{const nl=el.dataset.l;if(nl&&nl!==lang){lang=nl;applyLang();render();
-      toast(lang==='tr'?'Dil Türkçe olarak değiştirildi':(lang==='fa'?'زبان به فارسی تغییر کرد':'Language switched to English'))}break}
+      toast(lang==='es'?'Idioma cambiado a Español':(lang==='de'?'Sprache auf Deutsch geändert':(lang==='fr'?'Langue passée en Français':(lang==='tr'?'Dil Türkçe olarak değiştirildi':(lang==='fa'?'زبان به فارسی تغییر کرد':'Language switched to English')))))}break}
     /* Chat quick replies (mockup07): pre-baked message + focus the composer. */
     case 'quick-msg':{const c=client(S.cid);const v=el.dataset.m||'';if(!c||!v)break;
       MSGS.push({id:uid(),client:c.name,from:'client',type:'text',body:v,time:'Just now',read:false});
@@ -20706,7 +20917,7 @@ document.addEventListener('change',e=>{
      its value only reached S.wday at save time, so ANY re-render (adding or
      editing an exercise) silently reverted the coach's day choice. */
   if(el.dataset.change==='wday'){S.wday=el.value;render()}
-  if(el.dataset.change==='lang'){lang=el.value;applyLang();render();toast(lang==='tr'?'Dil Türkçe olarak değiştirildi':(lang==='fa'?'زبان به فارسی تغییر کرد':'Language switched to English'))}
+  if(el.dataset.change==='lang'){lang=el.value;applyLang();render();toast(lang==='es'?'Idioma cambiado a Español':(lang==='de'?'Sprache auf Deutsch geändert':(lang==='fr'?'Langue passée en Français':(lang==='tr'?'Dil Türkçe olarak değiştirildi':(lang==='fa'?'زبان به فارسی تغییر کرد':'Language switched to English')))))}
   if(el.dataset.change==='calclient'){S.calfClient=el.value;render()}
   /* v15.7 — persisted selects (rest timer, response time) */
   if(el.dataset.change==='pref'){setP(PREFS,el.dataset.k,el.value);savePrefs();toast('Setting saved')}
@@ -20823,7 +21034,7 @@ window.addEventListener('resize',()=>{const n=isNarrow();if(n!==_narrow){_narrow
 (()=>{
   const sParams=new URLSearchParams(location.search);
   const qLang=sParams.get('lang');
-  if(qLang && (qLang==='en'||qLang==='fa'||qLang==='tr')){
+  if(qLang && (qLang==='en'||qLang==='es'||qLang==='de'||qLang==='fr'||qLang==='fa'||qLang==='tr')){
     lang=qLang;
     try{localStorage.setItem('co-lang',lang);localStorage.setItem('coach-os-locale',lang);}catch(e){}
   }

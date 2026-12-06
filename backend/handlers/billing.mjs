@@ -53,7 +53,14 @@ async function meBilling(req, st) {
     }
   } catch {}
   const plan = planOf(acct);
-  return j(200, { ok: true, billing, quota: { plan: plan.id, max: plan.maxClients, used: seats }, plans: Object.values(PLANS) });
+  let announcement = null;
+  try {
+    const ann = await st.get('platform:announcement', { type: 'json' });
+    if (ann && ann.enabled && (ann.title || ann.message)) {
+      announcement = { title: ann.title || '', message: ann.message || '', tone: ann.tone || 'info', updatedAt: ann.updatedAt || 0 };
+    }
+  } catch {}
+  return j(200, { ok: true, billing, quota: { plan: plan.id, max: plan.maxClients, used: seats }, plans: Object.values(PLANS), announcement });
 }
 
 async function redeem(req, st) {
@@ -120,7 +127,7 @@ async function requestPay(req, st) {
   const planId = String(body?.planId || 'professional');
   if (!PLANS[planId] || planId === 'trial') return j(400, { ok: false, error: 'bad-plan' });
   const payId = newPayId();
-  const pr = { basic: 5, professional: 14, club: 45, gym_studio: 35, gym_chain: 85, gym_enterprise: 170 }[planId] || 0;
+  const pr = { basic: 5, professional: 14, elite: 24, club: 45, gym_studio: 35, gym_chain: 85, gym_enterprise: 170 }[planId] || 0;
   await st.setJSON(`pay:${payId}`, {
     id: payId, coachId: acct.id, planId, amount: pr, currency: 'USD',
     provider: 'manual', tracking: '', status: 'pending',

@@ -198,6 +198,9 @@ export default async (req) => {
     const idx = (await orders.get(`idx:${email}`, { type: 'json' })) || [];
     if (!idx.includes(pay.ref)) idx.unshift(pay.ref);
     await orders.setJSON(`idx:${email}`, idx.slice(0, 200));
+    const allIdx = (await orders.get('index:orders', { type: 'json' })) || [];
+    if (!allIdx.includes(pay.ref)) allIdx.unshift(pay.ref);
+    await orders.setJSON('index:orders', allIdx.slice(0, 2000));
   } catch (e) { console.error('[shop] order save failed:', e.message); }
   return j(200, { ok: true, coupons: out.coupons, demo: !!out.demo, ref: pay.ref });
 };

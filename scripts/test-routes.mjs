@@ -51,7 +51,8 @@ const child = spawn(process.execPath, ['server.mjs'], {
     // A real (test) API key makes /shop/api/checkout issue the coupon INTO this
     // server's KV instead of demo-minting an unregistered code — required for
     // the purchase → signup → active-plan e2e below.
-    ADMIN_API_KEY: 'test-admin-key-0123456789abcdef'
+    ADMIN_API_KEY: 'test-admin-key-0123456789abcdef',
+    ADMIN_EMAILS: 'cmd-admin@example.com'
   },
   stdio: ['ignore', 'pipe', 'pipe']
 });
@@ -467,7 +468,7 @@ try {
   const adapterSrc = readFileSync(new URL('../api/[...path].mjs', import.meta.url), 'utf8');
   const serverSrc = readFileSync(new URL('../server.mjs', import.meta.url), 'utf8');
   for (const [label, src] of [['adapter', adapterSrc], ['server', serverSrc]]) {
-    for (const ns of ['auth', 'billing', 'data', 'ai', 'push', 'export', 'media', 'chat', 'health', 'strava', 'checkout', 'account', 'org']) {
+    for (const ns of ['auth', 'billing', 'admin', 'support', 'data', 'ai', 'push', 'export', 'media', 'chat', 'health', 'strava', 'checkout', 'account', 'org']) {
       /* Literal substring match: no regex escaping to get wrong. */
       ok(`${label} routes ${ns}`, src.includes(ns), ns);
     }
@@ -476,15 +477,19 @@ try {
   ok('adapter dispatches /api/strava/*', /inner\.startsWith\('strava\/'\)/.test(adapterSrc), 'dispatch');
   ok('adapter imports the org handler file', /from '\.\.\/backend\/handlers\/org\.mjs'/.test(adapterSrc), 'import');
   ok('adapter dispatches /api/org/*', /inner\.startsWith\('org\/'\)/.test(adapterSrc), 'dispatch');
+  ok('adapter imports the admin handler file', /from '\.\.\/backend\/handlers\/admin\.mjs'/.test(adapterSrc), 'import');
+  ok('adapter dispatches /api/admin/*', /inner\.startsWith\('admin\/'\)/.test(adapterSrc), 'dispatch');
+  ok('adapter imports the support handler file', /from '\.\.\/backend\/handlers\/support\.mjs'/.test(adapterSrc), 'import');
+  ok('adapter dispatches /api/support/*', /inner\.startsWith\('support\/'\)/.test(adapterSrc), 'dispatch');
   /* Every handler lives under backend/ (the adapter's includeFiles bundle). */
   ok('all imported handlers live under backend/handlers/', !/from '\.\.\/(?!backend\/handlers\/)[^']+\.mjs'/.test(adapterSrc), 'outside backend/');
 
   /* No client-broken endpoint: every /api/... path app.js or the shop pages
      fetch must be one the server + adapter actually dispatch. */
-  const KNOWN = ['/api/auth/', '/api/billing/', '/api/data', '/api/ai/', '/api/push/',
+  const KNOWN = ['/api/auth/', '/api/billing/', '/api/admin/', '/api/support/', '/api/data', '/api/ai/', '/api/push/',
     '/api/export/', '/api/media', '/api/chat/', '/api/health', '/api/strava/', '/api/org/',
     '/shop/api/checkout', '/shop/api/account/'];
-  for (const f of ['../client/app.js', '../shop/account.html', '../shop/checkout.html']) {
+  for (const f of ['../client/app.js', '../admin.html', '../support.html', '../shop/support-widget.js', '../shop/account.html', '../shop/checkout.html']) {
     let src = '';
     try { src = readFileSync(new URL(f, import.meta.url), 'utf8'); } catch { continue; }
     const missing = new Set();
@@ -520,6 +525,128 @@ try {
   ok('GET / has a CSP header', !!shell.headers.get('content-security-policy'));
   const appShell = await fetch(`${BASE}/app`);
   ok('GET /app -> 200 app shell', appShell.status === 200, appShell.status);
+  const adminShell = await fetch(`${BASE}/admin`);
+  ok('GET /admin -> 200 command center', adminShell.status === 200, adminShell.status);
+  ok('GET /admin has CSP header', !!adminShell.headers.get('content-security-policy'));
+
+  console.log('== admin command center API ==');
+  const admUnauth = await j('/api/admin/dashboard');
+  ok('GET /api/admin/dashboard (no token) -> 401', admUnauth.status === 401, admUnauth.status);
+  const admNonAdmin = await j('/api/admin/dashboard', { headers: { authorization: `Bearer ${shopSignup.d?.token}` } });
+  ok('GET /api/admin/dashboard (non-admin) -> 403', admNonAdmin.status === 403, admNonAdmin.status);
+  const admSignup = await j('/api/auth/signup', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-forwarded-for': '198.51.100.77' },
+    body: JSON.stringify({ email: 'cmd-admin@example.com', password: 'admin-password-1234', name: 'Command Admin' })
+  });
+  ok('signup admin test user -> 200', admSignup.status === 200 && admSignup.d?.coach?.role === 'admin', admSignup);
+  const admTok = admSignup.d?.token || '';
+  const admDash = await j('/api/admin/dashboard', { headers: { authorization: `Bearer ${admTok}` } });
+  ok('GET /api/admin/dashboard (admin) -> 200 with kpis', admDash.status === 200 && admDash.d?.kpis?.totalCoaches >= 1, admDash.d);
+  const admGrant = await j('/api/admin/grant', {
+    method: 'POST',
+    headers: { authorization: `Bearer ${admTok}` },
+    body: JSON.stringify({ email: 'cmd-admin@example.com', planId: 'elite', days: 90, reason: 'QA test' })
+  });
+  ok('POST /api/admin/grant (elite 90d) -> 200', admGrant.status === 200 && admGrant.d?.coach?.plan === 'elite', admGrant.d);
+  const admBatch = await j('/api/admin/coupons', {
+    method: 'POST',
+    headers: { authorization: `Bearer ${admTok}` },
+    body: JSON.stringify({ planId: 'gym_studio', durationDays: 180, count: 3, maxUses: 2 })
+  });
+  ok('POST /api/admin/coupons (batch 3) -> 200', admBatch.status === 200 && admBatch.d?.coupons?.length === 3, admBatch.d);
+  const firstCp = admBatch.d?.coupons?.[0]?.code;
+  const admToggle = await j('/api/admin/coupon-toggle', {
+    method: 'POST',
+    headers: { authorization: `Bearer ${admTok}` },
+    body: JSON.stringify({ code: firstCp, isActive: false })
+  });
+  ok('POST /api/admin/coupon-toggle -> disables coupon', admToggle.status === 200 && admToggle.d?.coupon?.isActive === false, admToggle.d);
+  const admAnn = await j('/api/admin/announcement', {
+    method: 'POST',
+    headers: { authorization: `Bearer ${admTok}` },
+    body: JSON.stringify({ enabled: true, tone: 'promo', title: 'QA Banner', message: 'All systems nominal' })
+  });
+  ok('POST /api/admin/announcement -> 200', admAnn.status === 200 && admAnn.d?.announcement?.enabled === true, admAnn.d);
+  const billMeAnn = await j('/api/billing/me', { headers: { authorization: `Bearer ${shopSignup.d?.token}` } });
+  ok('GET /api/billing/me surfaces enabled platform announcement', billMeAnn.status === 200 && billMeAnn.d?.announcement?.title === 'QA Banner', billMeAnn.d);
+  const admCreateCoach = await j('/api/admin/create-coach', {
+    method: 'POST',
+    headers: { authorization: `Bearer ${admTok}` },
+    body: JSON.stringify({ email: 'vip-studio@example.com', name: 'VIP Studio', password: 'vip-password-1234', planId: 'gym_studio', days: 60, gymName: 'VIP Studio HQ' })
+  });
+  ok('POST /api/admin/create-coach -> provisions coach + org', admCreateCoach.status === 200 && admCreateCoach.d?.coach?.plan === 'gym_studio', admCreateCoach.d);
+  const admNote = await j('/api/admin/coach-note', {
+    method: 'POST',
+    headers: { authorization: `Bearer ${admTok}` },
+    body: JSON.stringify({ email: 'vip-studio@example.com', note: 'Priority VIP onboarding' })
+  });
+  ok('POST /api/admin/coach-note -> 200', admNote.status === 200 && admNote.d?.adminNote === 'Priority VIP onboarding', admNote.d);
+  const manReq = await j('/api/billing/request', {
+    method: 'POST',
+    headers: { authorization: `Bearer ${shopSignup.d?.token}` },
+    body: JSON.stringify({ planId: 'professional' })
+  });
+  ok('POST /api/billing/request -> creates pending request', manReq.status === 200 && manReq.d?.payment?.status === 'pending', manReq.d);
+  const manApprove = await j('/api/admin/payment-resolve', {
+    method: 'POST',
+    headers: { authorization: `Bearer ${admTok}` },
+    body: JSON.stringify({ id: manReq.d?.payment?.id, action: 'approve', days: 30 })
+  });
+  ok('POST /api/admin/payment-resolve -> approves & activates plan', manApprove.status === 200 && manApprove.d?.payment?.status === 'approved', manApprove.d);
+  const admAudit = await j('/api/admin/audit', { headers: { authorization: `Bearer ${admTok}` } });
+  ok('GET /api/admin/audit -> records actions', admAudit.status === 200 && admAudit.d?.audit?.length >= 6, admAudit.d);
+
+  console.log('== support AI, tickets & multi-agent RBAC ==');
+  const supPage = await fetch(`${BASE}/support`);
+  ok('GET /support -> 200 support center', supPage.status === 200, supPage.status);
+  ok('GET /support has CSP header', !!supPage.headers.get('content-security-policy'));
+  const supAsk = await j('/api/support/ask', {
+    method: 'POST',
+    body: JSON.stringify({ question: 'Which Solo Coach plan supports 50+ clients?', lang: 'en' })
+  });
+  ok('POST /api/support/ask -> returns grounded KB/AI answer', supAsk.status === 200 && supAsk.d?.ok === true && /Elite|24/i.test(supAsk.d?.answer || ''), supAsk.d);
+  const supGuestTk = await j('/api/support/ticket', {
+    method: 'POST',
+    body: JSON.stringify({ name: 'Visitor', email: 'visitor@gym.io', subject: 'Payment code question', message: 'Where do I enter my code?', origin: 'shop' })
+  });
+  ok('POST /api/support/ticket (guest) -> creates SUP ticket + token', supGuestTk.status === 200 && /^SUP-\d+/.test(supGuestTk.d?.ticket?.code || '') && !!supGuestTk.d?.trackingToken, supGuestTk.d);
+  const supGuestTrack = await j(`/api/support/my-tickets?code=${encodeURIComponent(supGuestTk.d?.ticket?.code)}&token=${encodeURIComponent(supGuestTk.d?.trackingToken)}`);
+  ok('GET /api/support/my-tickets (guest code+token) -> 200', supGuestTrack.status === 200 && supGuestTrack.d?.tickets?.[0]?.code === supGuestTk.d?.ticket?.code, supGuestTrack.d);
+  const supCoach403 = await j('/api/support/staff/tickets', { headers: { authorization: `Bearer ${shopSignup.d?.token}` } });
+  ok('GET /api/support/staff/tickets (regular coach) -> 403', supCoach403.status === 403, supCoach403.status);
+  const supAgentCreate = await j('/api/admin/create-coach', {
+    method: 'POST',
+    headers: { authorization: `Bearer ${admTok}` },
+    body: JSON.stringify({ email: 'agent1@formadock.dev', name: 'Agent Hana', password: 'agent-password-1234', role: 'support', planId: 'trial' })
+  });
+  ok('POST /api/admin/create-coach (role=support) -> 200', supAgentCreate.status === 200, supAgentCreate.d);
+  const supAgentLogin = await j('/api/auth/login', {
+    method: 'POST',
+    body: JSON.stringify({ email: 'agent1@formadock.dev', password: 'agent-password-1234' })
+  });
+  const agentTok = supAgentLogin.d?.token || '';
+  ok('support employee login -> role=support', supAgentLogin.status === 200 && supAgentLogin.d?.coach?.role === 'support', supAgentLogin.d);
+  const agentAdmin403 = await j('/api/admin/dashboard', { headers: { authorization: `Bearer ${agentTok}` } });
+  ok('support employee CANNOT access /api/admin/dashboard -> 403', agentAdmin403.status === 403, agentAdmin403.status);
+  const agentQueue = await j('/api/support/staff/tickets', { headers: { authorization: `Bearer ${agentTok}` } });
+  ok('support employee CAN access /api/support/staff/tickets -> 200', agentQueue.status === 200 && agentQueue.d?.tickets?.length >= 1, agentQueue.d);
+  const tkId = supGuestTk.d?.ticket?.id;
+  await j('/api/support/staff/reply', {
+    method: 'POST',
+    headers: { authorization: `Bearer ${agentTok}` },
+    body: JSON.stringify({ id: tkId, message: 'Internal check: visitor checkout ok', internal: true })
+  });
+  const agentPubRep = await j('/api/support/staff/reply', {
+    method: 'POST',
+    headers: { authorization: `Bearer ${agentTok}` },
+    body: JSON.stringify({ id: tkId, message: 'Go to Settings -> Account -> Redeem', internal: false })
+  });
+  ok('support employee public reply -> sets waiting_user', agentPubRep.status === 200 && agentPubRep.d?.ticket?.status === 'waiting_user', agentPubRep.d);
+  const guestViewAfter = await j(`/api/support/my-tickets?code=${encodeURIComponent(supGuestTk.d?.ticket?.code)}&token=${encodeURIComponent(supGuestTk.d?.trackingToken)}`);
+  const gMsgs = guestViewAfter.d?.tickets?.[0]?.messages || [];
+  ok('customer sees public reply & NEVER sees internal note', gMsgs.some((m) => m.body.includes('Redeem')) && !gMsgs.some((m) => m.body.includes('Internal check')), gMsgs);
+
   const sw = await fetch(`${BASE}/sw.js`);
   ok('GET /sw.js -> 200', sw.status === 200, sw.status);
 } catch (e) {

@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FormaDock — Admin Command Center</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230c0e12'/><path d='M7 22l4-12h11l-1.5 4H14l-1.2 3.5H19L17.8 22H7z' fill='%23c6f14e'/></svg>">
+<style>
+:root{
+  --bg:#090b0f;--bg2:#0f131a;--card:#141923;--card2:#1a2130;
+  --line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.15);
+  --txt:#eef2f7;--dim:#9aa5b5;--mut:#647082;
+  --acc:#c6f14e;--acc-ink:#090b0f;--acc-dim:rgba(198,241,78,.12);--acc-line:rgba(198,241,78,.35);
+  --green:#34d399;--green-dim:rgba(52,211,153,.13);
+  --amber:#fbbf24;--amber-dim:rgba(251,191,36,.13);
+  --red:#f87171;--red-dim:rgba(248,113,113,.13);
+  --blue:#60a5fa;--blue-dim:rgba(96,165,250,.13);
+  --r:14px;--font:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;background:var(--bg);color:var(--txt);font-family:var(--font);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+
+.app{display:flex;min-height:100vh;width:100%;overflow-x:hidden}
+.side{width:252px;flex-shrink:0;background:var(--bg2);border-inline-end:1px solid var(--line);display:flex;flex-direction:column;padding:18px 14px;position:sticky;top:0;height:100vh;overflow-y:auto;z-index:20}
+.brand{display:flex;align-items:center;gap:10px;padding:6px 10px 18px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.brand-mark{width:32px;height:32px;border-radius:9px;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;font-weight:900;font-size:15px;letter-spacing:-.04em;flex-shrink:0}
+.brand-txt b{display:block;font-size:14px;letter-spacing:.02em}
+.brand-txt span{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:700}
+
+.nav-grp{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);padding:12px 10px 6px;font-weight:700}
+.nav-it{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:10px 12px;border-radius:10px;border:1px solid transparent;background:none;color:var(--dim);cursor:pointer;font-size:13px;font-weight:600;text-align:start;transition:all .15s}
+.nav-it:hover{background:rgba(255,255,255,.04);color:var(--txt)}
+.nav-it.on{background:var(--acc-dim);border-color:var(--acc-line);color:var(--acc)}
+.nav-it .l{display:flex;align-items:center;gap:10px;min-width:0}
+.nav-cnt{font-size:11px;padding:1px 7px;border-radius:99px;background:rgba(255,255,255,.06);color:var(--dim);font-family:var(--mono)}
+.nav-cnt.warn{background:var(--amber-dim);color:var(--amber);font-weight:700}
+.nav-it.on .nav-cnt{background:var(--acc);color:var(--acc-ink);font-weight:700}
+
+.side-foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.adm-pill{padding:10px 12px;border-radius:11px;background:var(--card);border:1px solid var(--line);font-size:12px}
+.adm-pill b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adm-pill span{color:var(--dim);font-size:11px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.main{flex:1;min-width:0;max-width:100%;display:flex;flex-direction:column}
+.topbar{position:sticky;top:0;z-index:15;background:rgba(9,11,15,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top-l{display:flex;align-items:center;gap:12px;min-width:0}
+.top-l h1{font-size:16px;font-weight:700;letter-spacing:-.01em}
+.live-dot{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;font-size:11px;font-weight:700;background:var(--green-dim);color:var(--green);border:1px solid rgba(52,211,153,.28)}
+.live-dot i{width:6px;height:6px;border-radius:50%;background:var(--green);display:block}
+.top-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+.content{padding:24px;max-width:1440px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+
+.mob-nav{display:none;overflow-x:auto;max-width:100%;gap:6px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--bg2);-webkit-overflow-scrolling:touch}
+.mob-nav::-webkit-scrollbar{display:none}
+.mob-tab{white-space:nowrap;padding:7px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--dim);font-size:12px;font-weight:600;cursor:pointer}
+.mob-tab.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc);font-weight:700}
+
+.kgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.kcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:flex;flex-direction:column;gap:6px;transition:border-color .15s}
+.kcard:hover{border-color:var(--line2)}
+.kcard.hi{border-color:var(--acc-line);background:linear-gradient(145deg,rgba(198,241,78,.09),var(--card))}
+.klbl{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.kval{font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.ksub{font-size:11.5px;color:var(--dim)}
+
+.g2{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
+.g2e{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.card-h h2{font-size:14.5px;font-weight:700}
+.card-h p{font-size:12px;color:var(--dim);margin-top:2px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 13px;border-radius:10px;font-size:12.5px;font-weight:600;border:1px solid var(--line2);background:var(--card2);color:var(--txt);cursor:pointer;transition:all .15s;white-space:nowrap}
+.btn:hover{border-color:rgba(255,255,255,.3);background:#222b3d}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-acc{background:var(--acc);color:var(--acc-ink);border-color:var(--acc);font-weight:700}
+.btn-acc:hover{background:#d4ff5e;border-color:#d4ff5e}
+.btn-red{background:var(--red-dim);color:var(--red);border-color:rgba(248,113,113,.3)}
+.btn-red:hover{background:rgba(248,113,113,.22)}
+.btn-green{background:var(--green-dim);color:var(--green);border-color:rgba(52,211,153,.3)}
+.btn-sm{padding:6px 10px;font-size:11.5px;border-radius:8px}
+.btn-ghost{background:transparent;border-color:var(--line)}
+
+.inp,.sel,.ta{width:100%;padding:9px 12px;border-radius:10px;border:1px solid var(--line2);background:var(--bg);color:var(--txt);font-size:13px;outline:none;transition:border-color .15s}
+.inp:focus,.sel:focus,.ta:focus{border-color:var(--acc)}
+.ta{min-height:84px;resize:vertical}
+.lbl{display:block;font-size:11.5px;font-weight:600;color:var(--dim);margin-bottom:5px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+
+.bdg{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:700;white-space:nowrap}
+.bdg-green{background:var(--green-dim);color:var(--green)}
+.bdg-amber{background:var(--amber-dim);color:var(--amber)}
+.bdg-red{background:var(--red-dim);color:var(--red)}
+.bdg-blue{background:var(--blue-dim);color:var(--blue)}
+.bdg-lime{background:var(--acc-dim);color:var(--acc)}
+.bdg-gray{background:rgba(255,255,255,.07);color:var(--dim)}
+
+.chip-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.chip-btn{padding:6px 11px;border-radius:99px;border:1px solid var(--line);background:var(--bg2);color:var(--dim);font-size:11.5px;font-weight:600;cursor:pointer}
+.chip-btn.on{background:var(--txt);color:var(--bg);border-color:var(--txt)}
+
+.tbl-wrap{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:12px;background:var(--bg2)}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:9px 9px;text-align:start;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);background:rgba(255,255,255,.02);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:rgba(255,255,255,.025)}
+.mono{font-family:var(--mono);font-size:11.5px}
+
+.bar{height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:4px}
+.bar>i{display:block;height:100%;border-radius:99px;background:var(--acc)}
+
+.hlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.hitem{padding:11px 13px;border-radius:11px;background:var(--bg2);border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hitem b{font-size:12px;display:block}
+.hitem span{font-size:11px;color:var(--dim)}
+
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal-bg.open{display:flex}
+.modal{background:var(--card);border:1px solid var(--line2);border-radius:16px;max-width:720px;width:100%;max-height:88vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.6)}
+.modal-h{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.modal-h h3{font-size:15px;font-weight:700}
+.modal-b{padding:18px 20px;overflow-y:auto;display:flex;flex-direction:column;gap:14px}
+.modal-f{padding:14px 20px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+
+.gate{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at top,rgba(198,241,78,.08),transparent 60%),var(--bg)}
+.gate-card{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line2);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:14px}
+
+.toast{position:fixed;bottom:20px;inset-inline-end:20px;padding:11px 16px;border-radius:11px;background:var(--card2);border:1px solid var(--acc-line);color:var(--txt);font-size:12.5px;font-weight:600;box-shadow:0 12px 32px rgba(0,0,0,.45);z-index:80;display:none}
+.toast.show{display:block}
+
+.banner-prev{padding:12px 16px;border-radius:11px;border:1px solid var(--line2);display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.banner-prev.info{background:var(--blue-dim);border-color:rgba(96,165,250,.35)}
+.banner-prev.warn{background:var(--amber-dim);border-color:rgba(251,191,36,.35)}
+.banner-prev.promo{background:var(--acc-dim);border-color:var(--acc-line)}
+
+@media(max-width:1080px){
+  .kgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g2,.g2e{grid-template-columns:1fr}
+}
+@media(max-width:860px){
+  .side{display:none}
+  .mob-nav{display:flex}
+  .topbar{padding:12px 16px}
+  .content{padding:16px}
+}
+@media(max-width:520px){
+  .kgrid{grid-template-columns:1fr}
+  .kval{font-size:22px}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<div class="modal-bg" id="modal-bg" role="dialog" aria-modal="true">
+  <div class="modal" id="modal-box"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+const PLAN_NAMES = {
+  trial:'Free Trial', basic:'Basic', professional:'Professional', elite:'Elite (50+)',
+  gym_trial:'Club Trial', gym_studio:'Gym Studio', gym_chain:'Gym Chain', gym_enterprise:'Enterprise', club:'Club (Legacy)'
+};
+const ALL_PLANS = ['trial','basic','professional','elite','gym_trial','gym_studio','gym_chain','gym_enterprise','club'];
+const PAID_PLANS = ['basic','professional','elite','gym_studio','gym_chain','gym_enterprise','club'];
+const FA = {
+  'Admin Command Center':'اتاق فرماندهی ادمین',
+  'Navigation':'منوی فرماندهی',
+  'System Operational':'سیستم آنلاین و عملیاتی',
+  'Overview':'نمای کلی',
+  'Coaches & Accounts':'مربیان و حساب‌ها',
+  'Gyms & Organizations':'باشگاه‌ها و سازمان‌ها',
+  'Orders & Revenue':'سفارش‌ها و درآمد',
+  'Coupons & Promos':'کدهای تخفیف و فعال‌سازی',
+  'Broadcast & System':'اطلاع‌رسانی و وضعیت سیستم',
+  'Audit Log':'تاریخچه عملیات ادمین',
+  'Refresh':'به‌روزرسانی',
+  'Workspace App':'ورود به پنل کاربری',
+  'Shop':'وب‌سایت فروش',
+  'Sign out':'خروج',
+  'Admin Session':'نشست مدیر',
+  'Estimated MRR':'درآمد ماهانه تخمینی (MRR)',
+  'ARR Run-Rate':'نرخ سالانه (ARR)',
+  'Active Paid':'اشتراک‌های فعال پولی',
+  'Total Athletes':'کل شاگردان فعال',
+  'Shop Revenue':'فروش وب‌سایت',
+  'AI Drafts (Month)':'مصرف هوش مصنوعی ماه',
+  'Active Coupons':'کوپن‌های فعال',
+  'Media & Storage':'فضای رسانه و فایل',
+  'Live Sessions & Push':'نشست‌های فعال و نوتیفیکیشن',
+  'Plan Distribution':'توزیع پلن‌ها',
+  'Billing Cycle Mix':'سهم دوره‌های پرداخت',
+  'Retention & Expiring Soon':'رادار تمدید و ظرفیت',
+  'Near Seat Capacity':'نزدیک سقف ظرفیت شاگرد',
+  'System Readiness':'وضعیت سرویس‌ها و زیرساخت',
+  'Recent Orders':'آخرین سفارش‌ها',
+  'Latest Admin Actions':'آخرین اقدامات ادمین',
+  'Quick Batch Coupon':'ساخت سریع کد',
+  'Search name, email, workspace code...':'جستجو نام، ایمیل یا کد فضا...',
+  'All Plans':'همه پلن‌ها',
+  'All':'همه',
+  'Active Paid Filter':'فعال پولی',
+  'Trial':'آزمایشی',
+  'Expired':'منقضی‌شده',
+  'Suspended':'مسدود',
+  'Expiring ≤7d':'در آستانه انقضا (≤۷ روز)',
+  'Admins':'ادمین‌ها',
+  '+ Create Coach / Gym':'+ ساخت مربی / باشگاه جدید',
+  'Grant / Extend':'تمدید / ارتقا پلن',
+  'Extend':'تمدید',
+  'Inspect':'جزئیات کامل',
+  'Suspend':'مسدود کردن',
+  'Restore':'رفع مسدودی',
+  'Promote to Admin':'ارتقا به ادمین',
+  'Demote to Coach':'تنزل به مربی',
+  'Revoke All Sessions':'بستن همه نشست‌ها',
+  'Export CSV':'خروجی CSV',
+  'Manual Payment Requests':'درخواست‌های پرداخت دستی',
+  'Approve':'تایید و فعال‌سازی',
+  'Reject':'رد درخواست',
+  'Create Promo / Activation Codes':'ساخت تکی یا گروهی کد اشتراک',
+  'Generate Codes':'تولید کدها',
+  'Platform Broadcast Banner':'بنر اطلاع‌رسانی سراسری سیستم',
+  'Server & Environment Diagnostics':'تشخیص وضعیت سرور و محیط',
+  'Sign in to Command Center':'ورود به اتاق فرماندهی ادمین',
+  'Email':'ایمیل',
+  'Password':'رمز عبور',
+  'Enter Command Center':'ورود به پنل فرماندهی',
+  'Account':'حساب کاربری',
+  'Workspace':'فضای کار',
+  'Plan':'پلن',
+  'Remaining':'باقیمانده',
+  'Seats':'ظرفیت',
+  'AI':'هوش مصنوعی',
+  'Status':'وضعیت',
+  'Actions':'عملیات',
+  'Organization':'سازمان / باشگاه',
+  'Owner':'مالک',
+  'Branches':'شعب',
+  'Staff':'تیم و پرسنل',
+  'NFC Machines':'دستگاه‌های NFC',
+  'Athletes':'شاگردان',
+  'Close':'بستن',
+  'Save Note':'ذخیره یادداشت مدیر',
+  'Save Announcement':'ذخیره و انتشار بنر',
+  'Disable Banner':'غیرفعال‌سازی بنر'
+};
+
+let uiLang = 'en';
+try { uiLang = localStorage.getItem('fd-admin-lang') === 'fa' ? 'fa' : 'en'; } catch(e){}
+const t = (k) => uiLang === 'fa' ? (FA[k] || k) : k;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtDate = (ts) => ts ? new Date(ts).toLocaleString(uiLang==='fa'?'fa-IR':'en-US',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}) : '—';
+const fmtNum = (n) => Number(n || 0).toLocaleString('en-US');
+
+const S = {
+  token: '',
+  tab: 'overview',
+  loading: true,
+  authState: 'checking',
+  adminEmail: '',
+  dashboard: null,
+  coaches: [],
+  orgs: [],
+  orders: [],
+  manualRequests: [],
+  orderSummary: null,
+  coupons: [],
+  audit: [],
+  announcement: { enabled:false, title:'', message:'', tone:'info' },
+  qCoach: '',
+  fStatus: 'all',
+  fPlan: 'all',
+  qOrder: '',
+  qCoupon: '',
+  qAudit: '',
+  lastCreatedCoupons: []
+};
+
+function readStoredToken(){
+  try {
+    return sessionStorage.getItem('fd-admin-token') || localStorage.getItem('co-auth') || localStorage.getItem('coach-os-shop-token') || '';
+  } catch(e){ return ''; }
+}
+function storeToken(tok){
+  S.token = tok || '';
+  try {
+    if (tok) {
+      sessionStorage.setItem('fd-admin-token', tok);
+      localStorage.setItem('co-auth', tok);
+    } else {
+      sessionStorage.removeItem('fd-admin-token');
+      localStorage.removeItem('co-auth');
+      localStorage.removeItem('coach-os-shop-token');
+    }
+  } catch(e){}
+}
+
+let toastTimer;
+function toast(msg){
+  const el = $('toast');
+  if(!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+}
+
+async function api(path, opts = {}){
+  const headers = Object.assign({ 'content-type': 'application/json' }, opts.headers || {});
+  if (S.token) headers['authorization'] = 'Bearer ' + S.token;
+  const r = await fetch(path, { method: opts.method || 'GET', headers, body: opts.body });
+  const d = await r.json().catch(() => null);
+  return { ok: r.ok, status: r.status, d };
+}
+
+async function loadTabData(tab){
+  if (tab === 'overview') {
+    const res = await api('/api/admin/dashboard');
+    if (res.ok && res.d?.ok) {
+      S.dashboard = res.d;
+      if (res.d.announcement) S.announcement = res.d.announcement;
+    }
+    return res;
+  }
+  if (tab === 'coaches') {
+    const res = await api('/api/admin/coaches');
+    if (res.ok && res.d?.ok) S.coaches = res.d.coaches || [];
+    return res;
+  }
+  if (tab === 'orgs') {
+    const res = await api('/api/admin/orgs');
+    if (res.ok && res.d?.ok) S.orgs = res.d.orgs || [];
+    return res;
+  }
+  if (tab === 'orders') {
+    const res = await api('/api/admin/orders');
+    if (res.ok && res.d?.ok) {
+      S.orders = res.d.orders || [];
+      S.manualRequests = res.d.manualRequests || [];
+      S.orderSummary = res.d.summary || null;
+    }
+    return res;
+  }
+  if (tab === 'coupons') {
+    const res = await api('/api/admin/coupons');
+    if (res.ok && res.d?.ok) S.coupons = res.d.coupons || [];
+    return res;
+  }
+  if (tab === 'system') {
+    const [dRes, aRes] = await Promise.all([api('/api/admin/dashboard'), api('/api/admin/announcement')]);
+    if (dRes.ok && dRes.d?.ok) S.dashboard = dRes.d;
+    if (aRes.ok && aRes.d?.ok && aRes.d.announcement) S.announcement = aRes.d.announcement;
+    return dRes;
+  }
+  if (tab === 'audit') {
+    const res = await api('/api/admin/audit');
+    if (res.ok && res.d?.ok) S.audit = res.d.audit || [];
+    return res;
+  }
+}
+
+async function boot(){
+  document.documentElement.lang = uiLang;
+  document.documentElement.dir = uiLang === 'fa' ? 'rtl' : 'ltr';
+  S.token = readStoredToken();
+  if (!S.token) { S.authState = 'login'; S.loading = false; render(); return; }
+  S.loading = true;
+  render();
+  const [meRes, dashRes] = await Promise.all([api('/api/auth/me'), api('/api/admin/dashboard')]);
+  if (meRes.ok && meRes.d?.ok && meRes.d.coach) {
+    S.adminEmail = meRes.d.coach.email || '';
+  }
+  if (dashRes.status === 401) { S.authState = 'login'; S.loading = false; render(); return; }
+  if (dashRes.status === 403) { S.authState = 'forbidden'; S.loading = false; render(); return; }
+  if (dashRes.ok && dashRes.d?.ok) {
+    S.dashboard = dashRes.d;
+    if (dashRes.d.announcement) S.announcement = dashRes.d.announcement;
+    S.authState = 'ready';
+    S.loading = false;
+    render();
+    loadTabData('coaches').then(() => render());
+  } else {
+    S.authState = 'login';
+    S.loading = false;
+    render();
+  }
+}
+
+function openModal(html){
+  const box = $('modal-box');
+  const bg = $('modal-bg');
+  if(!box || !bg) return;
+  box.innerHTML = html;
+  bg.classList.add('open');
+}
+function closeModal(){
+  const bg = $('modal-bg');
+  if(bg) bg.classList.remove('open');
+}
+
+function statusBadge(c){
+  const st = c.suspended ? 'suspended' : (c.access?.status || 'trial');
+  const map = {
+    active: ['bdg-green', 'Active'],
+    trial: ['bdg-lime', 'Trial'],
+    expired: ['bdg-amber', 'Expired'],
+    suspended: ['bdg-red', 'Suspended']
+  };
+  const [cls, lbl] = map[st] || ['bdg-gray', st];
+  return `<span class="bdg ${cls}">${esc(lbl)}</span>`;
+}
+
+function renderOverview(){
+  const d = S.dashboard;
+  if (!d) return `<div class="card">Loading…</div>`;
+  const k = d.kpis || {};
+  const rt = d.runtime || {};
+  const planEntries = Object.entries(d.planCounts || {}).sort((a,b) => b[1] - a[1]);
+  const totalP = Math.max(1, k.totalCoaches || 1);
+  const cycles = k.cycles || { '1m':0, '3m':0, '6m':0, '12m':0 };
+  const totalOrders = Math.max(1, k.totalOrders || 1);
+  const expList = d.expiringSoon || [];
+  const capList = d.nearCapCoaches || [];
+
+  return `
+  ${k.pendingManualRequests ? `<div class="banner-prev warn"><div><b>${fmtNum(k.pendingManualRequests)} pending manual payment request(s)</b><div style="font-size:12px;color:var(--dim)">Waiting for admin approval & subscription activation.</div></div><button class="btn btn-acc btn-sm" data-act="go-tab" data-tab="orders">Review Requests →</button></div>` : ''}
+
+  <div class="kgrid">
+    <div class="kcard hi">
+      <div class="klbl"><span>${t('Estimated MRR')}</span><span class="bdg bdg-lime">EUR</span></div>
+      <div class="kval">€${fmtNum(k.mrrEur)}</div>
+      <div class="ksub">${t('ARR Run-Rate')}: €${fmtNum(k.arrEur)}</div>
+    </div>
+    <div class="kcard">
+      <div class="klbl"><span>${t('Active Paid')}</span><span class="bdg bdg-green">${fmtNum(k.totalCoaches)} total</span></div>
+      <div class="kval">${fmtNum(k.activePaid)}</div>
+      <div class="ksub">${fmtNum(k.trials)} trial · ${fmtNum(k.expired)} expired · ${fmtNum(k.suspended)} suspended</div>
+    </div>
+    <div class="kcard">
+      <div class="klbl"><span>${t('Total Athletes')}</span><span class="bdg bdg-blue">${fmtNum(k.totalOrgs)} clubs</span></div>
+      <div class="kval">${fmtNum(k.totalAthletes)}</div>
+      <div class="ksub">${fmtNum(k.totalBranches)} branches · ${fmtNum(k.totalMachines)} NFC machines</div>
+    </div>
+    <div class="kcard">
+      <div class="klbl"><span>${t('Shop Revenue')}</span><span class="bdg bdg-gray">${fmtNum(k.totalOrders)} orders</span></div>
+      <div class="kval">€${fmtNum(k.eurTotal)} <span style="font-size:15px;color:var(--dim)">+ $${fmtNum(k.usdTotal)}</span></div>
+      <div class="ksub">+${fmtNum(k.signups7d)} signups (7d) · +${fmtNum(k.signups30d)} (30d)</div>
+    </div>
+  </div>
+
+  <div class="kgrid">
+    <div class="kcard">
+      <div class="klbl"><span>${t('AI Drafts (Month)')}</span></div>
+      <div class="kval">${fmtNum(k.totalAiUsed)}</div>
+      <div class="ksub">${rt.aiConfigured ? 'Gemini API Active' : 'AI Key Not Set (Fallback Mode)'}</div>
+    </div>
+    <div class="kcard">
+      <div class="klbl"><span>${t('Active Coupons')}</span></div>
+      <div class="kval">${fmtNum(k.activeCoupons)} <span style="font-size:14px;color:var(--dim)">/ ${fmtNum(k.totalCoupons)}</span></div>
+      <div class="ksub">${fmtNum(k.totalRedemptions)} total redemptions</div>
+    </div>
+    <div class="kcard">
+      <div class="klbl"><span>${t('Media & Storage')}</span></div>
+      <div class="kval">${k.totalMediaMB || 0} <span style="font-size:14px;color:var(--dim)">MB</span></div>
+      <div class="ksub">${fmtNum(k.totalMediaFiles)} voice/media blobs stored</div>
+    </div>
+    <div class="kcard">
+      <div class="klbl"><span>${t('Live Sessions & Push')}</span></div>
+      <div class="kval">${fmtNum(k.totalActiveSessions)}</div>
+      <div class="ksub">${fmtNum(k.totalPushDevices)} push devices · ${fmtNum(k.admins)} admins · ${fmtNum(k.supportStaffCount)} support</div>
+    </div>
+  </div>
+
+  <div class="card" style="padding:14px 18px;border-color:rgba(96,165,250,.3);background:linear-gradient(135deg,var(--blue-dim),transparent);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+    <div>
+      <b style="font-size:14px">Support Desk &amp; Staff Queue</b>
+      <div style="font-size:12px;color:var(--dim);margin-top:2px">${fmtNum(k.openSupportTickets)} open tickets · ${fmtNum(k.unassignedSupportTickets)} unassigned · ${fmtNum(k.supportStaffCount)} dedicated support agents</div>
+    </div>
+    <a class="btn btn-acc btn-sm" href="/support" target="_blank" rel="noopener">Open Support Desk (/support) ↗</a>
+  </div>
+
+  <div class="g2e">
+    <div class="card">
+      <div class="card-h">
+        <div><h2>${t('Retention & Expiring Soon')} (${fmtNum(expList.length)})</h2><p>Accounts expiring within 7 days</p></div>
+        <button class="btn btn-sm" data-act="jump-expiring">View Expiring →</button>
+      </div>
+      <div class="tbl-wrap"><table><thead><tr><th>Coach</th><th>Plan</th><th>Left</th><th style="text-align:end">Action</th></tr></thead><tbody>
+        ${expList.length ? expList.map(x => `<tr>
+          <td><b>${esc(x.name || x.email)}</b><div class="mono" style="color:var(--dim)">${esc(x.email)}</div></td>
+          <td><span class="bdg bdg-gray">${esc(PLAN_NAMES[x.plan]||x.plan)}</span></td>
+          <td><span class="bdg ${x.daysLeft<=2?'bdg-red':'bdg-amber'}">${x.daysLeft}d</span></td>
+          <td style="text-align:end"><button class="btn btn-acc btn-sm" data-act="open-grant" data-email="${esc(x.email)}" data-plan="${esc(x.plan)}">${t('Extend')}</button></td>
+        </tr>`).join('') : `<tr><td colspan="4" style="color:var(--dim)">No accounts expiring within 7 days.</td></tr>`}
+      </tbody></table></div>
+    </div>
+
+    <div class="card">
+      <div class="card-h">
+        <div><h2>${t('Near Seat Capacity')} (${fmtNum(capList.length)})</h2><p>Coaches using ≥80% of client slots (upgrade targets)</p></div>
+      </div>
+      <div class="tbl-wrap"><table><thead><tr><th>Coach</th><th>Plan</th><th>Usage</th><th style="text-align:end">Action</th></tr></thead><tbody>
+        ${capList.length ? capList.map(x => `<tr>
+          <td><b>${esc(x.name || x.email)}</b><div class="mono" style="color:var(--dim)">${esc(x.email)}</div></td>
+          <td><span class="bdg bdg-gray">${esc(PLAN_NAMES[x.plan]||x.plan)}</span></td>
+          <td class="mono"><span class="bdg bdg-amber">${fmtNum(x.seats)} / ${fmtNum(x.maxSeats)}</span></td>
+          <td style="text-align:end"><button class="btn btn-acc btn-sm" data-act="open-grant" data-email="${esc(x.email)}" data-plan="${esc(x.plan)}">Upgrade</button></td>
+        </tr>`).join('') : `<tr><td colspan="4" style="color:var(--dim)">No accounts near client capacity yet.</td></tr>`}
+      </tbody></table></div>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="card-h">
+        <div><h2>${t('Plan Distribution')}</h2><p>Active + trial accounts across all 9 tiers</p></div>
+        <button class="btn btn-sm" data-act="go-tab" data-tab="coaches">Manage All →</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        ${planEntries.length ? planEntries.map(([pid, cnt]) => {
+          const pct = Math.round((cnt / totalP) * 100);
+          return `<div>
+            <div style="display:flex;justify-content:space-between;font-size:12.5px">
+              <b>${esc(PLAN_NAMES[pid] || pid)}</b>
+              <span class="mono">${fmtNum(cnt)} (${pct}%)</span>
+            </div>
+            <div class="bar"><i style="width:${pct}%"></i></div>
+          </div>`;
+        }).join('') : `<div style="color:var(--dim)">No registered accounts yet.</div>`}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-h">
+        <div><h2>${t('Billing Cycle Mix')}</h2><p>Shop checkout duration breakdown</p></div>
+        <button class="btn btn-sm" data-act="go-tab" data-tab="orders">Orders →</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        ${[['1m','Monthly (30d)'],['3m','3 Months (90d)'],['6m','6 Months (180d)'],['12m','Yearly (365d)']].map(([c, lbl]) => {
+          const cnt = cycles[c] || 0;
+          const pct = k.totalOrders ? Math.round((cnt / totalOrders) * 100) : 0;
+          return `<div>
+            <div style="display:flex;justify-content:space-between;font-size:12.5px">
+              <span>${lbl}</span>
+              <span class="mono">${fmtNum(cnt)} (${pct}%)</span>
+            </div>
+            <div class="bar"><i style="width:${pct}%;background:var(--blue)"></i></div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-h">
+      <div><h2>${t('System Readiness')}</h2><p>Live backend engine, storage driver, and external integrations</p></div>
+      <button class="btn btn-sm" data-act="go-tab" data-tab="system">Configure Banner →</button>
+    </div>
+    <div class="hlist">
+      <div class="hitem"><div><b>Database Engine</b><span>${esc(rt.db || 'SQLite')}</span></div><span class="bdg bdg-green">Ready</span></div>
+      <div class="hitem"><div><b>Gemini AI</b><span>${rt.aiConfigured ? 'GEMINI_API_KEY configured' : 'Disabled (set env)'}</span></div><span class="bdg ${rt.aiConfigured?'bdg-green':'bdg-amber'}">${rt.aiConfigured?'Live':'Off'}</span></div>
+      <div class="hitem"><div><b>Resend Mail</b><span>${rt.mailConfigured ? 'RESEND_API_KEY configured' : 'Disabled (console mode)'}</span></div><span class="bdg ${rt.mailConfigured?'bdg-green':'bdg-amber'}">${rt.mailConfigured?'Live':'Off'}</span></div>
+      <div class="hitem"><div><b>Strava OAuth</b><span>${rt.stravaLive ? 'Production OAuth' : 'Sandbox Simulator'}</span></div><span class="bdg ${rt.stravaLive?'bdg-green':'bdg-blue'}">${rt.stravaLive?'Live':'Sim'}</span></div>
+      <div class="hitem"><div><b>Web Push VAPID</b><span>${rt.pushConfigured ? 'Keys active' : 'Not configured'}</span></div><span class="bdg ${rt.pushConfigured?'bdg-green':'bdg-gray'}">${rt.pushConfigured?'Ready':'Off'}</span></div>
+      <div class="hitem"><div><b>Checkout Mode</b><span>${rt.demoCheckout ? 'Demo Gateway Active' : 'Strict Production'}</span></div><span class="bdg ${rt.demoCheckout?'bdg-lime':'bdg-green'}">${rt.demoCheckout?'Demo':'Prod'}</span></div>
+    </div>
+  </div>
+
+  <div class="g2e">
+    <div class="card">
+      <div class="card-h"><h2>${t('Recent Orders')}</h2><button class="btn btn-sm" data-act="go-tab" data-tab="orders">View All</button></div>
+      <div class="tbl-wrap"><table><thead><tr><th>Buyer</th><th>Plan</th><th>Amount</th><th>Date</th></tr></thead><tbody>
+        ${(d.recentOrders || []).length ? d.recentOrders.map(o => `<tr>
+          <td><b>${esc(o.name || o.email)}</b><div class="mono" style="color:var(--dim)">${esc(o.email)}</div></td>
+          <td><span class="bdg bdg-lime">${esc(PLAN_NAMES[o.planId] || o.planId)}</span> <span class="mono">${esc(o.cycle || '1m')}</span></td>
+          <td class="mono">${o.currency==='USD'?'$':'€'}${fmtNum(o.amount)} ${esc(o.currency||'EUR')}</td>
+          <td style="color:var(--dim)">${fmtDate(o.createdAt)}</td>
+        </tr>`).join('') : `<tr><td colspan="4" style="color:var(--dim)">No shop orders recorded yet.</td></tr>`}
+      </tbody></table></div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>${t('Latest Admin Actions')}</h2><button class="btn btn-sm" data-act="go-tab" data-tab="audit">Full Audit</button></div>
+      <div class="tbl-wrap"><table><thead><tr><th>Action</th><th>Target</th><th>Admin</th><th>Time</th></tr></thead><tbody>
+        ${(d.recentAudit || []).length ? d.recentAudit.map(a => `<tr>
+          <td><span class="bdg bdg-blue mono">${esc(a.action)}</span></td>
+          <td><b>${esc(a.target)}</b><div style="color:var(--dim);font-size:11px">${esc(a.detail)}</div></td>
+          <td class="mono" style="color:var(--dim)">${esc(a.admin)}</td>
+          <td style="color:var(--dim)">${fmtDate(a.at)}</td>
+        </tr>`).join('') : `<tr><td colspan="4" style="color:var(--dim)">No admin audit entries yet.</td></tr>`}
+      </tbody></table></div>
+    </div>
+  </div>`;
+}
+
+function filteredCoaches(){
+  const q = S.qCoach.trim().toLowerCase();
+  return (S.coaches || []).filter(c => {
+    const st = c.suspended ? 'suspended' : (c.access?.status || 'trial');
+    if (S.fStatus === 'admin' && c.role !== 'admin') return false;
+    else if (S.fStatus === 'support' && c.role !== 'support') return false;
+    else if (S.fStatus === 'expiring' && !(!c.suspended && (st === 'active' || st === 'trial') && c.daysLeft != null && c.daysLeft <= 7)) return false;
+    else if (S.fStatus !== 'all' && S.fStatus !== 'admin' && S.fStatus !== 'support' && S.fStatus !== 'expiring' && st !== S.fStatus) return false;
+    if (S.fPlan !== 'all' && c.plan !== S.fPlan) return false;
+    if (q) {
+      const hay = `${c.name} ${c.email} ${c.workspaceCode || ''} ${c.country || ''} ${c.adminNote || ''} ${c.id}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function renderCoaches(){
+  const list = filteredCoaches();
+  return `
+  <div class="card">
+    <div class="card-h">
+      <div><h2>${t('Coaches & Accounts')} (${fmtNum(list.length)} / ${fmtNum(S.coaches.length)})</h2><p>Inspect workspaces, create VIP/gym accounts, grant subscriptions, suspend, or revoke sessions</p></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <input class="inp" id="adm-q-coach" value="${esc(S.qCoach)}" placeholder="${t('Search name, email, workspace code...')}" style="width:240px">
+        <select class="sel" id="adm-f-plan" style="width:155px">
+          <option value="all">${t('All Plans')}</option>
+          ${Object.entries(PLAN_NAMES).map(([id, lbl]) => `<option value="${id}" ${S.fPlan===id?'selected':''}>${esc(lbl)}</option>`).join('')}
+        </select>
+        <button class="btn btn-acc" data-act="open-create-coach">${t('+ Create Coach / Gym')}</button>
+      </div>
+    </div>
+
+    <div class="chip-bar" style="margin-bottom:14px">
+      ${[['all','All'],['active','Active Paid Filter'],['trial','Trial'],['expiring','Expiring ≤7d'],['expired','Expired'],['suspended','Suspended'],['support','Support Staff'],['admin','Admins']].map(([k, lbl]) =>
+        `<button class="chip-btn ${S.fStatus===k?'on':''}" data-act="f-status" data-v="${k}">${t(lbl)}</button>`
+      ).join('')}
+    </div>
+
+    <div class="tbl-wrap">
+      <table style="min-width:760px">
+        <thead>
+          <tr>
+            <th>${t('Account')}</th>
+            <th>${t('Workspace')}</th>
+            <th>${t('Plan')}</th>
+            <th>${t('Remaining')}</th>
+            <th>${t('Seats')}</th>
+            <th>${t('AI')}</th>
+            <th>${t('Status')}</th>
+            <th style="text-align:end">${t('Actions')}</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${list.length ? list.map(c => {
+            const dl = c.daysLeft;
+            const pct = dl == null ? 0 : Math.min(100, Math.round((dl / 30) * 100));
+            const seatPct = c.seats == null ? 0 : Math.min(100, Math.round((c.seats / Math.max(1, c.maxSeats)) * 100));
+            return `<tr>
+              <td>
+                <b>${esc(c.name || '—')}</b> ${c.role==='admin'?'<span class="bdg bdg-lime">ADMIN</span>':(c.role==='support'?'<span class="bdg bdg-blue">SUPPORT</span>':'')} ${c.adminNote?'<span class="bdg bdg-blue" title="Has admin note">NOTE</span>':''}
+                <div class="mono" style="color:var(--dim)">${esc(c.email)}</div>
+              </td>
+              <td>
+                <span class="mono">${esc(c.workspaceCode || '—')}</span>
+                ${c.orgId ? `<div><span class="bdg bdg-blue">${esc(c.orgRole || 'org')}</span></div>` : ''}
+              </td>
+              <td><span class="bdg bdg-gray">${esc(PLAN_NAMES[c.plan] || c.plan)}</span></td>
+              <td style="min-width:84px">
+                <div class="mono">${dl == null ? '—' : `${dl}d`}</div>
+                ${dl != null ? `<div class="bar"><i style="width:${pct}%;background:${dl<=3?'var(--red)':dl<=7?'var(--amber)':'var(--green)'}"></i></div>` : ''}
+              </td>
+              <td style="min-width:84px">
+                <div class="mono">${c.seats == null ? '—' : `${fmtNum(c.seats)}/${fmtNum(c.maxSeats)}`}</div>
+                ${c.seats != null ? `<div class="bar"><i style="width:${seatPct}%;background:${seatPct>=95?'var(--red)':'var(--blue)'}"></i></div>` : ''}
+              </td>
+              <td class="mono">${fmtNum(c.aiUsed)}</td>
+              <td>${statusBadge(c)}</td>
+              <td style="text-align:end;white-space:nowrap">
+                <button class="btn btn-sm" data-act="inspect-coach" data-email="${esc(c.email)}">${t('Inspect')}</button>
+                <button class="btn btn-acc btn-sm" data-act="open-grant" data-email="${esc(c.email)}" data-plan="${esc(c.plan)}">${t('Extend')}</button>
+                ${c.role==='admin' ? '' : `<button class="btn btn-sm ${c.suspended?'btn-green':'btn-red'}" data-act="toggle-suspend" data-email="${esc(c.email)}" data-s="${c.suspended?'1':'0'}">${c.suspended ? t('Restore') : t('Suspend')}</button>`}
+              </td>
+            </tr>`;
+          }).join('') : `<tr><td colspan="8" style="color:var(--dim)">No matching coaches or organizations found.</td></tr>`}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+function renderOrgs(){
+  const list = S.orgs || [];
+  return `
+  <div class="card">
+    <div class="card-h">
+      <div><h2>${t('Gyms & Organizations')} (${fmtNum(list.length)})</h2><p>Multi-branch clubs, staff rosters, NFC equipment hubs, and athlete governance</p></div>
+    </div>
+    <div class="tbl-wrap">
+      <table style="min-width:820px">
+        <thead>
+          <tr><th>${t('Organization')}</th><th>${t('Owner')}</th><th>${t('Plan')}</th><th>${t('Branches')}</th><th>${t('Staff')}</th><th>${t('NFC Machines')}</th><th>${t('Athletes')}</th><th style="text-align:end">${t('Actions')}</th></tr>
+        </thead>
+        <tbody>
+          ${list.length ? list.map(o => `<tr>
+            <td><b>${esc(o.name)}</b><div class="mono" style="color:var(--dim)">${esc(o.id)}</div></td>
+            <td><b>${esc(o.ownerName || '—')}</b><div class="mono" style="color:var(--dim)">${esc(o.ownerEmail)}</div></td>
+            <td><span class="bdg bdg-lime">${esc(PLAN_NAMES[o.plan] || o.plan)}</span></td>
+            <td class="mono">${fmtNum(o.branchesCount)}</td>
+            <td class="mono">${fmtNum(o.staffCount)}</td>
+            <td class="mono">${fmtNum(o.machinesCount)}</td>
+            <td class="mono">${o.seats == null ? '—' : `${fmtNum(o.seats)} / ${fmtNum(o.maxSeats)}`}</td>
+            <td style="text-align:end">
+              <button class="btn btn-sm" data-act="inspect-org" data-id="${esc(o.id)}">Inspect Org</button>
+              <button class="btn btn-acc btn-sm" data-act="open-grant" data-email="${esc(o.ownerEmail)}" data-plan="${esc(o.plan)}">${t('Extend')}</button>
+            </td>
+          </tr>`).join('') : `<tr><td colspan="8" style="color:var(--dim)">No gyms or organizations created yet.</td></tr>`}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+function renderOrders(){
+  const q = S.qOrder.trim().toLowerCase();
+  const sum = S.orderSummary || { totalOrders:0, eurTotal:0, usdTotal:0, eurPaidCount:0, usdPaidCount:0, sources:{}, countries:{} };
+  const list = (S.orders || []).filter(o => !q || `${o.ref} ${o.email} ${o.name} ${o.coupon} ${o.planId} ${o.country}`.toLowerCase().includes(q));
+  const mList = S.manualRequests || [];
+  const srcList = Object.entries(sum.sources || {});
+  const countryList = Object.entries(sum.countries || {}).sort((a,b) => b[1] - a[1]);
+  const pendingCount = mList.filter(m => m.status === 'pending').length;
+
+  return `
+  <div class="kgrid">
+    <div class="kcard hi"><div class="klbl">EUR Revenue</div><div class="kval">€${fmtNum(sum.eurTotal)}</div><div class="ksub">${fmtNum(sum.eurPaidCount)} EUR orders</div></div>
+    <div class="kcard hi"><div class="klbl">USD Revenue</div><div class="kval">$${fmtNum(sum.usdTotal)}</div><div class="ksub">${fmtNum(sum.usdPaidCount)} USD orders</div></div>
+    <div class="kcard"><div class="klbl">Total Shop Orders</div><div class="kval">${fmtNum(sum.totalOrders)}</div><div class="ksub">Instant activation codes issued</div></div>
+    <div class="kcard"><div class="klbl">${t('Manual Payment Requests')}</div><div class="kval">${fmtNum(mList.length)}</div><div class="ksub">${pendingCount ? `<span style="color:var(--amber)">${fmtNum(pendingCount)} pending approval</span>` : 'All resolved'}</div></div>
+  </div>
+
+  ${mList.length ? `<div class="card">
+    <div class="card-h">
+      <div><h2>${t('Manual Payment Requests')} (${fmtNum(mList.length)})</h2><p>Approve to instantly activate the coach's subscription</p></div>
+    </div>
+    <div class="tbl-wrap">
+      <table style="min-width:780px">
+        <thead><tr><th>ID</th><th>Coach</th><th>Plan</th><th>Amount</th><th>Status</th><th>Date</th><th style="text-align:end">Action</th></tr></thead>
+        <tbody>
+          ${mList.map(m => `<tr>
+            <td class="mono">${esc(m.id)}</td>
+            <td><b>${esc(m.coachName || m.coachEmail || m.coachId)}</b><div class="mono" style="color:var(--dim)">${esc(m.coachEmail || '')}</div></td>
+            <td><span class="bdg bdg-lime">${esc(PLAN_NAMES[m.planId]||m.planId)}</span></td>
+            <td class="mono">${fmtNum(m.amount)} ${esc(m.currency||'USD')}</td>
+            <td><span class="bdg ${m.status==='approved'?'bdg-green':m.status==='rejected'?'bdg-red':'bdg-amber'}">${esc(m.status)}</span></td>
+            <td style="color:var(--dim)">${fmtDate(m.createdAt)}</td>
+            <td style="text-align:end;white-space:nowrap">
+              ${m.status==='pending' ? `<button class="btn btn-acc btn-sm" data-act="pay-resolve" data-id="${esc(m.id)}" data-res="approve">${t('Approve')}</button> <button class="btn btn-red btn-sm" data-act="pay-resolve" data-id="${esc(m.id)}" data-res="reject">${t('Reject')}</button>` : `<span class="mono" style="color:var(--dim)">${esc(m.resolvedBy||'done')}</span>`}
+            </td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>` : ''}
+
+  ${(srcList.length || countryList.length) ? `<div class="g2e">
+    <div class="card"><div class="card-h"><h2>Attribution Sources</h2></div><div class="chip-bar">${srcList.map(([s,n]) => `<span class="bdg bdg-blue">${esc(s)}: ${fmtNum(n)}</span>`).join('') || '<span style="color:var(--dim)">—</span>'}</div></div>
+    <div class="card"><div class="card-h"><h2>Orders by Country</h2></div><div class="chip-bar">${countryList.map(([c,n]) => `<span class="bdg bdg-lime">${esc(c)}: ${fmtNum(n)}</span>`).join('') || '<span style="color:var(--dim)">—</span>'}</div></div>
+  </div>` : ''}
+
+  <div class="card">
+    <div class="card-h">
+      <div><h2>${t('Orders & Revenue')} (${fmtNum(list.length)})</h2><p>Every checkout order recorded in shop-orders KV</p></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <input class="inp" id="adm-q-order" value="${esc(S.qOrder)}" placeholder="Search ref, email, coupon, country..." style="width:250px">
+        <button class="btn btn-acc btn-sm" data-act="export-orders">${t('Export CSV')}</button>
+      </div>
+    </div>
+    <div class="tbl-wrap">
+      <table style="min-width:920px">
+        <thead><tr><th>Ref</th><th>Buyer</th><th>Country</th><th>Plan</th><th>Cycle</th><th>Amount</th><th>Coupon</th><th>UTM</th><th>Date</th></tr></thead>
+        <tbody>
+          ${list.length ? list.map(o => `<tr>
+            <td class="mono">${esc(o.ref)}</td>
+            <td><b>${esc(o.name || '—')}</b><div class="mono" style="color:var(--dim)">${esc(o.email)}</div></td>
+            <td>${esc(o.country || '—')}</td>
+            <td><span class="bdg bdg-lime">${esc(PLAN_NAMES[o.planId] || o.planId)}</span></td>
+            <td class="mono">${esc(o.cycle || '1m')} (${fmtNum(o.durationDays || 30)}d)</td>
+            <td class="mono"><b>${o.currency==='USD'?'$':'€'}${fmtNum(o.amount)} ${esc(o.currency||'EUR')}</b></td>
+            <td class="mono">${esc(o.coupon || '—')}</td>
+            <td><span class="bdg bdg-gray">${esc(o.attribution?.utm_source || 'direct')}</span></td>
+            <td style="color:var(--dim)">${fmtDate(o.createdAt)}</td>
+          </tr>`).join('') : `<tr><td colspan="9" style="color:var(--dim)">No orders matching filter.</td></tr>`}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+function renderCoupons(){
+  const q = S.qCoupon.trim().toLowerCase();
+  const now = Date.now();
+  const list = (S.coupons || []).filter(c => !q || `${c.code} ${c.planId} ${c.issuedBy || ''}`.toLowerCase().includes(q));
+  return `
+  <div class="card">
+    <div class="card-h">
+      <div><h2>${t('Create Promo / Activation Codes')}</h2><p>Generate single custom codes or batch promo campaigns up to 50 codes</p></div>
+    </div>
+    <div class="fgrid">
+      <div><label class="lbl">${t('Plan')}</label><select class="sel" id="cp-plan">${PAID_PLANS.map(p => `<option value="${p}">${esc(PLAN_NAMES[p]||p)}</option>`).join('')}</select></div>
+      <div><label class="lbl">Duration (Days)</label><select class="sel" id="cp-days"><option value="30">30 days (1 mo)</option><option value="90">90 days (3 mo)</option><option value="180">180 days (6 mo)</option><option value="365">365 days (1 yr)</option><option value="14">14 days</option></select></div>
+      <div><label class="lbl">Batch Count (1–50)</label><input class="inp" id="cp-count" type="number" min="1" max="50" value="1"></div>
+      <div><label class="lbl">Max Uses Each</label><input class="inp" id="cp-uses" type="number" min="1" max="1000" value="1"></div>
+      <div><label class="lbl">Expires In Days (0 = never)</label><input class="inp" id="cp-exp" type="number" min="0" max="3650" value="0"></div>
+      <div><label class="lbl">Custom Code (if Count = 1)</label><input class="inp mono" id="cp-code" placeholder="Auto-generated" style="text-transform:uppercase"></div>
+    </div>
+    <div style="margin-top:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <button class="btn btn-acc" data-act="create-coupons">${t('Generate Codes')}</button>
+      ${S.lastCreatedCoupons.length ? `<button class="btn btn-sm" data-act="copy-batch">Copy ${S.lastCreatedCoupons.length} Generated Code(s)</button>` : ''}
+    </div>
+    ${S.lastCreatedCoupons.length ? `<div style="margin-top:12px;padding:12px;border-radius:10px;background:var(--acc-dim);border:1px solid var(--acc-line);display:flex;gap:8px;flex-wrap:wrap">${S.lastCreatedCoupons.map(c => `<span class="bdg bdg-lime mono" style="font-size:12px">${esc(c.code)}</span>`).join('')}</div>` : ''}
+  </div>
+
+  <div class="card">
+    <div class="card-h">
+      <div><h2>All Issued Coupons (${fmtNum(list.length)})</h2><p>Track redemptions or instantly revoke active codes</p></div>
+      <input class="inp" id="adm-q-coupon" value="${esc(S.qCoupon)}" placeholder="Search code, plan, issuer..." style="width:240px">
+    </div>
+    <div class="tbl-wrap">
+      <table style="min-width:860px">
+        <thead><tr><th>Code</th><th>${t('Plan')}</th><th>Duration</th><th>Usage</th><th>Issuer</th><th>${t('Status')}</th><th style="text-align:end">${t('Actions')}</th></tr></thead>
+        <tbody>
+          ${list.length ? list.map(cp => {
+            const expired = cp.expiresAt && cp.expiresAt < now;
+            const spent = (cp.usedCount || 0) >= (cp.maxUses || 1);
+            const stBdg = cp.isActive === false ? '<span class="bdg bdg-red">Disabled</span>'
+              : spent ? '<span class="bdg bdg-gray">Redeemed</span>'
+              : expired ? '<span class="bdg bdg-amber">Expired</span>'
+              : '<span class="bdg bdg-green">Active</span>';
+            return `<tr>
+              <td><b class="mono">${esc(cp.code)}</b> <button class="btn btn-ghost btn-sm" data-act="copy-one" data-code="${esc(cp.code)}">Copy</button></td>
+              <td><span class="bdg bdg-lime">${esc(PLAN_NAMES[cp.planId] || cp.planId)}</span></td>
+              <td class="mono">${fmtNum(cp.durationDays)}d</td>
+              <td class="mono">${fmtNum(cp.usedCount || 0)} / ${fmtNum(cp.maxUses || 1)}</td>
+              <td style="color:var(--dim)">${esc(cp.issuedBy || '—')}</td>
+              <td>${stBdg}</td>
+              <td style="text-align:end">
+                <button class="btn btn-sm ${cp.isActive===false?'btn-green':'btn-red'}" data-act="toggle-coupon" data-code="${esc(cp.code)}" data-active="${cp.isActive===false?'1':'0'}">${cp.isActive===false?'Enable':'Revoke'}</button>
+              </td>
+            </tr>`;
+          }).join('') : `<tr><td colspan="7" style="color:var(--dim)">No coupons issued yet.</td></tr>`}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+function renderSystem(){
+  const a = S.announcement || { enabled:false, title:'', message:'', tone:'info' };
+  const rt = S.dashboard?.runtime || {};
+  return `
+  <div class="g2e">
+    <div class="card">
+      <div class="card-h"><div><h2>${t('Platform Broadcast Banner')}</h2><p>Shown live at the top of every coach workspace when enabled</p></div></div>
+      <div class="fgrid">
+        <div>
+          <label class="lbl">${t('Status')}</label>
+          <select class="sel" id="ann-enabled">
+            <option value="0" ${!a.enabled?'selected':''}>Disabled (Hidden)</option>
+            <option value="1" ${a.enabled?'selected':''}>Enabled (Live)</option>
+          </select>
+        </div>
+        <div>
+          <label class="lbl">Tone</label>
+          <select class="sel" id="ann-tone">
+            <option value="info" ${a.tone==='info'?'selected':''}>Info (Blue)</option>
+            <option value="promo" ${a.tone==='promo'?'selected':''}>Promo / Release (Lime)</option>
+            <option value="warn" ${a.tone==='warn'?'selected':''}>Maintenance / Warning (Amber)</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top:12px"><label class="lbl">Banner Title</label><input class="inp" id="ann-title" value="${esc(a.title||'')}" placeholder="e.g. Scheduled Maintenance on Sunday"></div>
+      <div style="margin-top:12px"><label class="lbl">Message</label><textarea class="ta" id="ann-msg" placeholder="Enter details shown across the platform...">${esc(a.message||'')}</textarea></div>
+      <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-acc" data-act="save-announcement">${t('Save Announcement')}</button>
+        <button class="btn btn-red" data-act="clear-announcement">${t('Disable Banner')}</button>
+      </div>
+      ${(a.title || a.message) ? `<div style="margin-top:16px"><div class="lbl">Current Saved Preview (${a.enabled?'LIVE':'HIDDEN'})</div><div class="banner-prev ${esc(a.tone||'info')}"><div><b>${esc(a.title)}</b><div style="font-size:12.5px;color:var(--dim);margin-top:2px">${esc(a.message)}</div></div><span class="bdg ${a.enabled?'bdg-green':'bdg-gray'}">${a.enabled?'LIVE':'OFF'}</span></div></div>` : ''}
+    </div>
+
+    <div class="card">
+      <div class="card-h"><div><h2>${t('Server & Environment Diagnostics')}</h2><p>Runtime parameters visible to admins only</p></div></div>
+      <div class="tbl-wrap"><table><tbody>
+        <tr><td>Database Layer</td><td class="mono">${esc(rt.db || 'SQLite')}</td></tr>
+        <tr><td>Node Runtime</td><td class="mono">${esc(rt.nodeVersion || '—')}</td></tr>
+        <tr><td>Process Uptime</td><td class="mono">${fmtNum(rt.uptimeSec)}s</td></tr>
+        <tr><td>Gemini AI Integration</td><td><span class="bdg ${rt.aiConfigured?'bdg-green':'bdg-amber'}">${rt.aiConfigured?'Configured':'Missing Key'}</span></td></tr>
+        <tr><td>Resend Transactional Mail</td><td><span class="bdg ${rt.mailConfigured?'bdg-green':'bdg-amber'}">${rt.mailConfigured?'Configured':'Console Only'}</span></td></tr>
+        <tr><td>Strava Integration</td><td><span class="bdg ${rt.stravaLive?'bdg-green':'bdg-blue'}">${rt.stravaLive?'Live OAuth':'Sandbox Simulator'}</span></td></tr>
+        <tr><td>Web Push (VAPID)</td><td><span class="bdg ${rt.pushConfigured?'bdg-green':'bdg-gray'}">${rt.pushConfigured?'Keys Set':'Off'}</span></td></tr>
+        <tr><td>Checkout Mode</td><td><span class="bdg ${rt.demoCheckout?'bdg-lime':'bdg-green'}">${rt.demoCheckout?'Demo Enabled':'Live Only'}</span></td></tr>
+      </tbody></table></div>
+    </div>
+  </div>`;
+}
+
+function renderAudit(){
+  const q = S.qAudit.trim().toLowerCase();
+  const list = (S.audit || []).filter(a => !q || `${a.action} ${a.target} ${a.admin} ${a.detail}`.toLowerCase().includes(q));
+  return `
+  <div class="card">
+    <div class="card-h">
+      <div><h2>${t('Audit Log')} (${fmtNum(list.length)})</h2><p>Record of grants, accounts created, suspensions, role updates, payment resolutions & promo batches</p></div>
+      <input class="inp" id="adm-q-audit" value="${esc(S.qAudit)}" placeholder="Filter actions, admin, target..." style="width:260px">
+    </div>
+    <div class="tbl-wrap">
+      <table style="min-width:820px">
+        <thead><tr><th>Timestamp</th><th>Action</th><th>Target</th><th>Detail</th><th>Actor</th></tr></thead>
+        <tbody>
+          ${list.length ? list.map(a => `<tr>
+            <td class="mono" style="color:var(--dim)">${fmtDate(a.at)}</td>
+            <td><span class="bdg bdg-blue mono">${esc(a.action)}</span></td>
+            <td><b>${esc(a.target)}</b></td>
+            <td style="color:var(--dim)">${esc(a.detail || '—')}</td>
+            <td class="mono">${esc(a.admin)}</td>
+          </tr>`).join('') : `<tr><td colspan="5" style="color:var(--dim)">No matching audit log entries.</td></tr>`}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+function renderGate(){
+  if (S.authState === 'checking') {
+    return `<div class="gate"><div class="gate-card" style="text-align:center"><b>Verifying Command Center Session…</b><div style="color:var(--dim);font-size:12px">Checking admin credentials</div></div></div>`;
+  }
+  if (S.authState === 'forbidden') {
+    return `<div class="gate"><div class="gate-card">
+      <div class="bdg bdg-red" style="align-self:flex-start">403 ACCESS DENIED</div>
+      <h2>Admin Privileges Required</h2>
+      <p style="color:var(--dim);font-size:13px">Signed in as <b>${esc(S.adminEmail || 'unknown')}</b>, which is not an admin account. Sign in with an admin email or run <span class="mono">npm run admin:create</span>.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-acc" data-act="signout">Switch Account</button>
+        <a class="btn" href="/app">Back to App</a>
+      </div>
+    </div></div>`;
+  }
+  return `<div class="gate"><div class="gate-card">
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <div style="display:flex;align-items:center;gap:10px"><div class="brand-mark">F</div><div><b>FormaDock</b><div style="font-size:10px;color:var(--acc);letter-spacing:.12em;font-weight:700">COMMAND CENTER</div></div></div>
+      <button class="btn btn-sm" data-act="toggle-lang">${uiLang==='fa'?'EN':'FA'}</button>
+    </div>
+    <h2 style="font-size:18px;margin-top:4px">${t('Sign in to Command Center')}</h2>
+    <div><label class="lbl">${t('Email')}</label><input class="inp" id="lg-email" type="email" placeholder="admin@formadock.com" autocomplete="email"></div>
+    <div><label class="lbl">${t('Password')}</label><input class="inp" id="lg-pass" type="password" placeholder="••••••••" autocomplete="current-password"></div>
+    <div id="lg-err" style="color:var(--red);font-size:12px;display:none"></div>
+    <button class="btn btn-acc" id="lg-btn" data-act="login">${t('Enter Command Center')}</button>
+    <a class="btn btn-ghost" href="/app">← ${t('Workspace App')}</a>
+  </div></div>`;
+}
+
+function render(){
+  const root = $('root');
+  if (!root) return;
+  if (S.authState !== 'ready') { root.innerHTML = renderGate(); return; }
+
+  const pendPay = S.dashboard?.kpis?.pendingManualRequests || 0;
+  const tabs = [
+    ['overview', 'Overview', S.dashboard ? S.dashboard.kpis?.totalCoaches : ''],
+    ['coaches', 'Coaches & Accounts', S.coaches.length || S.dashboard?.kpis?.totalCoaches || 0],
+    ['orgs', 'Gyms & Organizations', S.orgs.length || S.dashboard?.kpis?.totalOrgs || 0],
+    ['orders', 'Orders & Revenue', pendPay > 0 ? `${pendPay} !` : (S.orders.length || S.dashboard?.kpis?.totalOrders || 0), pendPay > 0],
+    ['coupons', 'Coupons & Promos', S.coupons.length || S.dashboard?.kpis?.totalCoupons || 0],
+    ['system', 'Broadcast & System', S.announcement?.enabled ? 'LIVE' : ''],
+    ['audit', 'Audit Log', S.audit.length || '']
+  ];
+
+  const views = {
+    overview: renderOverview,
+    coaches: renderCoaches,
+    orgs: renderOrgs,
+    orders: renderOrders,
+    coupons: renderCoupons,
+    system: renderSystem,
+    audit: renderAudit
+  };
+
+  root.innerHTML = `
+  <div class="app">
+    <aside class="side">
+      <div class="brand">
+        <div class="brand-mark">F</div>
+        <div class="brand-txt"><b>FormaDock</b><span>${t('Admin Command Center')}</span></div>
+      </div>
+      <div class="nav-grp">${t('Navigation')}</div>
+      ${tabs.map(([id, lbl, cnt, isWarn]) => `
+        <button class="nav-it ${S.tab===id?'on':''}" data-act="go-tab" data-tab="${id}">
+          <span class="l">${t(lbl)}</span>
+          ${cnt !== '' && cnt !== undefined ? `<span class="nav-cnt ${isWarn?'warn':''}">${typeof cnt==='number'?fmtNum(cnt):esc(cnt)}</span>` : ''}
+        </button>`).join('')}
+      <div class="side-foot">
+        <div class="adm-pill"><b>${t('Admin Session')}</b><span>${esc(S.adminEmail)}</span></div>
+        <a class="btn btn-sm" href="/support" target="_blank" rel="noopener">↗ Support Desk</a>
+        <a class="btn btn-sm" href="/app">← ${t('Workspace App')}</a>
+        <a class="btn btn-sm btn-ghost" href="/">↗ ${t('Shop')}</a>
+        <button class="btn btn-sm btn-red" data-act="signout">${t('Sign out')}</button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="top-l">
+          <h1>${t(tabs.find(x => x[0]===S.tab)?.[1] || 'Overview')}</h1>
+          <span class="live-dot"><i></i> ${t('System Operational')}</span>
+        </div>
+        <div class="top-r">
+          <button class="btn btn-sm" data-act="toggle-lang">${uiLang==='fa'?'English':'فارسی'}</button>
+          <button class="btn btn-sm" data-act="open-create-coach">${t('+ Create Coach / Gym')}</button>
+          <button class="btn btn-sm" data-act="go-tab" data-tab="coupons">+ ${t('Quick Batch Coupon')}</button>
+          <button class="btn btn-acc btn-sm" data-act="refresh">${t('Refresh')}</button>
+        </div>
+      </header>
+      <div class="mob-nav">
+        ${tabs.map(([id, lbl]) => `<button class="mob-tab ${S.tab===id?'on':''}" data-act="go-tab" data-tab="${id}">${t(lbl)}</button>`).join('')}
+      </div>
+      <main class="content">
+        ${(views[S.tab] || renderOverview)()}
+      </main>
+    </div>
+  </div>`;
+}
+
+function openCreateCoachModal(){
+  openModal(`
+    <div class="modal-h"><h3>${t('+ Create Coach / Gym')}</h3><button class="btn btn-sm" data-act="close-modal">✕</button></div>
+    <div class="modal-b">
+      <div class="fgrid">
+        <div><label class="lbl">Full Name</label><input class="inp" id="nc-name" placeholder="e.g. Alex Rivera"></div>
+        <div><label class="lbl">${t('Email')}</label><input class="inp" id="nc-email" type="email" placeholder="alex@studio.com"></div>
+        <div><label class="lbl">${t('Password')} (min 8)</label><input class="inp" id="nc-pass" type="text" placeholder="TempPass123!"></div>
+        <div>
+          <label class="lbl">Account Role</label>
+          <select class="sel" id="nc-role">
+            <option value="coach">Coach / Club Owner</option>
+            <option value="support">Support Agent (Helpdesk Only)</option>
+            <option value="admin">Platform Admin (Full Access)</option>
+          </select>
+        </div>
+        <div>
+          <label class="lbl">${t('Plan')}</label>
+          <select class="sel" id="nc-plan">${ALL_PLANS.map(p => `<option value="${p}">${esc(PLAN_NAMES[p]||p)}</option>`).join('')}</select>
+        </div>
+        <div><label class="lbl">Duration Days (if paid)</label><input class="inp" id="nc-days" type="number" min="1" max="3650" value="30"></div>
+        <div><label class="lbl">Club / Gym Name (optional)</label><input class="inp" id="nc-gym" placeholder="Auto if Gym plan selected"></div>
+      </div>
+    </div>
+    <div class="modal-f">
+      <button class="btn" data-act="close-modal">${t('Close')}</button>
+      <button class="btn btn-acc" data-act="do-create-coach">Provision Account</button>
+    </div>`);
+}
+
+function openGrantModal(email, currentPlan){
+  openModal(`
+    <div class="modal-h"><h3>${t('Grant / Extend')} · ${esc(email)}</h3><button class="btn btn-sm" data-act="close-modal">✕</button></div>
+    <div class="modal-b">
+      <div class="fgrid">
+        <div>
+          <label class="lbl">Plan Tier</label>
+          <select class="sel" id="mg-plan">${PAID_PLANS.map(p => `<option value="${p}" ${p===currentPlan?'selected':''}>${esc(PLAN_NAMES[p]||p)}</option>`).join('')}</select>
+        </div>
+        <div>
+          <label class="lbl">Duration (Days)</label>
+          <input class="inp" id="mg-days" type="number" min="1" max="3650" value="30">
+        </div>
+      </div>
+      <div class="chip-bar">
+        ${[7,14,30,90,180,365].map(d => `<button type="button" class="chip-btn" data-act="preset-days" data-d="${d}">${d}d</button>`).join('')}
+      </div>
+      <div><label class="lbl">Audit Reason (optional)</label><input class="inp" id="mg-reason" placeholder="e.g. Bank transfer verified / VIP comp"></div>
+      <div style="font-size:11.5px;color:var(--dim)">Granting days stacks on top of remaining subscription time and automatically lifts any suspension.</div>
+    </div>
+    <div class="modal-f">
+      <button class="btn" data-act="close-modal">${t('Close')}</button>
+      <button class="btn btn-acc" data-act="do-grant" data-email="${esc(email)}">Grant Subscription</button>
+    </div>`);
+}
+
+async function openCoachInspector(email){
+  openModal(`<div class="modal-h"><h3>Inspecting ${esc(email)}…</h3><button class="btn btn-sm" data-act="close-modal">✕</button></div><div class="modal-b"><div style="color:var(--dim)">Loading full account telemetry…</div></div>`);
+  const res = await api('/api/admin/coach?email=' + encodeURIComponent(email));
+  if (!res.ok || !res.d?.ok) { toast('Failed to load coach details'); closeModal(); return; }
+  const { coach: c, workspace: ws, org, orders } = res.d;
+  openModal(`
+    <div class="modal-h"><h3>${esc(c.name || c.email)} <span class="bdg bdg-gray">${esc(c.role)}</span></h3><button class="btn btn-sm" data-act="close-modal">✕</button></div>
+    <div class="modal-b">
+      <div class="fgrid">
+        <div class="card" style="padding:12px"><div class="lbl">${t('Email')}</div><div class="mono">${esc(c.email)}</div></div>
+        <div class="card" style="padding:12px"><div class="lbl">${t('Plan')} & ${t('Status')}</div><div><b>${esc(PLAN_NAMES[c.plan]||c.plan)}</b> ${statusBadge(c)}</div></div>
+        <div class="card" style="padding:12px"><div class="lbl">Workspace / Rev</div><div class="mono">${esc(ws.code || '—')} (rev ${fmtNum(ws.rev)})</div></div>
+        <div class="card" style="padding:12px"><div class="lbl">Athletes (Active / Arch)</div><div class="mono">${fmtNum(ws.clientsActive)} / ${fmtNum(ws.clientsArchived)} (cap ${fmtNum(c.maxSeats)})</div></div>
+        <div class="card" style="padding:12px"><div class="lbl">Workouts / Nutrition</div><div class="mono">${fmtNum(ws.workouts)} workouts · ${fmtNum(ws.nutrition)} plans</div></div>
+        <div class="card" style="padding:12px"><div class="lbl">Media / AI (Mo)</div><div class="mono">${ws.mediaMB || 0} MB (${fmtNum(ws.mediaFiles)} files) · ${fmtNum(c.aiUsed)} AI</div></div>
+        <div class="card" style="padding:12px"><div class="lbl">Last Login / Last Sync</div><div class="mono" style="font-size:11px">${fmtDate(c.lastLoginAt)} / ${fmtDate(ws.updatedAt)}</div></div>
+        <div class="card" style="padding:12px"><div class="lbl">Sessions / Push</div><div class="mono">${fmtNum(c.activeSessions)} sessions · ${fmtNum(c.pushDevices)} push</div></div>
+      </div>
+      ${org ? `<div class="card" style="padding:12px"><div class="lbl">Organization / Club</div><b>${esc(org.name)}</b> (${esc(org.id)}) · ${org.branches} branches · ${org.staff} staff · ${org.machines} machines</div>` : ''}
+      <div>
+        <label class="lbl">Internal Admin Note</label>
+        <div style="display:flex;gap:8px">
+          <input class="inp" id="ci-note" value="${esc(c.adminNote || '')}" placeholder="VIP status, invoice tracking, follow-up notes...">
+          <button class="btn btn-sm" data-act="save-coach-note" data-email="${esc(c.email)}">${t('Save Note')}</button>
+        </div>
+      </div>
+      ${orders && orders.length ? `<div><div class="lbl">Recent Orders (${orders.length})</div><div class="tbl-wrap"><table><thead><tr><th>Ref</th><th>Plan</th><th>Amount</th><th>Coupon</th></tr></thead><tbody>${orders.map(o => `<tr><td class="mono">${esc(o.ref)}</td><td>${esc(o.planId)} (${esc(o.cycle||'1m')})</td><td class="mono">${o.currency==='USD'?'$':'€'}${fmtNum(o.amount)}</td><td class="mono">${esc(o.coupon)}</td></tr>`).join('')}</tbody></table></div></div>` : ''}
+    </div>
+    <div class="modal-f">
+      <button class="btn btn-acc btn-sm" data-act="open-grant" data-email="${esc(c.email)}" data-plan="${esc(c.plan)}">${t('Grant / Extend')}</button>
+      ${c.email !== S.adminEmail ? `<select class="sel" id="ci-role-sel" style="width:auto;min-width:140px;padding:5px 9px;font-size:11.5px"><option value="coach" ${c.role==='coach'?'selected':''}>Role: Coach</option><option value="support" ${c.role==='support'?'selected':''}>Role: Support Agent</option><option value="admin" ${c.role==='admin'?'selected':''}>Role: Admin</option></select><button class="btn btn-sm" data-act="set-role" data-email="${esc(c.email)}">Save Role</button>` : ''}
+      <button class="btn btn-red btn-sm" data-act="revoke-sessions" data-email="${esc(c.email)}">${t('Revoke All Sessions')}</button>
+      <button class="btn btn-sm" data-act="close-modal">${t('Close')}</button>
+    </div>`);
+}
+
+function openOrgInspector(id){
+  const org = S.orgs.find(o => o.id === id);
+  if (!org) return;
+  openModal(`
+    <div class="modal-h"><h3>${esc(org.name)} <span class="bdg bdg-lime">${esc(PLAN_NAMES[org.plan]||org.plan)}</span></h3><button class="btn btn-sm" data-act="close-modal">✕</button></div>
+    <div class="modal-b">
+      <div><div class="lbl">${t('Branches')} (${org.branchesCount})</div><div class="tbl-wrap"><table><thead><tr><th>Branch</th><th>Address</th><th>Tag</th></tr></thead><tbody>${(org.branches||[]).map(b => `<tr><td><b>${esc(b.name)}</b></td><td>${esc(b.address||'—')}</td><td>${b.isHQ?'<span class="bdg bdg-lime">HQ</span>':''}</td></tr>`).join('')}</tbody></table></div></div>
+      <div><div class="lbl">${t('Staff')} (${org.staffCount})</div><div class="tbl-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th></tr></thead><tbody>${(org.staff||[]).map(s => `<tr><td><b>${esc(s.name||'—')}</b></td><td class="mono">${esc(s.email)}</td><td><span class="bdg bdg-blue">${esc(s.role)}</span></td></tr>`).join('')}</tbody></table></div></div>
+      <div><div class="lbl">${t('NFC Machines')} (${org.machinesCount})</div><div class="tbl-wrap"><table><thead><tr><th>Code</th><th>Machine</th><th>Brand</th></tr></thead><tbody>${(org.machines||[]).length ? org.machines.map(m => `<tr><td class="mono">${esc(m.code)}</td><td><b>${esc(m.name)}</b></td><td>${esc(m.brand||'—')}</td></tr>`).join('') : '<tr><td colspan="3" style="color:var(--dim)">No machines configured yet.</td></tr>'}</tbody></table></div></div>
+      <div><div class="lbl">Organization Governance Audit</div><div class="tbl-wrap"><table><tbody>${(org.audit||[]).length ? org.audit.map(a => `<tr><td class="mono" style="color:var(--dim)">${fmtDate(a.at)}</td><td><span class="bdg bdg-gray mono">${esc(a.action)}</span></td><td>${esc(a.detail)}</td></tr>`).join('') : '<tr><td style="color:var(--dim)">No audit events yet.</td></tr>'}</tbody></table></div></div>
+    </div>
+    <div class="modal-f"><button class="btn" data-act="close-modal">${t('Close')}</button></div>`);
+}
+
+function exportOrdersCsv(){
+  const rows = [['Ref','Name','Email','Country','Plan','Cycle','DurationDays','Amount','Currency','Coupon','Source','CreatedAt']];
+  for (const o of S.orders) {
+    rows.push([
+      o.ref, o.name||'', o.email||'', o.country||'', o.planId||'',
+      o.cycle||'1m', o.durationDays||30, o.amount||0, o.currency||'EUR',
+      o.coupon||'', o.attribution?.utm_source||'direct', o.createdAt ? new Date(o.createdAt).toISOString() : ''
+    ]);
+  }
+  const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `formadock-orders-${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+  toast('CSV exported');
+}
+
+document.addEventListener('click', async (e) => {
+  const el = e.target.closest('[data-act]');
+  if (!el) {
+    if (e.target === $('modal-bg')) closeModal();
+    return;
+  }
+  const act = el.getAttribute('data-act');
+  if (act === 'toggle-lang') {
+    uiLang = uiLang === 'fa' ? 'en' : 'fa';
+    try { localStorage.setItem('fd-admin-lang', uiLang); } catch(err){}
+    document.documentElement.lang = uiLang;
+    document.documentElement.dir = uiLang === 'fa' ? 'rtl' : 'ltr';
+    render();
+  }
+  else if (act === 'login') {
+    const email = ($('lg-email')?.value || '').trim();
+    const password = $('lg-pass')?.value || '';
+    const errEl = $('lg-err');
+    const res = await api('/api/auth/login', { method:'POST', body: JSON.stringify({ email, password }) });
+    if (!res.ok || !res.d?.ok || !res.d.token) {
+      if (errEl) { errEl.textContent = (res.d && res.d.error) || 'Invalid credentials'; errEl.style.display = 'block'; }
+      return;
+    }
+    storeToken(res.d.token);
+    boot();
+  }
+  else if (act === 'signout') {
+    storeToken('');
+    S.authState = 'login';
+    S.dashboard = null;
+    S.coaches = [];
+    render();
+  }
+  else if (act === 'go-tab') {
+    S.tab = el.getAttribute('data-tab') || 'overview';
+    render();
+    await loadTabData(S.tab);
+    render();
+  }
+  else if (act === 'jump-expiring') {
+    S.tab = 'coaches';
+    S.fStatus = 'expiring';
+    render();
+    await loadTabData('coaches');
+    render();
+  }
+  else if (act === 'refresh') {
+    toast('Refreshing live data…');
+    await Promise.all([loadTabData('overview'), loadTabData(S.tab)]);
+    render();
+    toast('Updated ✓');
+  }
+  else if (act === 'f-status') {
+    S.fStatus = el.getAttribute('data-v') || 'all';
+    render();
+  }
+  else if (act === 'close-modal') closeModal();
+  else if (act === 'open-create-coach') openCreateCoachModal();
+  else if (act === 'do-create-coach') {
+    const body = {
+      name: ($('nc-name')?.value || '').trim(),
+      email: ($('nc-email')?.value || '').trim(),
+      password: $('nc-pass')?.value || '',
+      role: $('nc-role')?.value || 'coach',
+      planId: $('nc-plan')?.value || 'trial',
+      days: +($('nc-days')?.value || 30),
+      gymName: ($('nc-gym')?.value || '').trim()
+    };
+    const res = await api('/api/admin/create-coach', { method:'POST', body: JSON.stringify(body) });
+    if (!res.ok || !res.d?.ok) { toast((res.d && res.d.error) || 'Failed to provision account'); return; }
+    closeModal();
+    toast(`Provisioned ${res.d.coach.email} (${res.d.coach.workspaceCode || 'OK'}) ✓`);
+    S.tab = 'coaches';
+    await Promise.all([loadTabData('coaches'), loadTabData('overview')]);
+    render();
+  }
+  else if (act === 'open-grant') openGrantModal(el.getAttribute('data-email'), el.getAttribute('data-plan'));
+  else if (act === 'preset-days') { const inp = $('mg-days'); if (inp) inp.value = el.getAttribute('data-d'); }
+  else if (act === 'do-grant') {
+    const email = el.getAttribute('data-email');
+    const planId = $('mg-plan')?.value;
+    const days = +($('mg-days')?.value || 30);
+    const reason = ($('mg-reason')?.value || '').trim();
+    const res = await api('/api/admin/grant', { method:'POST', body: JSON.stringify({ email, planId, days, reason }) });
+    if (!res.ok || !res.d?.ok) { toast((res.d && res.d.error) || 'Grant failed'); return; }
+    closeModal();
+    toast(`Granted ${planId} (+${days}d) ✓`);
+    await Promise.all([loadTabData('coaches'), loadTabData('overview')]);
+    render();
+  }
+  else if (act === 'toggle-suspend') {
+    const email = el.getAttribute('data-email');
+    const currentlySuspended = el.getAttribute('data-s') === '1';
+    const res = await api('/api/admin/suspend', { method:'POST', body: JSON.stringify({ email, suspended: !currentlySuspended }) });
+    if (!res.ok || !res.d?.ok) { toast((res.d && res.d.error) || 'Action failed'); return; }
+    toast(currentlySuspended ? 'Access restored ✓' : 'Account suspended');
+    await Promise.all([loadTabData('coaches'), loadTabData('overview')]);
+    render();
+  }
+  else if (act === 'inspect-coach') openCoachInspector(el.getAttribute('data-email'));
+  else if (act === 'inspect-org') openOrgInspector(el.getAttribute('data-id'));
+  else if (act === 'save-coach-note') {
+    const email = el.getAttribute('data-email');
+    const note = ($('ci-note')?.value || '').trim();
+    const res = await api('/api/admin/coach-note', { method:'POST', body: JSON.stringify({ email, note }) });
+    if (!res.ok || !res.d?.ok) { toast('Failed to save note'); return; }
+    toast('Admin note saved ✓');
+    loadTabData('coaches').then(() => render());
+  }
+  else if (act === 'toggle-role' || act === 'set-role') {
+    const email = el.getAttribute('data-email');
+    const role = act === 'set-role' ? ($('ci-role-sel')?.value || 'coach') : el.getAttribute('data-role');
+    const res = await api('/api/admin/role', { method:'POST', body: JSON.stringify({ email, role }) });
+    if (!res.ok || !res.d?.ok) { toast((res.d && res.d.error) || 'Role update failed'); return; }
+    toast(`Updated role to ${role} ✓`);
+    await loadTabData('coaches');
+    openCoachInspector(email);
+  }
+  else if (act === 'revoke-sessions') {
+    const email = el.getAttribute('data-email');
+    const res = await api('/api/admin/revoke-sessions', { method:'POST', body: JSON.stringify({ email }) });
+    if (!res.ok || !res.d?.ok) { toast((res.d && res.d.error) || 'Failed'); return; }
+    toast('All sessions terminated ✓');
+  }
+  else if (act === 'pay-resolve') {
+    const id = el.getAttribute('data-id');
+    const action = el.getAttribute('data-res');
+    const res = await api('/api/admin/payment-resolve', { method:'POST', body: JSON.stringify({ id, action, days: 30 }) });
+    if (!res.ok || !res.d?.ok) { toast((res.d && res.d.error) || 'Failed to resolve payment'); return; }
+    toast(action === 'approve' ? 'Payment approved & activated ✓' : 'Payment request rejected');
+    await Promise.all([loadTabData('orders'), loadTabData('overview')]);
+    render();
+  }
+  else if (act === 'create-coupons') {
+    const body = {
+      planId: $('cp-plan')?.value,
+      durationDays: +($('cp-days')?.value || 30),
+      count: +($('cp-count')?.value || 1),
+      maxUses: +($('cp-uses')?.value || 1),
+      expiresInDays: +($('cp-exp')?.value || 0),
+      code: ($('cp-code')?.value || '').trim().toUpperCase() || undefined
+    };
+    const res = await api('/api/admin/coupons', { method:'POST', body: JSON.stringify(body) });
+    if (!res.ok || !res.d?.ok) { toast((res.d && res.d.error) || 'Coupon creation failed'); return; }
+    S.lastCreatedCoupons = res.d.coupons || [];
+    toast(`Created ${S.lastCreatedCoupons.length} code(s) ✓`);
+    await loadTabData('coupons');
+    render();
+  }
+  else if (act === 'copy-one') {
+    navigator.clipboard?.writeText(el.getAttribute('data-code')).then(() => toast('Code copied ✓')).catch(() => toast('Copied'));
+  }
+  else if (act === 'copy-batch') {
+    const txt = S.lastCreatedCoupons.map(c => c.code).join('\n');
+    navigator.clipboard?.writeText(txt).then(() => toast('All batch codes copied ✓')).catch(() => {});
+  }
+  else if (act === 'toggle-coupon') {
+    const code = el.getAttribute('data-code');
+    const nextActive = el.getAttribute('data-active') === '1';
+    const res = await api('/api/admin/coupon-toggle', { method:'POST', body: JSON.stringify({ code, isActive: nextActive }) });
+    if (!res.ok || !res.d?.ok) { toast((res.d && res.d.error) || 'Toggle failed'); return; }
+    toast(nextActive ? 'Coupon enabled ✓' : 'Coupon revoked');
+    await loadTabData('coupons');
+    render();
+  }
+  else if (act === 'save-announcement' || act === 'clear-announcement') {
+    const enabled = act === 'clear-announcement' ? false : ($('ann-enabled')?.value === '1');
+    const body = {
+      enabled,
+      tone: $('ann-tone')?.value || 'info',
+      title: act === 'clear-announcement' ? '' : ($('ann-title')?.value || ''),
+      message: act === 'clear-announcement' ? '' : ($('ann-msg')?.value || '')
+    };
+    const res = await api('/api/admin/announcement', { method:'POST', body: JSON.stringify(body) });
+    if (!res.ok || !res.d?.ok) { toast('Failed to update banner'); return; }
+    S.announcement = res.d.announcement;
+    toast(enabled ? 'Announcement published ✓' : 'Banner disabled');
+    render();
+  }
+  else if (act === 'export-orders') exportOrdersCsv();
+});
+
+document.addEventListener('input', (e) => {
+  const id = e.target.id;
+  const pos = e.target.selectionStart;
+  if (id === 'adm-q-coach') S.qCoach = e.target.value;
+  else if (id === 'adm-q-order') S.qOrder = e.target.value;
+  else if (id === 'adm-q-coupon') S.qCoupon = e.target.value;
+  else if (id === 'adm-q-audit') S.qAudit = e.target.value;
+  else return;
+  render();
+  const next = $(id);
+  if (next) { next.focus(); try { next.setSelectionRange(pos, pos); } catch(err){} }
+});
+
+document.addEventListener('change', (e) => {
+  if (e.target.id === 'adm-f-plan') { S.fPlan = e.target.value; render(); }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeModal();
+  if (e.key === 'Enter' && S.authState === 'login' && (e.target.id === 'lg-pass' || e.target.id === 'lg-email')) {
+    $('lg-btn')?.click();
+  }
+});
+
+boot();
+})();
+</script>
+</body>
+</html>

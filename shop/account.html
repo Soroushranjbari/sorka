@@ -249,7 +249,7 @@ footer{border-top:1px solid var(--line);padding:18px 28px;display:flex;justify-c
       <div class="lang-menu" role="menu">
         <div class="lang-menu-head">
           <span class="lang-menu-title">Select Language</span>
-          <span class="lang-menu-badge">2</span>
+          <span class="lang-menu-badge">4</span>
         </div>
         <button class="lang-opt" type="button" data-lang="en" role="menuitem">
           <span class="lang-flag-pill">EN</span>
@@ -264,6 +264,22 @@ footer{border-top:1px solid var(--line);padding:18px 28px;display:flex;justify-c
           <span class="lang-text">
             <span class="lang-name">Español</span>
             <span class="lang-sub">Europe &amp; Americas</span>
+          </span>
+          <svg class="lang-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        </button>
+        <button class="lang-opt" type="button" data-lang="de" role="menuitem">
+          <span class="lang-flag-pill">DE</span>
+          <span class="lang-text">
+            <span class="lang-name">Deutsch</span>
+            <span class="lang-sub">DACH &amp; Europe</span>
+          </span>
+          <svg class="lang-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        </button>
+        <button class="lang-opt" type="button" data-lang="fr" role="menuitem">
+          <span class="lang-flag-pill">FR</span>
+          <span class="lang-text">
+            <span class="lang-name">Français</span>
+            <span class="lang-sub">France &amp; Francophonie</span>
           </span>
           <svg class="lang-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
         </button>
@@ -397,18 +413,53 @@ const ES={
   'basic':'Básico','professional':'Profesional','elite':'Élite','club':'Club','trial':'Prueba'
 };
 
+const DE={
+  'My account':'Mein Konto','Sign in to your account':'Bei deinem Konto anmelden','Create your account':'Konto erstellen',
+  'Use the same email and password as the CoachMint app.':'Verwende dieselbe E-Mail und dasselbe Passwort wie in der App.',
+  'Have an activation code? It is applied automatically — your plan unlocks instantly.':'Hast du einen Aktivierungscode? Er wird automatisch angewendet — dein Tarif wird sofort freigeschaltet.',
+  'Sign in':'Anmelden','Create account':'Konto erstellen','Full name':'Vollständiger Name',
+  'Activation code (optional)':'Aktivierungscode (optional)',
+  'Redeems with signup — a used or invalid code never blocks the account.':'Wird bei der Registrierung eingelöst — ein ungültiger Code blockiert das Konto nie.',
+  'Email':'E-Mail-Adresse','Password':'Passwort',
+  'No account yet? Create one in the app, or buy a plan — the code links to your email automatically.':'Noch kein Konto? Erstelle eines in der App oder kaufe einen Tarif — der Code wird automatisch verknüpft.',
+  'Subscription':'Abonnement','days remaining':'Tage verbleibend','Valid until':'Gültig bis','Clients':'Athleten','Workspace code':'Workspace-Code','Renew':'Verlängern',
+  'Purchase history':'Kaufhistorie','Date':'Datum','Plan':'Tarif','Amount':'Betrag','Code':'Code','No purchases yet':'Noch keine Käufe',
+  'Codes are single-use. Redeem in the app: Settings → Account → Coupon.':'Codes sind einmalig einlösbar. In der App unter: Einstellungen → Konto → Gutschein.',
+  'Open the app':'App öffnen','Log out':'Abmelden','🔒 Secure':'🔒 Sicher',
+  'Enter email and password':'E-Mail und Passwort eingeben','Wrong email or password':'Falsche E-Mail oder falsches Passwort','Could not reach server':'Server nicht erreichbar',
+  'Active':'Aktiv','Trial':'Testphase','Expired':'Abgelaufen','Suspended':'Gesperrt',
+  'basic':'Basic','professional':'Professional','elite':'Elite','club':'Club','trial':'Testphase'
+};
+
+const FR={
+  'My account':'Mon compte','Sign in to your account':'Connectez-vous à votre compte','Create your account':'Créez votre compte',
+  'Use the same email and password as the CoachMint app.':'Utilisez le même e-mail et mot de passe que dans l’application.',
+  'Have an activation code? It is applied automatically — your plan unlocks instantly.':'Vous avez un code d’activation ? Il est appliqué automatiquement — votre forfait s’active instantanément.',
+  'Sign in':'Se connecter','Create account':'Créer un compte','Full name':'Nom complet',
+  'Activation code (optional)':'Code d’activation (optionnel)',
+  'Redeems with signup — a used or invalid code never blocks the account.':'Activé à l’inscription — un code invalide ne bloque jamais la création du compte.',
+  'Email':'E-mail','Password':'Mot de passe',
+  'No account yet? Create one in the app, or buy a plan — the code links to your email automatically.':'Pas encore de compte ? Créez-en un dans l’app ou achetez un forfait — le code sera lié à votre e-mail.',
+  'Subscription':'Abonnement','days remaining':'jours restants','Valid until':'Valable jusqu’au','Clients':'Athlètes','Workspace code':'Code d’espace','Renew':'Renouveler',
+  'Purchase history':'Historique des achats','Date':'Date','Plan':'Forfait','Amount':'Montant','Code':'Code','No purchases yet':'Aucun achat pour le moment',
+  'Codes are single-use. Redeem in the app: Settings → Account → Coupon.':'Les codes sont à usage unique. À activer dans l’app : Paramètres → Compte → Coupon.',
+  'Open the app':'Ouvrir l’app','Log out':'Se déconnecter','🔒 Secure':'🔒 Sécurisé',
+  'Enter email and password':'Saisissez e-mail et mot de passe','Wrong email or password':'E-mail ou mot de passe incorrect','Could not reach server':'Serveur inaccessible',
+  'Active':'Actif','Trial':'Essai','Expired':'Expiré','Suspended':'Suspendu',
+  'basic':'Basic','professional':'Professional','elite':'Elite','club':'Club','trial':'Essai'
+};
+
 const $=id=>document.getElementById(id);
-let lang='en';try{lang=localStorage.getItem('coach-os-locale')||'en'}catch(e){} if(!['en','es'].includes(lang)) lang='en';
-const t=k=>lang==='es'?(ES[k]??k):k;
+let lang='en';try{lang=localStorage.getItem('coach-os-locale')||'en'}catch(e){} if(!['en','es','de','fr'].includes(lang)) lang='en';
+const t=k=>lang==='es'?(ES[k]??k):(lang==='de'?(DE[k]??k):(lang==='fr'?(FR[k]??k):k));
 const nf=v=>String(v);
 function updateLangUI(locale){
-  const isEs=locale==='es';
-  const name=isEs?'Español':'English';
-  const title=isEs?'Seleccionar idioma':'Select Language';
+  const name=locale==='es'?'Español':(locale==='de'?'Deutsch':(locale==='fr'?'Français':'English'));
+  const title=locale==='es'?'Seleccionar idioma':(locale==='de'?'Sprache wählen':(locale==='fr'?'Choisir la langue':'Select Language'));
   document.querySelectorAll('.cur-lang-name').forEach(el=>{el.textContent=name});
   document.querySelectorAll('.lang-menu-title').forEach(el=>{el.textContent=title});
   document.querySelectorAll('.lang-opt').forEach(btn=>{
-    const match=btn.getAttribute('data-lang')===(isEs?'es':'en');
+    const match=btn.getAttribute('data-lang')===locale;
     btn.classList.toggle('active',match);
   });
 }
@@ -469,7 +520,7 @@ const showErr=m=>{const e=$('err');e.textContent=t(m);e.classList.add('show')};
 /* t() returns the key unchanged in English, and the key is the raw plan id
    ('professional', 'club'), so the dashboard used to show lowercase names. */
 const EN_PLAN={trial:'Trial',basic:'Basic',professional:'Professional',elite:'Elite',club:'Club'};
-const planName=p=>lang==='es'?(ES[p]||EN_PLAN[p]||EN_PLAN.trial):(EN_PLAN[p]||EN_PLAN.trial);
+const planName=p=>lang==='es'?(ES[p]||EN_PLAN[p]||EN_PLAN.trial):(lang==='de'?(DE[p]||EN_PLAN[p]||EN_PLAN.trial):(lang==='fr'?(FR[p]||EN_PLAN[p]||EN_PLAN.trial):(EN_PLAN[p]||EN_PLAN.trial)));
 const daysLeftOf=b=>{if(!b)return null;const end=b.subEndsAt||b.trialEndsAt;return end?Math.max(0,Math.ceil((end-Date.now())/86400000)):null};
 
 function renderDash(d){
@@ -619,5 +670,6 @@ try{
 applyLang();
 </script>
 <script src="/shop/tracking.js" defer></script>
+<script src="/shop/support-widget.js" defer></script>
 </body>
 </html>

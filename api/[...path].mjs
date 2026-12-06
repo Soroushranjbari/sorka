@@ -38,6 +38,8 @@ import chatHandler from '../backend/handlers/chat.mjs';
 import shopCheckout from '../backend/handlers/shop-checkout.mjs';
 import shopAccount from '../backend/handlers/shop-account.mjs';
 import orgHandler from '../backend/handlers/org.mjs';
+import adminHandler from '../backend/handlers/admin.mjs';
+import supportHandler from '../backend/handlers/support.mjs';
 
 /* Hop-by-hop / framing headers must NOT be copied onto the synthetic Request —
    undici sets its own and a stale content-length makes it throw. */
@@ -125,6 +127,8 @@ export default async function handler(req, res) {
     let out;
     if (inner.startsWith('auth/')) out = await authHandler(webReq);
     else if (inner.startsWith('billing/')) out = await billingHandler(webReq);
+    else if (inner.startsWith('admin/') || clean === 'admin') out = await adminHandler(webReq);
+    else if (inner.startsWith('support/') || clean === 'support') out = await supportHandler(webReq);
     else if (inner.startsWith('ai/')) out = await aiHandler(webReq);
     else if (inner.startsWith('push/')) out = await pushHandler(webReq);
     else if (inner.startsWith('export/')) out = await exportHandler(webReq);
