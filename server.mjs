@@ -210,6 +210,7 @@ async function serveStatic(req, res, url) {
   if (p === '/') p = '/shop/index.html';
   if (p === '/admin' || p === '/admin/') p = '/admin.html';
   if (p === '/support' || p === '/support/') p = '/support.html';
+  if (p === '/guide' || p === '/guide/') p = '/guide.html';
   if (p === '/app' || p === '/app/') p = '/index.html';
   if (p === '/app.js') p = '/client/app.js';
   // The shop landing page lives under /shop with a long filename — make /shop
@@ -255,7 +256,7 @@ async function serveStatic(req, res, url) {
     // vercel.json set Cache-Control for these paths on Vercel).
     // Keyed off the RESOLVED file, not url.pathname — otherwise a request to "/"
     // (which maps to index.html) skipped the no-cache header entirely.
-    if (['index.html', 'admin.html', 'support.html', 'shop/index.html', 'sw.js', 'manifest.json'].includes(rel)) {
+    if (['index.html', 'admin.html', 'support.html', 'guide.html', 'shop/index.html', 'sw.js', 'manifest.json'].includes(rel)) {
       res.setHeader('cache-control', 'public, max-age=0, must-revalidate');
     }
     res.end(req.method === 'HEAD' ? undefined : body);

@@ -133,7 +133,7 @@ const I18N = {
     openTicketMsg: 'Our support specialists respond with full context of your account and AI chat.',
     trackHelp: 'Sign in or enter your ticket code to view replies and post updates.',
     canned: ['Activation Steps', 'Client Join Code', 'Billing Check', 'Issue Escalated'],
-    wsApp: 'Workspace App', website: 'Website', staffSignIn: 'Staff / Account Sign In',
+    wsApp: 'Workspace App', website: 'Website', guideLbl: 'User Guide', staffSignIn: 'Staff / Account Sign In',
     subheadGuest: 'Instant AI guidance + verified human specialists',
     kbBadge: 'Grounded KB + AI',
     aiWelcome: 'Hi! Ask me anything about FormaDock plans, EUR/USD pricing, activation codes, athletes, or gym tools.',
@@ -164,7 +164,7 @@ const I18N = {
     openTicketMsg: 'Nuestros especialistas responden con el contexto completo de tu cuenta y chat.',
     trackHelp: 'Inicia sesión o ingresa el código de tu ticket para ver respuestas.',
     canned: ['Pasos de activación', 'Código del atleta', 'Revisión de pago', 'Caso escalado'],
-    wsApp: 'App', website: 'Sitio web', staffSignIn: 'Iniciar sesión',
+    wsApp: 'App', website: 'Sitio web', guideLbl: 'Guía', staffSignIn: 'Iniciar sesión',
     subheadGuest: 'Guía instantánea con IA + especialistas humanos verificados',
     kbBadge: 'Base + IA',
     aiWelcome: '¡Hola! Pregúntame sobre planes de FormaDock, precios en EUR/USD, códigos de activación, atletas o gimnasios.',
@@ -195,7 +195,7 @@ const I18N = {
     openTicketMsg: 'Unsere Support-Spezialisten antworten mit vollem Kontext deines Kontos und KI-Chats.',
     trackHelp: 'Melde dich an oder gib deinen Ticket-Code ein, um Antworten zu sehen.',
     canned: ['Aktivierungsschritte', 'Athleten-Code', 'Zahlungsprüfung', 'Fall eskaliert'],
-    wsApp: 'Workspace-App', website: 'Website', staffSignIn: 'Anmelden',
+    wsApp: 'Workspace-App', website: 'Website', guideLbl: 'Handbuch', staffSignIn: 'Anmelden',
     subheadGuest: 'Sofortige KI-Hilfe + verifizierte Support-Spezialisten',
     kbBadge: 'Wissensbasis + KI',
     aiWelcome: 'Hallo! Frag mich alles zu FormaDock-Tarifen, EUR/USD-Preisen, Aktivierungscodes, Athleten oder Studios.',
@@ -226,7 +226,7 @@ const I18N = {
     openTicketMsg: 'Nos spécialistes répondent avec tout le contexte de votre compte et de votre chat IA.',
     trackHelp: 'Connectez-vous ou saisissez votre code de ticket pour voir les réponses.',
     canned: ['Étapes d’activation', 'Code Athlète', 'Vérification Paiement', 'Cas escaladé'],
-    wsApp: 'Application', website: 'Site web', staffSignIn: 'Connexion',
+    wsApp: 'Application', website: 'Site web', guideLbl: 'Guide', staffSignIn: 'Connexion',
     subheadGuest: 'Aide IA instantanée + spécialistes humains vérifiés',
     kbBadge: 'Base + IA',
     aiWelcome: 'Bonjour ! Posez vos questions sur les forfaits FormaDock, tarifs EUR/USD, codes d’activation, athlètes ou salles.',
@@ -257,7 +257,7 @@ const I18N = {
     openTicketMsg: 'کارشناسان پشتیبانی با مشاهده تاریخچه چت و اطلاعات حساب شما سریع‌تر پاسخ می‌دهند.',
     trackHelp: 'برای مشاهده پاسخ کارشناسان وارد شوید یا کد تیکت را وارد کنید.',
     canned: ['راهنمای فعال‌سازی کد', 'اتصال شاگرد با کد', 'بررسی مالی/تمدید', 'ارجاع به تیم فنی'],
-    wsApp: 'ورود به اپلیکیشن', website: 'وب‌سایت', staffSignIn: 'ورود کارشناس / کاربر',
+    wsApp: 'ورود به اپلیکیشن', website: 'وب‌سایت', guideLbl: 'راهنمای سیستم', staffSignIn: 'ورود کارشناس / کاربر',
     subheadGuest: 'پاسخ فوری هوش مصنوعی + کارشناسان انسانی تاییدشده',
     kbBadge: 'دانشنامه + AI',
     aiWelcome: 'سلام! درباره پلن‌ها، قیمت‌های دوره‌ای، فعال‌سازی یا استفاده از سیستم هر سوالی دارید بپرسید.',
@@ -833,6 +833,7 @@ function render(){
           ${['en','es','de','fr','fa'].map((l) => `<button class="tab ${lang===l?'on':''}" data-act="set-lang" data-l="${l}">${l.toUpperCase()}</button>`).join('')}
         </div>
         ${S.me?.role==='admin' ? `<a class="btn btn-sm" href="/admin">Admin HQ ↗</a>` : ''}
+        <a class="btn btn-sm" href="/guide">${L.guideLbl}</a>
         <a class="btn btn-sm" href="/app">${L.wsApp}</a>
         <a class="btn btn-sm btn-ghost" href="/">${L.website}</a>
         ${S.me ? `<button class="btn btn-sm" data-act="logout">${esc(S.me.email)} · Out</button>` : `<button class="btn btn-acc btn-sm" data-act="open-login">${L.staffSignIn}</button>`}

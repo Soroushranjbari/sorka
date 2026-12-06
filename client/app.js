@@ -9760,28 +9760,216 @@ function remSweep(){
     if(sent)saveData();
   }catch(e){}
 }
-/* v18.9 — sidebar Help was a dead toast; a real quick-start modal now. */
-function helpModal(){
-  const rows=[
-    ['users','Connect a client','Every client gets a personal code (Clients → copy icon). They enter it on the login screen and their device binds to your workspace instantly.'],
-    ['dumbbell','Publish a workout','Build it in the Workout Builder, save it to the client — it appears on their phone the moment you save.'],
-    ['utensils','Nutrition plans','Create a plan in Nutrition → Meal Planner. The client sees today\'s meals, targets and your food swaps in their Nutrition tab.'],
-    ['ruler','Progress','Log measurements and approve progress photos — charts update for both of you.'],
-    ['zap','AI assistant','Drafts workouts, analyzes clients and writes your weekly report — you always decide before anything is sent.']];
-  openModal(`
-  <div class="modal-h"><h3>${t('Help')}</h3><button class="btn btn-ghost btn-icon" data-act="modal-x">${ic('x',17)}</button></div>
-  <div class="modal-b">
-    <div class="card" style="padding:12px 14px;margin-bottom:10px;border-color:var(--acc-line);background:var(--accent-soft);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
-      <div><b style="font-size:13px">${t('24/7 AI & Human Support')}</b><div class="muted" style="font-size:11.5px">${t('Instant answers from AI or create a ticket for our support team')}</div></div>
-      <div class="row" style="gap:6px"><button class="btn btn-primary btn-sm" data-act="support-open">${t('Open Support')}</button><a class="btn btn-outline btn-sm" href="/support" target="_blank" rel="noopener">${t('Full Portal')} ↗</a></div>
-    </div>
-    ${rows.map(([i2,k2,d2])=>`<div class="row" style="gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line2)">
-      <span class="icw" style="flex:none">${ic(i2,16)}</span>
-      <div><b style="font-size:13px">${t(k2)}</b><div class="muted" style="font-size:12px;margin-top:2px">${t(d2)}</div></div></div>`).join('')}
-    <div class="muted" style="font-size:11.5px;margin-top:10px">${t('Data syncs live across every signed-in device — offline edits merge automatically')}</div>
-  </div>
-  <div class="modal-f"><button class="btn btn-primary" data-act="modal-x">${t('Close')}</button></div>`);
+/* v19.20 — Interactive Searchable User Guide Center & Getting Started Checklist (EN/FA/ES/DE/FR/TR). */
+const GUIDE_UI={
+  en:{title:'Interactive User Guide',sub:'Step-by-step workflows for coaches, clubs & athletes',search:'Search guides (e.g. code, camera, nutrition, QR, billing)...',tabs:{coach:'Solo Coach',org:'Gym & Club',client:'Athlete'},go:'Open Feature →',openGuide:'Full Public Guide ↗',support:'24/7 Support',checklist:'Quick Start Checklist',showChecklist:'Show Dashboard Checklist',hide:'Dismiss',done:'completed',noMatch:'No matching guides found.',steps:['Add & connect first athlete','Build & assign first workout','Set up nutrition or progress log','Explore AI & Support tools']},
+  fa:{title:'مرکز راهنما و آموزش تعاملی سیستم',sub:'راهنمای گام‌به‌گام مربیان، باشگاه‌ها و شاگردان',search:'جستجو در راهنما (مثلاً: کد اتصال، دوربین، تغذیه، QR، اشتراک)...',tabs:{coach:'مربی تکی',org:'باشگاه و سازمان',client:'ورزشکار / شاگرد'},go:'رفتن به بخش ←',openGuide:'صفحه عمومی راهنما ↗',support:'پشتیبانی ۲۴ ساعته',checklist:'چک‌لیست شروع سریع',showChecklist:'نمایش چک‌لیست در داشبورد',hide:'بستن',done:'تکمیل شده',noMatch:'موردی با این عبارت پیدا نشد.',steps:['افزودن اولین شاگرد و دریافت کد اتصال','ساخت و ارسال اولین برنامه تمرینی','ثبت برنامه تغذیه یا اندازه‌گیری پیشرفت','آشنایی با دستیار AI و پشتیبانی']},
+  es:{title:'Guía Interactiva de Uso',sub:'Flujos paso a paso para entrenadores, clubes y atletas',search:'Buscar guías (ej. código, cámara, nutrición, QR)...',tabs:{coach:'Entrenador',org:'Gimnasio / Club',client:'Atleta'},go:'Abrir sección →',openGuide:'Guía Pública ↗',support:'Soporte 24/7',checklist:'Lista de inicio rápido',showChecklist:'Mostrar lista en panel',hide:'Ocultar',done:'completado',noMatch:'No se encontraron guías.',steps:['Añade y conecta tu primer atleta','Crea y asigna tu primera rutina','Configura nutrición o progreso','Explora IA y Soporte']},
+  de:{title:'Interaktives Benutzerhandbuch',sub:'Schritt-für-Schritt-Anleitungen für Coaches, Studios & Athleten',search:'Guides durchsuchen (z. B. Code, Kamera, Ernährung, QR)...',tabs:{coach:'Solo-Trainer',org:'Studio & Club',client:'Athlet'},go:'Bereich öffnen →',openGuide:'Öffentliches Handbuch ↗',support:'24/7 Support',checklist:'Schnellstart-Checkliste',showChecklist:'Checkliste im Dashboard zeigen',hide:'Ausblenden',done:'abgeschlossen',noMatch:'Keine passenden Anleitungen gefunden.',steps:['Ersten Athleten anlegen & verbinden','Erstes Workout erstellen & senden','Ernährungsplan oder Messung anlegen','KI-Assistent & Support entdecken']},
+  fr:{title:'Guide Utilisateur Interactif',sub:'Parcours étape par étape pour coachs, salles & athlètes',search:'Rechercher (ex. code, caméra, nutrition, QR)...',tabs:{coach:'Coach Solo',org:'Salle & Club',client:'Athlète'},go:'Ouvrir →',openGuide:'Guide Public ↗',support:'Support 24/7',checklist:'Liste de démarrage rapide',showChecklist:'Afficher dans le tableau de bord',hide:'Masquer',done:'terminé',noMatch:'Aucun guide trouvé.',steps:['Ajouter et connecter votre premier athlète','Créer et assigner votre première séance','Configurer la nutrition ou les mesures','Découvrir l’IA et le Support']},
+  tr:{title:'Etkileşimli Kullanım Kılavuzu',sub:'Antrenörler, kulüpler ve sporcular için adım adım rehber',search:'Kılavuzlarda ara (ör. kod, kamera, beslenme, QR)...',tabs:{coach:'Bireysel Antrenör',org:'Kulüp & Salon',client:'Danışan'},go:'Bölümü Aç →',openGuide:'Genel Kılavuz ↗',support:'7/24 Destek',checklist:'Hızlı Başlangıç Listesi',showChecklist:'Panelde Göster',hide:'Gizle',done:'tamamlandı',noMatch:'Eşleşen rehber bulunamadı.',steps:['İlk danışanı ekle ve bağla','İlk antrenmanı oluştur ve gönder','Beslenme veya ölçüm planı ekle','Yapay Zeka ve Destek araçlarını keşfet']}
+};
+const GUIDE_TOPICS=[
+  {id:'connect',tab:'coach',icon:'users',view:'clients',
+    t:{en:'1. Add & Connect an Athlete',fa:'۱. افزودن و اتصال شاگرد با کد شخصی',es:'1. Añadir y conectar atletas',de:'1. Athleten hinzufügen & verbinden',fr:'1. Ajouter & connecter un athlète',tr:'1. Danışan Ekleme ve Bağlama'},
+    b:{en:'Open Clients → tap "+ Add Client". Tap the Copy/QR icon next to their name to get their personal join code. Your athlete opens FormaDock, picks Athlete login, and enters the code once to sync workouts, meals, measurements, and chat.',
+       fa:'وارد بخش «شاگردان» شوید و «افزودن شاگرد» را بزنید. سپس روی آیکون کپی یا QR کنار نام شاگرد کلیک کنید تا کد اختصاصی‌اش کپی شود. شاگرد در صفحه ورود، گزینه شاگرد را انتخاب و این کد را یک‌بار وارد می‌کند تا تمرین‌ها، تغذیه، پیام‌ها و پیشرفت برایش همگام شود.',
+       es:'Abre Atletas → pulsa "+ Añadir atleta". Toca Copiar/QR junto a su nombre para obtener su código personal. El atleta entra en FormaDock, elige acceso de Atleta e introduce el código una sola vez.',
+       de:'Öffne Athleten → "+ Athlet hinzufügen". Klicke auf Kopieren/QR neben dem Athleten, um den persönlichen Code zu erhalten. Der Athlet wählt beim Login "Athlet" und gibt den Code einmalig ein.',
+       fr:'Ouvrez Athlètes → "+ Ajouter". Cliquez sur Copier/QR à côté du nom pour obtenir son code personnel. L’athlète choisit l’accès Athlète et saisit ce code une seule fois.',
+       tr:'Danışanlar → "+ Danışan Ekle" bölümüne girin. İsmin yanındaki Kopyala/QR simgesiyle kişisel kodu alın; danışan giriş ekranından bu kodla hesabını eşleştirir.'}},
+  {id:'workout',tab:'coach',icon:'dumbbell',view:'builder',
+    t:{en:'2. Build & Publish Workouts (Sets, Tempo, RPE)',fa:'۲. ساخت و انتشار برنامه تمرینی (ست، تمپو، RPE)',es:'2. Crear y publicar rutinas',de:'2. Workouts erstellen & veröffentlichen',fr:'2. Créer & publier des séances',tr:'2. Antrenman Oluşturma ve Yayınlama'},
+    b:{en:'Open Workouts (Builder), pick a day or template, add exercises from the catalog, and set Sets, Reps, Weight, Rest, Tempo & RPE. Saving publishes live to your client’s Today screen.',
+       fa:'در بخش «تمرین‌ها» روز یا قالب دلخواه را انتخاب کنید، حرکت‌ها را از کتابخانه اضافه کنید و ست، تکرار، وزنه، استراحت، تمپو و RPE را مشخص کنید. به محض ذخیره، برنامه به‌صورت زنده روی موبایل شاگرد نمایش داده می‌شود.',
+       es:'En Entrenamientos elige un día o plantilla, añade ejercicios y define series, repeticiones, peso, descanso, tempo y RPE. Al guardar se publica al instante en el móvil del atleta.',
+       de:'Wähle im Workout-Builder einen Tag oder eine Vorlage, füge Übungen hinzu und lege Sätze, Wdh., Gewicht, Pause, Tempo & RPE fest. Nach dem Speichern erscheint alles sofort beim Athleten.',
+       fr:'Dans Séances, choisissez un jour ou modèle, ajoutez vos exercices et réglez séries, rép., charge, repos, tempo et RPE. L’enregistrement publie instantanément chez l’athlète.',
+       tr:'Antrenmanlar bölümünde gün veya şablon seçip egzersiz ekleyin, set/tekrar/ağırlık/dinlenme ve RPE girin. Kaydettiğiniz anda danışanın ekranında görünür.'}},
+  {id:'nutrition',tab:'coach',icon:'utensils',view:'nutrition',
+    t:{en:'3. Nutrition Planner & Macro Targets',fa:'۳. برنامه‌ریزی تغذیه و محاسبه ماکروها',es:'3. Planificador nutricional y macros',de:'3. Ernährungsplaner & Makroziele',fr:'3. Planificateur nutrition & macros',tr:'3. Beslenme Planı ve Makro Hedefleri'},
+    b:{en:'Open Nutrition to set daily calories, protein/carb/fat split, meal slots, and allowed food swaps. You control every number while the app handles macro math automatically.',
+       fa:'در بخش «تغذیه» کالری روزانه، سهم پروتئین/کربوهیدرات/چربی، وعده‌ها و جایگزین‌های مجاز را تنظیم کنید. تمام تصمیم‌ها با شماست و محاسبه خودکار عددها بر عهده سیستم است.',
+       es:'Abre Nutrición para configurar calorías, macros, comidas e intercambios. Tú decides cada ajuste y la app calcula los totales automáticamente.',
+       de:'Öffne Ernährung für Kalorienziele, Makros, Mahlzeiten und Austauschlisten. Du behältst die volle Kontrolle, die Berechnung läuft automatisch.',
+       fr:'Ouvrez Nutrition pour fixer calories, macros, repas et équivalences. Vous gardez le contrôle total pendant que l’application calcule les totaux.',
+       tr:'Beslenme sekmesinde günlük kalori, makro hedefleri, öğünler ve değişim alternatiflerini belirleyin; hesaplamalar otomatik yapılır.'}},
+  {id:'progress',tab:'coach',icon:'ruler',view:'measure',
+    t:{en:'4. Measurements, Progress Charts & Photos',fa:'۴. اندازه‌گیری، نمودار پیشرفت و عکس‌ها',es:'4. Medidas, gráficos y fotos de progreso',de:'4. Messungen, Fortschritt & Fotos',fr:'4. Mesures, graphiques & photos',tr:'4. Ölçümler ve Gelişim Takibi'},
+    b:{en:'Track body weight, waist/chest/arm circumferences, body-fat %, and side-by-side progress photos. Export clean client reports as PDF or share updates directly on WhatsApp.',
+       fa:'وزن، سایزهای بدن، درصد چربی و عکس‌های مقایسه قبل و بعد را در بخش اندازه‌گیری و پیشرفت پیگیری کنید و خروجی رسمی PDF یا پیام آماده واتساپ بگیرید.',
+       es:'Registra peso, perímetros, % de grasa y fotos comparativas antes/después, con exportación PDF y envío rápido por WhatsApp.',
+       de:'Verfolge Gewicht, Umfänge, KFA und Vorher/Nachher-Fotos – inklusive PDF-Export und direktem WhatsApp-Teilen.',
+       fr:'Suivez poids, mensurations, masse grasse et photos avant/après avec export PDF et partage direct par WhatsApp.',
+       tr:'Kilo, çevre ölçümleri, yağ oranı ve öncesi/sonrası fotoğrafları takip edin; PDF çıktısı alın veya WhatsApp ile paylaşın.'}},
+  {id:'ai',tab:'coach',icon:'zap',view:'dash',action:'ai',
+    t:{en:'5. AI Copilot & Workout / Reply Drafter',fa:'۵. دستیار هوشمند AI (پیش‌نویس تمرین و پیام)',es:'5. Copiloto IA y borradores inteligentes',de:'5. KI-Copilot & Entwurfs-Assistent',fr:'5. Copilote IA & brouillons intelligents',tr:'5. Yapay Zeka Asistanı'},
+    b:{en:'Tap the floating AI orb to ask across live client data, draft injury-aware workouts, generate weekly check-in summaries, or draft check-in replies. Nothing is sent or saved until you review and approve.',
+       fa:'روی دکمه AI کلیک کنید تا بر اساس داده‌های واقعی شاگردان برنامه تمرینی متناسب با محدودیت‌ها بسازید، گزارش هفتگی بگیرید یا پیش‌نویس پاسخ آماده کنید. هیچ چیزی بدون تایید شما ارسال نمی‌شود.',
+       es:'Pulsa el botón IA para consultar datos reales de tus atletas, generar borradores adaptados a lesiones o redactar respuestas. Nada se envía sin tu revisión.',
+       de:'Nutze den KI-Assistenten für verletzungsbewusste Trainingsentwürfe, Wochenberichte und Antwortvorschläge auf Basis echter Athletendaten – du entscheidest immer selbst.',
+       fr:'Utilisez le Copilote IA pour analyser vos données réelles, préparer des séances adaptées aux blessures ou rédiger des réponses. Rien n’est envoyé sans votre validation.',
+       tr:'Canlı danışan verilerine göre antrenman taslakları, haftalık özetler ve mesaj taslakları oluşturun. Onayınız olmadan hiçbir şey gönderilmez.'}},
+  {id:'camera',tab:'coach',icon:'camera',view:'clients',
+    t:{en:'6. 33-Point Live Camera Form Check',fa:'۶. آنالیز تکنیک ۳۳ نقطه‌ای با دوربین (بدون ارسال ویدیو)',es:'6. Análisis técnico en vivo de 33 puntos',de:'6. 33-Punkt-Live-Kamera-Form-Check',fr:'6. Analyse caméra 33 points en direct',tr:'6. 33 Noktalı Canlı Kamera Form Analizi'},
+    b:{en:'Runs 100% locally in the browser with zero video upload. Counts reps automatically, tracks squat depth, tempo (eccentric/concentric), bar velocity (VBT drop-off), and flags knee valgus.',
+       fa:'کاملاً داخل مرورگر خود دستگاه اجرا می‌شود (هیچ ویدیویی به سرور آپلود نمی‌شود). تکرارها، عمق اسکوات، تمپو، سرعت VBT و انحراف زانو را لحظه‌ای بررسی می‌کند.',
+       es:'Funciona 100 % en el navegador sin subir vídeos. Cuenta repeticiones, mide profundidad, tempo, velocidad VBT y detecta valgo de rodilla en tiempo real.',
+       de:'Läuft 100 % lokal im Browser ohne Video-Upload. Zählt Wdh., misst Tiefe, Tempo, VBT-Geschwindigkeit und erkennt Knievalgus in Echtzeit.',
+       fr:'Fonctionne 100 % localement sans envoi vidéo. Compte les rép., mesure profondeur, tempo, vélocité VBT et signale le valgus du genou.',
+       tr:'Tarayıcıda %100 yerel çalışır (video yüklenmez). Tekrarları, squat derinliğini, tempoyu, VBT hızını ve diz valgusunu anlık analiz eder.'}},
+  {id:'plans',tab:'coach',icon:'cart',view:'settings',
+    t:{en:'7. Plans, Activation Codes & Billing',fa:'۷. پلن‌ها، فعال‌سازی کد اشتراک و تمدید',es:'7. Planes y códigos de activación',de:'7. Tarife & Aktivierungscodes einlösen',fr:'7. Forfaits & codes d’activation',tr:'7. Paketler ve Aktivasyon Kodları'},
+    b:{en:'Redeem an activation code anytime under Settings → Account → Coupon, or manage billing & purchase history at /shop/account.html. Both EUR € and USD $ are supported across 1/3/6/12-month cycles.',
+       fa:'در مسیر «تنظیمات ← حساب ← کوپن» می‌توانید کد اشتراک را فعال کنید یا از /shop/account.html وضعیت و تاریخچه خرید را ببینید. پرداخت با یورو و دلار در دوره‌های ۱، ۳، ۶ و ۱۲ ماهه فعال است.',
+       es:'Canjea códigos en Ajustes → Cuenta → Cupón o revisa tus facturas en /shop/account.html (EUR € / USD $ en ciclos de 1, 3, 6 o 12 meses).',
+       de:'Löse Codes jederzeit unter Einstellungen → Konto → Gutschein ein oder verwalte dein Abo auf /shop/account.html (EUR € / USD $, 1/3/6/12 Monate).',
+       fr:'Activez un code sous Paramètres → Compte → Coupon ou gérez votre abonnement sur /shop/account.html (EUR € / USD $, cycles 1/3/6/12 mois).',
+       tr:'Kodlarınızı Ayarlar → Hesap → Kupon kısmından kullanabilir veya /shop/account.html üzerinden faturalarınızı yönetebilirsiniz.'}},
+  {id:'org-branch',tab:'org',icon:'building',view:'org',orgTab:'branches',
+    t:{en:'1. Multi-Branch & Staff Governance (RBAC)',fa:'۱. مدیریت شعب متعدد و کادر مربیان (RBAC)',es:'1. Gestión multi-sede y equipo (RBAC)',de:'1. Multi-Standort & Team-Verwaltung (RBAC)',fr:'1. Gestion multi-sites & équipe (RBAC)',tr:'1. Çoklu Şube ve Personel Yönetimi'},
+    b:{en:'Switch between Gym Studio, Chain, or Enterprise branches from the topbar. Invite coaches, branch managers, or receptionists with strict role permissions — client data stays owned by the organization.',
+       fa:'بین شعب باشگاه از نوار بالا جابه‌جا شوید. مربی، مدیر شعبه و پذیرش تعریف کنید با سطح دسترسی مشخص؛ داده‌های تمام ورزشکاران در مالکیت باشگاه باقی می‌ماند.',
+       es:'Cambia entre sedes desde la barra superior e invita entrenadores o recepción con control de permisos por rol.',
+       de:'Wechsle über die Topbar zwischen Standorten und verwalte Trainer oder Rezeption mit klaren Rollenrechten.',
+       fr:'Basculez entre vos sites depuis la barre supérieure et gérez coachs ou accueil avec des permissions strictes par rôle.',
+       tr:'Üst menüden şubeler arası geçiş yapın, antrenör ve resepsiyon ekibini rol bazlı yetkilerle yönetin.'}},
+  {id:'org-poach',tab:'org',icon:'lock',view:'org',orgTab:'reassign',
+    t:{en:'2. Anti-Poaching Client Ownership & Reassign',fa:'۲. حفاظت ضدجذب شاگرد (Anti-Poaching) و انتقال مربی',es:'2. Protección Anti-Poaching y reasignación',de:'2. Abwerbeschutz & Athleten-Zuweisung',fr:'2. Protection anti-débauchage & réaffectation',tr:'2. Danışan Sahipliği ve Antrenör Değişimi'},
+    b:{en:'Every athlete record, workout history, and biometric log belongs to the gym organization. Reassign athletes safely between trainers in one click without losing any history.',
+       fa:'تمام سوابق شاگرد متعلق به باشگاه است؛ اگر مربی تغییر کند یا جایگزین شود، مدیر باشگاه در یک کلیک شاگردان را به مربی جدید منتقل می‌کند.',
+       es:'Cada atleta y su historial pertenecen al club; reasigna clientes entre entrenadores en un clic sin perder datos.',
+       de:'Jede Athletenhistorie gehört dem Studio; weise Athleten bei Trainerwechsel per Klick neu zu.',
+       fr:'Chaque historique reste propriété du club ; réaffectez un athlète à un autre coach en un clic sans perte.',
+       tr:'Tüm danışan geçmişi kulübe aittir; eğitmen ayrıldığında danışanı tek tıkla başka bir eğitmene atayabilirsiniz.'}},
+  {id:'org-nfc',tab:'org',icon:'qr',view:'org',orgTab:'machines',
+    t:{en:'3. Smart Machine QR & InBody OCR Biometrics',fa:'۳. کد QR دستگاه‌های باشگاه و اسکن برگه InBody OCR',es:'3. QR en máquinas y escaneo InBody OCR',de:'3. Geräte-QR-Codes & InBody-OCR-Scan',fr:'3. QR machines intelligentes & scan InBody OCR',tr:'3. Akıllı Makine QR ve InBody OCR Tarama'},
+    b:{en:'Print QR stickers for every gym machine so athletes scan and log target weights immediately, and upload InBody sheets for instant muscle mass (SMM), body fat (PBF), and visceral fat parsing.',
+       fa:'برای هر دستگاه باشگاه QR اختصاصی چاپ کنید تا ورزشکار اسکن و رکورد ثبت کند؛ همچنین عکس برگه InBody را آپلود کنید تا وزن، عضله (SMM) و چربی (PBF) خودکار ثبت شود.',
+       es:'Imprime etiquetas QR para tus máquinas y escanea informes InBody OCR para extraer masa muscular y grasa automáticamente.',
+       de:'Drucke QR-Codes für Studiogeräte und scanne InBody-Bögen für automatische SMM-, PBF- und Viszeralfett-Auswertung.',
+       fr:'Imprimez des QR pour chaque machine et scannez les fiches InBody pour extraire masse musculaire et graisse automatiquement.',
+       tr:'Makineler için QR etiketleri yazdırın ve InBody sonuç kağıtlarını otomatik tarayarak üye profiline işleyin.'}},
+  {id:'cli-start',tab:'client',icon:'qr',view:'clients',
+    t:{en:'1. Join With Your Coach’s Code',fa:'۱. ورود و اتصال با کد مربی',es:'1. Conectar con el código de tu coach',de:'1. Mit dem Code deines Trainers verbinden',fr:'1. Rejoindre avec le code de votre coach',tr:'1. Antrenör Koduyla Bağlanma'},
+    b:{en:'Select Athlete / Client on the login screen and enter the personal join code from your coach (e.g. K7F39Q-4T8XN2). Your workouts, meals, measurements, and chat sync automatically across phone & web.',
+       fa:'در صفحه ورود بخش ورزشکار/شاگرد را انتخاب کرده و کد اختصاصی دریافتی از مربی را وارد کنید تا برنامه تمرینی، رژیم و گفتگوی مستقیم برایتان فعال شود.',
+       es:'Elige acceso de Atleta e introduce el código personal de tu entrenador para sincronizar tus rutinas, comidas y chat.',
+       de:'Wähle Athleten-Login und gib den persönlichen Code deines Trainers ein, um Pläne, Mahlzeiten und Chat zu synchronisieren.',
+       fr:'Choisissez Connexion Athlète et saisissez le code personnel fourni par votre coach pour synchroniser vos séances et repas.',
+       tr:'Danışan girişini seçip antrenörünüzden aldığınız kişisel kodu girin; tüm programlar anında eşleşir.'}},
+  {id:'cli-log',tab:'client',icon:'check',view:'dash',
+    t:{en:'2. Log Sets, Meals, Photos & Form Check',fa:'۲. ثبت تمرین، غذا، عکس پیشرفت و آنالیز دوربین',es:'2. Registrar series, comidas y cámara',de:'2. Sätze, Mahlzeiten & Kamera-Check erfassen',fr:'2. Enregistrer séances, repas & caméra',tr:'2. Antrenman, Öğün ve Kamera Kaydı'},
+    b:{en:'Open Today to start your session with the built-in Rest Timer and tap sets done. Log meals in Fuel Plan, upload weekly weigh-ins & photos in Progress, and run Camera Form Check directly from any supported exercise.',
+       fa:'در تب «امروز» تمرین را با تایمر استراحت اجرا و تیک بزنید؛ وعده‌های غذایی را در «تغذیه» و وزن/عکس را در «پیشرفت» ثبت کنید؛ یا از بررسی فرم با دوربین کمک بگیرید.',
+       es:'Usa la pestaña Hoy para registrar series con el temporizador, marca tus comidas y sube medidas o análisis por cámara.',
+       de:'Starte im Heute-Tab mit dem Pausentimer, hake Mahlzeiten ab, lade Fortschrittsfotos hoch und nutze den Kamera-Form-Check.',
+       fr:'Lancez votre séance du jour avec le minuteur, validez vos repas, ajoutez vos photos de suivi et utilisez l’analyse caméra.',
+       tr:'Bugün sekmesinden antrenmanı başlatın, dinlenme sayacını kullanın, öğün ve kilo kayıtlarınızı girin.'}}
+];
+const GUIDE={tab:'coach',q:'',focus:null};
+function guidePickLang(){
+  const L=GUIDE_UI[lang]||GUIDE_UI.en;
+  return {L,k:(GUIDE_UI[lang]?lang:'en')};
 }
+function guideProgressItems(){
+  const hasRealClient=CLIENTS.some(c=>c&&!c._demo);
+  const hasWorkout=(Array.isArray(WORKOUTS)&&WORKOUTS.length>0)||(Array.isArray(TEMPLATES)&&TEMPLATES.some(x=>x&&x.custom));
+  const hasNutri=Object.values(DB||{}).some(d=>d&&Array.isArray(d.diet)&&d.diet.length>0);
+  const usedAdvanced=!!(ONBOARD.done||(Array.isArray(FORM_REPORTS)&&FORM_REPORTS.length>0));
+  return [
+    {done:hasRealClient||CLIENTS.length>0,view:'clients',icon:'users'},
+    {done:hasWorkout,view:'builder',icon:'dumbbell'},
+    {done:hasNutri,view:'nutrition',icon:'utensils'},
+    {done:usedAdvanced,view:'clients',icon:'zap',openHelp:true}
+  ];
+}
+function gettingStartedBanner(){
+  if(S.role!=='coach'||S.workspaceMode==='executive')return '';
+  try{if(localStorage.getItem('co-gs-dismissed')==='1')return '';}catch(e){}
+  const {L}=guidePickLang();
+  const items=guideProgressItems();
+  const doneCnt=items.filter(x=>x.done).length;
+  const pctDone=Math.round((doneCnt/items.length)*100);
+  return `<div class="card" id="gs-card" style="padding:14px 18px;margin-bottom:14px;border-color:var(--acc-line);background:linear-gradient(135deg,var(--accent-soft),transparent)">
+    <div class="row" style="justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+      <div class="row" style="gap:10px;align-items:center">
+        <span class="bdg bdg-lime">${ic('zap',12)} ${nf(doneCnt)}/${nf(items.length)} ${esc(L.done)}</span>
+        <b style="font-size:14px">${esc(L.checklist)}</b>
+      </div>
+      <div class="row" style="gap:6px">
+        <button class="btn btn-outline btn-sm" data-act="help-open">${ic('help',13)} ${t('Help')}</button>
+        <button class="btn btn-ghost btn-sm" data-act="gs-dismiss" title="${esc(L.hide)}">${ic('x',14)}</button>
+      </div>
+    </div>
+    <div style="height:5px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:12px"><div style="height:100%;width:${pctDone}%;background:var(--accent);border-radius:99px;transition:width .3s"></div></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px">
+      ${items.map((it,idx)=>`<button class="btn ${it.done?'btn-ghost':'btn-outline'} btn-sm" style="justify-content:flex-start;padding:9px 11px;text-align:start;height:auto;${it.done?'opacity:.72':''}" data-act="${it.openHelp?'help-open':'guide-go'}" data-view="${it.view}">
+        <span style="color:${it.done?'var(--green)':'var(--accent-text)'};flex:none">${ic(it.done?'check':it.icon,14)}</span>
+        <span style="flex:1;white-space:normal;line-height:1.35">${esc(L.steps[idx]||'')}</span>
+      </button>`).join('')}
+    </div>
+  </div>`;
+}
+function renderGuideListHtml(){
+  const {L,k}=guidePickLang();
+  const q=String(GUIDE.q||'').trim().toLowerCase();
+  const items=GUIDE_TOPICS.filter(it=>{
+    if(q){
+      const title=(it.t[k]||it.t.en).toLowerCase();
+      const body=(it.b[k]||it.b.en).toLowerCase();
+      return title.includes(q)||body.includes(q);
+    }
+    if(GUIDE.focus&&it.id===GUIDE.focus)return true;
+    return it.tab===GUIDE.tab;
+  });
+  if(!items.length)return `<div class="muted" style="padding:18px;text-align:center">${esc(L.noMatch)}</div>`;
+  return items.map(it=>`<div class="card" style="padding:12px 14px;margin-bottom:9px;${GUIDE.focus===it.id?'border-color:var(--acc-line);background:var(--accent-soft)':''}">
+    <div class="row" style="gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap">
+      <div class="row" style="gap:10px;align-items:flex-start;flex:1;min-width:220px">
+        <span class="icw" style="flex:none">${ic(it.icon,16)}</span>
+        <div>
+          <b style="font-size:13.5px">${esc(it.t[k]||it.t.en)}</b>
+          <div class="muted" style="font-size:12.2px;margin-top:4px;line-height:1.55">${esc(it.b[k]||it.b.en)}</div>
+        </div>
+      </div>
+      ${S.role==='coach'?`<button class="btn btn-outline btn-sm" style="flex:none" data-act="guide-go" data-view="${esc(it.view||'')}" ${it.orgTab?`data-orgtab="${esc(it.orgTab)}"`:''} ${it.action?`data-gact="${esc(it.action)}"`:''}>${esc(L.go)}</button>`:''}
+    </div>
+  </div>`).join('');
+}
+function helpModal(optTab,optTopic){
+  if(optTab)GUIDE.tab=optTab;
+  else if(S.role==='client')GUIDE.tab='client';
+  else if(S.workspaceMode==='executive'&&!GUIDE.tab)GUIDE.tab='org';
+  GUIDE.focus=optTopic||null;
+  if(optTopic){
+    const found=GUIDE_TOPICS.find(x=>x.id===optTopic);
+    if(found)GUIDE.tab=found.tab;
+  }
+  const {L}=guidePickLang();
+  openModal(`
+  <div class="modal-h">
+    <div><h3>${esc(L.title)}</h3><div class="muted" style="font-size:11.5px;margin-top:2px">${esc(L.sub)}</div></div>
+    <button class="btn btn-ghost btn-icon" data-act="modal-x">${ic('x',17)}</button>
+  </div>
+  <div class="modal-b">
+    <div class="row" style="gap:6px;margin-bottom:10px;flex-wrap:wrap" id="guide-tabs">
+      ${['coach','org','client'].map(tb=>`<button class="btn btn-sm ${GUIDE.tab===tb?'btn-primary':'btn-outline'}" data-act="guide-tab" data-tab="${tb}">${esc(L.tabs[tb])}</button>`).join('')}
+      <span style="flex:1"></span>
+      <a class="btn btn-outline btn-sm" href="/guide" target="_blank" rel="noopener">${esc(L.openGuide)}</a>
+      <button class="btn btn-outline btn-sm" data-act="support-open">${ic('mail',13)} ${esc(L.support)}</button>
+    </div>
+    <div style="margin-bottom:10px">
+      <input class="inp" id="guide-search" value="${esc(GUIDE.q)}" placeholder="${esc(L.search)}" oninput="guideSearchInp(this.value)">
+    </div>
+    <div id="guide-list" style="max-height:52vh;overflow-y:auto;padding-inline-end:2px">${renderGuideListHtml()}</div>
+  </div>
+  <div class="modal-f" style="justify-content:space-between;flex-wrap:wrap;gap:8px">
+    ${S.role==='coach'?`<button class="btn btn-outline btn-sm" data-act="gs-reset">${ic('check',13)} ${esc(L.showChecklist)}</button>`:'<span></span>'}
+    <button class="btn btn-primary" data-act="modal-x">${t('Close')}</button>
+  </div>`);
+}
+window.guideSearchInp=v=>{GUIDE.q=v;GUIDE.focus=null;const gl=$('guide-list');if(gl)gl.innerHTML=renderGuideListHtml();};
 const SUP={tab:'ai',waiting:false,chat:[],tickets:[],loadingTk:false};
 function supportModalRender(){
   const body=$('sup-mod-b');if(!body)return;
@@ -13383,13 +13571,14 @@ function vClient(){
   const wkN=(()=>{const t2=new Date(Date.UTC(TDATE.getFullYear(),TDATE.getMonth(),TDATE.getDate()));const dn=(t2.getUTCDay()+6)%7;t2.setUTCDate(t2.getUTCDate()-dn+3);const f=new Date(Date.UTC(t2.getUTCFullYear(),0,4));return 1+Math.round(((t2-f)/864e5-3+((f.getUTCDay()+6)%7))/7)})();
   const monthYr=TDATE.toLocaleDateString(lang==='fa'?'fa-IR':'en-US',{month:'long',year:'numeric'});
   const headFull=`<span class="chead-streak" title="${t('day streak')}">${ic('flame',13)}${nf(c.dayStreak||0)}</span>
+            <button class="chead-bell" data-act="help-open" data-tab="client" aria-label="${t('Help')}" title="${t('Help')}">${ic('help',17)}</button>
             <button class="chead-bell" data-act="cnav" data-t="sessions" aria-label="${t('Calendar')}" title="${t('Calendar')}">${ic('calendar',17)}</button>
             <button class="chead-bell" data-act="cnav" data-t="chat" aria-label="${t('Messages')}" title="${t('Messages')}">${ic('bell',17)}${cunread?'<span class="cdot"></span>':''}</button>
             <span class="chead-av" data-act="cnav" data-t="profile" role="button" tabindex="0" title="${t('My Profile')}" style="cursor:pointer">${av(t(c.name),34,c.id-1)}</span>`;
   const headA={today:headFull,chat:headFull,
     /* v18.105 — mockup 08: a gear in the header. Settings live inline on this
        screen (no separate route), so it scrolls to that section. */
-    profile:`<div style="display:flex;align-items:center;gap:6px">${langBtn('btn-outline btn-sm')}<span class="icobtn" data-act="pf-gear" role="button" tabindex="0" title="${t('Settings')}">${ic('gear',15)}</span></div>`,
+    profile:`<div style="display:flex;align-items:center;gap:6px">${langBtn('btn-outline btn-sm')}<button class="icobtn" data-act="help-open" data-tab="client" title="${t('Help')}">${ic('help',15)}</button><span class="icobtn" data-act="pf-gear" role="button" tabindex="0" title="${t('Settings')}">${ic('gear',15)}</span></div>`,
     workouts:`<span class="pill">W${nf(pmH.wk)}/${nf(pmH.weeks)}</span>`,
     nutrition:dayN?`<span class="pill">${t('Day')} ${nf(dayN)}</span>`:'',
     progress:`<span class="pill">${ic('chart',12)} ${gradeH}</span>`,
@@ -16519,7 +16708,7 @@ function shell(inner){
       </div>
       ${av(coachName(),34,3)}
     </div>
-    <div class="content">${announcementBanner()}${inner}</div>
+    <div class="content">${announcementBanner()}${S.view==='dash'?gettingStartedBanner():''}${inner}</div>
     ${aiFab()}
   </div></div>`;
 }
@@ -18929,7 +19118,27 @@ document.addEventListener('click',e=>{
     case 'push-dismiss':{try{localStorage.setItem('co-push-dismiss','1')}catch(e){}const pn=$('push-nudge');if(pn)pn.remove();break}
     case 'pwa-install':{const b=$('pwa-banner');if(b)b.remove();if(PWA.deferred){PWA.deferred.prompt();PWA.deferred=null}else showIosInstall();break}
     case 'pwa-hide':{try{localStorage.setItem('co-pwa-hide','1')}catch(e){}const pb=$('pwa-banner');if(pb)pb.remove();break}
-    case 'help-open':helpModal();break;
+    case 'help-open':helpModal(el.dataset.tab||null,el.dataset.topic||null);break;
+    case 'guide-tab':{GUIDE.tab=el.dataset.tab||'coach';GUIDE.focus=null;helpModal();break}
+    case 'guide-go':{
+      const gv=el.dataset.view||'';
+      const got=el.dataset.orgtab||'';
+      const gact=el.dataset.gact||'';
+      closeModal();
+      if(gact==='ai'){if(!S.aiOpen)aiChatOpen();break}
+      if(gv==='org'){
+        S.workspaceMode='executive';
+        S.org=S.org||getDemoOrg(lang);
+        S.view='org';
+        if(got)S.orgTab=got;
+      }else if(gv){
+        S.view=gv;
+      }
+      render();
+      break;
+    }
+    case 'gs-dismiss':{try{localStorage.setItem('co-gs-dismissed','1')}catch(e){}const gsc=$('gs-card');if(gsc)gsc.remove();break}
+    case 'gs-reset':{try{localStorage.removeItem('co-gs-dismissed')}catch(e){}closeModal();S.view='dash';render();break}
     case 'support-open':supportModal();break;
     case 'sup-tab':{SUP.tab=el.dataset.k||'ai';supportModalRender();if(SUP.tab==='track')supLoadMy();break}
     case 'sup-ask':supAsk();break;

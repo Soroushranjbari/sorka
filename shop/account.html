@@ -33,25 +33,26 @@ header{display:flex;align-items:center;justify-content:space-between;padding:16p
 .logo .mark{width:21px;height:21px;color:#fff}
 .back{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
 .back:hover{color:var(--txt)}
-main{flex:1;width:100%;max-width:960px;margin:0 auto;padding:40px 20px 80px}
+main{flex:1;width:100%;max-width:1040px;margin:0 auto;padding:36px 24px 64px}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--mut)}
 .eyebrow::before{content:"";width:22px;height:1px;background:var(--acc)}
 h1{font-family:var(--disp);font-weight:700;text-transform:uppercase;letter-spacing:-.015em;font-size:clamp(26px,4vw,44px);margin:14px 0 6px}
 .sub{color:var(--mut);font-size:14.5px}
-.card{border:1px solid var(--line);border-radius:20px;padding:26px;background:rgba(255,255,255,.02)}
-.card h2{font-family:var(--disp);font-size:15px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:16px}
+.card{border:1px solid var(--line);border-radius:20px;padding:26px;background:rgba(255,255,255,.025);display:flex;flex-direction:column}
+.card h2{font-family:var(--disp);font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin-bottom:16px}
 .grid{display:grid;grid-template-columns:1fr 1.2fr;gap:22px;margin-top:30px}
 @media(max-width:760px){.grid{grid-template-columns:1fr}}
 .field{margin-bottom:14px}
 .field label{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
 .field input{width:100%;background:var(--bg2);border:1px solid var(--line2);border-radius:12px;padding:13px 15px;color:var(--txt);font-size:14px;font-family:inherit;outline:none;transition:border-color .25s}
 .field input:focus{border-color:var(--acc-line)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 26px;border-radius:12px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;transition:transform .3s var(--e),box-shadow .3s,opacity .3s;cursor:pointer}
-.btn.acc{background:var(--acc);color:var(--acc-ink);width:100%}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:12px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;transition:transform .3s var(--e),box-shadow .3s,opacity .3s;cursor:pointer}
+.btn.acc{background:var(--acc);color:var(--acc-ink)}
+#login-view .btn.acc{width:100%;padding:15px 26px}
 .btn.acc:hover{transform:translateY(-2px);box-shadow:0 12px 44px -8px var(--acc-line)}
 .btn.acc:disabled{opacity:.55;cursor:wait;transform:none;box-shadow:none}
-.btn.line{border:1px solid var(--line2);color:var(--txt)}
-.btn.line:hover{background:rgba(255,255,255,.06)}
+.btn.line{border:1px solid var(--line2);color:var(--txt);background:rgba(255,255,255,.02)}
+.btn.line:hover{background:rgba(255,255,255,.07)}
 .err{color:#f87171;font-size:12.5px;margin-top:10px;display:none}
 .err.show{display:block}
 .note{font-size:11.5px;color:var(--dim);margin-top:14px;line-height:1.7}
@@ -70,13 +71,15 @@ body:not(.mode-signup) #signupBtn{display:none}
 /* dashboard */
 .dash{display:none}
 .dash.show{display:block}
-.toprow{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px}
-.who{display:flex;align-items:center;gap:14px}
-.ava{width:52px;height:52px;border-radius:50%;background:var(--acc-dim);border:1px solid var(--acc-line);display:grid;place-items:center;font-weight:800;color:var(--acc);font-size:18px}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.toprow-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.who{display:flex;align-items:center;gap:14px;min-width:0}
+.ava{width:50px;height:50px;border-radius:50%;background:var(--acc-dim);border:1px solid var(--acc-line);display:grid;place-items:center;font-weight:800;color:var(--acc);font-size:18px;flex-shrink:0}
 .who b{font-size:17px;display:block}
-.who span{font-size:12.5px;color:var(--mut)}
-.subcard{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
-@media(max-width:760px){.subcard{grid-template-columns:1fr}}
+.who span{font-size:12.5px;color:var(--mut);word-break:break-all}
+.subcard{margin-top:24px;display:grid;grid-template-columns:1fr 1.15fr;gap:22px;align-items:stretch}
+@media(max-width:820px){.subcard{grid-template-columns:1fr}}
+@media(max-width:600px){main{padding:24px 16px 48px}.toprow-actions{width:100%}.toprow-actions .btn{flex:1}}
 .planbig{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .planbig .pn{font-family:var(--disp);font-size:26px;font-weight:700;text-transform:uppercase}
 .bdg{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:99px;font-size:11px;font-weight:700;letter-spacing:.06em}
@@ -321,9 +324,9 @@ footer{border-top:1px solid var(--line);padding:18px 28px;display:flex;justify-c
   <div class="dash" id="dash-view">
     <div class="toprow">
       <div class="who"><div class="ava" id="ava">—</div><div><b id="cname">—</b><span id="cemail">—</span></div></div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn acc" style="padding:11px 20px" href="/app" id="t-openapp-top">Open Workspace Panel →</a>
-        <button class="btn line" style="padding:11px 18px" id="logoutBtn"><span id="t-logout">Log out</span></button>
+      <div class="toprow-actions">
+        <a class="btn acc" href="/app" id="t-openapp-top">Open Workspace Panel →</a>
+        <button class="btn line" id="logoutBtn"><span id="t-logout">Log out</span></button>
       </div>
     </div>
     <div class="subcard">
@@ -337,9 +340,8 @@ footer{border-top:1px solid var(--line);padding:18px 28px;display:flex;justify-c
           <div class="kv"><span id="t-seats">Clients</span><b id="seats">—</b></div>
           <div class="kv"><span id="t-ws">Workspace code</span><b id="wsCode" class="code">—</b></div>
         </div>
-        <div class="actions" style="display:flex;gap:10px;flex-wrap:wrap">
-          <a class="btn acc" id="t-openapp" href="/app">Open Workspace Panel →</a>
-          <a class="btn line" id="renewBtn" href="/shop/checkout.html" style="padding:13px 18px"><span id="t-renew">Renew Plan</span></a>
+        <div class="actions" style="margin-top:auto;padding-top:18px">
+          <a class="btn line" id="renewBtn" href="/shop/checkout.html" style="width:100%"><span id="t-renew">Renew Plan</span></a>
         </div>
       </div>
       <div class="card">
@@ -552,8 +554,8 @@ function renderDash(d){
   $('wsCode').textContent=(d.workspace&&d.workspace.code)||'—';
   const isOrg = ['club', 'gym_studio', 'gym_chain', 'gym_enterprise'].includes(b.plan);
   const appTarget = TOKEN
-    ? ('/index.html#token=' + encodeURIComponent(TOKEN) + (isOrg ? '&view=org&mode=executive' : ''))
-    : ('/index.html' + (isOrg ? '#org-login' : '#coach-login'));
+    ? ('/app#token=' + encodeURIComponent(TOKEN) + (isOrg ? '&view=org&mode=executive' : ''))
+    : ('/app' + (isOrg ? '#org-login' : '#coach-login'));
   if($('t-openapp')) $('t-openapp').href = appTarget;
   if($('t-openapp-top')) $('t-openapp-top').href = appTarget;
   $('renewBtn').href='/shop/checkout.html?plan='+(b.plan&&b.plan!=='trial'?b.plan:'professional');
@@ -609,8 +611,8 @@ $('loginBtn').addEventListener('click',async()=>{
     const isOrgPlan = ['club', 'gym_studio', 'gym_chain', 'gym_enterprise'].includes(d.billing?.plan || d.coach?.plan || d.access?.plan);
     const orgSuffix = isOrgPlan ? '&view=org&mode=executive' : '';
     if(isOrgPlan){try{localStorage.setItem('co-ws-mode','executive')}catch(e){}}
-    const openAppBtn=$('t-openapp');
-    if(openAppBtn)openAppBtn.href='/index.html#token='+encodeURIComponent(TOKEN)+orgSuffix;
+    const openAppBtn=$('t-openapp-top');
+    if(openAppBtn)openAppBtn.href='/app#token='+encodeURIComponent(TOKEN)+orgSuffix;
     renderDash(d);
     const o=await fetch('/shop/api/account/orders',{headers:{authorization:'Bearer '+TOKEN}});
     const od=await o.json();
@@ -667,8 +669,8 @@ $('signupBtn').addEventListener('click',async()=>{
     const isOrgPlan = ['club', 'gym_studio', 'gym_chain', 'gym_enterprise'].includes(d.billing?.plan || d.coach?.plan || d.access?.plan);
     const orgSuffix = isOrgPlan ? '&view=org&mode=executive' : '';
     if(isOrgPlan){try{localStorage.setItem('co-ws-mode','executive')}catch(e){}}
-    const openAppBtn=$('t-openapp');
-    if(openAppBtn)openAppBtn.href='/index.html#token='+encodeURIComponent(d.token)+orgSuffix;
+    const openAppBtn=$('t-openapp-top');
+    if(openAppBtn)openAppBtn.href='/app#token='+encodeURIComponent(d.token)+orgSuffix;
     renderDash(d);
   }catch(e){showErr('Could not reach server')}
   finally{btn.classList.remove('loading');btn.disabled=false}

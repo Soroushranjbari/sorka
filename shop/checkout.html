@@ -379,8 +379,8 @@ html[dir="rtl"] .lang-opt{
       <div class="code" id="code">—</div>
       <div class="row">
         <button id="copyBtn" type="button"><span id="t-copy">Copy</span></button>
-        <a class="btn acc" style="margin-top:0;width:auto;padding:10px 18px" id="appLink" href="/index.html">Open the app</a>
-        <a class="btn" style="margin-top:0;width:auto;padding:10px 18px;border:1px solid var(--acc-line);color:var(--acc)" id="signInLink" href="/index.html#login"><span id="t-signin">Sign in</span></a>
+        <a class="btn acc" style="margin-top:0;width:auto;padding:10px 18px" id="appLink" href="/app">Open the app</a>
+        <a class="btn" style="margin-top:0;width:auto;padding:10px 18px;border:1px solid var(--acc-line);color:var(--acc)" id="signInLink" href="/app#coach-login"><span id="t-signin">Sign in</span></a>
         <a class="btn" style="margin-top:0;width:auto;padding:10px 18px;border:1px solid var(--acc-line);color:var(--acc)" href="/shop/account.html" id="t-acct">My account</a>
       </div>
     </div>
@@ -890,7 +890,7 @@ $('payBtn').addEventListener('click',async()=>{
       }catch(e){}
       if(window.fdTrack)window.fdTrack('sign_up',{plan_id:plan,method:'trial'});
       const orgSuffix = isOrg ? '&view=org&mode=executive&portal=org' : '&portal=coach';
-      $('appLink').href='/index.html#token='+encodeURIComponent(sd.token)+orgSuffix;
+      $('appLink').href='/app#token='+encodeURIComponent(sd.token)+orgSuffix;
       if($('signInLink'))$('signInLink').style.display='none';
       // Done view without a code: a trial needs no activation — the session
       // token above already signs the new coach into the app.
@@ -955,12 +955,12 @@ $('payBtn').addEventListener('click',async()=>{
     const orgSuffix = isOrgPlan ? '&view=org&mode=executive&portal=org' : '&portal=coach';
     const portalHash = isOrgPlan ? '#org-login' : '#coach-login';
     if(token){
-      $('appLink').href='/index.html#token='+encodeURIComponent(token)+orgSuffix;
+      $('appLink').href='/app#token='+encodeURIComponent(token)+orgSuffix;
       if($('signInLink'))$('signInLink').style.display='none';
     }else{
-      $('appLink').href='/index.html'+portalHash+(email?'&email='+encodeURIComponent(email):'')+orgSuffix;
+      $('appLink').href='/app'+portalHash+(email?'&email='+encodeURIComponent(email):'')+orgSuffix;
       if($('signInLink')){
-        $('signInLink').href='/index.html'+portalHash+(email?'&email='+encodeURIComponent(email):'')+orgSuffix;
+        $('signInLink').href='/app'+portalHash+(email?'&email='+encodeURIComponent(email):'')+orgSuffix;
         $('signInLink').style.display='';
       }
     }

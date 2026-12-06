@@ -178,6 +178,9 @@ export default {
       if (pathname === '/support' || pathname === '/support/') {
         return await serveRewrittenAsset(request, env, '/support.html', { csp: CSP, noCache: true });
       }
+      if (pathname === '/guide' || pathname === '/guide/') {
+        return await serveRewrittenAsset(request, env, '/guide.html', { csp: CSP, noCache: true });
+      }
       if (pathname === '/' || pathname === '/shop' || pathname === '/shop/') {
         return await serveRewrittenAsset(request, env, '/shop/index.html', { csp: CSP_SHOP, noCache: true });
       }

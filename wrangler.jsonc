@@ -25,6 +25,8 @@
       "/admin/",
       "/support",
       "/support/",
+      "/guide",
+      "/guide/",
       "/robots.txt",
       "/sitemap.xml",
       "/api/*",
