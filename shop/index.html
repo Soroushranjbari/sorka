@@ -135,10 +135,12 @@ section[id]{scroll-margin-top:70px}
    wordmark PNG. That PNG is the retired Coach OS lockup, so the header showed   the old brand and no text. The mark is inline now (same glyph the app, the   app favicon and /shop/account.html use), so COACHMINT can show again. */
 .l-mark{width:min(580px,88vw);height:auto;object-fit:contain;filter:drop-shadow(0 12px 40px rgba(0,0,0,0.6))}
 .l-word,.l-tag{display:none}
-.nav-links{display:flex;gap:30px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.nav-links{display:flex;gap:26px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
 .nav-links a:hover{color:var(--txt)}
-.nav-cta{display:flex;align-items:center;gap:14px}
-.nav-cta .btn{padding:11px 18px}
+.nav-cta{display:flex;align-items:center;gap:10px}
+.nav-cta .btn{padding:10px 16px}
+.nav-cta .btn.ghost{border:1px solid var(--line2);color:var(--txt);background:rgba(255,255,255,.03)}
+.nav-cta .btn.ghost:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22)}
 
 /* ====== INNOVATIVE FLOATING LANGUAGE PICKER ====== */
 .lang-picker{position:relative;display:inline-block;z-index:90}
@@ -294,13 +296,14 @@ html[dir="rtl"] .bstab-top{direction:rtl}
 #menu a:not(.btn){font-family:var(--disp);font-size:clamp(28px,7vw,44px);font-weight:700;text-transform:uppercase}
 #menu .btn{margin-top:10px}
 #menuClose{position:absolute;top:22px;right:24px;padding:10px}
-@media(max-width:860px){.nav-links{display:none}#menuBtn{display:block}}
+@media(max-width:960px){.nav-links{display:none}#menuBtn{display:block}}
 @media(max-width:600px){
   #nav{padding:12px 14px;gap:8px}
   .logo{gap:7px;min-width:0}
   .logo .mark{width:19px;height:19px}
   .logo .wm{font-size:11.5px}
   .nav-cta{gap:8px;flex-shrink:0}
+  .nav-cta .nav-auth-in{display:none}
   .nav-cta .btn{padding:9px 12px;font-size:11px;letter-spacing:.08em;white-space:nowrap}
   .lang-btn{padding:6px 9px;gap:5px;font-size:11px;white-space:nowrap}
   #menuBtn{padding:6px;flex-shrink:0}
@@ -1810,6 +1813,7 @@ html.fx-fallback :is(.f1,.f2,.f-cta,.f-brand,#nutNote,#weekPlan,.statement,.call
     'Elite':'Élite','For high-volume solo coaches':'Para entrenadores de alto volumen','50+ clients (up to 500)':'50+ atletas (hasta 500)',
     'Everything in Professional':'Todo lo de Profesional','AI Copilot & Form Check':'Copiloto IA y Análisis Técnico','250 AI drafts / month':'250 borradores IA / mes','Dedicated priority support':'Soporte prioritario dedicado',
     'Sign In to Solo Desk':'Entrar a Entrenador','Executive Console Sign In':'Entrar a Consola Club',
+    'Sign In':'Iniciar sesión','Sign Up':'Registrarse','Billing':'Facturación','Open Workspace':'Abrir Espacio',
     'Prices shown are launch placeholders — final pricing to be confirmed':'Precios de lanzamiento sujetos a confirmación final.'
   };
   var translationsDE={
@@ -1890,6 +1894,7 @@ html.fx-fallback :is(.f1,.f2,.f-cta,.f-brand,#nutNote,#weekPlan,.statement,.call
     'Elite':'Elite','For high-volume solo coaches':'Für Solo-Coaches mit großem Kader','50+ clients (up to 500)':'50+ Athleten (bis zu 500)',
     'Everything in Professional':'Alles aus Professional','AI Copilot & Form Check':'KI-Copilot & Form-Check','250 AI drafts / month':'250 KI-Entwürfe / Monat','Dedicated priority support':'Dedizierter Prioritäts-Support',
     'Sign In to Solo Desk':'Zum Solo-Desk','Executive Console Sign In':'Executive Console Login',
+    'Sign In':'Anmelden','Sign Up':'Registrieren','Billing':'Konto & Abo','Open Workspace':'Workspace öffnen',
     'Prices shown are launch placeholders — final pricing to be confirmed':'Einführungspreise — endgültige Preise werden noch bestätigt.'
   };
   var translationsFR={
@@ -1970,6 +1975,7 @@ html.fx-fallback :is(.f1,.f2,.f-cta,.f-brand,#nutNote,#weekPlan,.statement,.call
     'Elite':'Elite','For high-volume solo coaches':'Pour coachs à fort volume','50+ clients (up to 500)':'50+ athlètes (jusqu’à 500)',
     'Everything in Professional':'Tout de Professional','AI Copilot & Form Check':'Copilote IA & Form Check','250 AI drafts / month':'250 brouillons IA / mois','Dedicated priority support':'Support prioritaire dédié',
     'Sign In to Solo Desk':'Accès Solo Desk','Executive Console Sign In':'Connexion Console Executive',
+    'Sign In':'Connexion','Sign Up':'Créer un compte','Billing':'Facturation','Open Workspace':'Ouvrir l’espace',
     'Prices shown are launch placeholders — final pricing to be confirmed':'Tarifs de lancement indicatifs — prix finaux à confirmer.'
   };
   var original=new WeakMap();
@@ -2086,10 +2092,25 @@ html.fx-fallback :is(.f1,.f2,.f-cta,.f-brand,#nutNote,#weekPlan,.statement,.call
     }
     updateLangUI(locale);
     stripTerminalPeriods();
-    try{localStorage.setItem('coach-os-locale',locale);}catch(e){}
+    try{
+      localStorage.setItem('coach-os-locale',locale);
+      localStorage.setItem('co-lang',locale);
+      localStorage.setItem('fd-support-lang',locale);
+    }catch(e){}
   }
   window.__setLanguage=translate;
+  function syncAuthNav(){
+    var tok='';try{tok=localStorage.getItem('co-auth')||localStorage.getItem('coach-os-shop-token')||'';}catch(e){}
+    if(!tok||tok.indexOf('co_')!==0)return;
+    var nIn=document.getElementById('navSignIn'), nUp=document.getElementById('navSignUp');
+    var mIn=document.getElementById('menuSignIn'), mUp=document.getElementById('menuSignUp');
+    if(nIn){nIn.href='/shop/account.html';nIn.textContent='Account';}
+    if(mIn){mIn.href='/shop/account.html';mIn.textContent='Account';}
+    if(nUp){nUp.href='/app';nUp.textContent='Open Workspace';}
+    if(mUp){mUp.href='/app';mUp.textContent='Open Workspace';}
+  }
   document.addEventListener('DOMContentLoaded',function(){
+    syncAuthNav();
     var locale='en';try{locale=localStorage.getItem('coach-os-locale')||'en';}catch(e){}
     if(locale!=='es'&&locale!=='de'&&locale!=='fr')locale='en';
     setupLangPickers();
@@ -2123,7 +2144,7 @@ html.fx-fallback :is(.f1,.f2,.f-cta,.f-brand,#nutNote,#weekPlan,.statement,.call
 
 <header id="nav">
   <a class="logo" href="#top"><svg class="mark" aria-hidden="true"><use href="#i-mark"/></svg><span class="wm">FORMA<span style="color:var(--acc)">DOCK</span></span></a>
-  <nav class="nav-links"><a href="#product">Product</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="/support">Support</a><a href="/shop/account.html">Account</a></nav>
+  <nav class="nav-links"><a href="#product">Product</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="/support">Support</a><a href="/shop/account.html">Billing</a></nav>
   <div class="nav-cta">
     <div class="lang-picker" data-no-translate="true">
       <button id="langToggle" class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Select language">
@@ -2170,7 +2191,8 @@ html.fx-fallback :is(.f1,.f2,.f-cta,.f-brand,#nutNote,#weekPlan,.statement,.call
         </button>
       </div>
     </div>
-    <a class="btn acc" href="#pricing">Start Free</a>
+    <a class="btn ghost nav-auth-in" id="navSignIn" href="/app#coach-login">Sign In</a>
+    <a class="btn acc nav-auth-up" id="navSignUp" href="/app#coach-signup">Sign Up</a>
     <button id="menuBtn" aria-label="Menu"><svg class="ic" style="width:22px;height:22px"><use href="#i-menu"/></svg></button>
   </div>
   <div id="navProg"></div>
@@ -2178,7 +2200,7 @@ html.fx-fallback :is(.f1,.f2,.f-cta,.f-brand,#nutNote,#weekPlan,.statement,.call
 
 <div id="menu">
   <button id="menuClose" aria-label="Close"><svg class="ic" style="width:22px;height:22px"><use href="#i-x"/></svg></button>
-  <a href="#product">Product</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="/support">Support</a><a href="/shop/account.html">Account</a>
+  <a href="#product">Product</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="/support">Support</a><a href="/shop/account.html">Billing</a>
   <div style="width:100%;max-width:220px;margin:4px 0">
     <div class="menu-lang-head">Language</div>
     <div class="menu-lang-pills">
@@ -2188,7 +2210,10 @@ html.fx-fallback :is(.f1,.f2,.f-cta,.f-brand,#nutNote,#weekPlan,.statement,.call
       <button class="menu-lang-pill" type="button" data-lang="fr">FR</button>
     </div>
   </div>
-  <a class="btn acc" href="#pricing">Start Free</a>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center" data-no-translate="false">
+    <a class="btn ghost" id="menuSignIn" href="/app#coach-login">Sign In</a>
+    <a class="btn acc" id="menuSignUp" href="/app#coach-signup">Sign Up</a>
+  </div>
 </div>
 
 <section class="scene" id="s1" data-scene>

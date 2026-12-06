@@ -804,7 +804,11 @@ function applyLang(){
     el.textContent=t(key);
   });
   $('t-pay').textContent=payLabel();
-  try{localStorage.setItem('coach-os-locale',lang)}catch(e){}
+  try{
+    localStorage.setItem('coach-os-locale',lang);
+    localStorage.setItem('co-lang',lang);
+    localStorage.setItem('fd-support-lang',lang);
+  }catch(e){}
   renderPlans();
 }
 setupLangPickers();

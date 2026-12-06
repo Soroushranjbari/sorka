@@ -277,8 +277,14 @@ function readToken(){
 function saveToken(tok){
   S.token = tok || '';
   try {
-    if (tok) localStorage.setItem('co-auth', tok);
-    else { localStorage.removeItem('co-auth'); sessionStorage.removeItem('fd-admin-token'); }
+    if (tok) {
+      localStorage.setItem('co-auth', tok);
+      localStorage.setItem('coach-os-shop-token', tok);
+    } else {
+      localStorage.removeItem('co-auth');
+      localStorage.removeItem('coach-os-shop-token');
+      sessionStorage.removeItem('fd-admin-token');
+    }
   } catch(e){}
 }
 function readGuestTickets(){
@@ -676,15 +682,25 @@ function render(){
 }
 
 function openLoginModal(){
+  const isFa = lang === 'fa';
+  const title = isFa ? 'ورود به حساب / پنل پشتیبانی' : (lang === 'es' ? 'Iniciar sesión (Cuenta o Agente)' : (lang === 'de' ? 'Anmelden (Konto / Support-Agent)' : (lang === 'fr' ? 'Connexion (Compte / Agent)' : 'Sign In (Account / Support Agent)')));
+  const emailLbl = isFa ? 'ایمیل' : (lang === 'es' ? 'Correo' : (lang === 'de' ? 'E-Mail' : (lang === 'fr' ? 'E-mail' : 'Email')));
+  const passLbl = isFa ? 'رمز عبور' : (lang === 'es' ? 'Contraseña' : (lang === 'de' ? 'Passwort' : (lang === 'fr' ? 'Mot de passe' : 'Password')));
+  const btnLbl = isFa ? 'ورود' : (lang === 'es' ? 'Entrar' : (lang === 'de' ? 'Anmelden' : (lang === 'fr' ? 'Se connecter' : 'Sign In')));
+  const signupTxt = isFa ? 'حساب کاربری ندارید؟ ساخت اکانت رایگان →' : (lang === 'es' ? '¿Nuevo aquí? Crear cuenta gratis →' : (lang === 'de' ? 'Neu hier? Kostenloses Konto erstellen →' : (lang === 'fr' ? 'Nouveau ici ? Créer un compte gratuit →' : 'New here? Create free account →')));
   $('login-box').innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center">
-      <h3>Sign In (Customer / Support Agent)</h3>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+      <h3>${title}</h3>
       <button class="btn btn-sm" data-act="close-login">✕</button>
     </div>
-    <div><label class="lbl">Email</label><input class="inp" id="sl-email" type="email" placeholder="agent@formadock.com"></div>
-    <div><label class="lbl">Password</label><input class="inp" id="sl-pass" type="password" placeholder="••••••••"></div>
+    <div><label class="lbl">${emailLbl}</label><input class="inp" id="sl-email" type="email" dir="ltr" placeholder="you@example.com"></div>
+    <div><label class="lbl">${passLbl}</label><input class="inp" id="sl-pass" type="password" dir="ltr" placeholder="••••••••"></div>
     <div id="sl-err" style="color:var(--red);font-size:12px;display:none"></div>
-    <button class="btn btn-acc" data-act="do-login">Sign In</button>`;
+    <button class="btn btn-acc" data-act="do-login">${btnLbl}</button>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;margin-top:4px;flex-wrap:wrap">
+      <a href="/app#coach-signup" style="color:var(--acc);font-weight:700">${signupTxt}</a>
+      <a href="/app#coach-login" style="color:var(--dim)">Workspace →</a>
+    </div>`;
   $('login-modal').classList.add('open');
 }
 function closeLoginModal(){ $('login-modal').classList.remove('open'); }

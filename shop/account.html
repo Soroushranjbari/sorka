@@ -297,7 +297,7 @@ footer{border-top:1px solid var(--line);padding:18px 28px;display:flex;justify-c
       <span id="t-title-signup">Create your account</span>
     </h1>
     <p class="sub">
-      <span id="t-sub-signin">Use the same email and password as the CoachMint app.</span>
+      <span id="t-sub-signin">Use the same email and password as the FormaDock app.</span>
       <span id="t-sub-signup">Have an activation code? It is applied automatically — your plan unlocks instantly.</span>
     </p>
     <div class="card" style="max-width:460px;margin-top:26px">
@@ -313,7 +313,8 @@ footer{border-top:1px solid var(--line);padding:18px 28px;display:flex;justify-c
       <div class="err" id="err"></div>
       <button class="btn acc" id="loginBtn"><span class="spin"></span><span id="t-login">Sign in</span></button>
       <button class="btn acc" id="signupBtn"><span class="spin"></span><span id="t-signup">Create account</span></button>
-      <p class="note" id="t-note">No account yet? <a href="/index.html" style="color:var(--acc)">Create one in the app</a>, or buy a plan — the code links to your email automatically.</p>
+      <p class="note" id="note-in" style="text-align:center"><span id="t-newtofd">New to FormaDock?</span> <a href="#" id="lnk-to-up" style="color:var(--acc);font-weight:600"><span id="t-createfree">Create account</span></a> · <a href="/app#coach-login" style="color:var(--mut)"><span id="t-wslogin">Workspace Login →</span></a></p>
+      <p class="note" id="note-up" style="display:none;text-align:center"><span id="t-alreadyhave">Already have an account?</span> <a href="#" id="lnk-to-in" style="color:var(--acc);font-weight:600"><span id="t-signininstead">Sign in</span></a></p>
     </div>
   </div>
   <!-- DASHBOARD -->
@@ -321,7 +322,7 @@ footer{border-top:1px solid var(--line);padding:18px 28px;display:flex;justify-c
     <div class="toprow">
       <div class="who"><div class="ava" id="ava">—</div><div><b id="cname">—</b><span id="cemail">—</span></div></div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn line" style="padding:11px 18px" href="/index.html" id="t-openapp">Open the app</a>
+        <a class="btn acc" style="padding:11px 20px" href="/app" id="t-openapp-top">Open Workspace Panel →</a>
         <button class="btn line" style="padding:11px 18px" id="logoutBtn"><span id="t-logout">Log out</span></button>
       </div>
     </div>
@@ -336,8 +337,9 @@ footer{border-top:1px solid var(--line);padding:18px 28px;display:flex;justify-c
           <div class="kv"><span id="t-seats">Clients</span><b id="seats">—</b></div>
           <div class="kv"><span id="t-ws">Workspace code</span><b id="wsCode" class="code">—</b></div>
         </div>
-        <div class="actions">
-          <a class="btn acc" id="renewBtn" href="/shop/checkout.html">Renew</a>
+        <div class="actions" style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn acc" id="t-openapp" href="/app">Open Workspace Panel →</a>
+          <a class="btn line" id="renewBtn" href="/shop/checkout.html" style="padding:13px 18px"><span id="t-renew">Renew Plan</span></a>
         </div>
       </div>
       <div class="card">
@@ -358,7 +360,7 @@ footer{border-top:1px solid var(--line);padding:18px 28px;display:flex;justify-c
     </div>
   </div>
 </main>
-<footer><span>© 2026 CoachMint</span><span id="t-secure">🔒 Secure</span></footer>
+<footer><span>© 2026 FormaDock</span><span id="t-secure">🔒 Secure</span></footer>
 <script>
 const FA={
   'My account':'حساب کاربری من','Sign in to your account':'ورود به حساب کاربری','Create your account':'ساخت حساب کاربری',
@@ -407,7 +409,7 @@ const ES={
   'Subscription':'Suscripción','days remaining':'días restantes','Valid until':'Válido hasta','Clients':'Atletas','Workspace code':'Código de espacio','Renew':'Renovar',
   'Purchase history':'Historial de compras','Date':'Fecha','Plan':'Plan','Amount':'Importe','Code':'Código','No purchases yet':'Aún no hay compras',
   'Codes are single-use. Redeem in the app: Settings → Account → Coupon.':'Los códigos son de un solo uso. Canjéalos en la app: Ajustes → Cuenta → Cupón.',
-  'Open the app':'Abrir la app','Log out':'Cerrar sesión','🔒 Secure':'🔒 Seguro',
+  'Open the app':'Abrir la app','Open Workspace Panel →':'Abrir Panel de Trabajo →','Renew Plan':'Renovar plan','New to FormaDock?':'¿Nuevo en FormaDock?','Workspace Login →':'Entrar al Espacio →','Already have an account?':'¿Ya tienes cuenta?','Use the same email and password as the FormaDock app.':'Usa el mismo correo y contraseña que en FormaDock.','Log out':'Cerrar sesión','🔒 Secure':'🔒 Seguro',
   'Enter email and password':'Ingresa correo y contraseña','Wrong email or password':'Correo o contraseña incorrectos','Could not reach server':'No se pudo conectar con el servidor',
   'Active':'Activo','Trial':'Prueba','Expired':'Expirado','Suspended':'Suspendido',
   'basic':'Básico','professional':'Profesional','elite':'Élite','club':'Club','trial':'Prueba'
@@ -425,7 +427,7 @@ const DE={
   'Subscription':'Abonnement','days remaining':'Tage verbleibend','Valid until':'Gültig bis','Clients':'Athleten','Workspace code':'Workspace-Code','Renew':'Verlängern',
   'Purchase history':'Kaufhistorie','Date':'Datum','Plan':'Tarif','Amount':'Betrag','Code':'Code','No purchases yet':'Noch keine Käufe',
   'Codes are single-use. Redeem in the app: Settings → Account → Coupon.':'Codes sind einmalig einlösbar. In der App unter: Einstellungen → Konto → Gutschein.',
-  'Open the app':'App öffnen','Log out':'Abmelden','🔒 Secure':'🔒 Sicher',
+  'Open the app':'App öffnen','Open Workspace Panel →':'Workspace öffnen →','Renew Plan':'Tarif verlängern','New to FormaDock?':'Neu bei FormaDock?','Workspace Login →':'Zum Workspace-Login →','Already have an account?':'Schon ein Konto?','Use the same email and password as the FormaDock app.':'Verwende dieselbe E-Mail und dasselbe Passwort wie in FormaDock.','Log out':'Abmelden','🔒 Secure':'🔒 Sicher',
   'Enter email and password':'E-Mail und Passwort eingeben','Wrong email or password':'Falsche E-Mail oder falsches Passwort','Could not reach server':'Server nicht erreichbar',
   'Active':'Aktiv','Trial':'Testphase','Expired':'Abgelaufen','Suspended':'Gesperrt',
   'basic':'Basic','professional':'Professional','elite':'Elite','club':'Club','trial':'Testphase'
@@ -443,7 +445,7 @@ const FR={
   'Subscription':'Abonnement','days remaining':'jours restants','Valid until':'Valable jusqu’au','Clients':'Athlètes','Workspace code':'Code d’espace','Renew':'Renouveler',
   'Purchase history':'Historique des achats','Date':'Date','Plan':'Forfait','Amount':'Montant','Code':'Code','No purchases yet':'Aucun achat pour le moment',
   'Codes are single-use. Redeem in the app: Settings → Account → Coupon.':'Les codes sont à usage unique. À activer dans l’app : Paramètres → Compte → Coupon.',
-  'Open the app':'Ouvrir l’app','Log out':'Se déconnecter','🔒 Secure':'🔒 Sécurisé',
+  'Open the app':'Ouvrir l’app','Open Workspace Panel →':'Ouvrir l’espace de travail →','Renew Plan':'Renouveler','New to FormaDock?':'Nouveau sur FormaDock ?','Workspace Login →':'Connexion Espace →','Already have an account?':'Déjà un compte ?','Use the same email and password as the FormaDock app.':'Utilisez le même e-mail et mot de passe que dans FormaDock.','Log out':'Se déconnecter','🔒 Secure':'🔒 Sécurisé',
   'Enter email and password':'Saisissez e-mail et mot de passe','Wrong email or password':'E-mail ou mot de passe incorrect','Could not reach server':'Serveur inaccessible',
   'Active':'Actif','Trial':'Essai','Expired':'Expiré','Suspended':'Suspendu',
   'basic':'Basic','professional':'Professional','elite':'Elite','club':'Club','trial':'Essai'
@@ -502,7 +504,7 @@ function setupLangPickers(){
   });
 }
 function applyLang(){
-  if(!['en','es'].includes(lang)) lang='en';
+  if(!['en','es','de','fr'].includes(lang)) lang='en';
   document.documentElement.lang=lang;
   document.documentElement.dir='ltr';
   updateLangUI(lang);
@@ -510,10 +512,14 @@ function applyLang(){
     const key=el.dataset.k||(el.dataset.k=el.textContent.trim());
     el.textContent=t(key);
   });
-  try{localStorage.setItem('coach-os-locale',lang)}catch(e){}
+  try{
+    localStorage.setItem('coach-os-locale',lang);
+    localStorage.setItem('co-lang',lang);
+    localStorage.setItem('fd-support-lang',lang);
+  }catch(e){}
   if(TOKEN)loadDash();
 }
-let TOKEN='';try{TOKEN=localStorage.getItem('coach-os-shop-token')||''}catch(e){}
+let TOKEN='';try{TOKEN=localStorage.getItem('coach-os-shop-token')||localStorage.getItem('co-auth')||''}catch(e){}
 setupLangPickers();
 applyLang();
 const showErr=m=>{const e=$('err');e.textContent=t(m);e.classList.add('show')};
@@ -545,7 +551,11 @@ function renderDash(d){
   $('seats').textContent=q.used!=null?`${nf(q.used)} / ${nf(q.max)}`:'—';
   $('wsCode').textContent=(d.workspace&&d.workspace.code)||'—';
   const isOrg = ['club', 'gym_studio', 'gym_chain', 'gym_enterprise'].includes(b.plan);
-  if($('t-openapp')) $('t-openapp').href = '/index.html' + (isOrg ? '#org-login' : '#coach-login');
+  const appTarget = TOKEN
+    ? ('/index.html#token=' + encodeURIComponent(TOKEN) + (isOrg ? '&view=org&mode=executive' : ''))
+    : ('/index.html' + (isOrg ? '#org-login' : '#coach-login'));
+  if($('t-openapp')) $('t-openapp').href = appTarget;
+  if($('t-openapp-top')) $('t-openapp-top').href = appTarget;
   $('renewBtn').href='/shop/checkout.html?plan='+(b.plan&&b.plan!=='trial'?b.plan:'professional');
 }
 function renderOrders(orders){
@@ -608,7 +618,7 @@ $('loginBtn').addEventListener('click',async()=>{
   }catch(e){showErr('Could not reach server')}
   finally{btn.classList.remove('loading');btn.disabled=false}
 });
-$('logoutBtn').addEventListener('click',()=>{TOKEN='';try{localStorage.removeItem('coach-os-shop-token')}catch(e){};location.reload()});
+$('logoutBtn').addEventListener('click',()=>{TOKEN='';try{localStorage.removeItem('coach-os-shop-token');localStorage.removeItem('co-auth');localStorage.removeItem('co-ws-mode');}catch(e){};location.reload()});
 
 /* ====== signup mode ======
    The shop had NO signup at all: a code-holder had to open the app and
@@ -626,10 +636,14 @@ const setMode=up=>{
   $('mode-in').classList.toggle('on',!up);
   $('mode-up').classList.toggle('on',up);
   $('pass').setAttribute('autocomplete',up?'new-password':'current-password');
+  if($('note-in'))$('note-in').style.display=up?'none':'block';
+  if($('note-up'))$('note-up').style.display=up?'block':'none';
   $('err').classList.remove('show');
 };
 $('mode-in').addEventListener('click',()=>setMode(false));
 $('mode-up').addEventListener('click',()=>setMode(true));
+if($('lnk-to-up'))$('lnk-to-up').addEventListener('click',e=>{e.preventDefault();setMode(true)});
+if($('lnk-to-in'))$('lnk-to-in').addEventListener('click',e=>{e.preventDefault();setMode(false)});
 $('signupBtn').addEventListener('click',async()=>{
   $('err').classList.remove('show');
   const name=$('sname').value.trim(),email=$('email').value.trim(),password=$('pass').value;
