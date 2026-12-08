@@ -106,7 +106,7 @@ const FA={'Calf':'ساق پا','Rest Timer':'تایمر استراحت','Smart c
 'Smart Reports':'گزارش‌های هوشمند','Auto daily':'خودکار روزانه','Every client analyzed — score, trends and what needs your attention':'هر شاگرد تحلیل می‌شود — امتیاز، روندها و آنچه نیاز به توجه شما دارد','Workspace health':'سلامت ورک‌اسپیس','Clients analyzed':'شاگردان تحلیل‌شده','Need attention':'نیاز به توجه','Full report':'گزارش کامل','Smart report':'گزارش هوشمند','Score':'امتیاز','Progress':'پیشرفت','Weight trend':'روند وزن','Not enough data':'داده کافی نیست','Gaining':'افزایشی','Losing':'کاهشی','Stable':'ثابت','Workout completion':'تکمیل تمرین','No workouts yet':'هنوز تمرینی نیست','Last contact':'آخرین تماس','No client messages yet':'هنوز پیامی از شاگرد نیست','Form checks':'بررسی‌های فرم','avg':'میانگین','Missing':'ندارد','Needs attention':'نیاز به توجه','All good — keep the plan running':'همه‌چیز خوب است — برنامه را ادامه بده','Low workout completion':'تکمیل تمرین پایین','Weight moving away from goal':'وزن از هدف دور می‌شود','Silent for 2+ weeks':'۲+ هفته بی‌خبر','Quiet this week':'این هفته ساکت','No nutrition plan':'بدون برنامه تغذیه','Form needs work':'فرم نیاز به تمرین دارد','clients need attention':'شاگرد نیاز به توجه دارد','Analyze':'تحلیل کن','what should I change this week?':'این هفته چه چیزی را باید تغییر بدهم؟',
 'Hello':'سلام','Build':'بساز','Better Habits':'عادت‌های بهتر','Ongoing challenge':'چالش در جریان','Daily Report':'گزارش روزانه','Health Grade':'امتیاز سلامت','Perfect progress dude, keep going to apply your fitness activity':'پیشرفت عالی — ادامه بده تا به هدف برسی','Health Metrics':'شاخص‌های سلامت','Calories':'کالری','Heart beat':'ضربان قلب','Week':'هفته','Day':'روز','Month':'ماه',
 'App Theme':'تم اپلیکیشن','FitFlow':'فیت‌فلو','Carbon':'کربن','Ocean':'اقیانوس','Sunset':'غروب','CoachMint':'کوچ‌مینت','Charcoal · lime':'زغالی · لیمویی','Black · white':'مشکی · سفید','Navy · cyan':'سرمه‌ای · فیروزه‌ای','Plum · amber':'بادمجانی · کهربایی','Applies to this device only':'فقط روی همین دستگاه اعمال می‌شود',
-'Auto-Detect (AI)':'تشخیص خودکار (هوش مصنوعی)','Zero-touch · Real-time motion classifier':'بدون لمس صفحه · تشخیص آنی حرکت','Detected':'شناسایی شد','Normal':'طبیعی','Mild':'خفیف','Severe':'شدید','Level':'تراز','Tilt':'انحراف','Turn on notifications':'اعلان‌ها را روشن کن','Notifications on 🔔':'اعلان‌ها روشن شد 🔔','Notifications blocked — enable them in browser settings':'اعلان‌ها مسدود است — از تنظیمات مرورگر فعالش کن','Push is not configured on the server':'اعلان روی سرور تنظیم نشده است','Could not enable notifications':'فعال‌سازی اعلان‌ها ناموفق بود','Install CoachMint':'نصب CoachMint','Full screen, offline-ready, like an app':'تمام‌صفحه، آماده آفلاین — مثل یک اپ','Install':'نصب','Add it to your home screen — full screen and offline-ready, like an app:':'به صفحه اصلی گوشی اضافه‌اش کن — تمام‌صفحه و آماده آفلاین، مثل یک اپ:','1. Tap the Share button':'۱. دکمه Share را بزن','2. Choose "Add to Home Screen"':'۲. گزینه Add to Home Screen را انتخاب کن','3. Open CoachMint from your home screen':'۳. CoachMint را از صفحه اصلی گوشی باز کن','Got it':'فهمیدم','Runs on your device — the video never leaves it. Stand so your whole body is visible.':'روی خود دستگاه شما اجرا می‌شود — ویدیو هیچ‌جا ارسال نمی‌شود. طوری بایست که تمام بدنت در کادر باشد.','Squat':'اسکوات','Hinge / Deadlift':'هینج / ددلیفت','Push-up':'شنا','Shoulder Press':'پرس سرشانه','Bicep Curl':'جلوبازو','Plank':'پلانک','Knees · depth · torso':'زانو · عمق · تنه','Hips · back line':'لگن · خط کمر','Elbows · body line':'آرنج · خط بدن','Elbows · path':'آرنج · مسیر','Elbow · no swing':'آرنج · بدون تاب','Hold · body line':'نگه‌داشتن · خط بدن','Start form check':'شروع بررسی فرم','Point the camera at yourself — reps and form are checked on your device':'دوربین را سمت خودت بگیریر — تکرارها و فرم روی خود دستگاهت بررسی می‌شود','Reps':'تکرار','Hold':'نگه‌داشتن','Form score':'امتیاز فرم','Range of motion':'دامنه حرکتی','Flip camera':'تغییر دوربین','Loading the pose engine…':'در حال بارگذاری موتور تشخیص…','Hold steady in front of the camera':'در برابر دوربین ثابت بمان','Step into camera view':'در کادر دوربین قرار بگیرید','Perfect framing! Hold steady ✓':'کادر عالی است — ثابت بمانید ✓','Step back — feet not visible':'کمی عقب‌تر بروید — پاها در کادر نیست','Adjust camera — head cut off':'زاویه دوربین را تنظیم کنید — سر خارج از کادر است','Get Ready':'آماده شوید','Biomechanics Card':'کارت آنالیز بیومکانیک','Download':'دانلود تصویر','Share':'اشتراک‌گذاری','Start Now':'شروع فوری','Lunge':'لانج','Front knee · depth · stability':'زانوی جلو · عمق · ثبات','Lateral Raise':'نشر از جانب','Elbow height · no swing':'ارتفاع آرنج · بدون تاب','Stand so your whole body is visible':'طوری بایست که تمام بدنت در کادر باشد','AI Pose engine error: ':'خطای هوش مصنوعی تشخیص فرم: ','Camera permission is required for form check':'برای بررسی فرم باید به دوربین اجازه بدهی','Camera is not available on this device':'دوربین روی این دستگاه در دسترس نیست','Finish & save':'پایان و ذخیره','Stop':'توقف','Retake':'دوباره','Save report':'ذخیره گزارش','Report saved':'گزارش ذخیره شد','Report saved — your coach can see it':'گزارش ذخیره شد — مربی‌ات می‌بیند','Good form':'فرم خوب','Shallow depth':'عمق ناکافی','Uneven left/right':'عدم تقارن چپ/راست','Torso collapses':'تنه می‌افتد','Back rounds':'کمر گرد می‌شود','Hips sag':'لگن افت می‌کند','Partial range':'دامنه ناقص','Body swing':'تاب دادن بدن','Voice cues':'راهنمای صوتی','Motion trail':'ردیابی مسیر حرکت','Tempo':'تمپو','VBT Speed':'سرعت VBT','Velocity loss':'افت سرعت','Knee valgus':'والگوس زانو (انحراف به داخل)','Neck hyper-extended':'انحراف مهره‌های گردن','Posture Screen (Front)':'ارزیابی پاسچر (نمای روبرو)','Posture Screen (Side)':'ارزیابی پاسچر (نمای جانبی)','Medical Body Scan (AI)':'اسکن تخصصی بدن و تناسب (AI)','Leanness / Adiposity · Waist-Height · Posture':'چاقی و لاغری · کمر به قد · پاسچر','Sports-Medical Body Scan':'اسکن تخصصی ورزشی-پزشکی بدن','Est. Body Fat':'چربی تخمینی','Waist/Height':'کمر به قد','V-Taper':'نسبت شانه به کمر','Sync estimated measurements to client profile':'ثبت خودکار سایزهای تخمینی در پروفایل شاگرد','Stand straight in A-pose (arms slightly away from sides)':'صاف بایستید و دست‌ها را کمی از بدن فاصله دهید (حالت A)','Underweight / Lean':'کمبود وزن / بسیار لاغر','Athletic / Muscular':'تیپ ورزشی / عضلانی','Balanced / Healthy':'متناسب و سالم','Mild Overweight / Fat Loss Focus':'اضافه‌وزن خفیف / تمرکز چربی‌سوزی','High Adiposity / Visceral Risk':'چاقی شکمی / ریسک متابولیک','Uneven shoulder height':'عدم تقارن ارتفاع شانه‌ها','Pelvic lateral tilt':'انحراف جانبی لگن','Genu valgum (knock-knees)':'زانوی ضربدری (والگوم)','Forward head posture':'سر به جلو (فوروارد هد)','Thoracic kyphosis (rounded back)':'قوز پشتی (کایفوز)','Anterior pelvic tilt (lordosis)':'گودی بیش از حد کمر (لوردوز)','AI Biomechanical Analysis':'تحلیل بیومکانیکی هوش مصنوعی','Fatigue threshold (VBT >20%)':'آستانه خستگی عصبی (VBT >۲۰٪)','Posture':'پاسچر','Generate AI Analysis':'تولید تحلیل هوش مصنوعی','Form reports':'گزارش‌های فرم','No report yet — run a form check':'هنوز گزارشی نیست — یک بررسی فرم انجام بده','New check':'بررسی جدید','Add a client first':'اول یک شاگرد اضافه کن','Weekly report, please':'گزارش این هفته را بده','Draft a reply, please':'یک پاسخ پیش‌نویس کن','AI draft reply':'پیش‌نویس پاسخ با AI','AI draft ready — edit and send':'پیش‌نویس آماده است — ویرایش کن و بفرست','AI Analysis':'تحلیل هوشمند','Analyzing client data…':'در حال تحلیل داده‌های شاگرد…','Suggested calorie & macros':'کالری و ماکروهای پیشنهادی','Suggested actions':'اقدامات پیشنهادی','Save as client note':'ذخیره به‌عنوان یادداشت شاگرد','Saved as client note':'به‌عنوان یادداشت شاگرد ذخیره شد','Client not found in synced data':'شاگرد در داده‌های سینک‌شده پیدا نشد','critical':'بحرانی','warning':'هشدار','ok':'عادی','high':'بالا','medium':'متوسط','low':'کم','weight-trend':'روند وزن','adherence':'پایبندی','engagement':'تعامل','Welcome back':'خوش برگشتی','Sign in to your CoachMint workspace.':'به فضای کاری CoachMint خودت وارد شو.','Email':'ایمیل','Password':'رمز عبور','Remember me':'مرا به خاطر بسپار','Forgot password?':'رمز عبور را فراموش کرده‌ای؟','Sign In':'ورود','or':'یا','Continue with Google':'ادامه با گوگل','New to CoachMint?':'تازه با CoachMint آشنا شدی؟','New to FormaDock?':'تازه با FormaDock آشنا شدی؟','Coach / Club Sign In':'ورود مربی / باشگاه','Request access':'درخواست دسترسی','Prefer to buy a plan first?':'می‌خواهی اول پلن تهیه کنی؟','See plans':'مشاهده پلن‌ها','Reset link sent to your email':'لینک بازیابی به ایمیلت ارسال شد','Access request sent':'درخواست دسترسی ارسال شد',
+'Auto-Detect (AI)':'تشخیص خودکار (هوش مصنوعی)','Zero-touch · Real-time motion classifier':'بدون لمس صفحه · تشخیص آنی حرکت','Detected':'شناسایی شد','Normal':'طبیعی','Mild':'خفیف','Severe':'شدید','Level':'تراز','Tilt':'انحراف','Turn on notifications':'اعلان‌ها را روشن کن','Notifications on 🔔':'اعلان‌ها روشن شد 🔔','Notifications blocked — enable them in browser settings':'اعلان‌ها مسدود است — از تنظیمات مرورگر فعالش کن','Push is not configured on the server':'اعلان روی سرور تنظیم نشده است','Could not enable notifications':'فعال‌سازی اعلان‌ها ناموفق بود','Install CoachMint':'نصب CoachMint','Full screen, offline-ready, like an app':'تمام‌صفحه، آماده آفلاین — مثل یک اپ','Install':'نصب','Add it to your home screen — full screen and offline-ready, like an app:':'به صفحه اصلی گوشی اضافه‌اش کن — تمام‌صفحه و آماده آفلاین، مثل یک اپ:','1. Tap the Share button':'۱. دکمه Share را بزن','2. Choose "Add to Home Screen"':'۲. گزینه Add to Home Screen را انتخاب کن','3. Open CoachMint from your home screen':'۳. CoachMint را از صفحه اصلی گوشی باز کن','Got it':'فهمیدم','Runs on your device — the video never leaves it. Stand so your whole body is visible.':'روی خود دستگاه شما اجرا می‌شود — ویدیو هیچ‌جا ارسال نمی‌شود. طوری بایست که تمام بدنت در کادر باشد.','Squat':'اسکوات','Hinge / Deadlift':'هینج / ددلیفت','Push-up':'شنا','Shoulder Press':'پرس سرشانه','Bicep Curl':'جلوبازو','Plank':'پلانک','Knees · depth · torso':'زانو · عمق · تنه','Hips · back line':'لگن · خط کمر','Elbows · body line':'آرنج · خط بدن','Elbows · path':'آرنج · مسیر','Elbow · no swing':'آرنج · بدون تاب','Hold · body line':'نگه‌داشتن · خط بدن','Start form check':'شروع بررسی فرم','Point the camera at yourself — reps and form are checked on your device':'دوربین را سمت خودت بگیر — تکرارها و فرم روی خود دستگاهت بررسی می‌شود','Point the camera at the student — reps and form are checked on your device':'دوربین را سمت شاگرد بگیر — تکرارها و فرم روی همین دستگاه بررسی می‌شود','Select Client':'انتخاب شاگرد','Step back — feet cut off':'کمی عقب‌تر بروید — پاها از کادر بیرون است','Position upper body in camera view':'بالاتنه را در کادر دوربین قرار دهید','Position full body sideways in camera view':'تمام بدن را به‌صورت جانبی در کادر قرار دهید','Camera is starting…':'در حال راه‌اندازی دوربین…','Switching camera…':'در حال تغییر دوربین…','HTTPS is required for camera access':'برای دسترسی به دوربین، باز کردن اپ با HTTPS الزامی است','Reps':'تکرار','Hold':'نگه‌داشتن','Form score':'امتیاز فرم','Range of motion':'دامنه حرکتی','Flip camera':'تغییر دوربین','Loading the pose engine…':'در حال بارگذاری موتور تشخیص…','Hold steady in front of the camera':'در برابر دوربین ثابت بمان','Step into camera view':'در کادر دوربین قرار بگیرید','Perfect framing! Hold steady ✓':'کادر عالی است — ثابت بمانید ✓','Step back — feet not visible':'کمی عقب‌تر بروید — پاها در کادر نیست','Adjust camera — head cut off':'زاویه دوربین را تنظیم کنید — سر خارج از کادر است','Get Ready':'آماده شوید','Biomechanics Card':'کارت آنالیز بیومکانیک','Download':'دانلود تصویر','Share':'اشتراک‌گذاری','Start Now':'شروع فوری','Lunge':'لانج','Front knee · depth · stability':'زانوی جلو · عمق · ثبات','Lateral Raise':'نشر از جانب','Elbow height · no swing':'ارتفاع آرنج · بدون تاب','Stand so your whole body is visible':'طوری بایست که تمام بدنت در کادر باشد','AI Pose engine error: ':'خطای هوش مصنوعی تشخیص فرم: ','Camera permission is required for form check':'برای بررسی فرم باید به دوربین اجازه بدهی','Camera is not available on this device':'دوربین روی این دستگاه در دسترس نیست','Finish & save':'پایان و ذخیره','Stop':'توقف','Retake':'دوباره','Save report':'ذخیره گزارش','Report saved':'گزارش ذخیره شد','Report saved — your coach can see it':'گزارش ذخیره شد — مربی‌ات می‌بیند','Good form':'فرم خوب','Shallow depth':'عمق ناکافی','Uneven left/right':'عدم تقارن چپ/راست','Torso collapses':'تنه می‌افتد','Back rounds':'کمر گرد می‌شود','Hips sag':'لگن افت می‌کند','Partial range':'دامنه ناقص','Body swing':'تاب دادن بدن','Voice cues':'راهنمای صوتی','Motion trail':'ردیابی مسیر حرکت','Tempo':'تمپو','VBT Speed':'سرعت VBT','Velocity loss':'افت سرعت','Knee valgus':'والگوس زانو (انحراف به داخل)','Neck hyper-extended':'انحراف مهره‌های گردن','Posture Screen (Front)':'ارزیابی پاسچر (نمای روبرو)','Posture Screen (Side)':'ارزیابی پاسچر (نمای جانبی)','Medical Body Scan (AI)':'اسکن تخصصی بدن و تناسب (AI)','Leanness / Adiposity · Waist-Height · Posture':'چاقی و لاغری · کمر به قد · پاسچر','Sports-Medical Body Scan':'اسکن تخصصی ورزشی-پزشکی بدن','Est. Body Fat':'چربی تخمینی','Waist/Height':'کمر به قد','V-Taper':'نسبت شانه به کمر','Sync estimated measurements to client profile':'ثبت خودکار سایزهای تخمینی در پروفایل شاگرد','Stand straight in A-pose (arms slightly away from sides)':'صاف بایستید و دست‌ها را کمی از بدن فاصله دهید (حالت A)','Underweight / Lean':'کمبود وزن / بسیار لاغر','Athletic / Muscular':'تیپ ورزشی / عضلانی','Balanced / Healthy':'متناسب و سالم','Mild Overweight / Fat Loss Focus':'اضافه‌وزن خفیف / تمرکز چربی‌سوزی','High Adiposity / Visceral Risk':'چاقی شکمی / ریسک متابولیک','Uneven shoulder height':'عدم تقارن ارتفاع شانه‌ها','Pelvic lateral tilt':'انحراف جانبی لگن','Genu valgum (knock-knees)':'زانوی ضربدری (والگوم)','Forward head posture':'سر به جلو (فوروارد هد)','Thoracic kyphosis (rounded back)':'قوز پشتی (کایفوز)','Anterior pelvic tilt (lordosis)':'گودی بیش از حد کمر (لوردوز)','AI Biomechanical Analysis':'تحلیل بیومکانیکی هوش مصنوعی','Fatigue threshold (VBT >20%)':'آستانه خستگی عصبی (VBT >۲۰٪)','Posture':'پاسچر','Generate AI Analysis':'تولید تحلیل هوش مصنوعی','Form reports':'گزارش‌های فرم','No report yet — run a form check':'هنوز گزارشی نیست — یک بررسی فرم انجام بده','New check':'بررسی جدید','Add a client first':'اول یک شاگرد اضافه کن','Weekly report, please':'گزارش این هفته را بده','Draft a reply, please':'یک پاسخ پیش‌نویس کن','AI draft reply':'پیش‌نویس پاسخ با AI','AI draft ready — edit and send':'پیش‌نویس آماده است — ویرایش کن و بفرست','AI Analysis':'تحلیل هوشمند','Analyzing client data…':'در حال تحلیل داده‌های شاگرد…','Suggested calorie & macros':'کالری و ماکروهای پیشنهادی','Suggested actions':'اقدامات پیشنهادی','Save as client note':'ذخیره به‌عنوان یادداشت شاگرد','Saved as client note':'به‌عنوان یادداشت شاگرد ذخیره شد','Client not found in synced data':'شاگرد در داده‌های سینک‌شده پیدا نشد','critical':'بحرانی','warning':'هشدار','ok':'عادی','high':'بالا','medium':'متوسط','low':'کم','weight-trend':'روند وزن','adherence':'پایبندی','engagement':'تعامل','Welcome back':'خوش برگشتی','Sign in to your CoachMint workspace.':'به فضای کاری CoachMint خودت وارد شو.','Email':'ایمیل','Password':'رمز عبور','Remember me':'مرا به خاطر بسپار','Forgot password?':'رمز عبور را فراموش کرده‌ای؟','Sign In':'ورود','or':'یا','Continue with Google':'ادامه با گوگل','New to CoachMint?':'تازه با CoachMint آشنا شدی؟','New to FormaDock?':'تازه با FormaDock آشنا شدی؟','Coach / Club Sign In':'ورود مربی / باشگاه','Request access':'درخواست دسترسی','Prefer to buy a plan first?':'می‌خواهی اول پلن تهیه کنی؟','See plans':'مشاهده پلن‌ها','Reset link sent to your email':'لینک بازیابی به ایمیلت ارسال شد','Access request sent':'درخواست دسترسی ارسال شد',
 'Send reset link':'ارسال لینک بازیابی','We will send a reset link to this address if it exists':'اگر این ایمیل در سیستم باشد، لینک بازیابی برایش ارسال می‌شود','Set a new password':'رمز عبور جدید تعیین کن','Password updated — sign in with your new password':'رمز عبور به‌روزرسانی شد — با رمز جدید وارد شو','Invalid or expired reset link':'لینک بازیابی نامعتبر یا منقضی است','Self-hosted mode — reset link':'حالت سرور شخصی — لینک بازیابی','Password must be 8+ characters':'رمز عبور باید ۸+ نویسه باشد',
 'Buy':'خرید','Opening the shop website…':'در حال باز کردن سایت فروش…',
 'Subscription':'اشتراک','Plans & billing':'پلن‌ها و پرداخت','Preferences':'تنظیمات','List':'لیست','Grid':'شبکه','No notes yet':'هنوز یادداشتی نیست','Write your first note for this client':'اولین یادداشت را برای این شاگرد بنویس','Try a different filter':'فیلتر دیگری را امتحان کن',
@@ -10623,7 +10623,7 @@ function fcFilterLandmarks(lm,now){
 function fcResetFilters(){Object.values(FC_FILTERS).forEach(f=>{f.x.reset();f.y.reset();f.z.reset()})}
 
 let FC={on:false};
-let FC_POSE=null,FC_VISION=null,FC_ACC=null;
+let FC_POSE=null,FC_VISION=null,FC_ACC=null,FC_DELEGATE=null,FC_MASK_OPT=null,FC_LAST_TS=0,FC_SEQ=0;
 
 /* Voice Coaching System */
 let FC_VOICE_LAST=0;
@@ -10817,6 +10817,9 @@ function fcClassifyPose(lm,wl){
   const sY=(lm[11].y+lm[12].y)/2,hY=(lm[23].y+lm[24].y)/2;
   const sX=(lm[11].x+lm[12].x)/2,hX=(lm[23].x+lm[24].x)/2;
   const torsoAngle=Math.atan2(Math.abs(sY-hY),Math.abs(sX-hX))*180/Math.PI;
+  const ankY=((lm[27]?.y??hY)+(lm[28]?.y??hY))/2;
+  const ankVis=Math.max(lm[27]?.v??lm[27]?.visibility??0,lm[28]?.v??lm[28]?.visibility??0);
+  const isHorizontal=torsoAngle<42&&(ankVis<0.35||Math.abs(sY-ankY)<0.35);
 
   const kneeAngle=fcAvgA('knee',lm,wl);
   const elbowAngle=fcAvgA('elbow',lm,wl);
@@ -10824,14 +10827,14 @@ function fcClassifyPose(lm,wl){
   const wL=lm[15],wR=lm[16],sL=lm[11],sR=lm[12];
   const wristsAbove=(wL&&sL&&wL.y<sL.y)||(wR&&sR&&wR.y<sR.y);
 
-  if(torsoAngle<42){
+  if(isHorizontal){
     if(elbowAngle<125)return 'pushup';
     return 'plank';
   }
   if(wristsAbove)return 'press';
   if(elbowAngle<110&&!wristsAbove&&sY<(lm[13].y+lm[14].y)/2)return 'curl';
   if(kneeAngle<130&&hipAngle>70)return 'squat';
-  if(hipAngle<100&&kneeAngle>128)return 'hinge';
+  if(hipAngle<105&&kneeAngle>128)return 'hinge';
   return null;
 }
 
@@ -10851,14 +10854,29 @@ function fcBeep(freq=880,dur=0.12,type='sine'){
   }catch(e){}
 }
 
+function fcJointVis(lm,idxs){
+  if(!lm||!lm.length)return false;
+  return idxs.some(i=>{
+    const pt=lm[i];
+    if(!pt)return false;
+    const v=pt.v!=null?pt.v:(pt.visibility!=null?pt.visibility:1);
+    return v>0.30&&pt.x>=-0.05&&pt.x<=1.05&&pt.y>=-0.05&&pt.y<=1.05;
+  });
+}
+
 /* Smart Distance & Body Framing Target Guide */
 function fcDrawFramingGuide(ctx,cv,lm,p){
   ctx.save();
   if(FC.flip){ctx.translate(cv.width,0);ctx.scale(-1,1)}
 
-  const padX=cv.width*0.14;
-  const padTop=cv.height*0.06;
-  const padBot=cv.height*0.94;
+  const pid=p?.id||'';
+  const isPosture=!!(p?.posture||p?.bodyScan);
+  const isFloor=pid==='pushup'||pid==='plank';
+  const isUpper=pid==='curl'||pid==='press'||pid==='lateral_raise';
+
+  const padX=cv.width*(isFloor?0.06:0.14);
+  const padTop=cv.height*(isFloor?0.12:0.06);
+  const padBot=cv.height*(isFloor?0.88:0.94);
   const boxW=cv.width-padX*2;
   const boxH=padBot-padTop;
 
@@ -10866,7 +10884,39 @@ function fcDrawFramingGuide(ctx,cv,lm,p){
   const botY=lm?Math.max(lm[27]?.y||0,lm[28]?.y||0):0;
   const hasHead=topY!=null&&topY>0.02&&topY<0.45;
   const hasFeet=botY>0.60&&botY<0.99;
-  const isFramed=hasHead&&hasFeet&&(botY-topY)>0.36;
+
+  let isFramed=false;
+  let hint=t('Step into camera view');
+  if(lm&&lm.length){
+    if(isPosture){
+      isFramed=hasHead&&hasFeet&&(botY-topY)>0.36;
+      if(!hasFeet)hint=botY>=0.99?t('Step back — feet cut off'):t('Step back — feet not visible');
+      else if(!hasHead)hint=t('Adjust camera — head cut off');
+      else if(!isFramed)hint=t('Stand so your whole body is visible');
+    }else if(isFloor){
+      const hasSh=fcJointVis(lm,[11,12]);
+      const hasHip=fcJointVis(lm,[23,24]);
+      const hasLimb=fcJointVis(lm,[13,14,15,16,25,26,27,28]);
+      isFramed=hasSh&&hasHip&&hasLimb;
+      if(!isFramed)hint=t('Position full body sideways in camera view');
+    }else if(isUpper){
+      const hasSh=fcJointVis(lm,[11,12]);
+      const hasArm=fcJointVis(lm,[13,14,15,16]);
+      const hasHip=fcJointVis(lm,[23,24]);
+      isFramed=hasSh&&hasArm&&hasHip;
+      if(!isFramed)hint=t('Position upper body in camera view');
+    }else{
+      const hasSh=fcJointVis(lm,[11,12]);
+      const hasHip=fcJointVis(lm,[23,24]);
+      const hasKnee=fcJointVis(lm,[25,26]);
+      const relaxedHead=topY!=null&&topY>0.01&&topY<0.55;
+      const relaxedFeet=botY>0.48&&botY<1.03;
+      isFramed=hasSh&&hasHip&&hasKnee&&relaxedHead&&relaxedFeet&&(botY-topY)>0.28;
+      if(!relaxedFeet||!hasKnee)hint=botY>=1.03?t('Step back — feet cut off'):t('Step back — feet not visible');
+      else if(!relaxedHead)hint=t('Adjust camera — head cut off');
+      else if(!isFramed)hint=t('Stand so your whole body is visible');
+    }
+  }
 
   // Box border
   ctx.lineWidth=isFramed?3.5:2;
@@ -10886,18 +10936,11 @@ function fcDrawFramingGuide(ctx,cv,lm,p){
   ctx.beginPath();ctx.moveTo(padX+boxW-bLen,padTop+boxH);ctx.lineTo(padX+boxW,padTop+boxH);ctx.lineTo(padX+boxW,padTop+boxH-bLen);ctx.stroke();
 
   // Guidance badge
-  let badgeText=t('Step into camera view');
-  let badgeColor='#f59e0b';
-  if(isFramed){
-    badgeText=t('Perfect framing! Hold steady ✓');
-    badgeColor='#00FF9D';
-  }else if(lm&&lm.length){
-    if(!hasFeet)badgeText=t('Step back — feet not visible');
-    else if(!hasHead)badgeText=t('Adjust camera — head cut off');
-    else badgeText=t('Stand so your whole body is visible');
-  }
+  const badgeText=isFramed?t('Perfect framing! Hold steady ✓'):hint;
+  const badgeColor=isFramed?'#00FF9D':'#f59e0b';
   fcDrawBadge(ctx,cv.width/2,padTop+26,badgeText,badgeColor);
   ctx.restore();
+  FC.lastGuideHint=hint;
   return isFramed;
 }
 
@@ -11382,10 +11425,16 @@ function fcGenerateBiomechanicalAI(pat,reps,score,flags,rom,tempos,velocities){
 • Coach Prescription: ${vLoss>=20?'Cap the set at current volume to preserve motor patterns.':'Ready for 2.5–5% progressive overload in the next session.'}`;
 }
 
-async function fcEngine(){
+async function fcEngine(forceDelegate){
   const acc=S.fcAcc=S.fcAcc||(function(){try{return localStorage.getItem('co-fc-acc')||'lite'}catch(e){return 'lite'}})();
-  if(FC_POSE&&FC_ACC===acc)return FC_POSE;
-  if(FC_POSE){try{await FC_POSE.close()}catch(e){}FC_POSE=null}
+  const wantMask=!!FC.maskOn;
+  if(FC_POSE&&FC_ACC===acc&&(!forceDelegate||FC_DELEGATE===forceDelegate)){
+    if(FC_MASK_OPT!==wantMask){
+      try{await FC_POSE.setOptions({outputSegmentationMasks:wantMask});FC_MASK_OPT=wantMask}catch(e){console.warn('[fcEngine] setOptions mask failed',e)}
+    }
+    return FC_POSE;
+  }
+  if(FC_POSE){try{await FC_POSE.close()}catch(e){}FC_POSE=null;FC_DELEGATE=null;FC_MASK_OPT=null}
   if(!FC_VISION){
     try{FC_VISION=await import(FC_VENDOR+'vision_bundle.mjs');}
     catch(e){
@@ -11403,29 +11452,32 @@ async function fcEngine(){
   const model=acc==='full'?'pose_landmarker_full.task':'pose_landmarker_lite.task';
   const cdnModel = `https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_${acc === "full" ? "full" : "lite"}/float16/latest/pose_landmarker_${acc === "full" ? "full" : "lite"}.task`;
   const makeOpts=(path,d)=>({baseOptions:{modelAssetPath:path,delegate:d},runningMode:'VIDEO',numPoses:2,
-    outputWorldLandmarks:true,outputSegmentationMasks:!!FC.maskOn,
-    minPoseDetectionConfidence:.5,minPosePresenceConfidence:.5});
-  try{FC_POSE=await FC_VISION.PoseLandmarker.createFromOptions(files,makeOpts(FC_VENDOR+model,'GPU'))}
-  catch(e1){
-    try{FC_POSE=await FC_VISION.PoseLandmarker.createFromOptions(files,makeOpts(FC_VENDOR+model,'CPU'))}
-    catch(e2){
-      console.warn('[fcEngine] local model failed, trying CDN model',e2);
-      try{FC_POSE=await FC_VISION.PoseLandmarker.createFromOptions(files,makeOpts(cdnModel,'GPU'))}
-      catch(e3){FC_POSE=await FC_VISION.PoseLandmarker.createFromOptions(files,makeOpts(cdnModel,'CPU'))}
+    outputWorldLandmarks:true,outputSegmentationMasks:wantMask,
+    minPoseDetectionConfidence:.45,minPosePresenceConfidence:.45,minTrackingConfidence:.45});
+  const delegates=forceDelegate==='CPU'?['CPU']:['GPU','CPU'];
+  let lastErr=null;
+  for(const path of [FC_VENDOR+model,cdnModel]){
+    for(const d of delegates){
+      try{
+        FC_POSE=await FC_VISION.PoseLandmarker.createFromOptions(files,makeOpts(path,d));
+        FC_DELEGATE=d;FC_MASK_OPT=wantMask;FC_ACC=acc;
+        return FC_POSE;
+      }catch(e){lastErr=e;console.warn(`[fcEngine] ${d} failed for ${path}`,e)}
     }
   }
-  FC_ACC=acc;
-  return FC_POSE;
+  throw lastErr||new Error('PoseLandmarker init failed');
 }
 
 function formCheckModal(name){
   if(!name){name=S.role==='client'?client(S.cid).name:(client(S.cid)||CLIENTS[0]||{}).name}
   if(!name){toast(t('Add a client first'));return}
   S.fcName=name;S.fcPat=null;
+  const isCoachView=S.role!=='client'&&typeof CLIENTS!=='undefined'&&CLIENTS.length>1;
   openModal(`
   <div class="modal-h"><h3>${ic('ruler',16)} ${t('Camera form check')} — ${esc(t(name))}</h3><button class="btn btn-ghost btn-icon" data-act="modal-x">${ic('x',17)}</button></div>
   <div class="modal-b">
-    <div class="muted" style="font-size:12px;margin-bottom:12px">${t('Runs on your device — the video never leaves it. Stand so your whole body is visible.')}</div>
+    ${isCoachView?`<div class="field" style="margin-bottom:10px"><label class="lbl">${t('Select Client')}</label><select class="sel" data-change="fc-client">${CLIENTS.filter(c=>c.status!=='Archived').map(c=>`<option value="${esc(c.name)}" ${c.name===name?'selected':''}>${esc(t(c.name))}</option>`).join('')}</select></div>`:''}
+    <div class="muted" style="font-size:12px;margin-bottom:12px">${t(S.role==='coach'?'Point the camera at the student — reps and form are checked on your device':'Runs on your device — the video never leaves it. Stand so your whole body is visible.')}</div>
     <div class="fc-pat">${FPATTERNS.map(p=>`<button data-act="fc-pattern" data-p="${p.id}" ${p.auto?'style="grid-column:1/-1;background:linear-gradient(135deg,rgba(200,240,75,0.14),rgba(56,189,248,0.08));border:1.5px solid var(--accent);box-shadow:0 0 16px rgba(200,240,75,0.12)"':p.bodyScan?'style="grid-column:1/-1;background:linear-gradient(135deg,rgba(56,189,248,0.14),rgba(34,197,94,0.08));border:1.5px solid rgba(56,189,248,0.65);box-shadow:0 0 16px rgba(56,189,248,0.12)"':''}><b>${p.auto?'⚡ ':p.bodyScan?'🔬 ':''}${t(p.n)}</b><small>${t(p.sub)}</small></button>`).join('')}</div>
     <div class="row" style="margin-top:14px;justify-content:space-between;align-items:center">
       <span class="muted" style="font-size:12px">${t('Accuracy')} — ${t(S.fcAcc==='full'?'High (slower)':'Standard (faster)')}</span>
@@ -11435,17 +11487,48 @@ function formCheckModal(name){
   <div class="modal-f"><button class="btn btn-ghost" data-act="modal-x">${t('Cancel')}</button></div>`);
 }
 
+async function fcAcquireStream(wantFacing){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+    const err=new Error(location.protocol==='http:'&&location.hostname!=='localhost'&&location.hostname!=='127.0.0.1'?t('HTTPS is required for camera access'):t('Camera is not available on this device'));
+    err.name='UnavailableError';
+    throw err;
+  }
+  const constraints={video:{facingMode:{ideal:wantFacing},width:{ideal:720},height:{ideal:960}},audio:false};
+  let stream;
+  try{
+    stream=await navigator.mediaDevices.getUserMedia(constraints);
+  }catch(e){
+    if(e&&(e.name==='OverconstrainedError'||e.name==='NotFoundError'||e.name==='ConstraintNotSatisfiedError')){
+      stream=await navigator.mediaDevices.getUserMedia({video:true,audio:false});
+    }else{
+      throw e;
+    }
+  }
+  let actualFacing=wantFacing;
+  try{
+    const tr=stream.getVideoTracks&&stream.getVideoTracks()[0];
+    const st=tr&&tr.getSettings?tr.getSettings():null;
+    if(st&&st.facingMode)actualFacing=st.facingMode;
+  }catch(e){}
+  return {stream,isFront:actualFacing==='user'};
+}
+
 async function fcStart(pid){
   const p=FPATTERNS.find(x=>x.id===pid);if(!p)return;
+  if(FC&&FC.on)fcStop();
   S.fcPat=pid;
+  const sid=++FC_SEQ;
   const voiceDef=(function(){try{return localStorage.getItem('co-fc-voice')!=='0'}catch(e){return true}})();
   const trailDef=(function(){try{return localStorage.getItem('co-fc-trail')!=='0'}catch(e){return true}})();
-  const maskDef=!!p.bodyScan||!!FC.maskOn;
+  const maskDef=!!p.bodyScan;
+  const savedCam=(function(){try{return localStorage.getItem('co-fc-cam')||''}catch(e){return ''}})();
+  const wantFacing=(savedCam==='user'||savedCam==='environment')?savedCam:(S.role==='coach'?'environment':'user');
   const clientObj=(typeof CLIENTS!=='undefined'?CLIENTS.find(x=>x.name===S.fcName):null)||(typeof client==='function'?client(S.cid):null)||null;
+  fcResetFilters();
   openModal(`
   <div class="modal-h"><h3>${ic('ruler',16)} ${t(p.n)} — ${esc(t(S.fcName))}</h3><button class="btn btn-ghost btn-icon" data-act="modal-x">${ic('x',17)}</button></div>
   <div class="modal-b">
-    <div class="fc-stage" id="fc-stage"><video id="fc-video" playsinline muted></video><canvas id="fc-canvas"></canvas>
+    <div class="fc-stage" id="fc-stage"><video id="fc-video" autoplay playsinline muted></video><canvas id="fc-canvas"></canvas>
       <div class="fc-hud">
         <div class="fc-big"><small>${t('Reps')}</small><span id="fc-reps">0</span></div>
         ${p.hold?`<div class="fc-big"><small>${t('Hold')}</small><span id="fc-hold">0s</span></div>`:''}
@@ -11464,22 +11547,28 @@ async function fcStart(pid){
       </div>
       <div class="fc-feed" id="fc-feed"></div>
     </div>
-    <div class="muted" id="fc-msg" style="font-size:12px;text-align:center;margin-top:10px">${t('Loading the pose engine…')}</div>
+    <div class="muted" id="fc-msg" style="font-size:12px;text-align:center;margin-top:10px">${t('Camera is starting…')}</div>
   </div>
   <div class="modal-f"><button class="btn btn-ghost" data-act="fc-cancel">${t('Stop')}</button><button class="btn btn-primary" data-act="fc-finish">${ic('check',15)} ${t('Finish & save')}</button></div>`);
   /* v18.19 — fullscreen camera on phones (CSS scopes it to ≤760px). */
   document.querySelector('#modal-root .modal')?.classList.add('fc-full');
-  FC={on:true,pid,pat:p,stage:'guide',lockProgress:0,lockLastT:performance.now(),prevLm:null,lockRipple:null,guideT0:0,cdCount:0,cdLastT:0,reps:0,state:'up',minA:999,maxA:-999,flags:{},kf:[],lastT:-1,hipX:null,holdT0:0,flip:false,feedT:0,
+  FC={on:true,sessionId:sid,pid,pat:p,stage:'guide',lockProgress:0,lockLastT:performance.now(),framedSince:0,prevLm:null,lockRipple:null,guideT0:0,cdCount:0,cdLastT:0,reps:0,state:'up',minA:999,maxA:-999,flags:{},kf:[],lastT:-1,hipX:null,holdT0:0,flip:wantFacing==='user',facing:wantFacing,feedT:0,errCount:0,cpuFallbackTried:false,
       voiceOn:voiceDef,trailOn:trailDef,maskOn:maskDef,clientObj,bodySamples:[],lastBodyScan:null,trail:[],tempos:[],velocities:[],lastTempo:'—',lastV:0,lastVLoss:0,
       tRepStart:performance.now(),durEcc:0,durIso:0,durCon:0,bottomY:0,postureDone:false,autoVotes:{}};
   try{
-    const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:720},height:{ideal:960}},audio:false});
-    FC.stream=stream;
-    const v=$('fc-video');v.srcObject=stream;v.style.transform='scaleX(-1)';FC.flip=true;FC.video=v;
+    const cam=await fcAcquireStream(wantFacing);
+    if(!FC.on||FC.sessionId!==sid){cam.stream.getTracks().forEach(tr=>tr.stop());return}
+    FC.stream=cam.stream;
+    FC.flip=cam.isFront;
+    FC.facing=cam.isFront?'user':'environment';
+    const v=$('fc-video');
+    if(!v){cam.stream.getTracks().forEach(tr=>tr.stop());return}
+    v.srcObject=cam.stream;v.style.transform=FC.flip?'scaleX(-1)':'none';FC.video=v;
     await v.play();
+    if(!FC.on||FC.sessionId!==sid)return;
     const msg=$('fc-msg');if(msg)msg.textContent=t('Loading the pose engine…');
     await fcEngine();
-    if(FC_POSE){try{await FC_POSE.setOptions({outputSegmentationMasks:!!FC.maskOn})}catch(e){}}
+    if(!FC.on||FC.sessionId!==sid)return;
     if(msg)msg.textContent=t(p.bodyScan?'Stand straight in A-pose (arms slightly away from sides)':p.posture?'Hold steady in front of the camera':'Stand so your whole body is visible');
     FC.holdT0=performance.now();
     FC.raf=requestAnimationFrame(fcLoop);
@@ -11489,6 +11578,7 @@ async function fcStart(pid){
     const msg=$('fc-msg');
     if(msg){
       if(e&&e.name==='NotAllowedError')msg.textContent=t('Camera permission is required for form check');
+      else if(e&&e.name==='UnavailableError')msg.textContent=e.message;
       else if(FC.stream)msg.textContent=t('AI Pose engine error: ')+(e?.message||e);
       else msg.textContent=t('Camera is not available on this device');
     }
@@ -11504,19 +11594,45 @@ function fcStop(){
 
 async function fcFlip(){
   if(!FC.on)return;
-  FC.flip=!FC.flip;
-  if(FC.stream)FC.stream.getTracks().forEach(tr=>tr.stop());
+  const nextFlip=!FC.flip;
+  FC.flip=nextFlip;
+  const wantFacing=nextFlip?'user':'environment';
+  FC.facing=wantFacing;
+  try{localStorage.setItem('co-fc-cam',wantFacing)}catch(e){}
+  if(!FC.stream)return;
+  const oldStream=FC.stream;
+  const msg=$('fc-msg');if(msg)msg.textContent=t('Switching camera…');
+  oldStream.getTracks().forEach(tr=>tr.stop());
+  FC.stream=null;
   try{
-    FC.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:FC.flip?'user':'environment',width:{ideal:720},height:{ideal:960}},audio:false});
-    const v=$('fc-video');if(v){v.srcObject=FC.stream;v.style.transform=FC.flip?'scaleX(-1)':'none';await v.play()}
-  }catch(e){}
+    const cam=await fcAcquireStream(wantFacing);
+    if(!FC.on){cam.stream.getTracks().forEach(tr=>tr.stop());return}
+    FC.stream=cam.stream;
+    FC.flip=cam.isFront;
+    FC.facing=cam.isFront?'user':'environment';
+    fcResetFilters();
+    FC.prevLm=null;FC.trail=[];FC.hipX=null;FC.lockProgress=0;FC.framedSince=0;
+    const v=$('fc-video');
+    if(v){v.srcObject=FC.stream;v.style.transform=FC.flip?'scaleX(-1)':'none';FC.video=v;await v.play()}
+    if(msg)msg.textContent=t(FC.stage==='active'?'Perform repetitions with controlled form':'Stand so your whole body is visible');
+  }catch(e){
+    console.warn('[fcFlip error]',e);
+    toast(t('Camera is not available on this device'));
+    try{
+      const fallback=await fcAcquireStream(nextFlip?'environment':'user');
+      if(FC.on){
+        FC.stream=fallback.stream;FC.flip=fallback.isFront;
+        const v=$('fc-video');if(v){v.srcObject=FC.stream;v.style.transform=FC.flip?'scaleX(-1)':'none';await v.play()}
+      }else{fallback.stream.getTracks().forEach(tr=>tr.stop())}
+    }catch(e2){if(msg)msg.textContent=t('Camera is not available on this device')}
+  }
 }
 
 /* v18.20 — body-outline (segmentation mask) toggle */
 async function fcToggleMask(btn){
   FC.maskOn=!FC.maskOn;
   if(btn)btn.classList.toggle('on',FC.maskOn);
-  if(FC_POSE){try{await FC_POSE.setOptions({outputSegmentationMasks:FC.maskOn})}catch(e){}}
+  if(FC_POSE){try{await FC_POSE.setOptions({outputSegmentationMasks:FC.maskOn});FC_MASK_OPT=FC.maskOn}catch(e){}}
 }
 
 function fcFeed(flag,ok){
@@ -11546,15 +11662,28 @@ function fcSnapshot(){
 function fcLoop(){
   if(!FC.on)return;
   FC.raf=requestAnimationFrame(fcLoop);
-  const v=FC.video||$('fc-video');if(!v||!FC_POSE||v.readyState<2)return;
-  const now=performance.now();
-  if(FC.lastT&&now<=FC.lastT)return;
-  FC.lastT=now;
+  const v=FC.video||$('fc-video');if(!v||!FC_POSE||v.readyState<2||!v.videoWidth||!v.videoHeight)return;
+  const now=Math.floor(performance.now());
+  const ts=Math.max(now,FC_LAST_TS+1);
+  FC_LAST_TS=ts;
+  FC.lastT=ts;
   try{
     let called=false;
-    const res=FC_POSE.detectForVideo(v,now,(r)=>{called=true;fcOnResult(r)});
+    const res=FC_POSE.detectForVideo(v,ts,(r)=>{called=true;fcOnResult(r)});
     if(!called&&res&&res.landmarks){fcOnResult(res)}
-  }catch(e){}
+    FC.errCount=0;
+  }catch(e){
+    FC.errCount=(FC.errCount||0)+1;
+    if(FC.errCount===1||FC.errCount%30===0)console.warn('[fcLoop] detectForVideo error',e);
+    if(FC.errCount>=3&&FC_DELEGATE==='GPU'&&!FC.cpuFallbackTried){
+      FC.cpuFallbackTried=true;
+      fcEngine('CPU').catch(err=>{
+        const msg=$('fc-msg');if(msg)msg.textContent=t('AI Pose engine error: ')+(err?.message||err);
+      });
+    }else if(FC.errCount>=10){
+      const msg=$('fc-msg');if(msg)msg.textContent=t('AI Pose engine error: ')+(e?.message||e);
+    }
+  }
 }
 
 function fcDrawSkeleton(ctx,cv,lm,primary){
@@ -11627,7 +11756,10 @@ function fcDrawMask(mask,cv,ctx){
     for(let y=0;y<sh;y++)for(let x=0;x<sw;x++){const si=(y*2)*w+(x*2),di=(y*sw+x)*4;const on=src[si]>128;
       img.data[di]=200;img.data[di+1]=240;img.data[di+2]=75;img.data[di+3]=on?72:0}
     octx.putImageData(img,0,0);
-    ctx.save();ctx.drawImage(off,0,0,cv.width,cv.height);ctx.restore();
+    ctx.save();
+    if(FC.flip){ctx.translate(cv.width,0);ctx.scale(-1,1)}
+    ctx.drawImage(off,0,0,cv.width,cv.height);
+    ctx.restore();
   }catch(e){}
   finally{try{mask.close()}catch(e){}}
 }
@@ -11637,21 +11769,32 @@ function fcOnResult(res){
   const masks=(res&&res.segmentationMasks)||[];
   try{
     const v=FC.video,cv=$('fc-canvas');if(!v||!cv)return;
-    cv.width=v.videoWidth||720;cv.height=v.videoHeight||960;
+    const vw=v.videoWidth||720,vh=v.videoHeight||960;
+    if(cv.width!==vw||cv.height!==vh){cv.width=vw;cv.height=vh}
     const ctx=cv.getContext('2d');
     ctx.clearRect(0,0,cv.width,cv.height);
+    let p=FC.pat;
     const list=(res&&res.landmarks)||[];
-    if(!list.length)return;
+    if(!list.length){
+      if(FC.stage==='guide'){
+        fcDrawFramingGuide(ctx,cv,null,p);
+        FC.lockProgress=Math.max(0,(FC.lockProgress||0)-0.08);
+        FC.framedSince=0;
+      }
+      const msg=$('fc-msg');
+      if(msg)msg.textContent=t('Step into camera view');
+      return;
+    }
     /* primary pose = largest bounding box (closest to the camera) */
     let pi=0,best=-1;
-    list.forEach((L,i)=>{let x0=9,x1=-9,y0=9,y1=-9;L.forEach(p=>{if(p.x<x0)x0=p.x;if(p.x>x1)x1=p.x;if(p.y<y0)y0=p.y;if(p.y>y1)y1=p.y});const a=(x1-x0)*(y1-y0);if(a>best){best=a;pi=i}});
+    list.forEach((L,i)=>{let x0=9,x1=-9,y0=9,y1=-9;L.forEach(pt=>{if(pt.x<x0)x0=pt.x;if(pt.x>x1)x1=pt.x;if(pt.y<y0)y0=pt.y;if(pt.y>y1)y1=pt.y});const a=(x1-x0)*(y1-y0);if(a>best){best=a;pi=i}});
     list.forEach(L=>{if(!L)return;L.forEach(pt=>{if(pt.v==null)pt.v=pt.visibility!=null?pt.visibility:1;if(pt.visibility==null)pt.visibility=pt.v})});
     const lm=fcFilterLandmarks(list[pi],performance.now());
     const wl=(res.worldLandmarks&&res.worldLandmarks[pi])||null;
-    let p=FC.pat;
+    const priMask=masks[pi]||masks[0]||null;
     let bodyScanSample=null;
-    if(p.bodyScan&&masks[0]){
-      bodyScanSample=fcAnalyzeBodyMask(masks[0],lm,FC.clientObj);
+    if(p.bodyScan&&priMask){
+      bodyScanSample=fcAnalyzeBodyMask(priMask,lm,FC.clientObj);
       if(bodyScanSample){
         FC.lastBodyScan=bodyScanSample;
         if(FC.stage==='active'){
@@ -11660,7 +11803,7 @@ function fcOnResult(res){
         }
       }
     }
-    if(FC.maskOn&&masks[0])fcDrawMask(masks[0],cv,ctx);
+    if(FC.maskOn&&priMask)fcDrawMask(priMask,cv,ctx);
     list.forEach((L,i)=>fcDrawSkeleton(ctx,cv,i===pi?lm:L,i===pi));
 
     // Expanding lock ripple wave
@@ -11681,18 +11824,22 @@ function fcOnResult(res){
     if(FC.stage==='guide'){
       const isFramed=fcDrawFramingGuide(ctx,cv,lm,p);
       const msg=$('fc-msg');
+      const now=performance.now();
       if(isFramed){
-        const now=performance.now();
         const dt=Math.min(80,Math.max(16,now-(FC.lockLastT||now)));
         FC.lockLastT=now;
+        if(!FC.framedSince)FC.framedSince=now;
 
         const isStill=fcCheckStillness(lm,FC.prevLm);
         FC.prevLm=lm.map(pt=>({x:pt.x,y:pt.y,v:pt.v!=null?pt.v:(pt.visibility||1)}));
 
         if(isStill){
-          FC.lockProgress=Math.min(1.0,(FC.lockProgress||0)+(dt/800));
+          FC.lockProgress=Math.min(1.0,(FC.lockProgress||0)+(dt/700));
+        }else if(!p.posture&&!p.bodyScan&&(now-FC.framedSince)>=1200){
+          // Handheld coach camera or student already mid-set: advance smoothly once well-framed
+          FC.lockProgress=Math.min(1.0,(FC.lockProgress||0)+(dt/900));
         }else{
-          FC.lockProgress=Math.max(0,(FC.lockProgress||0)-(dt/350));
+          FC.lockProgress=Math.max(0,(FC.lockProgress||0)-(dt/450));
         }
 
         fcDrawStanceLock(ctx,cv,lm,FC.lockProgress,isStill);
@@ -11714,15 +11861,9 @@ function fcOnResult(res){
         }
       }else{
         FC.lockProgress=0;
+        FC.framedSince=0;
         FC.prevLm=lm?lm.map(pt=>({x:pt.x,y:pt.y,v:pt.v!=null?pt.v:(pt.visibility||1)})):null;
-        if(msg){
-          const topY=lm?(lm[0]?.y??lm[11]?.y):null;
-          const botY=lm?Math.max(lm[27]?.y||0,lm[28]?.y||0):0;
-          if(!lm||!lm.length)msg.textContent=t('Step into camera view');
-          else if(botY<=0.60)msg.textContent=t('Step back — feet not visible');
-          else if(topY<=0.02)msg.textContent=t('Adjust camera — head cut off');
-          else msg.textContent=t('Stand so your whole body is visible');
-        }
+        if(msg)msg.textContent=FC.lastGuideHint||t('Stand so your whole body is visible');
       }
       return;
     }
@@ -11745,6 +11886,15 @@ function fcOnResult(res){
             FC.pat=matched;
             p=matched;
             FC.autoVotes={};
+            if(matched.hold){
+              FC.holdT0=performance.now();
+              const hud=document.querySelector('#fc-stage .fc-hud');
+              if(hud&&!$('fc-hold')){
+                const div=document.createElement('div');div.className='fc-big';
+                div.innerHTML=`<small>${t('Hold')}</small><span id="fc-hold">0s</span>`;
+                hud.insertBefore(div,hud.children[1]||null);
+              }
+            }
             fcFeed((t('Detected')||'Detected')+': '+t(matched.n),true);
             fcSpeak(matched.n+' detected',true);
             const mh=document.querySelector('#modal-root .modal-h h3');
@@ -11773,7 +11923,7 @@ function fcOnResult(res){
     const up=p.hold?false:(p.up>p.down?(a>p.up):(a<p.up));
 
     if(p.hold){
-      const bodyInFrame = lm && (lm[11] || lm[12]) && (lm[27] || lm[28]);
+      const bodyInFrame = fcJointVis(lm,[11,12]) && fcJointVis(lm,[27,28]);
       if(p.posture && !bodyInFrame){
         FC.holdT0 = performance.now();
         const msg=$('fc-msg');if(msg)msg.textContent=t('Stand so your whole body is visible');
@@ -11907,7 +12057,7 @@ function fcFinish(){
     </div>`:''}
     ${kfs.length?`<div class="fc-kfs">${kfs.map(k=>`<img src="${k}" alt="">`).join('')}</div>`:''}
   </div>
-  <div class="modal-f"><button class="btn btn-ghost" data-act="fc-cancel">${t('Retake')}</button><button class="btn btn-primary" data-act="fc-save" data-reps="${reps}" data-score="${score}" data-rom="${rom==null?'':rom}" data-flags="${esc(flags.join('|'))}" data-kf="${kfs.length}">${ic('check',15)} ${t('Save report')}</button></div>`);
+  <div class="modal-f"><button class="btn btn-ghost" data-act="fc-retake">${t('Retake')}</button><button class="btn btn-primary" data-act="fc-save" data-reps="${reps}" data-score="${score}" data-rom="${rom==null?'':rom}" data-flags="${esc(flags.join('|'))}" data-kf="${kfs.length}">${ic('check',15)} ${t('Save report')}</button></div>`);
 }
 
 function fcSave(el){
@@ -19021,7 +19171,7 @@ document.addEventListener('click',e=>{
     case 'ai-chat-send':window.aiSend();break;
     case 'ai-apply-toggle':S.aiApply=!S.aiApply;renderAiChat();break;
     /* v18.17 — camera form check */
-    case 'fc-open':formCheckModal(null);break;
+    case 'fc-open':formCheckModal(el.dataset.c||null);break;
     case 'fc-reports':formReportsModal(el.dataset.c);break;
     case 'fc-heatmap':injuryRiskModal(el.dataset.c);break;
     case 'fc-heat-select':fcHeatSelectJoint(el.dataset.joint, el.dataset.c);break;
@@ -19043,6 +19193,7 @@ document.addEventListener('click',e=>{
     case 'fc-acc':{S.fcAcc=el.dataset.a;try{localStorage.setItem('co-fc-acc',S.fcAcc)}catch(e){}if(FC_POSE){FC_POSE.close().catch(()=>{});FC_POSE=null;FC_ACC=null}formCheckModal(S.fcName);break}
     case 'fc-finish':fcFinish();break;
     case 'fc-cancel':fcStop();closeModal();break;
+    case 'fc-retake':{fcStop();if(S.fcPat)fcStart(S.fcPat);else formCheckModal(S.fcName);break}
     case 'fc-save':fcSave(el);break;
     case 'fc-start-instant':
     case 'fc-skip-guide':{
@@ -20593,7 +20744,20 @@ document.addEventListener('click',e=>{
     case 'mach-select': openMachineHudModal(el.dataset.id); break;
     case 'mach-form-check': {
       closeModal();
-      fcStart(el.dataset.ex || 'Leg Press');
+      const ex=String(el.dataset.ex||'').toLowerCase();
+      const pid=ex.includes('squat')||ex.includes('leg press')||ex.includes('hack')?'squat'
+        :ex.includes('lunge')||ex.includes('split')?'lunge'
+        :ex.includes('deadlift')||ex.includes('rdl')||ex.includes('row')||ex.includes('pulldown')?'hinge'
+        :ex.includes('chest')||ex.includes('bench')||ex.includes('push')?'pushup'
+        :ex.includes('shoulder')||ex.includes('overhead')?'press'
+        :ex.includes('curl')?'curl'
+        :ex.includes('lateral')?'lateral_raise'
+        :'auto';
+      if(!S.fcName){
+        const cur=(typeof client==='function'?client(S.cid):null)||(typeof CLIENTS!=='undefined'?CLIENTS[0]:null);
+        if(cur)S.fcName=cur.name;
+      }
+      fcStart(pid);
       break;
     }
     case 'mach-log-set': {
@@ -21135,6 +21299,7 @@ document.addEventListener('change',e=>{
     if(d&&d.blocks&&d.blocks[+el.dataset.i]){d.blocks[+el.dataset.i].t=el.value;renderRunEditor()}return}
   if(el.dataset.change==='chal-draft'){const d=S.chalDraft;if(d){d[el.dataset.k]=el.value;renderChalEditor()}return}
   if(el.dataset.change==='client'){S.cid=+el.value;loadClientProgram(S.cid);render()}
+  if(el.dataset.change==='fc-client'){S.fcName=el.value;formCheckModal(S.fcName);return}
   /* v18.71 — count habit (steps/mins): shared numeric entry. */
   if(el.dataset.change==='hab-num'){habNum(el);return}
   /* v18.64 — the builder's Training Day select must sync on change: previously
