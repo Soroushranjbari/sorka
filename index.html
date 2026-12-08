@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>FormaDock — Hybrid Athletic OS & Gym Hub</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="FormaDock app workspace for coaches, athletes, and gyms.">
@@ -74,7 +74,8 @@
   --tr-label:.14em;
   --font:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
 }
-html{color-scheme:light}
+html{color-scheme:light;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+button,a,[role="button"],.fchip,.tab,.mtab,.mrow,.msig,.mjump-it,.cnav-it,.mhub-it,.mhub-tool,.mhub-live{touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 html[data-theme="dark"]{
   color-scheme:dark;
   --bg:#0F1114; --surface:#171A1F; --sidebar:#0B0D10;
@@ -82,13 +83,22 @@ html[data-theme="dark"]{
   /* v19.10 — #7E8695 measured 4.14 on --seg-bg and 4.46 on --row-h (both AA
      failures). #878F9F gives 4.65 / 5.03 while staying 5.39 on --surface. */
   --accent-text:#8FB51E;
+  --accent-soft:rgba(200,240,75,.14);
   --accent-key:rgba(200,240,75,.10);
+  --green-soft:rgba(22,163,74,.16); --green-ink:#4ADE80;
+  --amber-soft:rgba(245,158,11,.16); --amber-ink:#FBBF24;
+  --red-soft:rgba(239,68,68,.16); --red:#F87171;
+  --blue-soft:rgba(59,130,246,.16); --blue:#93C5FD;
+  --purple-soft:rgba(139,92,246,.18); --purple:#C4B5FD;
   --line:#2E333B; --line2:#262B33;
   --glass:rgba(15,17,20,.85); --glass2:rgba(15,17,20,.92);
   --ink-bg:#0B0D10; --btn-dark-bg:#E9EAEE; --btn-dark-fg:#12151B;
   --row-h:#1C2026; --seg-bg:#22262D; --seg-on:#2B3038; --kbd-bg:#1C2026; --cal-hd:#1B1F25; --cal-alt:#171A1F;
   --sh-1:0 1px 2px rgba(0,0,0,.5); --sh-2:0 14px 34px -10px rgba(0,0,0,.7);
 }
+html[data-theme="dark"] .bdg-lime,
+html[data-theme="dark"] .wk-it.cur,
+html[data-theme="dark"] .onb-opt.on{color:var(--accent-text)}
 /* ================= v18.28 — DESIGN TEMPLATE: COACHMINT =================
    Sourced from the user's Stitch project (COACHMINT Fitness Operating System).
    Material-3 token set: graphite surfaces, mint primary, JetBrains Mono metrics,
@@ -1686,8 +1696,8 @@ html[lang="fa"] .mshell .mtab .n,html[lang="fa"] .msig-v{font-family:'Vazirmatn'
 @media(max-width:980px){.topbar .searchbox span{display:none}.topbar .btn .txt{display:none}}
 @media(max-width:840px){
   .stats,.stats.n5{grid-template-columns:1fr 1fr}
-  .grid2,.grid2b,.fgrid,.bgrid,.sgrid{grid-template-columns:1fr}
-  .login{grid-template-columns:1fr}.login-left{display:none}
+  .grid2,.grid2b,.fgrid,.bgrid,.sgrid{grid-template-columns:minmax(0,1fr)}
+  .login{grid-template-columns:minmax(0,1fr)}.login-left{display:none}
   .hide-md{display:none}.excards{grid-template-columns:1fr}
   .rolegrid{grid-template-columns:1fr}.pickgrid{grid-template-columns:repeat(2,1fr)}
   .calk{grid-template-columns:repeat(2,1fr)}
@@ -1696,6 +1706,11 @@ html[lang="fa"] .mshell .mtab .n,html[lang="fa"] .msig-v{font-family:'Vazirmatn'
   .sidebar,.topbar{display:none}
   .content{padding:0;max-width:none}
   .hamb{display:inline-flex}
+  .login-right{padding:24px 16px}
+  .login-card{max-width:100%}
+  #toasts{bottom:calc(98px + env(safe-area-inset-bottom,0px));inset-inline:14px;align-items:center;pointer-events:none}
+  .toast{pointer-events:auto;max-width:100%}
+  input,textarea,select,.inp,.sel,.ta{font-size:16px}
   .stats.n5{grid-template-columns:repeat(2,1fr) !important;gap:8px}
   .stats.n5 .card.stat{padding:10px 12px}
   .stats.n5 .card.stat .k{font-size:11px;line-height:1.2}
@@ -1726,8 +1741,41 @@ html[lang="fa"] .mshell .mtab .n,html[lang="fa"] .msig-v{font-family:'Vazirmatn'
 .mshell .stats.n5 .card.stat .v{font-size:17px;margin-top:4px}
 .mshell .grid2,
 .mshell .grid2b,
-.mshell .n-planner-grid{grid-template-columns:1fr !important;gap:12px}
+.mshell .n-planner-grid{grid-template-columns:minmax(0,1fr) !important;gap:12px}
+.mshell .n-planner-grid > *,
+.mshell .grid2 > *,
+.mshell .grid2b > *,
+.mshell .stack > *,
+.mshell .mstack > *{min-width:0}
 .mshell .n-planner-grid > div:last-child{position:static !important}
+.mshell .sgrid > .card:first-child{position:static !important;display:flex;gap:6px;overflow-x:auto;padding:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.mshell .sgrid > .card:first-child::-webkit-scrollbar{display:none}
+.mshell .sgrid .wk-it{flex:none;white-space:nowrap;min-height:40px}
+.mshell .mcal-days,.mshell .mstrip{scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-inline-end:12px}
+.mshell .mcal-days::-webkit-scrollbar,.mshell .mstrip::-webkit-scrollbar{display:none}
+.mshell .btn-icon,.mshell .back-ic,.mjump-in .btn-icon{min-width:44px;min-height:44px}
+.mshell .btn-sm{min-height:38px}
+.mshell .fchip{min-height:40px;display:inline-flex;align-items:center}
+.mshell .tab{min-height:40px;display:inline-flex;align-items:center}
+.mshell .mtab{height:44px}
+.mshell .bdg-lime{color:var(--accent-ink)}
+html[data-theme="dark"] .mshell .bdg-lime{color:var(--accent-text)}
+html[data-theme="dark"] .mshell .bdg-green{background:var(--ok-soft);color:var(--ok)}
+html[data-theme="dark"] .mshell .bdg-amber{background:var(--warn-soft);color:var(--warn)}
+html[data-theme="dark"] .mshell .bdg-red{background:var(--bad-soft);color:var(--bad)}
+html[data-theme="dark"] .mshell .bdg-blue{background:var(--info-soft);color:var(--info)}
+.mshell .mhead{padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top,0px));gap:6px}
+.mshell .mpill-live{cursor:pointer;background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+html[data-theme="dark"] .mshell .mpill-live{color:var(--accent-ink)}
+.mshell .mmain{overscroll-behavior:contain}
+.mshell .mchat-comp{border:1px solid var(--line);border-radius:14px;margin:8px 12px calc(94px + env(safe-area-inset-bottom,0px));padding:6px 8px;align-items:center}
+.mshell .mchat-comp .btn-icon{width:44px;height:44px;flex:none}
+@media(pointer:coarse){
+  input,textarea,select,.inp,.sel,.ta{font-size:16px}
+}
+@media(hover:none){
+  .btn:hover,.btn-primary:hover,.btn-outline:hover,.btn-ghost:hover,.mrow:hover,.tbx-it:hover,.mhead .btn-ghost:hover{transform:none;filter:none}
+}
 .mshell .page-h{margin-bottom:12px;gap:10px;align-items:flex-start}
 .mshell .page-h h1{font-size:20px}
 .mshell .page-h h1::before{width:22px;height:3px;margin-bottom:6px}
@@ -1753,7 +1801,7 @@ html[lang="fa"] .mshell .mtab .n,html[lang="fa"] .msig-v{font-family:'Vazirmatn'
 .mshell .exb .ex-main{order:4;flex:1 1 100%;min-width:0;margin-top:6px}
 .mshell .exb .ex-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .mshell .exb .ex-grid .mi{width:100%}
-.mshell .exb .ex-grid .mi input{width:100%;box-sizing:border-box;padding:6px 2px}
+.mshell .exb .ex-grid .mi input{width:100%;box-sizing:border-box;padding:8px 4px;min-height:40px;font-size:16px}
 .mshell .set-row{flex-wrap:wrap;gap:10px}
 .mshell .set-row>div:first-child{flex:1 1 100%}
 .mshell .set-row .sel,.mshell .set-row .inp{max-width:100%}
@@ -1990,7 +2038,25 @@ body.sb-open .scrim{display:block}
    otherwise win the equal-specificity tie with its 34px. */
 .mshell .cnav-fab{bottom:calc(36px + env(safe-area-inset-bottom,0px))}
 /* body bottom padding clears the 64px bar + FAB (mockup 96) */
-.mmain{padding-bottom:96px}
+.mmain{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+/* ── unified quick hub (+ button) ──────────────────────────────── */
+.mhub-sec{font:var(--t-label);letter-spacing:var(--tr-label);text-transform:uppercase;color:var(--ink-3);margin:4px 0 8px}
+html[lang="fa"] .mhub-sec{font-family:'Vazirmatn',sans-serif;letter-spacing:0;text-transform:none;font-size:11px;font-weight:700}
+.mhub-live{width:100%;display:flex;align-items:center;gap:10px;padding:11px 12px;margin-bottom:12px;border-radius:12px;border:1px solid var(--accent-line);background:var(--accent-soft);color:var(--ink);cursor:pointer}
+.mhub-live-ic{width:36px;height:36px;border-radius:10px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;flex:none}
+.mhub-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mhub-it{display:flex;align-items:center;gap:9px;min-height:52px;padding:10px 11px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-align:start;transition:transform var(--d-press) var(--ease-out),background var(--d-micro) var(--ease-out)}
+.mhub-it:active{transform:scale(.97);background:var(--accent-soft)}
+.mhub-ic{width:32px;height:32px;border-radius:9px;background:var(--inset);color:var(--accent-text);display:grid;place-items:center;flex:none}
+.mhub-tx{display:flex;flex-direction:column;min-width:0;gap:2px}
+.mhub-tx b{font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mhub-tx small{font-size:10.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mhub-tools{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.mhub-tool{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:64px;padding:8px 4px;border-radius:12px;border:1px solid var(--line);background:var(--inset);color:var(--ink);font-size:10.5px;font-weight:650;cursor:pointer;text-align:center}
+.mhub-tool:active{transform:scale(.96);background:var(--accent-soft)}
+.mhub-tool .ic{color:var(--accent-text)}
+.mhub-tool.on{border-color:var(--accent-line);background:var(--accent-soft)}
+.mhub-tool em{font-style:normal;font-size:9px;height:18px;padding:0 6px}
 /* ── overlays ──────────────────────────────────────────────────── */
 .mjump{position:fixed;inset:0;z-index:70;background:var(--surface);display:flex;flex-direction:column;
   opacity:0;pointer-events:none;transform:translateY(10px);

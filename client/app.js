@@ -25,7 +25,7 @@ check:'<polyline points="20 6 9 17 4 12"/>',
 edit:'<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>',
 trash:'<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
 copy:'<rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
-arrowR:'<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+arrowR:'<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',arrowL:'<path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>',
 star:'<path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>',
 upload:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>',
 download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
@@ -205,7 +205,7 @@ const FA={'Calf':'ساق پا','Rest Timer':'تایمر استراحت','Smart c
     'Recording… tap to stop':'در حال ضبط… برای توقف بزن','Hold a quick voice note':'یک یادداشت صوتی کوتاه بگیر',
     'Voice messages are not supported in this browser':'این مرورگر پیام صوتی را پشتیبانی نمی‌کند',
     'Microphone permission was denied':'دسترسی به میکروفون داده نشد','Could not start recording':'ضبط شروع نشد',
-    'Could not play this voice message':'پخش این پیام صوتی ممکن نشد','Drink 2L water':'۲ لیتر آب بنوش','Protein target':'هدف پروتئین','Morning check-in':'چک‌این صبحگاهی','Steps 8,000':'۸۰۰۰ قدم','Stretch 10 min':'۱۰ دقیقه کشش','Sleep by 23:00':'خواب تا ۲۳:۰۰','No sugary drinks':'بدون نوشیدنی شیرین','Walk 20 min':'۲۰ دقیقه پیاده‌روی','Meditate 5 min':'۵ دقیقه مدیتیشن','5+ veg servings':'۵ وعده سبزیجات','On pause':'متوقف','Fullscreen':'تمام‌صفحه','Resume':'ادامه','Skip rest':'رد استراحت','Rest done':'استراحت تمام شد','Current program':'برنامه فعلی','days / wk':'روز / هفته','avg time':'میانگین زمان','sets / wk':'ست / هفته','this week':'این هفته','Next up':'بعدی','Signals':'سیگنال‌ها','Squad pulse':'نبض تیم','Jump':'جستجو','Jump to…':'جستجو…','Jump to an athlete, screen or action…':'جستجوی شاگرد، صفحه یا عمل…','Athletes':'شاگردان','Log':'ثبت','Free':'آزاد','All sessions done for today':'همهٔ جلسات امروز تمام شد','No events this day':'امروز رویدادی نیست','sessions done':'جلسه انجام شد','Races':'مسابقات','Training Phases':'فازهای تمرین','Run Builder':'ساختنده دو','Training Load':'بار تمرین','Live now':'در حال اجرا','Live':'زنده','Open session':'باز کردن جلسه','Start session':'شروع جلسه','Open week plan':'باز کردن برنامهٔ هفته','Next step':'قدم بعدی','Share code or QR':'اشتراک‌گذاری کد یا QR','Language · Sport · Payments':'زبان · ورزش · پرداخت','No session scheduled':'جلسه‌ای برنامه‌ریزی نشده','Plan one on the calendar':'در تقویم برنامه‌ریزی کن','Volume':'حجم تمرین','Last':'آخرین','Weekly goal':'هدف هفتگی','sessions':'جلسه','total':'کل','Monday':'دوشنبه','Tuesday':'سه‌شنبه','Wednesday':'چهارشنبه','Thursday':'پنجشنبه','Friday':'جمعه','Saturday':'شنبه','Sunday':'یکشنبه',
+    'Could not play this voice message':'پخش این پیام صوتی ممکن نشد','Drink 2L water':'۲ لیتر آب بنوش','Protein target':'هدف پروتئین','Morning check-in':'چک‌این صبحگاهی','Steps 8,000':'۸۰۰۰ قدم','Stretch 10 min':'۱۰ دقیقه کشش','Sleep by 23:00':'خواب تا ۲۳:۰۰','No sugary drinks':'بدون نوشیدنی شیرین','Walk 20 min':'۲۰ دقیقه پیاده‌روی','Meditate 5 min':'۵ دقیقه مدیتیشن','5+ veg servings':'۵ وعده سبزیجات','On pause':'متوقف','Fullscreen':'تمام‌صفحه','Resume':'ادامه','Skip rest':'رد استراحت','Rest done':'استراحت تمام شد','Current program':'برنامه فعلی','days / wk':'روز / هفته','avg time':'میانگین زمان','sets / wk':'ست / هفته','this week':'این هفته','Next up':'بعدی','Signals':'سیگنال‌ها','Squad pulse':'نبض تیم','Jump':'جستجو','Jump to…':'جستجو…','Jump to an athlete, screen or action…':'جستجوی شاگرد، صفحه یا عمل…','Athletes':'شاگردان','Log':'ثبت','Free':'آزاد','All sessions done for today':'همهٔ جلسات امروز تمام شد','No events this day':'امروز رویدادی نیست','sessions done':'جلسه انجام شد','Races':'مسابقات','Training Phases':'فازهای تمرین','Run Builder':'سازنده دو','Training Load':'بار تمرین','Live now':'در حال اجرا','Live':'زنده','Open session':'باز کردن جلسه','Start session':'شروع جلسه','Open week plan':'باز کردن برنامهٔ هفته','Next step':'قدم بعدی','Share code or QR':'اشتراک‌گذاری کد یا QR','Language · Sport · Payments':'زبان · ورزش · پرداخت','No session scheduled':'جلسه‌ای برنامه‌ریزی نشده','Plan one on the calendar':'در تقویم برنامه‌ریزی کن','Volume':'حجم تمرین','Last':'آخرین','Weekly goal':'هدف هفتگی','sessions':'جلسه','total':'کل','Monday':'دوشنبه','Tuesday':'سه‌شنبه','Wednesday':'چهارشنبه','Thursday':'پنجشنبه','Friday':'جمعه','Saturday':'شنبه','Sunday':'یکشنبه',
 'Week Split':'برنامه هفتگی','Tap a day to assign a workout or rest':'برای انتساب تمرین یا استراحت، روی روز بزن','Rest day':'روز استراحت','No workout assigned':'تمرینی انتساب داده نشده','Choose a workout for':'انتخاب تمرین برای','Day updated ✓':'روز به‌روزرسانی شد ✓','Rest day set':'روز استراحت ثبت شد','Day cleared':'روز پاک شد','This week plan':'برنامه این هفته','Recovery is part of the program — come back stronger':'ریکاوری بخشی از برنامه است — قوی‌تر برگرد','Clear day':'پاک کردن روز','No workouts yet — build one first':'هنوز تمرینی نیست — اول یکی بساز','Assigned workout':'تمرین انتساب‌شده','Add workout':'افزودن تمرین','Add workout to which day?':'افزودن تمرین برای کدام روز؟','New workout for this day':'تمرین جدید برای این روز','Every week':'هر هفته','Workout':'تمرین','Week plan':'برنامه هفتگی','Back to calendar':'بازگشت به تقویم','training days / week':'روز تمرین در هفته','Rest unplanned days':'استراحت روزهای بی‌برنامه','Unplanned days set to rest':'روزهای بی‌برنامه استراحت شدند','Quick week setup':'تنظیم سریع هفته','Unassigned':'بی‌برنامه','One workout per day':'هر تمرین فقط یک روز','Week updated':'هفته به‌روزرسانی شد','Pick a workout or rest for each day — repeats every week':'برای هر روز تمرین یا استراحت انتخاب کن — هر هفته تکرار می‌شود','Training days adherence':'پایبندی روزهای تمرین','last':'۸','weeks':'هفته اخیر','No data yet':'هنوز داده‌ای نیست','done / planned · from real logged sessions':'انجام‌شده / برنامه · از جلسات واقعی ثبت‌شده','Copy to':'کپی به','Day copied':'روز کپی شد','Monthly workout plan':'برنامه تمرینی ماهانه',
 'Sets':'ست','Reps':'تکرار','Rest (sec)':'استراحت (ثانیه)','Tempo':'تمپو','Add Exercise':'افزودن حرکت','exercises':'حرکت','est.':'حدوداً','working sets':'ست اصلی','Save as Template':'ذخیره به‌عنوان قالب','Save Workout':'ذخیره تمرین','Program':'برنامه','completed':'تکمیل‌شده','current':'فعلی','planned':'برنامه‌ریزی‌شده','Current':'فعلی',
 'Exercise duplicated':'حرکت تکرار شد','Exercise removed':'حرکت حذف شد','Saved as template':'به‌عنوان قالب ذخیره شد','added to workout':'به تمرین اضافه شد','Workout saved':'تمرین ذخیره شد','loaded into the builder':'در سازنده بارگذاری شد','Search exercises…':'جستجوی حرکات…','All Equipment':'همه تجهیزات','All Types':'همه انواع','No exercises match your search.':'حرکتی مطابق جستجو پیدا نشد.','Add':'افزودن',
@@ -1354,7 +1354,42 @@ Object.assign(FA, {
   'Full direct access granted to Workout Builder, Nutrition, and Solo Coach Desk tools.': 'دسترسی مستقیم و کامل به سیستم برنامه‌دهی تمرین، تغذیه و ابزارهای مربی تک‌نفره اعطا شد.',
   'Coach registered with full programming & nutrition access ✓': 'مربی با دسترسی مستقیم به برنامه‌دهی و تغذیه ثبت شد ✓',
   'Switched to Workout Programming': 'به بخش برنامه‌دهی تمرین منتقل شدید',
-  'Switched to Nutrition Hub': 'به بخش تغذیه منتقل شدید'
+  'Switched to Nutrition Hub': 'به بخش تغذیه منتقل شدید',
+  'Live session': 'جلسه زنده',
+  'No session running': 'جلسه‌ای در حال اجرا نیست',
+  'Start one from Today, or from an athlete': 'از بخش امروز یا صفحه شاگرد یک جلسه شروع کنید',
+  'Recording': 'در حال ثبت',
+  'Elapsed': 'زمان سپری‌شده',
+  'Fewer sets': 'کاهش ست',
+  'Set done': 'ثبت ست',
+  'Session RPE': 'فشار جلسه (RPE)',
+  'Tap again to clear': 'برای پاک کردن دوباره لمس کنید',
+  'Finish & log': 'پایان و ثبت جلسه',
+  'Log session': 'ثبت سریع جلسه',
+  'Quick log': 'ثبت فوری',
+  'High-intensity': 'پرفشار',
+  'Long run': 'دویدن طولانی',
+  'Strength & conditioning': 'قدرت و آمادگی',
+  'Distance (km)': 'مسافت (کیلومتر)',
+  'Duration (min)': 'مدت (دقیقه)',
+  'Add a duration or a distance': 'مدت زمان یا مسافت را وارد کنید',
+  'Session logged': 'جلسه ثبت شد',
+  'Pick an athlete first': 'ابتدا یک شاگرد انتخاب کنید',
+  'What did you see?': 'چه نکته‌ای مشاهده کردید؟',
+  'Session note': 'یادداشت جلسه',
+  'Measurement due': 'سررسید اندازه‌گیری',
+  'Open Nutrition Plan': 'باز کردن برنامه تغذیه',
+  'Plan set': 'تنظیم شده',
+  'Screens': 'صفحات',
+  'Support Center (AI + Human)': 'مرکز پشتیبانی (هوش مصنوعی + انسانی)',
+  'Instant AI help & support tickets': 'راهنمای فوری AI و تیکت پشتیبانی',
+  'Support': 'پشتیبانی',
+  'Drives the athletics sections, dashboard and athlete screens': 'بخش‌های دوومیدانی، داشبورد و صفحات ورزشکار را تنظیم می‌کند',
+  'min': 'دقیقه',
+  'No attendance recorded': 'حضور و غیابی ثبت نشده',
+  'More actions': 'اقدامات بیشتر',
+  'Start a session first': 'ابتدا یک جلسه شروع کنید',
+  'Tap an empty slot to add a session': 'برای افزودن جلسه یک زمان انتخاب کنید'
 });
 
 Object.assign(TR, {
@@ -1466,7 +1501,7 @@ function applyTheme(){
   const th=PREFS.theme||'Dark';
   const dark=th==='Dark'||(th==='System'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);
   document.documentElement.dataset.theme=dark?'dark':'light';
-  const mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.setAttribute('content',dark?(PREFS.uiTpl==='coachmint'?'#0C0E10':'#0F1114'):'#12151B');
+  const mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.setAttribute('content',dark?(PREFS.uiTpl==='coachmint'?'#0C0E10':'#0F1114'):'#F2F2EC');
 }
 /* v18.28 — design template switch (default | coachmint). Only flips the
    data-tpl attribute; all template styling lives in scoped CSS blocks. */
@@ -5926,9 +5961,9 @@ function coachLogin(){
       <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:18px" data-act="login">${isOrg ? t('Sign In to Organization') : t('Sign In')} ${ic('arrowR',15)}</button>
       <div class="divider"><span>${t('or')}</span></div>
       ${isOrg
-        ?`<button class="btn btn-outline" style="width:100%;justify-content:center" data-act="demo-signin-org">${ic('building',15)}&nbsp;${t('Explore Organization Demo')}</button>`
-        :`<button class="btn btn-outline" style="width:100%;justify-content:center" data-act="demo-signin">${ic('play',13)}&nbsp;${t('Explore the demo')}</button>
-        <button class="btn btn-ghost" style="width:100%;justify-content:center;margin-top:6px;font-size:12px;color:var(--accent-text)" data-act="demo-signin-org">${ic('building',14)}&nbsp;${t('Explore Organization Demo')}</button>`}
+        ?`<button type="button" class="btn btn-outline" style="width:100%;justify-content:center" data-act="demo-signin-org">${ic('building',15)}&nbsp;${t('Explore Organization Demo')}</button>`
+        :`<button type="button" class="btn btn-outline" style="width:100%;justify-content:center" data-act="demo-signin">${ic('play',13)}&nbsp;${t('Explore the demo')}</button>
+        <button type="button" class="btn btn-ghost" style="width:100%;justify-content:center;margin-top:6px;font-size:12px;color:var(--accent-text)" data-act="demo-signin-org">${ic('building',14)}&nbsp;${t('Explore Organization Demo')}</button>`}
       <div class="row" style="justify-content:center;margin-top:18px"><span class="muted" style="font-size:12.5px">${t('New to FormaDock?')}</span>&nbsp;<a class="lnk" data-act="auth-mode" data-m="signup">${isOrg ? t('Register Gym / Club') : t('Create account')}</a></div>
       <div class="row" style="justify-content:center;margin-top:10px"><a class="lnk" style="font-size:12px" data-act="set-portal" data-p="${isOrg?'coach':'org'}">${isOrg ? t('Switch to Solo Coach Login') : t('Switch to Club / Gym Login')}</a></div>`}
     <div class="row" style="justify-content:center;gap:8px;margin-top:14px;flex-wrap:wrap">${langBtn('btn-ghost btn-sm')}${pwaCanShow()?`<button type="button" class="btn btn-ghost btn-sm" data-act="pwa-install">${ic('download',14)} ${t('Install App')}</button>`:''}</div>
@@ -9875,9 +9910,9 @@ function guidePickLang(){
 }
 function guideProgressItems(){
   const hasRealClient=CLIENTS.some(c=>c&&!c._demo);
-  const hasWorkout=(Array.isArray(WORKOUTS)&&WORKOUTS.length>0)||(Array.isArray(TEMPLATES)&&TEMPLATES.some(x=>x&&x.custom));
+  const hasWorkout=(typeof WORKOUTS!=='undefined'&&Array.isArray(WORKOUTS)&&WORKOUTS.length>0)||(Array.isArray(TEMPLATES)&&TEMPLATES.some(x=>x&&x.custom));
   const hasNutri=Object.values(DB||{}).some(d=>d&&Array.isArray(d.diet)&&d.diet.length>0);
-  const usedAdvanced=!!(ONBOARD.done||(Array.isArray(FORM_REPORTS)&&FORM_REPORTS.length>0));
+  const usedAdvanced=!!((typeof ONBOARD!=='undefined'&&ONBOARD.done)||(typeof FORM_REPORTS!=='undefined'&&Array.isArray(FORM_REPORTS)&&FORM_REPORTS.length>0));
   return [
     {done:hasRealClient||CLIENTS.length>0,view:'clients',icon:'users'},
     {done:hasWorkout,view:'builder',icon:'dumbbell'},
@@ -13163,18 +13198,26 @@ function liveTick(){
 }
 /* ── JUMP: the command palette ──────────────────────────────────────── */
 function mJumpDest(){
-  const D=[['Today','zap','mtab','today'],['Clients','users','mtab','clients'],
+  const screens=[['Today','zap','mtab','today'],['Clients','users','mtab','clients'],
     ['Messages','mail','mtab','messages'],['More','more','mtab','more'],
-    ['Add Client','users','add-client',''],['Calendar','calendar','mcal',''],
-    ['Templates','stack','mtemplates',''],['Create Workout','dumbbell','mworkout',''],
-    ['Nutrition','utensils','mnut',''],['Challenges','trophy','mchal',''],
-    ['Settings','gear','msettings','']];
-  sportSections().forEach(g=>g.items.forEach(([k,l,i])=>D.push([l,i,'mnav',k])));
-  return D;
+    ['Calendar','calendar','mcal',''],['Templates','stack','mtemplates',''],
+    ['Create Workout','dumbbell','mworkout',''],['Nutrition','utensils','mnut',''],
+    ['Challenges','trophy','mchal',''],['Settings','gear','msettings','']];
+  sportSections().forEach(g=>g.items.forEach(([k,l,i])=>screens.push([l,i,'mnav',k])));
+  const actions=[
+    ['Add Client','users','add-client',''],
+    ['Schedule Session','calendar','ns-new',''],
+    ['Add Measurement','ruler','m-add',''],
+    ['Create Note','note','qn-open',coachFirstClient()],
+    ['Create Nutrition Plan','utensils','np-new',''],
+    ['AI Assistant','robot','ai-chat-fab','']
+  ];
+  return {screens,actions};
 }
 function mJump(){
-  const dest=mJumpDest();
-  const att=CLIENTS.filter(c=>c.status!=='Archived').slice(0,6);
+  const {screens,actions}=mJumpDest();
+  const att=CLIENTS.filter(c=>c.status!=='Archived');
+  const btn=(l,i,a,v,extra='')=>`<button class="mjump-it" data-act="${a}"${v?` data-v="${v}" data-t="${v}"`:''}${extra} data-mjump>${ic(i,16)}<span>${t(l)}</span></button>`;
   return `<div class="mjump" role="dialog" aria-label="${t('Jump to…')}">
     <div class="mjump-in">
       <button class="btn btn-ghost btn-icon" data-act="mjump-close" aria-label="${t('Close')}">${ic('chevL',18).replace('<svg','<svg class="ic flip-rtl"')}</button>
@@ -13182,34 +13225,103 @@ function mJump(){
         style="border:none;box-shadow:none;flex:1" oninput="mJumpFilter(this.value)">
     </div>
     <div class="mjump-b">
-      <div><div class="mjump-sec">${t('Actions')}</div>
-        <div class="mjump-grid" id="mjump-acts">${dest.slice(4).map(([l,i,a,v])=>
-          `<button class="mjump-it" data-act="${a}"${v?` data-v="${v}"`:''} data-mjump>${ic(i,16)}<span>${t(l)}</span></button>`).join('')}</div></div>
-      <div><div class="mjump-sec">${t('Athletes')} · ${nf(CLIENTS.length)}</div>
+      <div class="mjump-grp"><div class="mjump-sec">${t('Actions')} · <span class="mj-cnt">${nf(actions.length)}</span></div>
+        <div class="mjump-grid" id="mjump-acts">${actions.map(([l,i,a,v])=>
+          btn(l,i,a,'',v?` data-c="${esc(v)}"`:'')).join('')}</div></div>
+      <div class="mjump-grp"><div class="mjump-sec">${t('Athletes')} · <span class="mj-cnt">${nf(att.length)}</span></div>
         <div class="mjump-grid" id="mjump-ath">${att.map(c=>
           `<button class="mjump-it" data-act="mclient" data-cid="${c.id}" data-mjump>${ic('user-round',16)}<span>${esc(t(c.name))}</span></button>`).join('')||
           `<div class="muted" style="font-size:12px">${t('No results found.')}</div>`}</div></div>
-      <div><div class="mjump-sec">${t('Screens')} · ${nf(dest.length)}</div>
-        <div class="mjump-grid" id="mjump-scr">${dest.map(([l,i,a,v])=>
-          `<button class="mjump-it" data-act="${a}"${v?` data-v="${v}"`:''} data-mjump>${ic(i,16)}<span>${t(l)}</span></button>`).join('')}</div></div>
+      <div class="mjump-grp"><div class="mjump-sec">${t('Screens')} · <span class="mj-cnt">${nf(screens.length)}</span></div>
+        <div class="mjump-grid" id="mjump-scr">${screens.map(([l,i,a,v])=>btn(l,i,a,v)).join('')}</div></div>
     </div></div>`;
 }
 window.mJumpFilter=q=>{
-  q=String(q||'').toLowerCase();
-  document.querySelectorAll('.mjump-it').forEach(b=>{
-    b.style.display=(!q||b.textContent.toLowerCase().includes(q))?'':'none';
+  q=String(q||'').trim().toLowerCase();
+  document.querySelectorAll('.mjump-grp').forEach(grp=>{
+    let vis=0;
+    grp.querySelectorAll('.mjump-it').forEach(b=>{
+      const show=!q||b.textContent.toLowerCase().includes(q);
+      b.style.display=show?'':'none';
+      if(show)vis++;
+    });
+    grp.style.display=vis?'':'none';
+    const cnt=grp.querySelector('.mj-cnt');
+    if(cnt)cnt.textContent=nf(vis);
   });
 };
-/* ── LOG SHEET ──────────────────────────────────────────────────────── */
+/* ── UNIFIED QUICK HUB & LOG SHEET (center + button) ────────────────── */
 function mLogSheet(){
   const live=liveRec();
   const opts=CLIENTS.filter(c=>c.status!=='Archived');
   const sel=S.mlogCid||(live&&live.cid)||(opts[0]&&opts[0].id);
+  const selC=CLIENTS.find(x=>x.id===+sel)||opts[0];
+  const mode=(S.msheet==='log')?'log':'hub';
+  const tActive=COACH_TIMER.running;
+  const tm=`${Math.floor(COACH_TIMER.left/60)}:${String(COACH_TIMER.left%60).padStart(2,'0')}`;
+
+  if(mode==='hub'){
+    const createItems=[
+      ['msheet-mode','log','check','Log session',t('Quick log')],
+      [live?'live-open':'live-start',live?'':String((selC&&selC.id)||''),'play',live?'Open session':'Start session',live?`${nf(liveElapsed(live))} ${t('min')}`:t('Live session')],
+      ['mworkout','','dumbbell','Create Workout',selC?t(selC.name):''],
+      ['ns-new','','calendar','Schedule Session',t('Calendar')],
+      ['m-add','','ruler','Add Measurement',selC?t(selC.name):''],
+      ['qn-open',selC?String(selC.name):'','note','Create Note',selC?t(selC.name):''],
+      ['add-client','','users','Add Client',t('Roster')],
+      ['np-new',selC?String(selC.name):'','utensils','Create Nutrition Plan',t('Nutrition')]
+    ];
+    const tools=[
+      ['ai-chat-fab','robot','AI Assistant',''],
+      ['tbx-timer','clock','Rest Timer',tActive?nf(tm):''],
+      ['tbx-stopwatch','stopwatch','Stopwatch',swRuns?t('Live'):''],
+      ['fc-open','camera','Form check',selC?t(selC.name):'']
+    ];
+    return `<div class="msheet-scrim" data-act="msheet-close"></div>
+    <div class="msheet mhub" role="dialog" aria-label="${t('Quick Actions')}">
+      <div class="handle"></div>
+      <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:10px">
+        <div>
+          <b style="font-size:15px">${t('Quick Actions')}</b>
+          ${selC?`<div class="muted" style="font-size:11.5px;margin-top:2px">${t('Athlete')}: ${esc(t(selC.name))}</div>`:''}
+        </div>
+        <button class="btn btn-ghost btn-icon" data-act="msheet-close" aria-label="${t('Close')}">${ic('x',18)}</button>
+      </div>
+      ${live?`<button class="mhub-live" data-act="live-open" data-msheet-close>
+        <span class="mhub-live-ic">${ic('zap',18)}</span>
+        <div style="flex:1;min-width:0;text-align:start">
+          <b>${t('Live now')} · ${esc(t(live.name))}</b>
+          <div class="muted" style="font-size:11.5px">${esc(t(live.label||t('Session')))} · ${nf(liveElapsed(live))} ${t('min')}</div>
+        </div>
+        <span class="bdg bdg-lime">${t('Open')}</span>
+      </button>`:''}
+      <div class="mhub-sec">${t('Create')} & ${t('Log')}</div>
+      <div class="mhub-grid">
+        ${createItems.map(([act,arg,icn,lbl,sub])=>`
+          <button class="mhub-it" data-act="${act}"${act==='msheet-mode'?` data-m="${arg}"`:act==='live-start'?` data-cid="${arg}"`:act==='qn-open'||act==='np-new'?` data-c="${esc(arg)}"`:''}${act!=='msheet-mode'?' data-msheet-close':''}>
+            <span class="mhub-ic">${ic(icn,17)}</span>
+            <span class="mhub-tx"><b>${t(lbl)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span>
+          </button>`).join('')}
+      </div>
+      <div class="mhub-sec" style="margin-top:14px">${t('Coach Toolbox')} & ${t('AI Assistant')}</div>
+      <div class="mhub-tools">
+        ${tools.map(([act,icn,lbl,badge])=>`
+          <button class="mhub-tool ${badge?'on':''}" data-act="${act}" data-msheet-close>
+            ${ic(icn,18)}
+            <span>${t(lbl)}</span>
+            ${badge?`<em class="bdg bdg-lime">${esc(badge)}</em>`:''}
+          </button>`).join('')}
+      </div>
+    </div>`;
+  }
+
+  const ath=isAthletics();
   return `<div class="msheet-scrim" data-act="msheet-close"></div>
   <div class="msheet" role="dialog" aria-label="${t('Log session')}">
     <div class="handle"></div>
-    <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:12px">
-      <b style="font-size:14px">${t('Log session')}</b>
+    <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px">
+      <button class="btn btn-ghost btn-icon" data-act="msheet-mode" data-m="hub" aria-label="${t('Back')}">${ic('chevL',18).replace('<svg','<svg class="ic flip-rtl"')}</button>
+      <b style="font-size:14.5px;flex:1">${t('Log session')}</b>
       <button class="btn btn-ghost btn-icon" data-act="msheet-close" aria-label="${t('Close')}">${ic('x',18)}</button></div>
     <div class="field"><label>${t('Athlete')}</label>
       <select class="sel" id="msheet-cid" style="width:100%">
@@ -13217,11 +13329,16 @@ function mLogSheet(){
     <div class="field"><label>${t('Type')}</label>
       <div class="mfchips" id="msheet-kind">${TLOG_KINDS.map(([k,l],i)=>
         `<button class="fchip${i===0?' on':''}" data-act="msheet-kind" data-k="${k}">${t(l)}</button>`).join('')}</div></div>
-    <div class="row" style="gap:10px">
+    ${ath?`<div class="row" style="gap:10px">
       <div class="field" style="flex:1"><label>${t('Distance (km)')}</label>
         <input class="inp" id="msheet-km" inputmode="decimal" placeholder="0" style="width:100%"></div>
       <div class="field" style="flex:1"><label>${t('Duration (min)')}</label>
-        <input class="inp" id="msheet-min" inputmode="numeric" placeholder="0" style="width:100%"></div></div>
+        <input class="inp" id="msheet-min" inputmode="numeric" placeholder="0" style="width:100%"></div></div>`
+    :`<div class="row" style="gap:10px">
+      <div class="field" style="flex:1"><label>${t('Duration (min)')}</label>
+        <input class="inp" id="msheet-min" inputmode="numeric" placeholder="45" style="width:100%"></div>
+      <div class="field" style="flex:1"><label>${t('Sets')}</label>
+        <input class="inp" id="msheet-sets" inputmode="numeric" placeholder="12" style="width:100%"></div></div>`}
     <div class="field"><label>${t('RPE')}</label>
       <div class="mfchips" id="msheet-rpe">${[3,4,5,6,7,8,9,10].map(v=>
         `<button class="fchip${v===7?' on':''}" data-act="msheet-rpe" data-v="${v}">${nf(v)}</button>`).join('')}</div></div>
@@ -13240,7 +13357,8 @@ function mLogSave(){
   const rpeEl=document.querySelector('#msheet-rpe .fchip.on');
   const km=parseFloat((document.getElementById('msheet-km')||{}).value)||0;
   const min=parseInt((document.getElementById('msheet-min')||{}).value)||0;
-  if(!min&&!km){toast(t('Add a duration or a distance'));return}
+  const setsCnt=parseInt((document.getElementById('msheet-sets')||{}).value)||0;
+  if(!min&&!km&&!setsCnt){toast(t('Add a duration or a distance'));return}
   const d=new Date();
   const iso=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
   const name=(TLOG_KINDS.find(k=>k[0]===(kind&&kind.k))||[])[1]||t('Session');
@@ -13251,8 +13369,8 @@ function mLogSave(){
   }
   if(!DB[c.id])DB[c.id]={workouts:[],sessions:[],stats:{done:0,missed:0},nutrition:null,measures:[],log:[]};
   if(!Array.isArray(DB[c.id].log))DB[c.id].log=[];
-  DB[c.id].log.unshift({id:'ls'+uid(),n:name,d:iso,at:Date.now(),sets:[],done:0,total:0,
-    vol:0,rpe:+((rpeEl||{}).dataset&&rpeEl.dataset.v)||0});
+  DB[c.id].log.unshift({id:'ls'+uid(),n:name,d:iso,at:Date.now(),sets:[],done:setsCnt||0,total:setsCnt||0,
+    vol:0,min:min||0,rpe:+((rpeEl||{}).dataset&&rpeEl.dataset.v)||0});
   ACTIVITY.unshift({w:'Just now',i:'check',h:lang==='fa'?`<b>شما</b> جلسهٔ <b>${esc(c.name)}</b> را ثبت کردید`:`<b>You</b> logged a session for <b>${esc(c.name)}</b>`});
   ACTIVITY.length=Math.min(ACTIVITY.length,60);
   saveData();S.msheet=false;render();toast(t('Session logged'));
@@ -13284,13 +13402,13 @@ function renderMobile(){
   else if(S.mview==='templates')body=`<div class="mstack" style="gap:10px"><button class="btn btn-outline btn-sm" data-act="mhome" style="align-self:flex-start">${ic('chevL',14)} ${t('Back')}</button></div>`+vTemplates();
   else if(S.mview==='calendar')body=mCalView();
   else if(sportMv)body=`<div class="mstack" style="gap:10px"><button class="btn btn-outline btn-sm" data-act="mhome" style="align-self:flex-start">${ic('chevL',14)} ${t('Back')}</button></div>`+sportMv(S.mClient);
-  else body={today:mToday,clients:mClients,messages:mMessages,more:mMore}[S.mtab]();
+  else body=({today:mToday,clients:mClients,messages:mMessages,more:mMore}[S.mtab]||mToday)();
   /* v19.19 — OVERLAYS live on .mshell, never inside a screen. A descendant   with an animation-driven transform becomes the containing block for   position:fixed children, which is how a bottom sheet ends up pinned to   the wrong box. The FAB sits IN the thumb bar (the coach's thumb is already   there) instead of floating over content. */
   if(S.mview==='live')liveTick();
   /* v19.20 — mockup header: the brand gives way to a mono SCREEN LABEL
      (screen · short date), exactly as coachui_2 does on every sub-screen.
      Jump moves to the thumb bar (mockup tabbar), so the header keeps only
-     theme, messages and the avatar. mview wins over mtab: S.mtab keeps its
+     AI, theme, messages and the avatar. mview wins over mtab: S.mtab keeps its
      last value under a sub-screen, so looking it up first mislabelled Live
      and Athlete as "Messages". */
   let mscr='';
@@ -13300,11 +13418,12 @@ function renderMobile(){
   if(!mscr){sportSections().forEach(g=>g.items.forEach(([k,l])=>{if(k===S.mview)mscr=l}))}
   /* mockup date style: "Fri, Oct 24" — not the locale's 10/24/2026 */
   const mdd=dayDate(TODAY);
-  const mdate=lang==='fa'?fmtShortDate(mdd):mdd.toLocaleDateString(dLoc(),{weekday:'short',day:'numeric',month:'short'});
+  const mdate=lang==='fa'?fmtShortDate(mdd):mdd.toLocaleDateString(dLoc(),{day:'numeric',month:'short'});
   const mlabel=`${t(mscr||'Today')} · ${mdate}`;
   /* v19.21 — mockup header pill: Today shows the coach's plan block, the
      roster shows its count — the same two pills coachui_2 puts right of the
-     screen label. Sub-screens carry their own pill in the body instead. */
+     screen label. Active timer/stopwatch surfaces here when running so the
+     coach can reach it in 1 tap without a floating corner FAB. */
   let mpill='';
   if(S.mview==='tabs'&&S.mtab==='today'){
     const pl=AUTH.coach?((AUTH.access&&AUTH.access.plan)||'trial'):t('Coach');
@@ -13317,27 +13436,31 @@ function renderMobile(){
     mscr='Executive Console';
     mpill=`<span class="mpill">${ic('building',11)} ${t('EXECUTIVE')}</span>`;
   }
+  const tActive=COACH_TIMER.running;
+  const tMin=Math.floor(COACH_TIMER.left/60),tSec=COACH_TIMER.left%60;
+  const tPill=tActive
+    ?`<button class="mpill mpill-live topbar-timer-btn" data-act="timer-toggle-modal" title="${t('Rest Timer')}">${ic('clock',11)} <b>${nf(`${tMin}:${tSec<10?'0':''}${tSec}`)}</b></button>`
+    :(swRuns?`<button class="mpill mpill-live" data-act="tbx-stopwatch" title="${t('Stopwatch')}">${ic('stopwatch',11)} <span>${t('Live')}</span></button>`:'');
   return `<div class="mshell"${S.mjump?' data-jump':''}${S.msheet?' data-sheet':''}>
-    ${aiFabRound()}
-    ${toolboxFab()}
     <div class="mhead">
       <span class="mlabel">${mlabel}</span>
-      ${mpill}
+      ${tPill||mpill}
       <div class="row" style="gap:4px">
+        <button class="btn btn-ghost btn-icon mhead-ai" data-act="ai-chat-fab" title="${t('AI Assistant')}" aria-label="${t('AI Assistant')}">${ic('robot',18)}</button>
         ${themeBtn('btn-ghost btn-icon')}
-        <button class="btn btn-ghost btn-icon" style="position:relative" data-act="mtab" data-t="messages">${ic('mail',19)}${unreadN?`<span class="cdot" style="top:5px;inset-inline-end:5px"></span>`:''}</button>
-        <div style="cursor:pointer" data-act="mtab" data-t="more">${av(coachName(),40,3)}</div>
+        <button class="btn btn-ghost btn-icon" style="position:relative" data-act="mtab" data-t="messages" aria-label="${t('Messages')}">${ic('mail',19)}${unreadN?`<span class="cdot" style="top:5px;inset-inline-end:5px"></span>`:''}</button>
+        <div style="cursor:pointer" data-act="mtab" data-t="more" role="button" tabindex="0" aria-label="${t('More')}">${av(coachName(),38,3)}</div>
       </div>
     </div>
     <div class="mmain ${(S.mview==='tabs'&&S.mtab==='messages'&&S.msgThread)?'chatmode':''}">${announcementBanner()}${body}</div>
     <div class="cnav">
       ${[['today','Today','home'],['clients','Athletes','users']].map(([k,l,i])=>`
       <button class="cnav-it ${S.mview==='tabs'&&S.mtab===k?'on':''}" data-act="mtab" data-t="${k}">${ic(i,20)}<span>${t(l)}</span></button>`).join('')}
-      <button class="cnav-it cnav-gap" tabindex="-1" aria-hidden="true">${ic('plus',20)}<span>${t('Log')}</span></button>
+      <button class="cnav-it cnav-gap" tabindex="-1" aria-hidden="true">${ic('plus',20)}<span>${t('Create')}</span></button>
       <button class="cnav-it" data-act="mjump">${ic('search',20)}<span>${t('Jump')}</span></button>
       <button class="cnav-it ${S.mview==='tabs'&&S.mtab==='more'?'on':''}" data-act="mtab" data-t="more">${ic('menu',20)}<span>${t('More')}</span></button>
     </div>
-    <button class="cnav-fab" data-act="msheet" aria-label="${t('Log session')}" title="${t('Log session')}">${ic('plus',24)}</button>
+    <button class="cnav-fab" data-act="msheet" aria-label="${t('Quick Actions')}" title="${t('Quick Actions')}">${ic('plus',24)}</button>
     ${S.mjump?mJump():''}
     ${S.msheet?mLogSheet():''}
   </div>`;
@@ -13352,7 +13475,7 @@ function mCalView(){
       <b style="flex:1;text-align:center;font-size:13.5px">${weekRange()}</b>
       <button class="btn btn-outline btn-icon" data-act="cal-nav" data-d="1">${ic('chevR',15)}</button>
     </div>
-    <div class="row" style="gap:6px;overflow-x:auto;padding-bottom:2px">
+    <div class="row mcal-days" style="gap:6px;overflow-x:auto;padding-bottom:2px">
       ${[0,1,2,3,4,5,6].map(d=>{const dots=EVENTS.filter(e=>e.day===d).slice(0,3).map(e=>dotC[e.type]);
       return `<button class="fchip ${d===i?'on':''}" data-act="cal-day" data-day="${d}" style="flex:none;display:inline-flex;align-items:center;gap:6px">${t(WDN[d])} ${fmtNum(dayDate(d))}${dots.length?`<span class="row" style="gap:2px">${dots.map(c=>`<span style="width:5px;height:5px;border-radius:50%;background:${c};display:inline-block"></span>`).join('')}</span>`:''}</button>`}).join('')}
     </div>
@@ -13439,24 +13562,15 @@ function mToday(){
     ${mSquad()}
   </div>`;
 }
-function mClients(){
+function mClientListHtml(){
   const q=(S.mcq||'').toLowerCase();
-  /* v19.19 — status chips, the same four buckets the mockup shows. Each filter
-     is derived from c.status; "Attention" reuses attentionList(), the very list
-     the Signals rows on Today are built from, so the two can never disagree. */
   const chips=[['All',()=>true],['Active',c=>c.status==='Active'],
     ['Attention',c=>attentionList().some(a=>a.cid===c.id||a.name===c.name)],
     ['On Hold',c=>c.status==='On Hold'||c.status==='Paused']];
   const cf=chips.find(x=>x[0]===S.mcf)||chips[0];
   const list=CLIENTS.filter(c=>(!q||t(c.name).toLowerCase().includes(q)||String(c.email||'').toLowerCase().includes(q))&&cf[1](c));
-  const strip=`<div class="row" style="gap:6px;overflow-x:auto;padding-bottom:2px;flex:none">${chips.map(([l,f])=>
-    `<button class="fchip ${cf[0]===l?'on':''}" data-act="mc-filter" data-f="${l}" style="flex:none">${t(l)} · ${nf(CLIENTS.filter(f).length)}</button>`).join('')}</div>`;
-  /* v18.35 — CoachMint template: roster rows with readiness rings. */
   if(PREFS.uiTpl==='coachmint'){
-    return `<div class="mstack">
-    <div class="searchbox sm" style="width:100%;flex:none;cursor:text">${ic('search',14)} <input id="mc-q" value="${esc(S.mcq||'')}" placeholder="${t('Search clients…')}" style="border:none;outline:none;flex:1;background:none;font-size:13px;color:var(--ink)" oninput="mcSearch(this.value)"></div>
-    ${strip}
-    ${list.map(c=>{const p=Math.round(goalPct(c)||0);const pend=(DB[c.id]?.workouts||[]).some(w=>w.status==='assigned');
+    return list.map(c=>{const p=Math.round(goalPct(c)||0);const pend=(DB[c.id]?.workouts||[]).some(w=>w.status==='assigned');
     return `<div class="ccard cm-ath" data-act="mclient" data-cid="${c.id}" style="cursor:pointer">
       ${avC(c.name,42)}
       <div style="flex:1;min-width:0">
@@ -13465,17 +13579,9 @@ function mClients(){
         <div class="cm-meta" style="margin-top:5px">${ic('calendar',11)} ${t(c.next)}</div>
       </div>
       ${cmRing(p,44,10)}
-    </div>`}).join('')||`<div class="ccard" style="text-align:center;color:var(--ink3)">${t('No results found.')}</div>`}
-  </div>`;
+    </div>`}).join('')||`<div class="ccard" style="text-align:center;color:var(--ink3)">${t('No results found.')}</div>`;
   }
-  return `<div class="mstack">
-    <div class="searchbox sm" style="width:100%;flex:none;cursor:text">${ic('search',14)} <input id="mc-q" value="${esc(S.mcq||'')}" placeholder="${t('Search clients…')}" style="border:none;outline:none;flex:1;background:none;font-size:13px;color:var(--ink)" oninput="mcSearch(this.value)"></div>
-    ${strip}
-    ${list.map(c=>{
-    /* v19.21 — mockup roster row: ONE line of content — avatar, name, goal ·
-       program — and the state as dot+label on the leading edge before the
-       chevron. The old third line (Next Session + Pending) made every row a
-       card-in-card; that data lives on Today and in the workspace. */
+  return list.map(c=>{
     const stc=c.status==='Active'?'on':((c.status==='On Hold'||c.status==='Paused')?'hold':'off');
     return `<div class="ccard" data-act="mclient" data-cid="${c.id}" style="cursor:pointer;padding:12px 14px">
       <div class="row" style="gap:11px">${avC(c.name,40)}
@@ -13486,10 +13592,22 @@ function mClients(){
         <span class="mstat ${stc}"><i class="dot"></i>${t(c.status)}</span>
         ${ic('chevR',15).replace('<svg','<svg class="ic flip-rtl"')}
       </div>
-    </div>`}).join('')||`<div class="ccard" style="text-align:center;color:var(--ink3)">${t('No results found.')}</div>`}
+    </div>`}).join('')||`<div class="ccard" style="text-align:center;color:var(--ink3)">${t('No results found.')}</div>`;
+}
+function mClients(){
+  const chips=[['All',()=>true],['Active',c=>c.status==='Active'],
+    ['Attention',c=>attentionList().some(a=>a.cid===c.id||a.name===c.name)],
+    ['On Hold',c=>c.status==='On Hold'||c.status==='Paused']];
+  const cf=chips.find(x=>x[0]===S.mcf)||chips[0];
+  const strip=`<div class="row mstrip" style="gap:6px;overflow-x:auto;padding-bottom:2px;flex:none">${chips.map(([l,f])=>
+    `<button class="fchip ${cf[0]===l?'on':''}" data-act="mc-filter" data-f="${l}" style="flex:none">${t(l)} · ${nf(CLIENTS.filter(f).length)}</button>`).join('')}</div>`;
+  return `<div class="mstack">
+    <div class="searchbox sm" style="width:100%;flex:none;cursor:text">${ic('search',14)} <input id="mc-q" value="${esc(S.mcq||'')}" placeholder="${t('Search clients…')}" style="border:none;outline:none;flex:1;background:none;color:var(--ink)" oninput="mcSearch(this.value)"></div>
+    ${strip}
+    <div id="mc-list" class="mstack">${mClientListHtml()}</div>
   </div>`;
 }
-window.mcSearch=v=>{S.mcq=v;const el=$('mc-q');if(!el)return;const pos=el.selectionStart;render();const np=$('mc-q');if(np){np.focus();try{np.setSelectionRange(pos,pos)}catch(e){}}};
+window.mcSearch=v=>{S.mcq=v;const box=$('mc-list');if(box){box.innerHTML=mClientListHtml()}else render()};
 function mMessages(){
   if(S.msgThread)return mThread(S.msgThread);
   const th=threads();
@@ -13501,7 +13619,7 @@ function mMessages(){
       <div style="flex:1;min-width:0"><div class="row" style="gap:6px;flex-wrap:wrap"><b style="font-size:13px">${t(x.name)}</b>
       ${x.prio?`<span class="bdg bdg-lime" style="font-size:9.5px;padding:1px 6px">${ic('camera',10)}</span>`:''}
       ${x.unread?`<span class="bdg bdg-blue" style="font-size:9.5px;padding:1px 6px">${nf(x.unread)}</span>`:''}</div>
-      <div class="muted" style="font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${x.last.from==='coach'?t('You')+': ':''}${cut}</div></div>
+      <div class="muted" dir="auto" style="font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${x.last.from==='coach'?t('You')+': ':''}${cut}</div></div>
       <div style="font-size:10px;color:var(--ink3);flex:none">${t(x.last.time)}</div>
     </div>`};
   return `<div class="mstack">
@@ -13514,15 +13632,15 @@ function mThread(name){
   const ms=MSGS.filter(m=>m.client===name);
   return `<div class="mchat">
     <div class="mchat-h">
-      <button class="btn btn-ghost btn-icon back-ic" data-act="back-inbox">${ic('chevL',18)}</button>
+      <button class="btn btn-ghost btn-icon back-ic" data-act="back-inbox" aria-label="${t('Back')}">${ic('chevL',18)}</button>
       ${avC(name,36)}<div style="flex:1;min-width:0"><b style="font-size:13.5px">${t(name)}</b><div class="muted" style="font-size:10.5px">${c?t(c.goal):''}</div></div>
       <span class="bdg bdg-gray" style="font-size:9.5px">${t('Replies within ~4h')}</span>
     </div>
     <div id="mthrbody" class="mchat-b">${ms.map(m=>bubble(m)).join('')}</div>
-    <div class="composer" style="border:1px solid var(--line);border-radius:14px;margin:8px 12px 78px">
-      <input class="inp" id="msg-inp" data-c="${esc(name)}" placeholder="${t('Type a message…')}" onkeydown="if(event.key==='Enter')sendCoachMsg(this.dataset.c)" style="border:none;box-shadow:none">
-      <button class="btn btn-outline btn-icon" title="${t('AI draft reply')}" data-act="ai-reply" data-c="${esc(name)}" style="border:none">${ic('zap',15)}</button>
-      <button class="btn btn-primary btn-icon" data-act="send-coach" data-c="${esc(name)}">${lang==='fa'?ic('arrowL',16):ic('arrowR',16)}</button>
+    <div class="composer mchat-comp">
+      <input class="inp" id="msg-inp" data-c="${esc(name)}" placeholder="${t('Type a message…')}" enterkeyhint="send" onkeydown="if(event.key==='Enter')sendCoachMsg(this.dataset.c)" style="border:none;box-shadow:none">
+      <button class="btn btn-outline btn-icon" title="${t('AI draft reply')}" data-act="ai-reply" data-c="${esc(name)}" style="border:none">${ic('zap',16)}</button>
+      <button class="btn btn-primary btn-icon" data-act="send-coach" data-c="${esc(name)}" aria-label="${t('Send')}">${lang==='fa'?ic('arrowL',17):ic('arrowR',17)}</button>
     </div>
   </div>`;
 }
@@ -19016,6 +19134,7 @@ document.addEventListener('click',e=>{
   /* v19.19 — a Jump item runs its action AND closes the palette in the same
      pass, so the destination never renders underneath an open overlay. */
   if(el.hasAttribute('data-mjump')&&S.mjump)S.mjump=false;
+  if(el.hasAttribute('data-msheet-close')&&S.msheet){S.msheet=false;const ms=document.querySelector('.mshell');if(ms)ms.removeAttribute('data-sheet');}
   switch(a){
     case 'set-branch-filter': S.branchFilter = el.dataset.brid; render(); break;
     case 'set-coach-filter': S.coachFilter = el.dataset.cid; if(S.view!=='clients')S.view='clients'; render(); break;
@@ -21163,8 +21282,9 @@ document.addEventListener('click',e=>{
     case 'mjump':S.mjump=true;render();
       {const q=document.getElementById('mjump-q');if(q)q.focus()}break;
     case 'mjump-close':S.mjump=false;render();break;
-    /* ── log sheet ── */
-    case 'msheet':S.mlogCid=+el.dataset.cid||S.mClient||null;S.msheet=true;render();break;
+    /* ── log sheet / quick hub ── */
+    case 'msheet':S.mlogCid=+el.dataset.cid||S.mClient||null;S.msheet='hub';render();break;
+    case 'msheet-mode':S.msheet=el.dataset.m==='log'?'log':'hub';render();break;
     case 'msheet-close':S.msheet=false;render();break;
     case 'msheet-save':mLogSave();break;
     case 'msheet-kind':case 'msheet-rpe':{
