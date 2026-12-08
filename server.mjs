@@ -191,7 +191,8 @@ const DENY_EXT = ['.env', '.md', '.db', '.sqlite', '.sqlite3', '.wal', '.shm', '
    and deny every dot-file / dot-dir by default instead of chasing names. */
 const isBlocked = (rel) => {
   const r = rel.toLowerCase().split('/').map((s) => s.replace(/[. ]+$/, '')).join('/');
-  if (r.split('/').some((s) => s.startsWith('.'))) return true;
+  // Allow /.well-known/* (Digital Asset Links for Android TWA APK) while blocking other dotfiles/dirs.
+  if (r.split('/').some((s, i) => s.startsWith('.') && !(i === 0 && s === '.well-known'))) return true;
   if (DENY_DIRS.some((d) => r.startsWith(d))) return true;
   if (DENY_FILES.has(r)) return true;
   return DENY_EXT.some((e) => r.endsWith(e));
