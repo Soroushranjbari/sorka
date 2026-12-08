@@ -28,7 +28,7 @@ const json = (status, obj) => secure(new Response(JSON.stringify(obj), {
   headers: { 'content-type': 'application/json', 'cache-control': 'no-store' }
 }));
 
-const DENY_DIRS = ['data/', 'db/', 'scripts/', 'backend/', 'node_modules/', 'api/', 'design/', 'plans/', '.kilo/', '_shots/'];
+const DENY_DIRS = ['data/', 'db/', 'scripts/', 'backend/', 'node_modules/', 'api/', 'design/', 'plans/', 'twa/', '.kilo/', '_shots/'];
 const DENY_FILES = new Set([
   'server.mjs', 'worker.mjs', 'wrangler.jsonc', 'vercel.json', 'middleware.js',
   'package.json', 'package-lock.json', '.env', '.env.example', '.gitignore',

@@ -176,7 +176,7 @@ const MIME = {
    The Vercel middleware blocks the same paths before the filesystem
    (middleware.js). NOTE: ROOT = project root means without this an attacker
    can simply GET /data/prod-secrets.txt. */
-const DENY_DIRS = ['data/', 'db/', 'scripts/', 'backend/', 'node_modules/', 'api/', 'design/', '.kilo/', '_shots/'];
+const DENY_DIRS = ['data/', 'db/', 'scripts/', 'backend/', 'node_modules/', 'api/', 'design/', 'twa/', '.kilo/', '_shots/'];
 const DENY_FILES = new Set([
   'server.mjs', 'worker.mjs', 'wrangler.jsonc', 'vercel.json', 'middleware.js',
   'package.json', 'package-lock.json', '.env', '.env.example', '.gitignore',

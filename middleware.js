@@ -12,6 +12,7 @@ export const config = {
   // plans/ hold internal mockups and planning docs — never meant to be served.
   matcher: [
     '/data/:path*', '/backend/:path*', '/scripts/:path*', '/.kilo/:path*',
+    '/twa/:path*',
     '/design/:path*', '/plans/:path*', '/db/:path*', '/node_modules/:path*',
     '/_shots/:path*', '/.agents/:path*', '/.continue/:path*', '/.superdesign/:path*',
     '/.cursor/:path*', '/.vscode/:path*',

@@ -48,6 +48,10 @@ Thumbs.db
 # misc
 *.tmp
 
+# Android TWA build artifacts & signing keystore
+twa/
+*.keystore
+
 # incident docs — local only, never publish remediation notes
 ROTATION-RUNBOOK.md
 

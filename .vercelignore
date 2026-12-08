@@ -4,6 +4,8 @@ wrangler.jsonc
 _headers
 .assetsignore
 .wrangler/
+twa/
+*.keystore
 data/
 scripts/
 design/

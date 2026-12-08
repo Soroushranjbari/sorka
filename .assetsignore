@@ -26,6 +26,8 @@ skills-lock.json
 .cursor/
 .vscode/
 .wrangler/
+twa/
+*.keystore
 .gitignore
 .vercelignore
 .assetsignore
