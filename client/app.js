@@ -1490,18 +1490,30 @@ const ACCENTS=[
 {a:'#6366F1',d:'#4F46E5',s:'#EEF0FE',i:'#1E1B4B',l:'#C7CBFA',l2:'#CDD2F9',m:'#818CF8',m2:'#7C86F5',st:'#A5AFFA',c:'#D4D9FC'},
 {a:'#34D399',d:'#059669',s:'#E7F8F1',i:'#064E3B',l:'#B3E8D2',l2:'#BCEBDA',m:'#5CE0AE',m2:'#3DD6A0',st:'#8CEAC8',c:'#CDF2E4'},
 {a:'#FB923C',d:'#EA580C',s:'#FEF1E7',i:'#7C2D12',l:'#F8CBA4',l2:'#F9D2B0',m:'#FDA060',m2:'#FD9853',st:'#FEB57E',c:'#FDE0C9'}];
+function isDarkTheme(){
+  const th=PREFS.theme||'Dark';
+  return th==='Dark'||(th==='System'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+}
 function applyAccent(ix){
   /* v18.28 — CoachMint template: the default accent slot renders the Stitch mint palette */
   const A=(PREFS.uiTpl==='coachmint'&&ix===0)?{a:'#00FF9D',d:'#00E38B',s:'rgba(0,255,157,.12)',i:'#00391F',l:'rgba(0,255,157,.42)',l2:'rgba(0,255,157,.28)',m:'#00E38B',m2:'#00C97B',st:'#56FFA8',c:'rgba(0,255,157,.16)'}:(ACCENTS[ix]||ACCENTS[0]);
   const r=document.documentElement.style;
-  r.setProperty('--accent',A.a);r.setProperty('--accent-deep',A.d);r.setProperty('--accent-soft',A.s);r.setProperty('--accent-ink',A.i);
-  r.setProperty('--acc-line',A.l);r.setProperty('--acc-line2',A.l2);r.setProperty('--acc-mid',A.m);r.setProperty('--acc-mid2',A.m2);r.setProperty('--acc-stat',A.st);r.setProperty('--acc-chip',A.c);
+  const dark=isDarkTheme();
+  const hx=String(A.a||'').replace('#','');
+  const rgb=hx.length===6?[parseInt(hx.slice(0,2),16),parseInt(hx.slice(2,4),16),parseInt(hx.slice(4,6),16)].join(','):'200,240,75';
+  r.setProperty('--accent',A.a);r.setProperty('--accent-deep',A.d);
+  r.setProperty('--accent-soft',dark?`rgba(${rgb},.13)`:A.s);
+  r.setProperty('--accent-ink',A.i);
+  r.setProperty('--acc-line',dark?`rgba(${rgb},.38)`:A.l);
+  r.setProperty('--acc-line2',dark?`rgba(${rgb},.25)`:A.l2);
+  r.setProperty('--acc-mid',A.m);r.setProperty('--acc-mid2',A.m2);r.setProperty('--acc-stat',A.st);
+  r.setProperty('--acc-chip',dark?`rgba(${rgb},.18)`:A.c);
 }
 function applyTheme(){
-  const th=PREFS.theme||'Dark';
-  const dark=th==='Dark'||(th==='System'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+  const dark=isDarkTheme();
   document.documentElement.dataset.theme=dark?'dark':'light';
   const mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.setAttribute('content',dark?(PREFS.uiTpl==='coachmint'?'#0C0E10':'#0F1114'):'#F2F2EC');
+  applyAccent(PREFS.accent);
 }
 /* v18.28 — design template switch (default | coachmint). Only flips the
    data-tpl attribute; all template styling lives in scoped CSS blocks. */
@@ -9830,7 +9842,7 @@ const GUIDE_TOPICS=[
        de:'Öffne Ernährung für Kalorienziele, Makros, Mahlzeiten und Austauschlisten. Du behältst die volle Kontrolle, die Berechnung läuft automatisch.',
        fr:'Ouvrez Nutrition pour fixer calories, macros, repas et équivalences. Vous gardez le contrôle total pendant que l’application calcule les totaux.',
        tr:'Beslenme sekmesinde günlük kalori, makro hedefleri, öğünler ve değişim alternatiflerini belirleyin; hesaplamalar otomatik yapılır.'}},
-  {id:'progress',tab:'coach',icon:'ruler',view:'measure',
+  {id:'progress',tab:'coach',icon:'ruler',view:'progress',
     t:{en:'4. Measurements, Progress Charts & Photos',fa:'۴. اندازه‌گیری، نمودار پیشرفت و عکس‌ها',es:'4. Medidas, gráficos y fotos de progreso',de:'4. Messungen, Fortschritt & Fotos',fr:'4. Mesures, graphiques & photos',tr:'4. Ölçümler ve Gelişim Takibi'},
     b:{en:'Track body weight, waist/chest/arm circumferences, body-fat %, and side-by-side progress photos. Export clean client reports as PDF or share updates directly on WhatsApp.',
        fa:'وزن، سایزهای بدن، درصد چربی و عکس‌های مقایسه قبل و بعد را در بخش اندازه‌گیری و پیشرفت پیگیری کنید و خروجی رسمی PDF یا پیام آماده واتساپ بگیرید.',
@@ -9910,9 +9922,9 @@ function guidePickLang(){
 }
 function guideProgressItems(){
   const hasRealClient=CLIENTS.some(c=>c&&!c._demo);
-  const hasWorkout=(typeof WORKOUTS!=='undefined'&&Array.isArray(WORKOUTS)&&WORKOUTS.length>0)||(Array.isArray(TEMPLATES)&&TEMPLATES.some(x=>x&&x.custom));
-  const hasNutri=Object.values(DB||{}).some(d=>d&&Array.isArray(d.diet)&&d.diet.length>0);
-  const usedAdvanced=!!((typeof ONBOARD!=='undefined'&&ONBOARD.done)||(typeof FORM_REPORTS!=='undefined'&&Array.isArray(FORM_REPORTS)&&FORM_REPORTS.length>0));
+  const hasWorkout=Object.values(DB||{}).some(d=>d&&Array.isArray(d.workouts)&&d.workouts.length>0)||(typeof WORKOUTS!=='undefined'&&Array.isArray(WORKOUTS)&&WORKOUTS.length>0)||(Array.isArray(TEMPLATES)&&TEMPLATES.some(x=>x&&x.custom));
+  const hasNutri=(Array.isArray(NPLANS)&&NPLANS.length>0)||Object.values(DB||{}).some(d=>d&&((Array.isArray(d.measures)&&d.measures.length>0)||(Array.isArray(d.log)&&d.log.length>0)));
+  const usedAdvanced=!!((Array.isArray(AI_CHAT)&&AI_CHAT.length>0)||(typeof SUP!=='undefined'&&((SUP.chat&&SUP.chat.length>0)||(SUP.tickets&&SUP.tickets.length>0)))||(typeof FORM_REPORTS!=='undefined'&&Array.isArray(FORM_REPORTS)&&FORM_REPORTS.length>0));
   return [
     {done:hasRealClient||CLIENTS.length>0,view:'clients',icon:'users'},
     {done:hasWorkout,view:'builder',icon:'dumbbell'},
@@ -9927,11 +9939,11 @@ function gettingStartedBanner(){
   const items=guideProgressItems();
   const doneCnt=items.filter(x=>x.done).length;
   const pctDone=Math.round((doneCnt/items.length)*100);
-  return `<div class="card" id="gs-card" style="padding:14px 18px;margin-bottom:14px;border-color:var(--acc-line);background:linear-gradient(135deg,var(--accent-soft),transparent)">
+  return `<div class="card" id="gs-card" style="padding:14px 18px;margin-bottom:14px;border-color:var(--acc-line);background:linear-gradient(135deg,var(--accent-soft),var(--surface) 68%)">
     <div class="row" style="justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
       <div class="row" style="gap:10px;align-items:center">
         <span class="bdg bdg-lime">${ic('zap',12)} ${nf(doneCnt)}/${nf(items.length)} ${esc(L.done)}</span>
-        <b style="font-size:14px">${esc(L.checklist)}</b>
+        <b style="font-size:14px;color:var(--ink)">${esc(L.checklist)}</b>
       </div>
       <div class="row" style="gap:6px">
         <button class="btn btn-outline btn-sm" data-act="help-open">${ic('help',13)} ${t('Help')}</button>
@@ -9940,8 +9952,8 @@ function gettingStartedBanner(){
     </div>
     <div style="height:5px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:12px"><div style="height:100%;width:${pctDone}%;background:var(--accent);border-radius:99px;transition:width .3s"></div></div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px">
-      ${items.map((it,idx)=>`<button class="btn ${it.done?'btn-ghost':'btn-outline'} btn-sm" style="justify-content:flex-start;padding:9px 11px;text-align:start;height:auto;${it.done?'opacity:.72':''}" data-act="${it.openHelp?'help-open':'guide-go'}" data-view="${it.view}">
-        <span style="color:${it.done?'var(--green)':'var(--accent-text)'};flex:none">${ic(it.done?'check':it.icon,14)}</span>
+      ${items.map((it,idx)=>`<button class="btn ${it.done?'btn-ghost':'btn-outline'} btn-sm" style="justify-content:flex-start;padding:9px 11px;text-align:start;height:auto;${it.done?'opacity:.85':''}" data-act="${it.openHelp?'help-open':'guide-go'}" data-view="${it.view}">
+        <span style="color:${it.done?'var(--green-ink)':'var(--accent-text)'};flex:none">${ic(it.done?'check':it.icon,14)}</span>
         <span style="flex:1;white-space:normal;line-height:1.35">${esc(L.steps[idx]||'')}</span>
       </button>`).join('')}
     </div>
@@ -9976,7 +9988,7 @@ function renderGuideListHtml(){
 function helpModal(optTab,optTopic){
   if(optTab)GUIDE.tab=optTab;
   else if(S.role==='client')GUIDE.tab='client';
-  else if(S.workspaceMode==='executive'&&!GUIDE.tab)GUIDE.tab='org';
+  else if(S.workspaceMode==='executive'&&!optTopic)GUIDE.tab='org';
   GUIDE.focus=optTopic||null;
   if(optTopic){
     const found=GUIDE_TOPICS.find(x=>x.id===optTopic);
@@ -19416,7 +19428,7 @@ document.addEventListener('click',e=>{
     case 'pwa-install':pwaTriggerInstall();break;
     case 'pwa-hide':{try{localStorage.setItem('co-pwa-hide','1')}catch(e){}const pb=$('pwa-banner');if(pb)pb.remove();break}
     case 'help-open':helpModal(el.dataset.tab||null,el.dataset.topic||null);break;
-    case 'guide-tab':{GUIDE.tab=el.dataset.tab||'coach';GUIDE.focus=null;helpModal();break}
+    case 'guide-tab':{GUIDE.tab=el.dataset.tab||'coach';GUIDE.focus=null;helpModal(GUIDE.tab);break}
     case 'guide-go':{
       const gv=el.dataset.view||'';
       const got=el.dataset.orgtab||'';
@@ -19430,6 +19442,13 @@ document.addEventListener('click',e=>{
         if(got)S.orgTab=got;
       }else if(gv){
         S.view=gv;
+        if(isNarrow()){
+          if(gv==='dash'){S.mview='tabs';S.mtab='today'}
+          else if(gv==='clients'){S.mview='tabs';S.mtab='clients'}
+          else if(gv==='progress'){S.mview='client';S.tab='progress'}
+          else if(gv==='builder'||gv==='nutrition'||gv==='settings'||gv==='calendar'||gv==='templates'){S.mview=gv}
+          else{S.mview='tabs';S.mtab='more'}
+        }
       }
       render();
       break;
