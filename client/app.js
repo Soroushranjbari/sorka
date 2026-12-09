@@ -1349,6 +1349,17 @@ Object.assign(FA, {
   'Workout Programming': 'برنامه‌دهی تمرین',
   'Nutrition Hub': 'سیستم تغذیه',
   'Programming': 'برنامه‌دهی',
+  'EXECUTIVE': 'مدیریت اجرایی',
+  'Main Branch (HQ)': 'شعبه مرکزی (HQ)',
+  'Leave blank to auto-generate a secure password': 'برای ساخت خودکار رمز امن، خالی بگذارید',
+  'Coach Access Ready': 'دسترسی مربی آماده است',
+  'Direct Login Link': 'لینک ورود مستقیم',
+  'Copy Full Invite': 'کپی کامل دعوت‌نامه',
+  'Existing account password': 'رمز عبور فعلی حساب کاربری',
+  'Share these credentials with the coach so they can sign in immediately with full club access:': 'این مشخصات را برای مربی ارسال کنید تا بلافاصله با دسترسی کامل باشگاه وارد شود:',
+  'Full direct access will be granted to Workout Builder, Nutrition, and Solo Coach Desk tools.': 'دسترسی مستقیم و کامل به سیستم برنامه‌دهی تمرین، تغذیه و ابزارهای مربی اعطا خواهد شد.',
+  'NFC / QR automated athlete loading': 'بارگذاری خودکار برنامه شاگرد با NFC / QR',
+  'Machine removed ✓': 'دستگاه حذف شد ✓',
   'Initial Password': 'کلمه عبور اولیه',
   'Optional — default: Coach1234!': 'اختیاری — پیش‌فرض: Coach1234!',
   'Full direct access granted to Workout Builder, Nutrition, and Solo Coach Desk tools.': 'دسترسی مستقیم و کامل به سیستم برنامه‌دهی تمرین، تغذیه و ابزارهای مربی تک‌نفره اعطا شد.',
@@ -3408,6 +3419,8 @@ function vOrg(){
     club: t('Club Plan')
   }[org.plan] || (org.plan || t('Gym Plan'));
 
+  const canManage = !AUTH.token || S.isGymOwner || ['gym_owner','manager','head_coach'].includes(S.orgRole);
+  const activeTab = (!canManage && tab === 'reassign') ? 'overview' : tab;
   return `
   <div class="page-h"><div>
     <div class="eyebrow">${t('B2B Gym & Studio OS')} // ${t('Multi-Branch & Anti-Poaching')}</div>
@@ -3418,12 +3431,12 @@ function vOrg(){
     <div class="sub">${t('Centralized governance, multi-branch athlete roster, and personal trainer management')}</div>
   </div>
   <div class="row" style="gap:8px">
-    ${S.isGymOwner ? `<button class="btn btn-outline" data-act="org-add-branch-modal">${ic('plus',14)} ${t('Add Branch')}</button>` : ''}
-    ${S.isGymOwner ? `<button class="btn btn-primary" data-act="org-add-staff-modal">${ic('plus',14)} ${t('Add Staff')}</button>` : ''}
-    <button class="btn btn-outline" data-act="org-reassign-modal">${ic('refresh',14)} ${t('Reassign Athletes')}</button>
+    ${canManage ? `<button class="btn btn-outline" data-act="org-add-branch-modal">${ic('plus',14)} ${t('Add Branch')}</button>` : ''}
+    ${canManage ? `<button class="btn btn-primary" data-act="org-add-staff-modal">${ic('plus',14)} ${t('Add Staff')}</button>` : ''}
+    ${canManage ? `<button class="btn btn-outline" data-act="org-reassign-modal">${ic('refresh',14)} ${t('Reassign Athletes')}</button>` : ''}
   </div></div>
 
-  <div class="stats-row" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:14px;margin-bottom:20px">
+  <div class="org-kpis">
     <div class="card stat-card" style="padding:16px">
       <div class="muted" style="font-size:12px;margin-bottom:6px">${t('Active Branches')}</div>
       <div class="row" style="justify-content:space-between;align-items:baseline">
@@ -3455,18 +3468,18 @@ function vOrg(){
   </div>
 
   <div class="seg" style="margin-bottom:16px">
-    <button class="${tab==='overview'?'on':''}" data-act="org-tab" data-tab="overview">${ic('building',14)} ${t('Overview')}</button>
-    <button class="${tab==='staff'?'on':''}" data-act="org-tab" data-tab="staff">${ic('users',14)} ${t('Staff & Trainers')}</button>
-    <button class="${tab==='branches'?'on':''}" data-act="org-tab" data-tab="branches">${ic('globe',14)} ${t('Branches')}</button>
-    <button class="${tab==='reassign'?'on':''}" data-act="org-tab" data-tab="reassign">${ic('refresh',14)} ${t('Anti-Poaching Transfer')}</button>
-    <button class="${tab==='machines'?'on':''}" data-act="org-tab" data-tab="machines">${ic('dumbbell',14)} ${t('Smart Machines & QR Tags')}</button>
+    <button class="${activeTab==='overview'?'on':''}" data-act="org-tab" data-tab="overview">${ic('building',14)} ${t('Overview')}</button>
+    <button class="${activeTab==='staff'?'on':''}" data-act="org-tab" data-tab="staff">${ic('users',14)} ${t('Staff & Trainers')}</button>
+    <button class="${activeTab==='branches'?'on':''}" data-act="org-tab" data-tab="branches">${ic('globe',14)} ${t('Branches')}</button>
+    ${canManage ? `<button class="${activeTab==='reassign'?'on':''}" data-act="org-tab" data-tab="reassign">${ic('refresh',14)} ${t('Anti-Poaching Transfer')}</button>` : ''}
+    <button class="${activeTab==='machines'?'on':''}" data-act="org-tab" data-tab="machines">${ic('dumbbell',14)} ${t('Smart Machines & QR Tags')}</button>
   </div>
 
-  ${tab==='overview' ? renderOrgOverviewTab(org) : ''}
-  ${tab==='staff' ? renderOrgStaffTab(org) : ''}
-  ${tab==='branches' ? renderOrgBranchesTab(org) : ''}
-  ${tab==='reassign' ? renderOrgReassignTab(org) : ''}
-  ${tab==='machines' ? renderOrgMachinesTab(org) : ''}
+  ${activeTab==='overview' ? renderOrgOverviewTab(org) : ''}
+  ${activeTab==='staff' ? renderOrgStaffTab(org) : ''}
+  ${activeTab==='branches' ? renderOrgBranchesTab(org) : ''}
+  ${canManage && activeTab==='reassign' ? renderOrgReassignTab(org) : ''}
+  ${activeTab==='machines' ? renderOrgMachinesTab(org) : ''}
   `;
 }
 
@@ -3474,6 +3487,7 @@ function renderOrgOverviewTab(org){
   const branches = org.branches || [];
   const staff = org.staff || [];
   const machines = [...MACHINES, ...(org.machines || [])];
+  const canManage = !AUTH.token || S.isGymOwner || ['gym_owner','manager','head_coach'].includes(S.orgRole);
   const roleLabels = {
     gym_owner: t('Gym Owner'),
     head_coach: t('Head Coach'),
@@ -3491,7 +3505,7 @@ function renderOrgOverviewTab(org){
           <b style="font-size:15px">${ic('building',15)} ${t('Branch Telemetry & Occupancy')}</b>
           <div class="muted" style="font-size:11.5px">${t('Live capacity and staff distribution across all facilities')}</div>
         </div>
-        <button class="btn btn-outline btn-sm" data-act="org-add-branch-modal">${ic('plus',12)} ${t('New Branch')}</button>
+        ${canManage ? `<button class="btn btn-outline btn-sm" data-act="org-add-branch-modal">${ic('plus',12)} ${t('New Branch')}</button>` : ''}
       </div>
       <div style="display:flex;flex-direction:column;gap:10px">
         ${branches.map(b => {
@@ -3536,7 +3550,7 @@ function renderOrgOverviewTab(org){
           <b style="font-size:15px">${ic('users',15)} ${t('Staff Roster & Load')}</b>
           <div class="muted" style="font-size:11.5px">${t('Assigned athlete rosters per personal trainer')}</div>
         </div>
-        <button class="btn btn-primary btn-sm" data-act="org-add-staff-modal">${ic('plus',12)} ${t('Add Staff')}</button>
+        ${canManage ? `<button class="btn btn-primary btn-sm" data-act="org-add-staff-modal">${ic('plus',12)} ${t('Add Staff')}</button>` : ''}
       </div>
       <div style="display:flex;flex-direction:column;gap:8px">
         ${staff.slice(0, 5).map(s => {
@@ -3570,7 +3584,7 @@ function renderOrgOverviewTab(org){
 
   <!-- Operational Shortcuts Row -->
   <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:14px">
-    <div class="card" style="padding:14px;display:flex;gap:12px;align-items:center">
+    ${canManage ? `<div class="card" style="padding:14px;display:flex;gap:12px;align-items:center">
       <div style="width:40px;height:40px;border-radius:10px;background:rgba(198,241,78,.1);color:var(--accent);display:grid;place-items:center;flex:none">
         ${ic('refresh',18)}
       </div>
@@ -3579,7 +3593,7 @@ function renderOrgOverviewTab(org){
         <div class="muted" style="font-size:11.5px;margin-top:2px">${t('Departing trainer? Transfer their full athlete roster in 1 click.')}</div>
       </div>
       <button class="btn btn-outline btn-sm" data-act="org-tab" data-tab="reassign">${t('Transfer')} ${lang==='fa'?'←':'→'}</button>
-    </div>
+    </div>` : ''}
 
     <div class="card" style="padding:14px;display:flex;gap:12px;align-items:center">
       <div style="width:40px;height:40px;border-radius:10px;background:rgba(59,130,246,.1);color:var(--blue);display:grid;place-items:center;flex:none">
@@ -3594,13 +3608,30 @@ function renderOrgOverviewTab(org){
   </div>`;
 }
 
-function renderOrgStaffTab(org){
+function orgStaffPassSet(email, pass){
+  if(!email||!pass)return;
+  try{
+    const m=JSON.parse(sessionStorage.getItem('fd-staff-pass')||'{}');
+    m[String(email).trim().toLowerCase()]=String(pass);
+    sessionStorage.setItem('fd-staff-pass',JSON.stringify(m));
+  }catch(e){}
+}
+function orgStaffPassGet(email){
+  if(!email)return '';
+  try{
+    const m=JSON.parse(sessionStorage.getItem('fd-staff-pass')||'{}');
+    return m[String(email).trim().toLowerCase()]||'';
+  }catch(e){return ''}
+}
+function orgStaffRowsHtml(org){
   const staff = org.staff || [];
   const q = (S.staffQuery || '').toLowerCase().trim();
   const brid = S.staffBranchFilter || 'all';
+  const brObj = brid !== 'all' ? (org.branches || []).find(b => b.id === brid) : null;
   const filtered = staff.filter(s => {
-    if (brid !== 'all' && !(s.branches || []).includes('*') && !(s.branches || []).includes(brid)) return false;
-    if (q && !s.name.toLowerCase().includes(q) && !s.email.toLowerCase().includes(q)) return false;
+    const brs = s.branches || [];
+    if (brid !== 'all' && !brs.includes('*') && !brs.includes(brid) && !(brObj && brs.includes(brObj.name))) return false;
+    if (q && !(s.name || '').toLowerCase().includes(q) && !(s.email || '').toLowerCase().includes(q)) return false;
     return true;
   });
 
@@ -3611,21 +3642,84 @@ function renderOrgStaffTab(org){
     trainer: `<span class="bdg bdg-gray">${t('Trainer')}</span>`,
     reception: `<span class="bdg bdg-amber">${t('Reception')}</span>`
   };
+  const canManage = !AUTH.token || S.isGymOwner || ['gym_owner','manager','head_coach'].includes(S.orgRole);
+  return filtered.length ? filtered.map(s => {
+    const clientCount = CLIENTS.filter(c => c.assignedCoachId === s.coachId && c.status !== 'Archived').length;
+    const brNames = (s.branches || []).includes('*')
+      ? `<span class="chip" style="font-size:11px">${ic('globe',11)} ${t('All Branches')}</span>`
+      : (s.branches || []).map(bId => `<span class="chip" style="font-size:11px">${ic('building',11)} ${esc(branchNameOf(bId))}</span>`).join(' ');
+    const passVal = s.initialPass || orgStaffPassGet(s.email) || '';
+    return `
+    <tr>
+      <td>
+        <div class="row" style="gap:10px">
+          ${av(s.name, 36, 2)}
+          <div>
+            <div style="font-weight:600">${esc(s.name)}</div>
+            <div class="muted" style="font-size:12px">${esc(s.email)}</div>
+          </div>
+        </div>
+      </td>
+      <td>${roleBadges[s.role] || `<span class="bdg bdg-gray">${esc(t(s.role))}</span>`}</td>
+      <td><div class="row" style="gap:4px;flex-wrap:wrap">${brNames}</div></td>
+      <td>
+        <span class="bdg ${clientCount > 0 ? 'bdg-lime' : 'bdg-gray'}" style="font-size:11px">
+          ${nf(clientCount)} ${t('Athletes')}
+        </span>
+      </td>
+      <td style="text-align:end">
+        <div class="row" style="gap:4px;flex-wrap:wrap;justify-content:flex-end">
+          <button class="btn btn-ghost btn-sm" data-act="copy-staff-invite" data-email="${esc(s.email)}" data-name="${esc(s.name)}" data-pass="${esc(passVal)}" title="${t('Copy Invite')}">
+            ${ic('copy',13)} ${t('Invite')}
+          </button>
+          <button class="btn btn-ghost btn-sm" data-act="org-open-coach-programming" data-cid="${esc(s.coachId)}" data-cname="${esc(s.name)}" title="${t('Workout Programming')}">
+            ${ic('dumbbell',13)} ${t('Programming')}
+          </button>
+          <button class="btn btn-ghost btn-sm" data-act="org-open-coach-nutrition" data-cid="${esc(s.coachId)}" title="${t('Nutrition')}">
+            ${ic('utensils',13)} ${t('Nutrition')}
+          </button>
+          <button class="btn btn-ghost btn-sm" data-act="set-coach-filter" data-cid="${esc(s.coachId)}" title="${t('Filter Clients')}">
+            ${ic('users',13)} ${t('Roster')}
+          </button>
+          ${canManage && s.role !== 'gym_owner' ? `
+            <button class="btn btn-outline btn-sm" style="color:var(--amber)" data-act="org-offboard-staff" data-coachid="${esc(s.coachId)}" title="${t('Offboard & Transfer')}">
+              ${ic('refresh',12)} ${t('Offboard & Transfer')}
+            </button>
+            <button class="btn btn-ghost btn-sm" style="color:var(--red)" data-act="org-remove-staff" data-coachid="${esc(s.coachId)}" title="${t('Remove Staff')}">
+              ${ic('trash',13)}
+            </button>
+          ` : ''}
+        </div>
+      </td>
+    </tr>`;
+  }).join('') : `
+  <tr><td colspan="5" style="text-align:center;padding:32px" class="muted">${t('No staff members found matching filter')}</td></tr>`;
+}
+window.orgStaffSearch = v => {
+  S.staffQuery = v;
+  const tb = $('org-staff-tbody');
+  const org = currentOrg();
+  if (tb && org) tb.innerHTML = orgStaffRowsHtml(org);
+  else render();
+};
+function renderOrgStaffTab(org){
+  const brid = S.staffBranchFilter || 'all';
+  const canManage = !AUTH.token || S.isGymOwner || ['gym_owner','manager','head_coach'].includes(S.orgRole);
   return `
   <div class="card" style="padding:16px;margin-bottom:14px">
     <div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px">
       <div class="row" style="gap:10px;flex:1;max-width:440px">
-        <div class="searchbox" style="flex:1;background:var(--card-sub);border:1px solid var(--line2)">
+        <div class="searchbox" style="flex:1;background:var(--seg-bg);border:1px solid var(--line2)">
           ${ic('search',14)}
-          <input type="text" class="inp-naked" placeholder="${t('Search staff by name or email…')}" value="${esc(S.staffQuery||'')}" oninput="S.staffQuery=this.value;render()">
+          <input type="text" class="inp-naked" style="border:none;outline:none;background:none;flex:1;min-width:0;color:var(--ink)" placeholder="${t('Search staff by name or email…')}" value="${esc(S.staffQuery||'')}" oninput="orgStaffSearch(this.value)">
         </div>
-        <select class="sel sel-sm" style="max-width:160px" onchange="S.staffBranchFilter=this.value;render()">
+        <select class="sel sel-sm" style="max-width:170px" onchange="S.staffBranchFilter=this.value;render()">
           <option value="all" ${brid==='all'?'selected':''}>${t('All Branches')}</option>
           ${(org.branches||[]).map(b => `<option value="${esc(b.id)}" ${brid===b.id?'selected':''}>${esc(b.name)}</option>`).join('')}
         </select>
       </div>
       <div class="row" style="gap:8px">
-        ${S.isGymOwner ? `<button class="btn btn-primary btn-sm" data-act="org-add-staff-modal">${ic('plus',14)} ${t('Add Staff')}</button>` : ''}
+        ${canManage ? `<button class="btn btn-primary btn-sm" data-act="org-add-staff-modal">${ic('plus',14)} ${t('Add Staff')}</button>` : ''}
       </div>
     </div>
 
@@ -3640,55 +3734,8 @@ function renderOrgStaffTab(org){
             <th style="text-align:end">${t('Actions')}</th>
           </tr>
         </thead>
-        <tbody>
-          ${filtered.length ? filtered.map(s => {
-            const clientCount = CLIENTS.filter(c => c.assignedCoachId === s.coachId && c.status !== 'Archived').length;
-            const brNames = (s.branches || []).includes('*')
-              ? `<span class="chip" style="font-size:11px">${ic('globe',11)} ${t('All Branches')}</span>`
-              : (s.branches || []).map(brid => `<span class="chip" style="font-size:11px">${ic('building',11)} ${esc(branchNameOf(brid))}</span>`).join(' ');
-            return `
-            <tr>
-              <td>
-                <div class="row" style="gap:10px">
-                  ${av(s.name, 36, 2)}
-                  <div>
-                    <div style="font-weight:600">${esc(s.name)}</div>
-                    <div class="muted" style="font-size:12px">${esc(s.email)}</div>
-                  </div>
-                </div>
-              </td>
-              <td>${roleBadges[s.role] || `<span class="bdg bdg-gray">${esc(t(s.role))}</span>`}</td>
-              <td><div class="row" style="gap:4px;flex-wrap:wrap">${brNames}</div></td>
-              <td>
-                <span class="bdg ${clientCount > 0 ? 'bdg-lime' : 'bdg-gray'}" style="font-size:11px">
-                  ${nf(clientCount)} ${t('Athletes')}
-                </span>
-              </td>
-              <td style="text-align:end;white-space:nowrap">
-                <button class="btn btn-ghost btn-sm" data-act="copy-staff-invite" data-email="${esc(s.email)}" data-name="${esc(s.name)}" data-pass="${esc(s.initialPass || 'Coach1234!')}" title="${t('Copy Invite')}">
-                  ${ic('copy',13)} ${t('Invite')}
-                </button>
-                <button class="btn btn-ghost btn-sm" data-act="org-open-coach-programming" data-cid="${esc(s.coachId)}" data-cname="${esc(s.name)}" title="${t('Workout Programming')}">
-                  ${ic('dumbbell',13)} ${t('Programming')}
-                </button>
-                <button class="btn btn-ghost btn-sm" data-act="org-open-coach-nutrition" data-cid="${esc(s.coachId)}" title="${t('Nutrition')}">
-                  ${ic('utensils',13)} ${t('Nutrition')}
-                </button>
-                <button class="btn btn-ghost btn-sm" data-act="set-coach-filter" data-cid="${esc(s.coachId)}" title="${t('Filter Clients')}">
-                  ${ic('users',13)} ${t('Roster')}
-                </button>
-                ${S.isGymOwner && s.role !== 'gym_owner' ? `
-                  <button class="btn btn-outline btn-sm" style="color:var(--amber)" data-act="org-offboard-staff" data-coachid="${esc(s.coachId)}" title="${t('Offboard & Transfer')}">
-                    ${ic('refresh',12)} ${t('Offboard & Transfer')}
-                  </button>
-                  <button class="btn btn-ghost btn-sm" style="color:var(--red)" data-act="org-remove-staff" data-coachid="${esc(s.coachId)}" title="${t('Remove Staff')}">
-                    ${ic('trash',13)}
-                  </button>
-                ` : ''}
-              </td>
-            </tr>`;
-          }).join('') : `
-          <tr><td colspan="5" style="text-align:center;padding:32px" class="muted">${t('No staff members found matching filter')}</td></tr>`}
+        <tbody id="org-staff-tbody">
+          ${orgStaffRowsHtml(org)}
         </tbody>
       </table>
     </div>
@@ -3718,7 +3765,7 @@ function renderOrgBranchesTab(org){
 
         <div style="font-size:12.5px;color:var(--text-sub);display:flex;flex-direction:column;gap:6px">
           ${b.address ? `<div class="row" style="gap:6px">${ic('globe',13)} <span>${esc(b.address)}</span></div>` : ''}
-          ${b.phone ? `<div class="row" style="gap:6px">${ic('mail',13)} <span>${esc(b.phone)}</span></div>` : ''}
+          ${b.phone ? `<div class="row" style="gap:6px">${ic('phone',13)} <span>${esc(b.phone)}</span></div>` : ''}
         </div>
 
         <div class="row" style="gap:14px;border-top:1px solid var(--line2);padding-top:10px;margin-top:auto">
@@ -3892,10 +3939,10 @@ function orgAddStaffModal(){
     </div>
     <div class="field" style="margin-bottom:12px">
       <label class="lbl">${t('Initial Password')}</label>
-      <input class="inp" id="nost-pass" type="text" placeholder="${t('Optional — default: Coach1234!')}">
+      <input class="inp" id="nost-pass" type="text" placeholder="${t('Leave blank to auto-generate a secure password')}">
     </div>
-    <div class="card" style="padding:10px 14px;background:var(--card-sub);border-color:var(--acc-line);font-size:12px;display:flex;align-items:center;gap:8px">
-      ${ic('check', 14)} <span>${t('Full direct access granted to Workout Builder, Nutrition, and Solo Coach Desk tools.')}</span>
+    <div class="card" style="padding:10px 14px;background:var(--seg-bg);border-color:var(--acc-line);font-size:12px;display:flex;align-items:center;gap:8px">
+      ${ic('check', 14)} <span>${t('Full direct access will be granted to Workout Builder, Nutrition, and Solo Coach Desk tools.')}</span>
     </div>
   </div>
   <div class="modal-f">
@@ -4039,6 +4086,33 @@ async function handleOrgBranchSubmit(){
   }
 }
 
+function orgStaffCredentialsModal(staff, pass, newlyProvisioned){
+  const email = staff?.email || '';
+  const name = staff?.name || t('Coach');
+  const appUrl = (typeof location !== 'undefined' ? (location.origin + location.pathname) : 'https://formadock.com/app');
+  const directLoginUrl = `${appUrl}#login?email=${encodeURIComponent(email)}&portal=coach`;
+  openModal(`
+  <div class="modal-h">
+    <h3>${ic('check',17)} ${t('Coach Access Ready')}</h3>
+    <button class="btn btn-ghost btn-icon" data-act="modal-x">${ic('x',17)}</button>
+  </div>
+  <div class="modal-b">
+    <div class="muted" style="font-size:12.5px;margin-bottom:12px">${t('Share these credentials with the coach so they can sign in immediately with full club access:')}</div>
+    <div class="card" style="padding:12px 14px;background:var(--seg-bg);display:flex;flex-direction:column;gap:8px;margin-bottom:12px">
+      <div class="row" style="justify-content:space-between;gap:8px"><span class="muted" style="font-size:12px">${t('Coach')}</span><b>${esc(name)}</b></div>
+      <div class="row" style="justify-content:space-between;gap:8px"><span class="muted" style="font-size:12px">${t('Email')}</span><code style="font-family:var(--font-mono);font-size:12.5px">${esc(email)}</code></div>
+      <div class="row" style="justify-content:space-between;gap:8px"><span class="muted" style="font-size:12px">${t('Password')}</span><code style="font-family:var(--font-mono);font-size:13px;font-weight:700;color:var(--accent-text)">${pass ? esc(pass) : esc(t('Existing account password'))}</code></div>
+    </div>
+    <div class="field" style="margin-bottom:0">
+      <label class="lbl">${t('Direct Login Link')}</label>
+      <input class="inp" readonly value="${esc(directLoginUrl)}" onclick="this.select()">
+    </div>
+  </div>
+  <div class="modal-f">
+    <button class="btn btn-ghost" data-act="modal-x">${t('Done')}</button>
+    <button class="btn btn-primary" data-act="copy-staff-invite" data-email="${esc(email)}" data-name="${esc(name)}" data-pass="${esc(pass||'')}">${ic('copy',14)} ${t('Copy Full Invite')}</button>
+  </div>`);
+}
 async function handleOrgStaffSubmit(){
   const name = ($('nost-name')?.value || '').trim();
   const email = ($('nost-email')?.value || '').trim();
@@ -4052,12 +4126,14 @@ async function handleOrgStaffSubmit(){
   const branches = branchId === 'all' ? ['*'] : [branchId];
 
   if(!AUTH.token){
-    const newStaff = { coachId: 'c_' + Date.now(), name, email, role, branches, initialPass: password || 'Coach1234!' };
+    const passOut = password || 'Coach1234!';
+    const newStaff = { coachId: 'c_' + Date.now(), name, email, role, branches, initialPass: passOut };
+    orgStaffPassSet(email, passOut);
     org.staff = org.staff || [];
     org.staff.push(newStaff);
     closeModal();
-    toast(t('Coach registered with full programming & nutrition access ✓'));
     render();
+    orgStaffCredentialsModal(newStaff, passOut, true);
     return;
   }
 
@@ -4068,11 +4144,12 @@ async function handleOrgStaffSubmit(){
     });
     if(ok && d && d.staff){
       org.staff = org.staff || [];
-      if (d.initialPass) d.staff.initialPass = d.initialPass;
+      const passOut = d.initialPass || password || '';
+      if (passOut) { d.staff.initialPass = passOut; orgStaffPassSet(email, passOut); }
       org.staff.push(d.staff);
       closeModal();
-      toast(t('Coach registered with full programming & nutrition access ✓'));
       render();
+      orgStaffCredentialsModal(d.staff, passOut, !!d.newlyProvisioned);
     } else {
       toast(err || t('Failed to add staff'));
     }
@@ -16929,12 +17006,12 @@ function shell(inner){
     <div class="brand" style="cursor:pointer" data-act="nav" data-view="dash"><div class="brand-mark">${CM(19)}</div><div><div class="brand-name">FORMADOCK</div><div class="brand-tag">${t('HYBRID ATHLETIC OS & GYM HUB')}</div></div></div>`;
 
   const wsSwitcher = (hasOrg && isOwnerOrMgr) ? `
-    <div style="margin:10px 14px 12px 14px;background:var(--seg-bg);border:1px solid var(--line);border-radius:10px;padding:3px;display:flex;gap:3px">
-      <button class="btn btn-xs ${isExec ? 'btn-primary' : 'btn-ghost'}" style="flex:1;justify-content:center;font-size:11px;font-weight:600;padding:5px 6px;border-radius:7px" data-act="set-ws-mode" data-mode="executive">
-        ${ic('building', 13)} <span>${t('Executive')}</span>
+    <div class="ws-mode-sw">
+      <button class="btn btn-xs ${isExec ? 'btn-primary' : 'btn-ghost'}" data-act="set-ws-mode" data-mode="executive" title="${t('Executive')}">
+        ${ic('building', 13)} <span class="txt">${t('Executive')}</span>
       </button>
-      <button class="btn btn-xs ${!isExec ? 'btn-primary' : 'btn-ghost'}" style="flex:1;justify-content:center;font-size:11px;font-weight:600;padding:5px 6px;border-radius:7px" data-act="set-ws-mode" data-mode="coach">
-        ${ic('user', 13)} <span>${t('Coach Desk')}</span>
+      <button class="btn btn-xs ${!isExec ? 'btn-primary' : 'btn-ghost'}" data-act="set-ws-mode" data-mode="coach" title="${t('Coach Desk')}">
+        ${ic('user', 13)} <span class="txt">${t('Coach Desk')}</span>
       </button>
     </div>` : '';
 
@@ -17400,7 +17477,13 @@ function matchMachineToWorkout(cid, machine) {
   let match = null;
   let exIdx = -1;
   if (w && Array.isArray(w.exercises)) {
-    exIdx = w.exercises.findIndex(e => e.n.toLowerCase() === exName.toLowerCase() || (machine.ex && e.n.toLowerCase().includes(machine.ex.toLowerCase())) || exName.toLowerCase().includes(e.n.toLowerCase()));
+    const target = String(exName || '').toLowerCase();
+    const machEx = String(machine.ex || '').toLowerCase();
+    exIdx = w.exercises.findIndex(e => {
+      const en = String((e && (e.n || (typeof e.ex === 'number' && EXERCISES[e.ex] && EXERCISES[e.ex].n))) || '').toLowerCase();
+      if (!en) return false;
+      return en === target || (machEx && en.includes(machEx)) || (target && target.includes(en));
+    });
     if (exIdx >= 0) match = w.exercises[exIdx];
   }
 
@@ -17849,16 +17932,18 @@ function vInBodyBiometricCard(cid) {
 /* ================= ORG MACHINES TAB & QR STICKER SHEET ================= */
 function renderOrgMachinesTab(org) {
   const list = [...MACHINES, ...(org?.machines || [])];
+  const canManage = !AUTH.token || S.isGymOwner || ['gym_owner','manager','head_coach'].includes(S.orgRole);
+  const orgMachineIds = new Set((org?.machines || []).map(x => x.id).filter(Boolean));
   return `
     <div class="card" style="padding:18px;margin-bottom:16px">
       <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px">
         <div>
           <b style="font-size:15px">${t('Smart Machines & QR Tags')} (${nf(list.length)})</b>
-          <div class="muted" style="font-size:12px">${t('Smart Equipment Tags')} — NFC / QR automated athlete loading</div>
+          <div class="muted" style="font-size:12px">${t('Smart Equipment Tags')} — ${t('NFC / QR automated athlete loading')}</div>
         </div>
         <div class="row" style="gap:8px">
           <button class="btn btn-outline btn-sm" data-act="print-qr-sheet">${ic('printer',14)} ${t('Print Machine QR Sheet')}</button>
-          <button class="btn btn-primary btn-sm" data-act="add-mach-open">${ic('plus',14)} ${t('Add Machine')}</button>
+          ${canManage ? `<button class="btn btn-primary btn-sm" data-act="add-mach-open">${ic('plus',14)} ${t('Add Machine')}</button>` : ''}
         </div>
       </div>
 
@@ -17877,13 +17962,16 @@ function renderOrgMachinesTab(org) {
           <tbody>
             ${list.map(m => `
               <tr>
-                <td><span class="bdg bdg-lime" style="font-family:var(--font-mono)">${m.code}</span></td>
-                <td><b>${lang==='fa' ? (m.nameFa || m.name) : m.name}</b></td>
-                <td>${branchNameOf(m.branchId)}</td>
-                <td><span class="muted">${t(m.ex)}</span></td>
-                <td>${m.brand}</td>
+                <td><span class="bdg bdg-lime" style="font-family:var(--font-mono)">${esc(m.code)}</span></td>
+                <td><b>${esc(lang==='fa' ? (m.nameFa || m.name) : m.name)}</b></td>
+                <td>${esc(branchNameOf(m.branchId))}</td>
+                <td><span class="muted">${esc(t(m.ex))}</span></td>
+                <td>${esc(m.brand || '')}</td>
                 <td style="text-align:end">
-                  <button class="btn btn-ghost btn-xs" data-act="preview-machine" data-id="${m.code}">${ic('scan',12)} ${t('Preview')}</button>
+                  <div class="row" style="gap:4px;justify-content:flex-end;flex-wrap:wrap">
+                    <button class="btn btn-ghost btn-xs" data-act="preview-machine" data-id="${esc(m.code)}">${ic('scan',12)} ${t('Preview')}</button>
+                    ${canManage && orgMachineIds.has(m.id) ? `<button class="btn btn-ghost btn-xs" style="color:var(--red)" data-act="org-del-machine" data-id="${esc(m.id)}" title="${t('Delete')}">${ic('trash',12)}</button>` : ''}
+                  </div>
                 </td>
               </tr>
             `).join('')}
@@ -19148,7 +19236,7 @@ document.addEventListener('click',e=>{
   if(el.hasAttribute('data-mjump')&&S.mjump)S.mjump=false;
   if(el.hasAttribute('data-msheet-close')&&S.msheet){S.msheet=false;const ms=document.querySelector('.mshell');if(ms)ms.removeAttribute('data-sheet');}
   switch(a){
-    case 'set-branch-filter': S.branchFilter = el.dataset.brid; render(); break;
+    case 'set-branch-filter': S.branchFilter = el.dataset.brid; if(S.view!=='clients')S.view='clients'; render(); break;
     case 'set-coach-filter': S.coachFilter = el.dataset.cid; if(S.view!=='clients')S.view='clients'; render(); break;
     case 'set-ws-mode': {
       const newMode = el.dataset.mode || (S.workspaceMode === 'executive' ? 'coach' : 'executive');
@@ -19158,9 +19246,7 @@ document.addEventListener('click',e=>{
         S.role = 'coach';
         S.view = 'org';
         S.orgTab = S.orgTab || 'overview';
-        if (!AUTH.token) S.org = S.org || getDemoOrg(lang);
-        S.isGymOwner = true;
-        S.orgRole = 'gym_owner';
+        if (!AUTH.token) { S.org = S.org || getDemoOrg(lang); S.isGymOwner = true; S.orgRole = 'gym_owner'; }
         try{history.replaceState(null,'',location.pathname+'#org-'+S.orgTab)}catch(e){}
       } else {
         S.view = 'dash';
@@ -19197,17 +19283,39 @@ document.addEventListener('click',e=>{
       toast(t('Switched to Nutrition Hub'));
       break;
     }
+    case 'org-del-machine': {
+      const mid = el.dataset.id;
+      if (!mid) break;
+      const org = currentOrg();
+      if (org && Array.isArray(org.machines)) {
+        if (AUTH.token) {
+          api('DELETE', '/api/org/machine', { machineId: mid }).then(res => {
+            if (res && res.org) S.org = res.org;
+            else org.machines = org.machines.filter(m => m.id !== mid);
+            render();
+            toast(t('Machine removed ✓'));
+          }).catch(e => toast(e.message || t('Error')));
+        } else {
+          org.machines = org.machines.filter(m => m.id !== mid);
+          render();
+          toast(t('Machine removed ✓'));
+        }
+      }
+      break;
+    }
     case 'copy-staff-invite': {
       const name = el.dataset.name || t('Coach');
       const email = el.dataset.email || '';
-      const pass = el.dataset.pass || 'Coach1234!';
+      const pass = el.dataset.pass || orgStaffPassGet(email);
+      const passLineFa = pass ? pass : '(رمز عبور شخصی شما یا بازیابی رمز در صفحه ورود)';
+      const passLineEn = pass ? pass : '(Use your existing password or Forgot Password on login)';
       const org = currentOrg();
       const orgName = org?.name || t('Our Club');
       const appUrl = (typeof location !== 'undefined' ? (location.origin + location.pathname) : 'https://coachos.app');
       const directLoginUrl = `${appUrl}#login?email=${encodeURIComponent(email)}&portal=coach`;
       const msg = lang === 'fa'
-        ? `سلام ${name} عزیز،\nحساب مربیگری شما در «${orgName}» با دسترسی مستقیم و کامل به سیستم برنامه‌دهی تمرین، تغذیه و میزکار مربی فعال شد.\nایمیل ورود: ${email}\nکلمه عبور: ${pass}\nورود مستقیم به پنل مربی:\n${directLoginUrl}`
-        : `Hi ${name},\nYour coaching account for ${orgName} has been activated with full access to Workout Builder, Nutrition, and Solo Coach Desk.\nLogin Email: ${email}\nPassword: ${pass}\nDirect Access:\n${directLoginUrl}`;
+        ? `سلام ${name} عزیز،\nحساب مربیگری شما در «${orgName}» با دسترسی مستقیم و کامل به سیستم برنامه‌دهی تمرین، تغذیه و میزکار مربی فعال شد.\nایمیل ورود: ${email}\nکلمه عبور: ${passLineFa}\nورود مستقیم به پنل مربی:\n${directLoginUrl}`
+        : `Hi ${name},\nYour coaching account for ${orgName} has been activated with full access to Workout Builder, Nutrition, and Solo Coach Desk.\nLogin Email: ${email}\nPassword: ${passLineEn}\nDirect Access:\n${directLoginUrl}`;
       if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(msg).then(() => toast(t('Coach invite message copied ✓'))).catch(() => toast(msg));
       } else {
@@ -19736,9 +19844,7 @@ document.addEventListener('click',e=>{
         S.role = 'coach';
         S.workspaceMode = 'executive';
         S.view = 'org';
-        S.org = S.org || getDemoOrg(lang);
-        S.isGymOwner = true;
-        S.orgRole = 'gym_owner';
+        if (!AUTH.token) { S.org = S.org || getDemoOrg(lang); S.isGymOwner = true; S.orgRole = 'gym_owner'; }
         S.orgTab = v.startsWith('org-') ? v.slice(4) : (S.orgTab || 'overview');
         try{history.replaceState(null,'',location.pathname+'#org-'+S.orgTab)}catch(e){}
       } else {
@@ -21586,6 +21692,27 @@ document.addEventListener('submit',e=>{
 });
 let _narrow=isNarrow();
 window.addEventListener('resize',()=>{const n=isNarrow();if(n!==_narrow){_narrow=n;render()}});
+window.addEventListener('hashchange',()=>{
+  const rawHash=location.hash.replace(/^#/,'').toLowerCase();
+  if(rawHash.includes('login')||rawHash.includes('signin')||rawHash.includes('signup')){
+    if(rawHash.includes('portal=org')||rawHash.includes('portal=gym'))S.loginPortal='org';
+    else if(rawHash.includes('portal=coach'))S.loginPortal='coach';
+    try{localStorage.setItem('co-login-portal',S.loginPortal)}catch(e){}
+    const emailMatch=location.hash.match(/email=([^&]+)/);
+    if(emailMatch){
+      const em=decodeURIComponent(emailMatch[1]);
+      try{localStorage.setItem('coach-os-email',em)}catch(e){}
+      const inp=document.getElementById('li-email');
+      if(inp)inp.value=em;
+    }
+    if(!AUTH.token){
+      S.role=null;S.loginRole='coach';
+      S.authMode=rawHash.includes('signup')?'signup':'login';
+      S.view='login';
+      render();
+    }
+  }
+});
 (()=>{
   const sParams=new URLSearchParams(location.search);
   const qLang=sParams.get('lang');
@@ -21667,9 +21794,7 @@ window.addEventListener('resize',()=>{const n=isNarrow();if(n!==_narrow){_narrow
     if(v.startsWith('org')){
       S.view='org';
       S.workspaceMode='executive';
-      S.org = S.org || getDemoOrg(lang);
-      S.isGymOwner = true;
-      S.orgRole = 'gym_owner';
+      if (!AUTH.token) { S.org = S.org || getDemoOrg(lang); S.isGymOwner = true; S.orgRole = 'gym_owner'; }
       const sub = v.includes('-') ? v.split('-')[1] : 'overview';
       S.orgTab = ['overview', 'staff', 'branches', 'machines', 'reassign'].includes(sub) ? sub : 'overview';
       try{localStorage.setItem('co-ws-mode','executive')}catch(e){}
