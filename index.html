@@ -271,7 +271,10 @@ html[lang="fa"][data-tpl="coachmint"] .cal-hd{font-size:12px}
 html[lang="fa"][data-tpl="coachmint"] .mcal .mh{font-size:11.5px}
 /* v18.35 — CoachMint COACH MOBILE: the phone app gets the same cockpit chrome
    when the template is active (mhead/mnav/mono type/mint accents). */
-html[data-tpl="coachmint"] .mhead{background:linear-gradient(180deg,#0A0C0A,#101410);border-bottom-color:#1E241E}
+html[data-tpl="coachmint"] .mhead{background:rgba(10,12,10,.88);border-bottom-color:#1E241E}
+html[data-tpl="coachmint"][data-theme="light"] .mhead{background:var(--glass);border-bottom-color:var(--line)}
+html[data-tpl="coachmint"] .mhead .mhead-scr{font-family:'Space Grotesk','Vazirmatn',sans-serif;letter-spacing:-.01em}
+html[data-tpl="coachmint"] .mhead .mhead-tag{font-family:'JetBrains Mono','Vazirmatn',monospace}
 html[data-tpl="coachmint"] .mhead .mbrand{font-family:'Space Grotesk','Vazirmatn',sans-serif;letter-spacing:.04em}
 html[data-tpl="coachmint"] .mshell{background:var(--bg)}
 html[data-tpl="coachmint"] .mshell .cnav{background:rgba(8,10,8,.94);border-top-color:#1E241E;backdrop-filter:blur(16px)}
@@ -1568,23 +1571,27 @@ html[data-theme="dark"] .mshell{
 .mshell{height:100vh;height:100dvh;display:flex;flex-direction:column;background:var(--bg)}
 /* v19.20 — mockup header: recessed inset strip + hairline, mono screen label.
    The old dark gradient + lime hairline was the v18 chrome, not the mockup. */
-.mhead{position:sticky;top:0;z-index:30;background:var(--inset);backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:var(--hair);padding:13px 14px 10px;padding-top:calc(13px + env(safe-area-inset-top,0px));display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--ink)}
+.mhead{position:sticky;top:0;z-index:30;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:var(--hair);padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top,0px));display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--ink)}
 .mhead .mbrand{color:var(--ink)}
 .mhead .mbrand b{color:var(--accent-text)}
 .mhead .btn-ghost{color:var(--ink-2)}
 .mhead .btn-ghost:hover{background:var(--line2);color:var(--ink)}
-/* the mono screen label — "TODAY · FRI 23 OCT" — replaces the brand on mobile,
-   pinned right after the left edge so it sits at the same x on every screen.
-   theme_4: ink-3 (muted), NOT ink — the label is instrumentation, not a title. */
-.mhead .mlabel{font:var(--t-label);letter-spacing:var(--tr-label);text-transform:uppercase;
-  color:var(--ink-3);margin-inline-end:auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* header icon buttons — mockup .icb: 44×44 squares (the touch floor), hairline,
-   surface fill. The old 34px buttons made the header 58px vs the mockup's 68. */
-.mhead .icb,.mhead .btn-ghost.btn-icon{width:44px;height:44px;border-radius:var(--r-sm);border:var(--hair);background:var(--surface);
+.mhead-title{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.mhead-scr{font-size:16px;font-weight:750;line-height:1.2;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mhead-meta{display:flex;align-items:center;gap:6px;font:600 11px/1.2 var(--font-num);color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mhead-dot{width:3px;height:3px;border-radius:50%;background:var(--ink-3);opacity:.6;flex:none}
+.mhead-tag{display:inline-flex;align-items:center;padding:1px 6px;border-radius:var(--r-pill);background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent-ink);font:700 9.5px/1.3 var(--font-num);letter-spacing:.05em;text-transform:uppercase}
+html[data-theme="dark"] .mhead-tag{color:var(--accent-text)}
+.mhead-actions{display:flex;align-items:center;gap:8px;flex:none}
+.mhead .icb,.mhead .btn-ghost.btn-icon{width:42px;height:42px;border-radius:12px;border:var(--hair);background:var(--surface);
   color:var(--ink-2);display:grid;place-items:center;cursor:pointer;position:relative;flex:none;padding:0;
   transition:background var(--d-micro) var(--ease-out),color var(--d-micro) var(--ease-out)}
 .mhead .icb:hover,.mhead .btn-ghost.btn-icon:hover{background:var(--line2);color:var(--ink)}
 .mhead .icb .cdot,.mhead .btn-ghost.btn-icon .cdot{position:absolute;top:7px;inset-inline-end:7px}
+.mhead-av{width:44px;height:44px;padding:0;border-radius:12px;overflow:hidden;border:1px solid var(--accent-line);background:var(--accent-soft);display:grid;place-items:center;cursor:pointer;flex:none;transition:transform var(--d-micro) var(--ease-out)}
+.mhead-av:active{transform:scale(.96)}
+.mhead-av .av{width:100%!important;height:100%!important;border-radius:0!important;border:none!important;background:transparent!important;color:var(--accent-ink)!important;font-size:13px!important;font-weight:750!important}
+html[data-theme="dark"] .mhead-av .av{color:var(--accent-text)!important}
 /* header pill — mockup .pill: 22px tall, 0 9px, mono 700 10.5, tinted border.
    Light: accent-ink on accent-soft (theme_4's own pairing). Dark: accent-soft
    is the deep olive #1E2510, so the text flips to accent-text (lime) — the
@@ -1644,6 +1651,8 @@ html[lang="fa"] .mshell .card-t,html[lang="fa"] .mshell .msec,
 html[lang="fa"] .mhead .mlabel,html[lang="fa"] .mshell .mfloor-now .eyebrow{
   font-family:'Vazirmatn','JetBrains Mono',sans-serif;letter-spacing:0;
   text-transform:none;font-size:11.5px;font-weight:700;line-height:1.4}
+html[lang="fa"] .mhead-scr{font-family:'Vazirmatn','Space Grotesk',sans-serif;letter-spacing:0;font-size:15.5px}
+html[lang="fa"] .mhead-meta,html[lang="fa"] .mhead-tag{font-family:'Vazirmatn',sans-serif;letter-spacing:0;text-transform:none}
 html[lang="fa"] .mshell .cnav-it{font-family:'Vazirmatn',sans-serif;letter-spacing:0;
   font-size:9.5px;text-transform:none}
 html[lang="fa"] .mshell .bdg{font-family:'Vazirmatn',sans-serif;letter-spacing:0;
@@ -1764,7 +1773,7 @@ html[data-theme="dark"] .mshell .bdg-green{background:var(--ok-soft);color:var(-
 html[data-theme="dark"] .mshell .bdg-amber{background:var(--warn-soft);color:var(--warn)}
 html[data-theme="dark"] .mshell .bdg-red{background:var(--bad-soft);color:var(--bad)}
 html[data-theme="dark"] .mshell .bdg-blue{background:var(--info-soft);color:var(--info)}
-.mshell .mhead{padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top,0px));gap:6px}
+.mshell .mhead{padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top,0px));gap:10px}
 .mshell .mpill-live{cursor:pointer;background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 html[data-theme="dark"] .mshell .mpill-live{color:var(--accent-ink)}
 .mshell .mmain{overscroll-behavior:contain}

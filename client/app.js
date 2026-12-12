@@ -13513,18 +13513,19 @@ function renderMobile(){
      roster shows its count — the same two pills coachui_2 puts right of the
      screen label. Active timer/stopwatch surfaces here when running so the
      coach can reach it in 1 tap without a floating corner FAB. */
-  let mpill='';
+  let mpillText='';
   if(S.mview==='tabs'&&S.mtab==='today'){
     const pl=AUTH.coach?((AUTH.access&&AUTH.access.plan)||'trial'):t('Coach');
-    mpill=`<span class="mpill">${ic('radio',11)} ${esc(String(pl).toUpperCase())}</span>`;
+    mpillText=esc(String(pl).toUpperCase());
   }else if(S.mview==='tabs'&&S.mtab==='clients'){
     const actN=CLIENTS.filter(c=>c.status==='Active').length;
-    mpill=`<span class="mpill">${ic('users',11)} ${nf(CLIENTS.length)} · ${nf(actN)} ${t('Active')}</span>`;
+    mpillText=`${nf(CLIENTS.length)} · ${nf(actN)} ${t('Active')}`;
   }
   if(S.workspaceMode==='executive'){
     mscr='Executive Console';
-    mpill=`<span class="mpill">${ic('building',11)} ${t('EXECUTIVE')}</span>`;
+    mpillText=t('EXECUTIVE');
   }
+  const mscrTitle=t(mscr||'Today');
   const tActive=COACH_TIMER.running;
   const tMin=Math.floor(COACH_TIMER.left/60),tSec=COACH_TIMER.left%60;
   const tPill=tActive
@@ -13532,13 +13533,18 @@ function renderMobile(){
     :(swRuns?`<button class="mpill mpill-live" data-act="tbx-stopwatch" title="${t('Stopwatch')}">${ic('stopwatch',11)} <span>${t('Live')}</span></button>`:'');
   return `<div class="mshell"${S.mjump?' data-jump':''}${S.msheet?' data-sheet':''}>
     <div class="mhead">
-      <span class="mlabel">${mlabel}</span>
-      ${tPill||mpill}
-      <div class="row" style="gap:4px">
+      <div class="mhead-title">
+        <div class="mhead-scr">${esc(mscrTitle)}</div>
+        <div class="mhead-meta">
+          <span>${esc(mdate)}</span>
+          ${mpillText?`<span class="mhead-dot" aria-hidden="true"></span><span class="mhead-tag">${mpillText}</span>`:''}
+        </div>
+      </div>
+      ${tPill}
+      <div class="mhead-actions">
         <button class="btn btn-ghost btn-icon mhead-ai" data-act="ai-chat-fab" title="${t('AI Assistant')}" aria-label="${t('AI Assistant')}">${ic('robot',18)}</button>
-        ${themeBtn('btn-ghost btn-icon')}
-        <button class="btn btn-ghost btn-icon" style="position:relative" data-act="mtab" data-t="messages" aria-label="${t('Messages')}">${ic('mail',19)}${unreadN?`<span class="cdot" style="top:5px;inset-inline-end:5px"></span>`:''}</button>
-        <div style="cursor:pointer" data-act="mtab" data-t="more" role="button" tabindex="0" aria-label="${t('More')}">${av(coachName(),38,3)}</div>
+        <button class="btn btn-ghost btn-icon" data-act="mtab" data-t="messages" aria-label="${t('Messages')}">${ic('mail',18)}${unreadN?`<span class="cdot"></span>`:''}</button>
+        <button class="mhead-av" data-act="mtab" data-t="more" aria-label="${t('More')}">${av(coachName(),44,3)}</button>
       </div>
     </div>
     <div class="mmain ${(S.mview==='tabs'&&S.mtab==='messages'&&S.msgThread)?'chatmode':''}">${announcementBanner()}${body}</div>
@@ -13790,7 +13796,7 @@ function mMore(){
       ${av(coachName(),46,3)}
       <div style="flex:1;min-width:0"><b>${esc(coachName())}</b><div class="muted" style="font-size:11.5px">${nf(nAth)} ${t('Athletes')}</div>
         <span class="mpill" style="margin-top:6px">${ic('radio',11)} ${esc(String(plan).toUpperCase())}</span></div>
-      ${langBtn('btn-outline btn-sm')}
+      <div class="row" style="gap:6px;flex:none">${themeBtn('btn-outline btn-sm')}${langBtn('btn-outline btn-sm')}</div>
     </div>
     ${grp('Coach',quick)}
     ${ath.length?grp('Endurance Hub',ath):''}
@@ -15238,7 +15244,7 @@ function cProfile(){
     <div class="cc tight">
       <div class="setrow"><span class="si">${ic('globe',15)}</span><div class="t"><b>${t('Language')}</b><span>${t('App language')}</span></div>
         <div style="display:flex;align-items:center;gap:8px">
-          ${langBtn('btn-outline btn-sm')}
+          <div class="row" style="gap:6px;flex:none">${themeBtn('btn-outline btn-sm')}${langBtn('btn-outline btn-sm')}</div>
           <select class="sel" style="width:110px" data-change="lang"><option value="en" ${lang==='en'?'selected':''}>English</option><option value="es" ${lang==='es'?'selected':''}>Español</option><option value="de" ${lang==='de'?'selected':''}>Deutsch</option><option value="fr" ${lang==='fr'?'selected':''}>Français</option><option value="tr" ${lang==='tr'?'selected':''}>Türkçe</option><option value="fa" ${lang==='fa'?'selected':''}>فارسی</option></select>
         </div></div>
       <div class="setrow" data-act="units-tog" style="cursor:pointer"><span class="si">${ic('ruler',15)}</span><div class="t"><b>${t('Units')}</b><span>${PREFS.units==='Imperial'?'Imperial · lb · in':'Metric · kg · cm'}</span></div><span class="chev">${ic('chevR',15)}</span></div>
@@ -17075,7 +17081,7 @@ function shell(inner){
       ${branchSelectorBtn()}
       ${execQuotaBadge}
       ${themeBtn('btn-outline btn-sm')}
-      ${langBtn('btn-outline btn-sm')}
+      <div class="row" style="gap:6px;flex:none">${themeBtn('btn-outline btn-sm')}${langBtn('btn-outline btn-sm')}</div>
       <button class="btn btn-outline btn-sm" data-act="support-open" title="${t('Support')}">${ic('help',14)} <span class="hide-sm">${t('Support')}</span></button>
       ${isExec ? `<span class="bdg bdg-lime hide-sm">${ic('building',12)} ${t('Executive')}</span>` : `${timerBtn('btn-outline btn-sm')}<span class="bdg bdg-gray">${ic('dumbbell',12)} ${ONBOARD.sport?t(ONBOARD.sport):t('Coach')}</span>`}
       <div class="mwrap" data-mw>
