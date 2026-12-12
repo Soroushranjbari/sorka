@@ -63,7 +63,9 @@ toolbox:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a2 2 0 
 stopwatch:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M10 2h4"/><path d="M12 2v3"/><path d="m19 5 1.5 1.5"/>',
 /* v18.39 — challenges */
 trophy:'<circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/>',
-flag:'<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/>'};
+flag:'<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/>',
+pill:'<path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/>',
+shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>'};
 /* v18.40 — LUCIDE ICON BANK bridge. Resolution order in ic(): the legacy P
    map above first (zero visual regression for existing screens), then
    LUCIDE_ALIAS, then ANY Lucide kebab name — new UI can simply write
@@ -323,7 +325,72 @@ const FA={'Calf':'ساق پا','Rest Timer':'تایمر استراحت','Smart c
 'Nutrition':'تغذیه','Your nutrition companion':'همراه تغذیه تو','Log what you eat, ask for meal ideas and let your coach follow your progress.':'چیزی که می‌خوری را ثبت کن، ایده‌ی غذا بگیر و مربی‌ات پیشرفتت را ببیند.','Set up nutrition profile':'تنظیم پروفایل تغذیه','From your profile':'از پروفایل تو','Set targets':'تعیین هدف‌ها','Left':'باقی‌مانده','meals':'وعده','What should you eat now?':'الان چی بخوری؟','Based on what is left of your day':'بر اساس باقی‌مانده‌ی امروز تو','Log this':'ثبت این','Log this meal':'ثبت این وعده','Logged':'ثبت شد','Food log':'دفتر غذای تو','Entry removed':'ردیف حذف شد','Meal logged ✓':'وعده ثبت شد ✓','Water logged 💧':'آب ثبت شد 💧','Nutrition Assistant':'دستیار تغذیه','AI · not medical advice':'هوش مصنوعی · توصیه پزشکی نیست','Hi! Tell me what you ate, or ask what to eat next.':'سلام! بگو چی خوردی، یا بپرس بعدش چی بخورم.','Thinking…':'در حال فکر کردن…','What should I eat now?':'الان چی بخورم؟','Food for before my workout':'غذای قبل تمرین','Pre-workout':'قبل تمرین','Photo':'عکس','attached':'پیوست شد','Log a meal or ask anything…':'وعده ثبت کن یا هر چیزی بپرس…','Confirm & log':'تأیید و ثبت','I found these foods — confirm and I will log them:':'این غذاها را پیدا کردم — تأیید کن تا ثبتشان کنم:','I could not find':'پیدا نکردم','Pick it from the food library or tell me the amount in grams.':'از کتاب غذاهای مربی انتخابش کن یا مقدارش را به گرم بگو.','You have':'داری','left today':'برای امروز مانده','Try':'امتحان کن','Instead of':'به‌جای','Tell me what you ate (e.g. "200g chicken and 300g rice") and I will log it.':'بگو چی خوردی (مثل «۲۰۰ گرم مرغ و ۳۰۰ گرم برنج») تا ثبتش کنم.','Nutrition profile':'پروفایل تغذیه','Daily targets':'هدف‌های روزانه','Water':'آب','Meals':'وعده‌ها','Leave empty to follow your coach plan.':'خالی بگذار تا از برنامه‌ی مربی‌ات پیروی شود.','Preferences':'ترجیحات','Allergies / intolerances':'حساسیت‌ها / عدم تحمل‌ها','Foods you dislike':'غذاهایی که دوست نداری','Favorite foods':'غذاهای مورد علاقه','Cooking time available':'وقت پخت‌وپز','Wake up':'بیدار شدن','Bed time':'خواب','Profile saved ✓':'پروفایل ذخیره شد ✓','Edit profile':'ویرایش پروفایل','Allergies':'حساسیت‌ها','Dislikes':'دوست نداردها','Favorites':'علاقه‌مندی‌ها','Cooking time':'وقت پخت','No foods to log':'غذایی برای ثبت نیست','Photo attached — describe your meal':'عکس پیوست شد — غذایت را توصیف کن','Quick meal':'وعده سریع','High-protein':'پروتئین بالا','Budget meal':'وعده اقتصادی','Light meal':'وعده سبک','No cooking':'بدون پخت','No food logs for 3 days':'۳ روز دفتر غذا خالی است','Protein below target the last 3 days':'پروتئین ۳ روز اخیر زیر هدف است','Calories off target the last 3 days':'کالری ۳ روز اخیر خارج از هدف است','Hydration well below target today':'آب امروز خیلی کمتر از هدف است','Nutrition Health':'سلامت تغذیه','Rules':'قوانین','Weekly report':'گزارش هفتگی','On Track':'در مسیر','Needs Attention':'نیاز به توجه','Action Required':'نیاز به اقدام','All clients with nutrition plans are on track.':'همه شاگردهای دارای برنامه تغذیه در مسیر هستند.','Recent insights':'بینش‌های اخیر','Nutrition monitoring rules':'قوانین پایش تغذیه','Get notified only when a pattern is real — thresholds, duration and severity are yours to set.':'فقط وقتی الگو واقعی باشد خبر می‌شوی — آستانه، مدت و شدت را خودت تعیین می‌کنی.','Protein % of target':'درصد پروتئین از هدف','Calories % of target':'درصد کالری از هدف','Logging':'ثبت غذا','Water % of target':'درصد آب از هدف','Weight trend vs goal':'روند وزن نسبت به هدف','Threshold %':'آستانه ٪','Days':'روز','Observe':'مشاهده','Warning':'هشدار','Alert':'هشدار جدی','Example: protein below 85% for 3 days → warning.':'مثال: پروتئین زیر ۸۵٪ برای ۳ روز → هشدار.','Rules saved ✓':'قوانین ذخیره شد ✓','Weekly nutrition report':'گزارش هفتگی تغذیه','Protein on target':'پروتئین در هدف','Below calorie target':'زیر هدف کالری','Below protein target':'زیر هدف پروتئین','No logs this week':'بدون ثبت این هفته','Days logged':'روزهای ثبت‌شده','Avg calories':'میانگین کالری','Avg protein':'میانگین پروتئین','Consistency':'ثبات','No food logs this week yet — students log from their Nutrition tab.':'این هفته هنوز غذایی ثبت نشده — شاگردها از تب تغذیه ثبت می‌کنند.','AI narrative':'روایت هوش مصنوعی','AI is not configured on this server — the table above is fully computed locally.':'هوش مصنوعی روی این سرور تنظیم نشده — جدول بالا کاملاً محلی محاسبه شده است.','AI report unavailable right now.':'گزارش هوش مصنوعی الان در دسترس نیست.','days without logs':'روز بدون ثبت','vs goal':'نسبت به هدف','avg':'میانگین','days':'روز','Protein below target':'پروتئین زیر هدف','Calories off target':'کالری خارج از هدف','Not logging food':'ثبت نمی‌کند','Hydration low':'آب کم','Weight trend off goal':'روند وزن دور از هدف','last 7 days':'۷ روز اخیر','No food logged yet — the student logs from their Nutrition tab.':'هنوز غذایی ثبت نشده — شاگرد از تب تغذیه ثبت می‌کند.','Assistant insights':'بینش‌های دستیار','No insights yet.':'هنوز بینشی نیست.','Assistant thread':'گفتگو با دستیار','last messages':'آخرین پیام‌ها','No assistant conversation yet.':'هنوز گفتگویی با دستیار نیست.','Meal':'وعده',
 /* v20 — Open Workspace redesign (bento overview) */
 'AI Insight':'بینش AI','Quick actions':'اکشن‌های سریع','Weekly insight':'بینش هفتگی','last 3 weeks':'۳ هفته اخیر','previous 3 weeks':'۳ هفته قبل','vs':'در برابر','Trend down — worth an analysis':'روند نزولی — ارزش تحلیل دارد','Trend up — keep the plan running':'روند صعودی — برنامه را ادامه بده','Stable — keep the plan running':'ثابت — برنامه را ادامه بده','Log sessions to unlock the weekly trend.':'برای فعال شدن روند هفتگی، جلسه‌ای ثبت کن.','Pending Workouts':'تمرین معلق','Burpee':'برپی (انفجاری کل بدن)','Mountain Climber':'کوهنورد (مانتین کلایمبر)','Jump Rope':'طناب زدن سرعتی','Squat Jump':'اسکوات پرشی (پلیومتریک)','High Knees':'دویدن درجا زانو بلند','Skater Hops':'پرش اسکیتر جانبی','Sprint / Run Drill':'تمرین دوی سرعتی و اینتروال','Bear Crawl':'حرکت خرس پویا (بیر کرال)','Animated Guide':'راهنمای متحرک','Animated Exercise Guide':'راهنمای متحرک حرکت','Standard execution & proper technique':'اجرای استاندارد و تکنیک صحیح','Preview animation':'پیش‌نمایش متحرک','No GIF':'بدون انیمیشن',
-'Primary Muscle':'عضله اصلی','Secondary Muscles':'عضلات کمکی','Coaching Cues':'نکات کلیدی مربیگری','Common Mistakes':'اشتباهات رایج','Discipline':'سبک تمرین','All Disciplines':'همه سبک‌ها','Bodybuilding & Strength':'بدنسازی و قدرتی','Conditioning & Athletics':'دوومیدانی و هوازی','Assign to Client':'افزودن به شاگرد','Target':'مقصد','Send to Workout Builder (custom session)':'ارسال به سازنده برنامه تمرینی','Add directly to client current routine':'افزودن مستقیم به برنامه فعال شاگرد','Coaching Note':'یادداشت و توصیه مربی','e.g. Focus on tempo and squeeze at peak':'مثلاً: تمرکز روی مکث و انقباض در اوج حرکت','Rest (sec)':'استراحت (ثانیه)','assigned to':'اختصاص داده شد به','No favorites yet — click the star on any card to create your curated list.':'هنوز حرکتی به علاقه‌مندی‌ها اضافه نشده است — با زدن ستاره روی هر کارت، گلچین مربی خود را بسازید.','Target Muscles':'عضلات هدف','Execution & Technique Guide':'راهنمای اجرا و بیومکانیک حرکت','Change or customize video link':'تغییر یا شخصی‌سازی لینک ویدیو','Custom YouTube or video link (optional)':'لینک اختصاصی یوتیوب یا ویدیو (اختیاری)','Save custom link':'ذخیره لینک اختصاصی','Reset to default':'بازنشانی به پیش‌فرض','CrossFit & Functional':'کراس‌فیت و فانکشنال','Barbell Thruster':'تراستر هالتر (اسکوات + پرس سرشانه)','Clean and Press':'کلین اند پرس (برداشتن وزنه از زمین تا بالای سر)','Battle Ropes':'بتل روپ (طناب‌های موج‌ساز سنگین)','Rope Climb':'صعود از طناب ژیمناستیک','Dumbbell Snatch':'یک‌ضرب دمبل (اسنچ انفجاری)','Turkish Get-Up':'ترکیش گت‌آپ (برخاستن ترکیه‌ای با کتل‌بل)','Box Jump':'باکس جامپ (پرش انفجاری روی جعبه)','Kettlebell Thruster':'تراستر با کتل‌بل','Fran WOD (21-15-9)':'فرن WOD (تراستر + بارفیکس)','Full-Body MetCon WOD':'مت‌کان پرتوان کل بدن','Client':'شاگرد','Target RPE / Intensity':'شدت تمرین (RPE)','Front Delts':'دلتوئید قدامی','Rear Delts':'دلتوئید خلفی','Upper Traps':'کول (ذوزنقه‌ای)','Brachialis':'براکیالیس','Anconeus':'عضله آنکونئوس','Feet Stabilizers':'تثبیت‌کننده‌های پا','Hip Flexors':'خم‌کننده‌های ران','Grip Muscles':'عضلات گیرش ساعد','Cardiovascular':'دستگاه قلبی‌عروقی','Stabilizers':'عضلات ثبات‌دهنده','Tibialis':'عضله درشت‌نی (تیبیالیس)'
+'Primary Muscle':'عضله اصلی','Secondary Muscles':'عضلات کمکی','Coaching Cues':'نکات کلیدی مربیگری','Common Mistakes':'اشتباهات رایج','Discipline':'سبک تمرین','All Disciplines':'همه سبک‌ها','Bodybuilding & Strength':'بدنسازی و قدرتی','Conditioning & Athletics':'دوومیدانی و هوازی','Assign to Client':'افزودن به شاگرد','Target':'مقصد','Send to Workout Builder (custom session)':'ارسال به سازنده برنامه تمرینی','Add directly to client current routine':'افزودن مستقیم به برنامه فعال شاگرد','Coaching Note':'یادداشت و توصیه مربی','e.g. Focus on tempo and squeeze at peak':'مثلاً: تمرکز روی مکث و انقباض در اوج حرکت','Rest (sec)':'استراحت (ثانیه)','assigned to':'اختصاص داده شد به','No favorites yet — click the star on any card to create your curated list.':'هنوز حرکتی به علاقه‌مندی‌ها اضافه نشده است — با زدن ستاره روی هر کارت، گلچین مربی خود را بسازید.','Target Muscles':'عضلات هدف','Execution & Technique Guide':'راهنمای اجرا و بیومکانیک حرکت','Change or customize video link':'تغییر یا شخصی‌سازی لینک ویدیو','Custom YouTube or video link (optional)':'لینک اختصاصی یوتیوب یا ویدیو (اختیاری)','Save custom link':'ذخیره لینک اختصاصی','Reset to default':'بازنشانی به پیش‌فرض','CrossFit & Functional':'کراس‌فیت و فانکشنال','Barbell Thruster':'تراستر هالتر (اسکوات + پرس سرشانه)','Clean and Press':'کلین اند پرس (برداشتن وزنه از زمین تا بالای سر)','Battle Ropes':'بتل روپ (طناب‌های موج‌ساز سنگین)','Rope Climb':'صعود از طناب ژیمناستیک','Dumbbell Snatch':'یک‌ضرب دمبل (اسنچ انفجاری)','Turkish Get-Up':'ترکیش گت‌آپ (برخاستن ترکیه‌ای با کتل‌بل)','Box Jump':'باکس جامپ (پرش انفجاری روی جعبه)','Kettlebell Thruster':'تراستر با کتل‌بل','Fran WOD (21-15-9)':'فرن WOD (تراستر + بارفیکس)','Full-Body MetCon WOD':'مت‌کان پرتوان کل بدن','Client':'شاگرد','Target RPE / Intensity':'شدت تمرین (RPE)','Front Delts':'دلتوئید قدامی','Rear Delts':'دلتوئید خلفی','Upper Traps':'کول (ذوزنقه‌ای)','Brachialis':'براکیالیس','Anconeus':'عضله آنکونئوس','Feet Stabilizers':'تثبیت‌کننده‌های پا','Hip Flexors':'خم‌کننده‌های ران','Grip Muscles':'عضلات گیرش ساعد','Cardiovascular':'دستگاه قلبی‌عروقی','Stabilizers':'عضلات ثبات‌دهنده','Tibialis':'عضله درشت‌نی (تیبیالیس)',
+/* Supplement Studio */
+'Supplement Studio':'استودیو مکمل','Supplement Plan':'برنامه مکمل','Supplement Plans':'برنامه‌های مکمل','Supplement Library':'کتابخانه مکمل','Smart Schedule':'برنامه زمان‌بندی هوشمند','Stack Manager':'تحلیل تداخل و استک','Safety Center':'مرکز ایمنی','Student Tracking':'پایش شاگردان','Review Center':'مرکز بازبینی',
+'Structured supplement planning, safety review, schedules, and student adherence monitoring.':'طراحی ساختاریافته برنامه مکمل، بررسی ایمنی، زمان‌بندی و پایش پایبندی شاگردان.',
+'Scan Label':'اسکن برچسب','Smart Label Scanner':'اسکنر هوشمند برچسب','Add Supplement':'افزودن مکمل','Create Supplement Plan':'ساخت برنامه مکمل','Create New Supplement Plan':'ساخت برنامه مکمل جدید','New Supplement Plan':'برنامه مکمل جدید',
+'Synced to database':'همگام با دیتابیس','Local workspace preview':'پیش‌نمایش محلی فضای کاری',
+'Active Plans':'برنامه‌های فعال','Students With Active Plans':'شاگردان دارای برنامه فعال','Pending Reviews':'بازبینی‌های معلق','Average Adherence':'میانگین پایبندی','Plans Needing Attention':'برنامه‌های نیازمند توجه','Reported Adverse Reactions':'عوارض گزارش‌شده',
+'Quick Actions':'اقدامات سریع','Add Supplement to Library':'افزودن مکمل به کتابخانه','Review Pending Plan':'بررسی برنامه معلق','View Student Tracking':'مشاهده پایش شاگردان',
+'Safety Alerts & Attention':'هشدارهای ایمنی و توجه','No unresolved safety alerts or flagged plans right now.':'در حال حاضر هشدار ایمنی حل‌نشده یا برنامه علامت‌گذاری‌شده‌ای وجود ندارد.',
+"Today's Upcoming Schedules":'زمان‌بندی‌های امروز','No active supplement schedules yet. Create and publish a plan to synchronize daily schedules.':'هنوز زمان‌بندی فعالی نیست. برای همگام‌سازی برنامه روزانه یک برنامه بسازید و منتشر کنید.',
+'Recently Modified Plans':'برنامه‌های اخیراً ویرایش‌شده','No supplement plans created yet.':'هنوز برنامه مکملی ساخته نشده است.','Create First Plan':'ساخت اولین برنامه',
+'Recent Activity Timeline':'خط زمانی فعالیت‌های اخیر','Activity timeline will populate as plans are published and students log adherence.':'با انتشار برنامه‌ها و ثبت مصرف شاگردان، خط زمانی فعالیت‌ها پر می‌شود.',
+'Ingredients':'مواد مؤثره','Commercial Products':'محصولات تجاری','Search ingredients or products…':'جستجوی ماده مؤثره یا محصول…',
+'Sort: Name':'مرتب‌سازی: نام','Sort: Evidence':'مرتب‌سازی: شواهد علمی','Sort: Recently Used':'مرتب‌سازی: استفاده اخیر',
+'Favorites':'محبوب‌ها','Showing Archived':'نمایش آرشیوشده‌ها','Active Only':'فقط فعال‌ها','Add Product':'افزودن محصول','Add Ingredient':'افزودن ماده مؤثره',
+'All Categories':'همه دسته‌ها','Protein':'پروتئین','Performance':'عملکردی','Amino Acids':'آمینواسیدها','Recovery':'ریکاوری','Vitamins':'ویتامین‌ها','Minerals':'مواد معدنی','Fatty Acids':'اسیدهای چرب','Specialized Supplements':'مکمل‌های تخصصی',
+'Verified Ref':'مرجع تاییدشده','Verified Reference':'مرجع تاییدشده','Coach Entry':'ورودی مربی','User-Entered':'ثبت‌شده توسط مربی','No description provided.':'توضیحی ثبت نشده است.',
+'Evidence':'شواهد','Allergens':'آلرژن‌ها','active ingredients':'ماده مؤثره فعال','Incomplete ingredient breakdown':'ترکیبات نامشخص','Profile':'پروفایل','Archive':'آرشیو','Restore':'بازیابی',
+'No matching supplements found. Try clearing filters or add a custom entry.':'مکمل منطبقی پیدا نشد. فیلترها را پاک کنید یا مورد جدیدی اضافه کنید.',
+'All Students':'همه شاگردان','All Statuses':'همه وضعیت‌ها','Plan':'برنامه','Items':'آیتم‌ها','Version':'نسخه','Safety':'ایمنی','Actions':'عملیات','Activate':'فعال‌سازی','Pause':'توقف موقت',
+'Draft':'پیش‌نویس','Pending Safety Review':'در انتظار بررسی ایمنی','Coach Approved':'تایید مربی','Student Acknowledged':'تایید مطالعه شاگرد','Under Review':'در حال بازبینی','Archived':'آرشیوشده',
+'No supplement plans match the current filters.':'هیچ برنامه مکملی با فیلترهای فعلی مطابقت ندارد.',
+'Back to Plans':'بازگشت به برنامه‌ها','Unsaved edits':'تغییرات ذخیره‌نشده','Save Draft':'ذخیره پیش‌نویس','Submit for Safety Review':'ارسال برای بررسی ایمنی','Publish Active Plan':'انتشار و فعال‌سازی برنامه',
+'1. Select Student':'۱. انتخاب شاگرد','2. Student Context':'۲. سوابق شاگرد','3. Select Supplements':'۳. انتخاب مکمل‌ها','4. Configure & Review':'۴. تنظیم و بازبینی',
+'Choose a student…':'یک شاگرد انتخاب کنید…','Plan Title':'عنوان برنامه','e.g. Hypertrophy Foundation Stack':'مثلاً: استک پایه هایپرتروفی','Timezone':'منطقه زمانی','Coach Notes (internal)':'یادداشت داخلی مربی',
+'Next: Review Student Info':'بعدی: بررسی سوابق شاگرد','Next: Select Supplements':'بعدی: انتخاب مکمل‌ها','Next: Configure Items':'بعدی: تنظیم آیتم‌ها','Previous':'قبلی',
+'Intake Medications':'داروهای فرم سلامت','Intake Injuries / Health':'آسیب‌ها / سوابق فرم سلامت','None reported':'گزارش نشده','Not recorded':'ثبت نشده',
+'Safety Center Disclosures':'اطلاعات مرکز ایمنی','Open in Safety Center':'باز کردن در مرکز ایمنی','Please select a student in Step 1 first.':'لطفاً ابتدا در مرحله ۱ یک شاگرد انتخاب کنید.',
+'Click to add to plan':'برای افزودن به برنامه کلیک کنید','Brand / serving entries':'محصولات تجاری / برندها','Add':'افزودن','Add Supplements':'افزودن مکمل‌ها',
+'Live Stack Check':'بررسی لحظه‌ای تداخل','Serving Amount':'تعداد سروینگ','Amount Value':'مقدار عددی','Frequency':'تکرار مصرف','Timing':'زمان مصرف','Custom Time':'ساعت دلخواه',
+'Label / Source Reference':'مرجع برچسب / منبع','Instructions for Student':'دستورالعمل برای شاگرد','Duplicate':'کپی','added to plan':'به برنامه اضافه شد',
+'Upon waking':'بلافاصله پس از بیداری','Morning':'صبح','Before workout':'قبل تمرین','During workout':'حین تمرین','After workout':'بعد تمرین','With breakfast':'همراه صبحانه','With lunch':'همراه ناهار','With dinner':'همراه شام','Before sleep':'قبل خواب','Custom time':'ساعت دلخواه',
+'Daily':'روزانه','2x daily':'۲ بار در روز','Training days only':'فقط روزهای تمرین','Rest days only':'فقط روزهای استراحت','3x / week':'۳ بار در هفته','As directed by coach':'طبق نظر مربی',
+'Daily & Weekly Schedule Engine':'موتور زمان‌بندی روزانه و هفتگی','Daily Timeline':'خط زمانی روزانه','Weekly Training-Synchronized Calendar':'تقویم هفتگی هماهنگ با تمرین',
+'Smart Schedule synchronizes supplement windows with the student training calendar. Supplement amounts are never modified automatically based on workout intensity.':'زمان‌بندی هوشمند پنجره‌های مصرف را با تقویم تمرین شاگرد هماهنگ می‌کند. مقادیر مکمل هرگز به‌صورت خودکار بر اساس شدت تمرین تغییر نمی‌کنند.',
+'No active supplement schedule items for this student on this day type.':'آیتم زمان‌بندی فعالی برای این شاگرد در این نوع روز وجود ندارد.',
+'scheduled items':'آیتم زمان‌بندی‌شده','serving':'سروینگ','ingredient':'ماده مؤثره','product':'محصول',
+'Stack Manager & Interaction Checker':'مدیریت استک و بررسی تداخل‌ها','Run Stack Analysis':'اجرای تحلیل استک','No plans available':'برنامه‌ای موجود نیست',
+'Highest Severity':'بالاترین سطح هشدار','findings':'یافته','active ingredients aggregated':'ماده مؤثره تجمیع‌شده','Ingredient':'ماده مؤثره','Occurrences':'تعداد تکرار','Total Declared Daily':'مجموع دوز روزانه','Sources':'منابع','Not declared':'اعلام نشده',
+'Guidance':'راهنمایی','Source':'منبع','No structured warnings detected in current data. Remember: absence of warnings is not proof of safety.':'در داده‌های فعلی هشدار ساختاریافته‌ای یافت نشد. توجه: نبود هشدار به معنای تضمین ایمنی نیست.',
+'Coach Review & Acknowledgement Notes':'یادداشت بررسی و تایید مربی','Acknowledge & Document':'تایید و مستندسازی',
+'This analysis checks only structured records available in Formadock. It does not detect every potential supplement, food, or drug interaction, and an absence of warnings is not proof of safety. Coaches are not medical professionals by default; seek qualified healthcare review when concerns arise.':'این تحلیل فقط داده‌های ساختاریافته ثبت‌شده در FormaDock را بررسی می‌کند، تمامی تداخل‌های احتمالی را تشخیص نمی‌دهد و نبود هشدار به معنای ایمنی قطعی نیست. مربیان به‌طور پیش‌فرض پزشک نیستند؛ در موارد نگران‌کننده با متخصص سلامت واجد شرایط مشورت کنید.',
+'Coaches are not medical professionals by default. This platform does not diagnose conditions or prescribe treatments. Serious unresolved safety alerts block plan activation until review is completed; refer to an appropriately qualified healthcare professional when indicated.':'مربیان به‌طور پیش‌فرض پزشک نیستند و این پلتفرم بیماری را تشخیص یا درمان تجویز نمی‌کند. هشدارهای ایمنی جدیِ حل‌نشده تا زمان تکمیل بررسی مانع فعال‌سازی برنامه می‌شوند؛ در صورت لزوم به پزشک یا متخصص تغذیه ارجاع دهید.',
+'Student Safety Profile':'پروفایل ایمنی شاگرد','Reported Allergies (comma-separated)':'حساسیت‌های گزارش‌شده (با کاما جدا کنید)','Reported Medication Use (comma-separated)':'داروهای مصرفی (با کاما جدا کنید)',
+'Health Disclosures (comma-separated)':'سوابق سلامت (با کاما جدا کنید)','Contraindications & Allergens':'موارد منع مصرف و آلرژن‌ها','Contraindication Records (comma-separated)':'موارد منع مصرف (با کاما جدا کنید)',
+'Safety Status':'وضعیت ایمنی','No known issue identified in available records':'مورد نگران‌کننده‌ای در سوابق موجود یافت نشد','Caution':'احتیاط','Professional review required':'نیاز به بررسی تخصصی پزشکی','Informational':'اطلاع‌رسانی',
+'Supplement Safety Notes':'یادداشت‌های ایمنی مکمل','Save Safety Profile':'ذخیره پروفایل ایمنی','Configurable Safety Rules':'قوانین ایمنی قابل تنظیم','Add Safety Rule':'افزودن قانون ایمنی',
+'Student Adherence Logs':'گزارش پایبندی شاگردان','Student Feedback & Adverse Reactions':'بازخورد شاگردان و عوارض گزارش‌شده','No adherence logs recorded yet for this filter.':'هنوز گزارشی برای این فیلتر ثبت نشده است.','No student feedback or adverse reactions reported.':'هنوز بازخورد یا عارضه‌ای گزارش نشده است.',
+'Taken':'مصرف شده','Missed':'مصرف نشده','Forgotten':'فراموش شده','Skipped':'رد شده','Not applicable':'غیرقابل اعمال',
+'Adverse Reaction':'عارضه جانبی','Sleep':'خواب','Digestive':'گوارش','Flagged for review. Recommend medical evaluation when warranted; never auto-modify plan.':'برای بازبینی علامت‌گذاری شد. در صورت لزوم ارزیابی پزشکی توصیه شود؛ برنامه هرگز خودکار تغییر نمی‌کند.',
+'Adherence & Outcome Filters':'فیلترهای پایبندی و نتایج','All Days':'همه روزها','Training Days':'روزهای تمرین','Rest Days':'روزهای استراحت',
+'Overall Adherence':'پایبندی کل','Taken Logs':'مصرف‌های ثبت‌شده','Missed / Skipped':'از دست رفته / رد شده','Adverse Reactions':'عوارض گزارش‌شده','Plan Versions':'نسخه‌های برنامه',
+'Daily Adherence Trend':'روند پایبندی روزانه','Student Adherence Breakdown':'تفکیک پایبندی شاگردان','taken':'مصرف شده','No adherence logs yet to chart trends.':'هنوز گزارشی برای رسم روند ثبت نشده است.',
+'Observational adherence and feedback logs show correlations only and do not establish clinical efficacy or causation.':'گزارش‌های پایبندی و بازخورد صرفاً همبستگی مشاهده‌ای را نشان می‌دهند و اثبات‌کننده اثربخشی بالینی یا رابطه علت و معلولی نیستند.',
+'Review Queue':'صف بازبینی','Version History & Compare':'تاریخچه نسخه‌ها و مقایسه','Experiment Journal':'ژورنال مشاهده آزمایشی','New Journal Entry':'ثبت ژورنال جدید',
+'Complete Review':'تکمیل بازبینی','Review queue is clear.':'صف بازبینی خالی است.','Compare Versions':'مقایسه نسخه‌ها','Comparison':'مقایسه','Added':'اضافه‌شده','Removed':'حذف‌شده','Changed':'تغییریافته','Published':'منتشرشده','Snapshot':'اسنپ‌شات',
+'Structured observation journals record baseline metrics and subjective feedback. These observations do not establish clinical efficacy or causation.':'ژورنال‌های مشاهده، سنجه‌های پایه و بازخورد شاگرد را ثبت می‌کنند و اثبات‌کننده اثربخشی بالینی یا علیت نیستند.',
+'No experiment journals created yet.':'هنوز ژورنال مشاهده‌ای ثبت نشده است.','Supplement Studio Settings':'تنظیمات استودیو مکمل','Default Timezone':'منطقه زمانی پیش‌فرض','Data Retention (days)':'مدت نگهداری داده (روز)','Reminder Offset (minutes)':'زمان یادآور (دقیقه قبل)',
+'Enable schedule reminders by default':'فعال‌سازی پیش‌فرض یادآورها','Require student acknowledgement of published plans':'الزام تایید مطالعه برنامه توسط شاگرد','Store future catalog/vendor metadata fields (no store/checkout active)':'نگهداری فیلدهای متادیتای کاتالوگ/فروشنده برای آینده (بدون فروشگاه فعال)','Save Settings':'ذخیره تنظیمات',
+'Supplement Plans & Safety':'برنامه‌های مکمل و ایمنی','Open in Studio':'باز کردن در استودیو',"Today's Supplements":'مکمل‌های امروز','Skip':'رد کردن','Open Supplement Plan & Feedback':'مشاهده برنامه مکمل و ثبت بازخورد',
+'plan(s) available':'برنامه موجود است','Daily Supplement Schedule':'برنامه روزانه مکمل','Weekly Adherence':'پایبندی هفتگی','scheduled entries taken':'وعده از برنامه مصرف شده',
+'Feedback & Adverse Reactions':'بازخورد و گزارش عوارض','Sleep Feedback':'بازخورد خواب','Digestive Feedback':'بازخورد گوارش','General Notes':'یادداشت کلی','Report discomfort':'گزارش ناراحتی خفیف','Report adverse reaction (flags plan for review)':'گزارش عارضه جانبی (برنامه را برای بازبینی علامت‌گذاری می‌کند)','Severity':'شدت','Submit Feedback':'ارسال بازخورد',
+'Acknowledge Plan':'تایید دریافت برنامه','No active supplement plan yet':'هنوز برنامه مکمل فعالی ندارید','When your coach publishes a supplement plan, your daily schedule and tracking will appear here.':'وقتی مربی شما برنامه مکمل را منتشر کند، زمان‌بندی روزانه و ثبت مصرف اینجا نمایش داده می‌شود.',
+'Extracted label data is UNVERIFIED draft information until reviewed and explicitly confirmed by the coach.':'داده‌های استخراج‌شده از برچسب تا زمان بازبینی و تایید صریح مربی تاییدنشده محسوب می‌شوند.',
+'Upload Product Label Image':'بارگذاری تصویر برچسب محصول','Confirm & Save Verified Label':'تایید و ذخیره برچسب معتبر','Safety Considerations':'ملاحظات ایمنی','Known Interactions':'تداخل‌های شناخته‌شده','References':'منابع',
+'strong':'قوی','moderate':'متوسط','emerging':'نوظهور','limited':'محدود','unspecified':'نامشخص','user_entered':'ورودی مربی','powder':'پودر','softgel':'سافت‌ژل','pending':'در انتظار','resolved':'حل‌شده','active':'فعال','Dairy':'لبنیات','Milk':'شیر','Fish':'ماهی','Soy (lecithin)':'سویا (لسیتین)','Analytics':'تحلیل و آمار'
 };
 const TR = {"Dashboard":"Panel","Clients":"Danışanlar","Workouts":"Antrenmanlar","Calendar":"Takvim","Progress":"İlerleme","Measurements":"Ölçümler","Nutrition":"Beslenme","Templates":"Şablonlar","Exercise Library":"Egzersiz Kütüphanesi","Notes":"Notlar","Messages":"Mesajlar","Settings":"Ayarlar","Help":"Yardım","Collapse":"Daralt","Workspace":"Çalışma Alanı","Manage":"Yönet","More":"Daha Fazla","Search clients, foods, plans, meals…":"Danışan, besin, plan veya öğün ara…","Quick Add":"Hızlı Ekle","Create":"Oluştur","Mark all read":"Tümünü okundu işaretle","PRO PLAN":"PRO PLAN","Coach Soroush":"Antrenör Soroush","Coach":"Antrenör","Client":"Danışan","Switch to light theme":"Açık temaya geç","Switch to dark theme":"Koyu temaya geç","Dark theme":"Koyu tema","Light theme":"Açık tema","Your Workouts":"Antrenmanlarınız","Preview exercises":"Egzersizleri önizle","Help center — docs & shortcuts":"Yardım merkezi — belgeler ve kısayollar","Sign out":"Çıkış Yap","Signed out":"Çıkış yapıldı","Welcome back, Coach":"Tekrar hoş geldiniz, Hocam","Done":"Tamamlandı","Switch role":"Rol Değiştir","Exit demo":"Demodan Çık","Reply":"Yanıtla","Add Client":"Danışan Ekle","Create Workout":"Antrenman Oluştur","Create Challenge":"Meydan Okuma Oluştur","Schedule Session":"Seans Planla","Add Measurement":"Ölçüm Ekle","Create Template":"Şablon Oluştur","Add Exercise":"Egzersiz Ekle","Create Note":"Not Yaz","Create Nutrition Plan":"Beslenme Planı Oluştur","PROFESSIONAL COACH WORKSPACE":"PROFESYONEL ANTRENÖR ÇALIŞMA ALANI","Run your coaching business like a pro.":"Antrenörlük işinizi profesyonelce yönetin.","One workspace for every client":"Tüm danışanlar tek bir çalışma alanında","Plan workouts in minutes — not hours":"Antrenmanları saatlerce değil, dakikalar içinde planlayın","Progress, measurements & notes together":"İlerleme, ölçümler ve notlar bir arada","Your decisions. Zero automation.":"Karar antrenöründür. Sıfır kontrol kaybı.","\"CoachMint replaced four different tools for me. Everything about my clients finally lives in one place.\"":"\"CoachMint benim için dört farklı uygulamanın yerini aldı. Danışanlarımla ilgili her şey tek bir yerde.\"","— Arman T. · Online Coach, 63 clients":"— Arman T. · Online Antrenör, 63 danışan","Welcome":"Hoş Geldiniz","Enter your name":"Adınızı girin","AI Draft":"Yapay Zeka Taslağı","AI Workout Assistant":"Yapay Zeka Antrenman Asistanı","Drafts a workout from the client profile — you review, edit and publish. Nothing is automatic.":"Danışan profilinden bir antrenman taslağı hazırlar — inceler, düzenler ve yayınlarsınız. Hiçbir şey otomatik yapılmaz.","Focus / limitations":"Odak / Kısıtlamalar","e.g. knee pain on deep squats · dumbbells only":"Örn. Derin squat sırasında diz ağrısı · Sadece dumbbell","Generate draft":"Taslak Oluştur","Generating…":"Oluşturuluyor…","AI credits this month":"Bu ayki AI kredisi","AI monthly quota reached":"Aylık AI kotasına ulaşıldı","AI is not configured on the server":"Sunucuda AI yapılandırılmamış","AI service unavailable — try again":"AI servisi kullanılamıyor — tekrar deneyin","AI draft loaded — review, edit, then publish":"AI taslağı yüklendi — inceleyin, düzenleyin ve yayınlayın","AI Assistant":"Yapay Zeka Asistanı","Knows your workspace":"Çalışma alanınızı tanır","Hi coach! I can see your whole workspace — clients, workouts, meals, measurements and messages. Ask me anything, or tap 📊 for this week's report.":"Merhaba Koç! Çalışma alanınızdaki her şeyi görebiliyorum — danışanlar, antrenmanlar, öğünler, ölçümler ve mesajlar. İstediğinizi sorun veya bu haftanın raporu için 📊 simgesine dokunun.","Clear chat":"Sohbeti Temizle","Ask anything — clients, workouts, meals, measurements, messages, billing…":"İstediğinizi sorun — danışanlar, antrenmanlar, öğünler, ölçümler, mesajlar, faturalandırma…","Ask the AI assistant…":"AI asistanına sorun…","AI daily quota reached":"Günlük AI kotasına ulaşıldı","Weekly report":"Haftalık Rapor","Apply":"Uygula","Let the AI apply changes":"Değişiklikleri AI uygulasın","Describe the change to apply…":"Uygulanacak değişikliği açıklayın…","Done — changes applied":"Tamamlandı — değişiklikler uygulandı","Nothing was changed":"Hiçbir değişiklik yapılmadı","A client with this name exists":"Bu isimde bir danışan zaten var","Invalid values":"Geçersiz değerler","Change failed":"Değişiklik başarısız oldu","Camera form check":"Kamera ile Form Kontrolü","Accuracy":"Doğruluk","Standard":"Standart","High":"Yüksek","High (slower)":"Yüksek (daha yavaş)","Standard (faster)":"Standart (daha hızlı)","Body outline":"Vücut Silüeti","Smart Reports":"Akıllı Raporlar","Auto daily":"Otomatik Günlük","Every client analyzed — score, trends and what needs your attention":"Her danışan analiz edilir — puan, trendler ve ilgi gereken durumlar","Workspace health":"Çalışma Alanı Sağlığı","Clients analyzed":"Analiz Edilen Danışanlar","Need attention":"İlgi Gerektirenler","Full report":"Tam Rapor","Smart report":"Akıllı Rapor","Score":"Puan","Weight trend":"Kilo Trendi","Not enough data":"Yetersiz veri","Gaining":"Kilo alıyor","Losing":"Kilo veriyor","Stable":"Sabit","Workout completion":"Antrenman Tamamlama","No workouts yet":"Henüz antrenman yok","Last contact":"Son İletişim","No client messages yet":"Henüz danışan mesajı yok","Form checks":"Form Kontrolleri","avg":"ort.","Missing":"Eksik","Needs attention":"İlgi Gerektiriyor","All good — keep the plan running":"Her şey yolunda — plana devam edin","Low workout completion":"Düşük antrenman tamamlama","Weight moving away from goal":"Kilo hedeften uzaklaşıyor","Silent for 2+ weeks":"2+ haftadır haber yok","Quiet this week":"Bu hafta sessiz","No nutrition plan":"Beslenme planı yok","Form needs work":"Form üzerinde çalışılmalı","clients need attention":"danışan ilgi gerektiriyor","Analyze":"Analiz Et","what should I change this week?":"Bu hafta neyi değiştirmeliyim?","Hello":"Merhaba","Build":"Oluştur","Better Habits":"İyi Alışkanlıklar","Ongoing challenge":"Devam Eden Meydan Okuma","Daily Report":"Günlük Rapor","Health Grade":"Sağlık Derecesi","Perfect progress dude, keep going to apply your fitness activity":"Harika ilerleme, fitness hedeflerine doğru kararlılıkla devam et","Health Metrics":"Sağlık Metrikleri","Calories":"Kalori","Heart beat":"Nabız","Week":"Hafta","Day":"Gün","Month":"Ay","App Theme":"Uygulama Teması","FitFlow":"FitFlow","Carbon":"Carbon","Ocean":"Ocean","Sunset":"Sunset","CoachMint":"CoachMint","Charcoal · lime":"Kömür · Limon","Black · white":"Siyah · Beyaz","Navy · cyan":"Lacivert · Turkuaz","Plum · amber":"Mürdüm · Kehribar","Applies to this device only":"Yalnızca bu cihazda geçerlidir","Auto-Detect (AI)":"Otomatik Tespit (Yapay Zeka)","Zero-touch · Real-time motion classifier":"Dokunmadan · Gerçek zamanlı hareket sınıflandırıcı","Detected":"Algılandı","Normal":"Normal","Mild":"Hafif","Severe":"İleri Derece","Level":"Seviye","Tilt":"Eğim / Eğrilik","Turn on notifications":"Bildirimleri Aç","Notifications on 🔔":"Bildirimler açık 🔔","Notifications blocked — enable them in browser settings":"Bildirimler engellendi — tarayıcı ayarlarından izin verin","Push is not configured on the server":"Sunucuda anlık bildirim ayarlanmamış","Could not enable notifications":"Bildirimler etkinleştirilemedi","Install CoachMint":"CoachMint’i Yükle","Full screen, offline-ready, like an app":"Tam ekran, çevrimdışı çalışmaya hazır bir uygulama gibi","Install":"Yükle","Add it to your home screen — full screen and offline-ready, like an app:":"Ana ekranınıza ekleyin — tam ekran ve çevrimdışı hazır:","1. Tap the Share button":"1. Paylaş düğmesine dokunun","2. Choose \"Add to Home Screen\"":"2. \"Ana Ekrana Ekle\"yi seçin","3. Open CoachMint from your home screen":"3. Ana ekranınızdan CoachMint’i açın","Got it":"Anladım","Runs on your device — the video never leaves it. Stand so your whole body is visible.":"Cihazınızda çalışır — video asla dışarı aktarılmaz. Tüm vücudunuz görünecek şekilde durun.","Squat":"Squat","Hinge / Deadlift":"Deadlift / Kalça Menteşesi","Push-up":"Şınav (Push-up)","Shoulder Press":"Omuz Presi (Shoulder Press)","Bicep Curl":"Biceps Curl","Plank":"Plank","Knees · depth · torso":"Dizler · derinlik · gövde","Hips · back line":"Kalça · sırt hattı","Elbows · body line":"Dirsekler · vücut hattı","Elbows · path":"Dirsekler · hareket yolu","Elbow · no swing":"Dirsek · savurma yok","Hold · body line":"Pozisyonu koru · gövde hattı","Start form check":"Form kontrolünü başlat","Point the camera at yourself — reps and form are checked on your device":"Kamerayı kendinize çevirin — tekrarlar ve form cihazınızda kontrol edilir","Reps":"Tekrar","Hold":"Bekleme","Form score":"Form Puanı","Range of motion":"Hareket Açısı (ROM)","Flip camera":"Kamerayı Çevir","Loading the pose engine…":"Duruş motoru yükleniyor…","Camera permission is required for form check":"Form kontrolü için kamera izni gereklidir","Camera is not available on this device":"Bu cihazda kamera kullanılamıyor","Finish & save":"Bitir ve Kaydet","Stop":"Durdur","Retake":"Yeniden Çek","Save report":"Raporu Kaydet","Report saved":"Rapor kaydedildi","Report saved — your coach can see it":"Rapor kaydedildi — antrenörünüz görebilir","Good form":"Harika form","Shallow depth":"Yetersiz derinlik","Uneven left/right":"Sol/sağ dengesizliği","Torso collapses":"Gövde öne düşüyor","Back rounds":"Sırt yuvarlanıyor","Hips sag":"Kalça aşağı sarkıyor","Partial range":"Eksik hareket açısı","Body swing":"Vücudu savurma","Voice cues":"Sesli Yönlendirme","Motion trail":"Hareket İzi","Tempo":"Tempo","VBT Speed":"VBT Hızı","Velocity loss":"Hız Kaybı","Knee valgus":"Diz valgusu (içe çökme)","Neck hyper-extended":"Boyun aşırı gergin","Posture Screen (Front)":"Duruş Analizi (Ön Görünüm)","Posture Screen (Side)":"Duruş Analizi (Yan Görünüm)","Medical Body Scan (AI)":"Tıbbi Vücut Taraması (AI)","Leanness / Adiposity · Waist-Height · Posture":"Yağ / İncelik · Bel/Boy · Postür","Sports-Medical Body Scan":"Spor Hekimliği Vücut Taraması","Est. Body Fat":"Tahmini Yağ","Waist/Height":"Bel/Boy","V-Taper":"V-Oranı (Omuz/Bel)","Sync estimated measurements to client profile":"Tahmini ölçümleri danışan profiline kaydet","Stand straight in A-pose (arms slightly away from sides)":"Dik durun ve kollarınızı yanlardan hafifçe açın (A-pozisyonu)","Underweight / Lean":"Düşük Kilo / İnce Yapı","Athletic / Muscular":"Atletik / Kaslı","Balanced / Healthy":"Dengeli / Sağlıklı","Mild Overweight / Fat Loss Focus":"Hafif Fazla Kilo / Yağ Yakımı","High Adiposity / Visceral Risk":"Yüksek Yağlanma / Viseral Risk","Uneven shoulder height":"Omuz seviyesi eşitsizliği","Pelvic lateral tilt":"Pelvik yan eğrilik","Genu valgum (knock-knees)":"X bacak (Genu valgum)","Forward head posture":"İleri baş duruşu","Thoracic kyphosis (rounded back)":"Sırt kamburluğu (Kifoz)","Anterior pelvic tilt (lordosis)":"Aşırı bel çukurluğu (Lordoz)","AI Biomechanical Analysis":"Yapay Zeka Biyomekanik Analizi","Fatigue threshold (VBT >20%)":"Yorgunluk eşiği (VBT >%20)","Posture":"Duruş / Postür","Generate AI Analysis":"AI Analizi Oluştur","Form reports":"Form Raporları","No report yet — run a form check":"Henüz rapor yok — bir form kontrolü yapın","New check":"Yeni Kontrol","Add a client first":"Önce bir danışan ekleyin","Weekly report, please":"Haftalık raporu hazırla","Draft a reply, please":"Bir yanıt taslağı hazırla","AI draft reply":"Yapay Zeka Yanıt Taslağı","AI draft ready — edit and send":"AI taslağı hazır — düzenleyin ve gönderin","AI Analysis":"Yapay Zeka Analizi","Analyzing client data…":"Danışan verileri analiz ediliyor…","Suggested calorie & macros":"Önerilen kalori ve makrolar","Suggested actions":"Önerilen eylemler","Save as client note":"Danışan notu olarak kaydet","Saved as client note":"Danışan notu olarak kaydedildi","Client not found in synced data":"Danışan senkronize verilerde bulunamadı","critical":"kritik","warning":"uyarı","ok":"normal","high":"yüksek","medium":"orta","low":"düşük","weight-trend":"kilo trendi","adherence":"uyum","engagement":"etkileşim","Welcome back":"Tekrar Hoş Geldiniz","Sign in to your CoachMint workspace.":"CoachMint çalışma alanınıza giriş yapın.","Email":"E-posta","Password":"Şifre","Remember me":"Beni hatırla","Forgot password?":"Şifrenizi mi unuttunuz?","Sign In":"Giriş Yap","or":"veya","Continue with Google":"Google ile devam et","New to CoachMint?":"CoachMint’te yeni misiniz?","Request access":"Erişim talep et","Prefer to buy a plan first?":"Önce bir plan satın almak ister misiniz?","See plans":"Planları gör","Reset link sent to your email":"Sıfırlama bağlantısı e-postanıza gönderildi","Access request sent":"Erişim talebi gönderildi","Send reset link":"Sıfırlama bağlantısı gönder","We will send a reset link to this address if it exists":"Bu adres sistemde kayıtlıysa bir sıfırlama bağlantısı gönderilecektir","Set a new password":"Yeni şifre belirleyin","Password updated — sign in with your new password":"Şifre güncellendi — yeni şifrenizle giriş yapın","Invalid or expired reset link":"Geçersiz veya süresi dolmuş sıfırlama bağlantısı","Self-hosted mode — reset link":"Self-hosted modu — sıfırlama bağlantısı","Password must be 8+ characters":"Şifre en az 8 karakter olmalıdır","Buy":"Satın Al","Opening the shop website…":"Mağaza sayfası açılıyor…","Subscription":"Abonelik","Plans & billing":"Planlar ve Faturalandırma","Preferences":"Tercihler","List":"Liste","Grid":"Izgara","No notes yet":"Henüz not yok","Write your first note for this client":"Bu danışan için ilk notunuzu yazın","Try a different filter":"Farklı bir filtre deneyin","Announce":"Duyuru","New announcement":"Yeni Duyuru","Write the announcement…":"Duyuruyu yazın…","Send to all clients":"Tüm danışanlara gönder","Announcement sent":"Duyuru gönderildi","Goes to every active client as a direct message":"Tüm aktif danışanlara doğrudan mesaj olarak iletilir","Schedule change next week":"Gelecek hafta program değişikliği","Message templates":"Mesaj Şablonları","New template":"Yeni Şablon","Template name":"Şablon Adı","Template text":"Şablon Metni","Template saved ✓":"Şablon kaydedildi ✓","A template with this name exists":"Bu isimde bir şablon zaten var","Inserted into the composer":"Mesaj kutusuna eklendi","Template name and text are required":"Şablon adı ve metni gereklidir","No templates yet":"Henüz şablon yok","Session packages":"Seans Paketleri","Packages":"Paketler","Sessions almost used":"Seanslar tükenmek üzere","Add pack":"Paket Ekle","Pack name":"Paket Adı","Pack added ✓":"Paket eklendi ✓","Pack deleted":"Paket silindi","Used":"Kullanılan","left":"kalan","Sessions remaining":"Kalan Seanslar","No packages yet — sell sessions as a pack and CoachMint counts them down automatically":"Henüz paket yok — seansları paket olarak satın, CoachMint otomatik saysın","remaining — offer a new pack":"kaldı — yeni paket teklif edin","Intake form":"Danışan Bilgi Formu","Fill intake form":"Bilgi formunu doldur","Intake form missing":"Bilgi formu doldurulmamış","Review the health questionnaire before the first session":"İlk seanstan önce sağlık anketini inceleyin","Submitted":"Gönderildi","The client has not submitted the intake form yet":"Danışan henüz bilgi formunu göndermedi","Intake form saved ✓":"Bilgi formu kaydedildi ✓","Answer all questions":"Tüm soruları yanıtlayın","Your coach needs your health background before the first session":"Antrenörünüz ilk seanstan önce sağlık geçmişinize ihtiyaç duyar","Emergency contact (name & phone)":"Acil durum kontağı (Ad ve Telefon)","Injuries or medical conditions":"Sakatlıklar veya tıbbi durumlar","Current medications":"Kullanılan ilaçlar","Chest pain or dizziness during exercise?":"Egzersiz sırasında göğüs ağrısı veya baş dönmesi var mı?","Heart condition diagnosed by a doctor?":"Doktor tarafından teşhis edilmiş kalp rahatsızlığı var mı?","Bone or joint problem that could worsen?":"Kötüleşebilecek kemik veya eklem problemi var mı?","Currently doing other training?":"Şu anda başka bir antrenman yapıyor musunuz?","Main goal & expectations":"Ana hedef ve beklentiler","Yes":"Evet","No":"Hayır","Submit":"Gönder","Photo added ✓":"Fotoğraf eklendi ✓","Add one more photo to compare":"Karşılaştırmak için bir fotoğraf daha ekleyin","Template deleted":"Şablon silindi","Photo sent — waiting for coach approval":"Fotoğraf gönderildi — antrenör onayı bekleniyor","Photo limit reached — delete an older photo first":"Fotoğraf sınırına ulaşıldı — önce eski bir fotoğrafı silin","Photo storage is full — delete some photos first":"Fotoğraf alanı dolu — önce birkaç fotoğraf silin","Photo deleted":"Fotoğraf silindi","Approved ✓":"Onaylandı ✓","Pending approval":"Onay bekliyor","Approve":"Onayla","No photos yet — add the first one":"Henüz fotoğraf yok — ilkini ekleyin","My Photos":"Fotoğraflarım","Add photo":"Fotoğraf Ekle","photos":"fotoğraf","Your coach will see this photo. Upload?":"Antrenörünüz bu fotoğrafı görecektir. Yüklensin mi?","Weight Target":"Hedef Kilo","Target Weight":"Hedef Kilo","Target Date":"Hedef Tarih","Goal progress":"Hedef İlerlemesi","My Goal":"Hedefim","Print / PDF":"Yazdır / PDF","Allow pop-ups to print":"Yazdırmak için açılır pencerelere izin verin","Nothing to print — the builder is empty":"Yazdırılacak bir şey yok — antrenman oluşturucu boş","Nothing to publish — add at least one exercise":"Yayınlanacak bir şey yok — en az bir egzersiz ekleyin","Exercise":"Egzersiz","Sets × Reps":"Set × Tekrar","Load":"Yükle","Rest":"Dinlenme","Foods":"Besinler","Meal time":"Öğün Saati","Close":"Kapat","Meat":"Et","Chicken":"Tavuk","Fish":"Balık","Eggs":"Yumurta","Dairy":"Süt Ürünleri","Rice & Grains":"Pirinç ve Tahıllar","Bread":"Ekmek","Fruit":"Meyve","Vegetables":"Sebzeler","Nuts":"Kuruyemiş","Oils":"Yağlar","Drinks":"İçecekler","Supplements":"Takviyeler","Other":"Diğer","Bodybuilding & Fitness":"Vücut Geliştirme ve Fitness","Powerlifting":"Powerlifting","Running & Endurance":"Koşu ve Dayanıklılık","Team Sports":"Takım Sporları","General Fitness":"Genel Fitness","Online coaching":"Online Antrenörlük","In-person / gym":"Yüz yüze / Spor Salonu","Hybrid":"Hibrit","Just starting":"Yeni başlıyorum","Less than 5 clients":"5 danışandan az","Growing":"Büyüyorum","5 – 30 clients":"5 – 30 danışan","Established":"Köklü / Profesyonel","More than 30 clients":"30 danışandan fazla","Program design":"Program Hazırlama","Nutrition planning":"Beslenme Planlaması","Progress tracking":"İlerleme Takibi","Client management":"Danışan Yönetimi","Set up your workspace":"Çalışma alanınızı kurun","Which sport do you coach?":"Hangi branşta antrenörlük yapıyorsunuz?","How do you coach?":"Nasıl antrenörlük yapıyorsunuz?","How many clients do you have?":"Kaç danışanınız var?","What do you do most?":"En çok hangi alana odaklanıyorsunuz?","Skip for now":"Şimdilik Atla","Finish":"Tamamla","More sports are coming — pick the closest one for now":"Daha fazla branş eklenecek — şimdilik en yakın olanı seçin","This becomes your home screen — change it anytime in Settings":"Bu ana ekranınız olacak — Ayarlar’dan istediğiniz zaman değiştirebilirsiniz","Workspace tailored ✓ — change it later in Settings":"Çalışma alanı özelleştirildi ✓ — sonra Ayarlar’dan değiştirebilirsiniz","Setup wizard":"Kurulum Sihirbazı","Sport, coaching style and home screen":"Branş, antrenörlük tarzı ve ana ekran","Redo":"Yeniden Yap","Suggested":"Önerilen","No templates for this sport yet":"Bu branş için henüz şablon yok","Build one in the builder and save it as a template":"Oluşturucuda bir tane hazırlayıp şablon olarak kaydedin","Show all templates":"Tüm şablonları göster","Saved workouts":"Kayıtlı Antrenmanlar","New workout":"Yeni Antrenman","Load into the builder":"Oluşturucuya yükle","Workout deleted":"Antrenman silindi","No saved workouts yet — build one below":"Henüz kayıtlı antrenman yok — aşağıdan oluşturun","Could not load coaches":"Antrenörler yüklenemedi","Admin error":"Yönetici hatası","Retry":"Tekrar Dene","Search by name or email":"İsim veya e-posta ile ara","Client Retention & Health":"Danışan Devamlılığı ve Sağlığı","Retention":"Bağlılık / Devamlılık","Active Athletes":"Aktif Sporcular","athletes on hold / inactive":"dondurulan / inaktif sporcu","High engagement predicts 92% renewal":"Yüksek etkileşim %92 yenileme öngörür","Roster Health Breakdown":"Danışan Sağlık Dağılımı","On Track":"Hedefte","Check-in":"Durum Bildirimi (Check-in)","At Risk":"Risk Altında","Nudge":"Hatırlat","Shortcuts":"Kısayollar","AI Coach Intelligence":"AI Antrenör Zekası","Weekly Briefing":"Haftalık Brifing","Auto Daily":"Otomatik Günlük","Squad Adherence":"Takım Uyum Oranı","completion rate across":"genel tamamlama oranı:","clients with":"danışan:","completed workouts.":"tamamlanan antrenman.","Recovery Flag":"Toparlanma Uyarısı","Progression Milestone":"İlerleme Kilometre Taşı","Open Smart Reports":"Akıllı Raporları Aç","Client Check-ins":"Danışan Check-in’leri","Missed 2 sessions — risk of drop-off":"2 seans kaçırıldı — bırakma riski","missed sessions":"kaçırılan seans","risk of drop-off":"bırakma riski","All athletes on track — no drop-off risk detected":"Tüm sporcular hedefte — bırakma riski tespit edilmedi","Team Check-in":"Takım Durumu","All client messages and check-ins answered.":"Tüm danışan mesajları ve check-in’leri yanıtlandı.","is on":"programında:","(Week":"(Hafta","Sign in to CoachMint":"CoachMint’e Giriş Yap","Choose your role":"Rolünüzü Seçin","I am a Coach":"Antrenörüm","Manage clients, build workouts, track progress":"Danışanları yönetin, antrenman yazın, ilerlemeyi izleyin","I am a Client":"Danışanım","See your workouts, progress and nutrition":"Antrenmanlarınızı, ilerlemenizi ve beslenmenizi görün","Back":"Geri","Coach sign in":"Antrenör Girişi","Create coach account":"Antrenör Hesabı Oluştur","Create account":"Hesap Oluştur","Have an account?":"Hesabınız var mı?","Full name":"Ad Soyad","Your name":"Adınız","8+ characters":"8+ karakter","14-day free trial · no card required":"14 gün ücretsiz deneme · kart gerekmez","Welcome back to your workspace":"Çalışma alanınıza tekrar hoş geldiniz","Explore the demo":"Demoyu Keşfet","Demo mode — sign up to save online":"Demo modu — çevrimiçi kaydetmek için kaydolun","Creating your account…":"Hesabınız oluşturuluyor…","Signing in…":"Giriş yapılıyor…","Could not reach server":"Sunucuya ulaşılamadı","Enter name, valid email, password 8+ chars":"İsim, geçerli e-posta ve 8+ karakter şifre girin","Enter email and password":"E-posta ve şifrenizi girin","Demo — not signed in":"Demo — giriş yapılmadı","Demo: any credentials work":"Demo: tüm bilgilerle giriş yapılabilir","Choose your account (demo)":"Hesabınızı seçin (demo)","Demo client account":"Demo danışan hesabı — antrenörle senkronize portalı görün","Continue":"Devam Et","Here's what's happening with your clients today.":"Danışanlarınızın bugünkü durum özeti:","Wed, Jul 8 2026":"8 Temmuz 2026, Çarşamba","Total Clients":"Toplam Danışan","Active Clients":"Aktif Danışanlar","Sessions Today":"Bugünkü Seanslar","Upcoming Sessions":"Yaklaşan Seanslar","This week":"Bu hafta","Today's Schedule":"Bugünün Programı","Open calendar →":"Takvimi aç →","Completed":"Tamamlandı","Scheduled":"Planlandı","Assessment":"Değerlendirme","Session options":"Seans seçenekleri","Quick Actions":"Hızlı Eylemler","Clients Needing Attention":"İlgi Gerektiren Danışanlar","Program ending soon":"Program yakında bitiyor","Missed session":"Kaçırılan seans","Open":"Aç","Recent Activity":"Son Aktiviteler","View all →":"Tümünü gör →","Full activity log":"Tam aktivite kaydı","1 h ago":"1 saat önce","3 h ago":"3 saat önce","5 h ago":"5 saat önce","Yesterday":"Dün","2 days ago":"2 gün önce","3 days ago":"3 gün önce","9 days ago":"9 gün önce","1 week ago":"1 hafta önce","2 weeks ago":"2 hafta önce","3 weeks ago":"3 hafta önce","1 month ago":"1 ay önce","Just now":"Az önce","days ago":"gün önce","active client":"aktif danışan","active clients":"aktif danışan","No clients yet — add your first client":"Henüz danışan yok — ilk danışanınızı ekleyin","Add your first client to start building programs, plans and progress tracking":"Programlar, beslenme ve ilerleme takibini başlatmak için ilk danışanınızı ekleyin","QR code":"Karekod (QR)","QR":"QR","Show QR":"QR Göster","Scan with the phone camera — the app opens and connects automatically":"Telefon kamerasıyla tarayın — uygulama açılır ve otomatik bağlanır","Copy link":"Bağlantıyı Kopyala","Search clients…":"Danışan ara…","Filter":"Filtrele","Sort":"Sırala","Goal":"Hedef","Weight":"Kilo","Program":"Program","Next Session":"Sonraki Seans","Streak":"Seri","Status":"Durum","wk":"hf","Open Workspace":"Çalışma Alanını Aç","added to your clients":"danışanlarınıza eklendi","Active":"Aktif","Inactive":"İnaktif","On Hold":"Donduruldu","Paused":"Duraklatıldı","Archived":"Arşivlendi","Pending":"Beklemede","Today · 09:00":"Bugün · 09:00","Tomorrow · 17:00":"Yarın · 17:00","Thu · 09:30":"Per · 09:30","Fri · 18:00":"Cum · 18:00","Push A · Tomorrow 09:00":"Push A · Yarın 09:00","Full Body B · Today 11:00":"Full Body B · Bugün 11:00","Leg A · Today 14:30":"Leg A · Bugün 14:30","Pull A · Tomorrow 17:00":"Pull A · Yarın 17:00","Mobility B · Thu 09:30":"Mobility B · Per 09:30","Push B · Fri 18:00":"Push B · Cum 18:00","Unscheduled":"Planlanmamış","4x / week":"Haftada 4 gün","3x / week":"Haftada 3 gün","5x / week":"Haftada 5 gün","2x / week":"Haftada 2 gün","Personal Information":"Kişisel Bilgiler","First Name":"Ad","Last Name":"Soyad","Phone":"Telefon","Date of Birth":"Doğum Tarihi","Gender":"Cinsiyet","Prefer not to say":"Belirtmek istemiyorum","Male":"Erkek","Female":"Kadın","National ID":"Kimlik No","For contract & insurance":"Sözleşme ve sigorta için — girişte kullanılmaz","Physical Information":"Fiziksel Bilgiler","Height (cm)":"Boy (cm)","Weight (kg)":"Kilo (kg)","Body Fat (%)":"Yağ Oranı (%)","Activity Level":"Aktivite Seviyesi","Sedentary":"Hareketsiz / Masa başı","Lightly active":"Az hareketli","Moderately active":"Orta düzey hareketli","Very active":"Çok aktif","Training Information":"Antrenman Bilgileri","Experience Level":"Deneyim Seviyesi","Beginner":"Başlangıç","Intermediate":"Orta Seviye","Advanced":"İleri Seviye","Primary Goal":"Birincil Hedef","Training Frequency":"Haftalık Antrenman Sıklığı","Preferred Days":"Tercih Edilen Günler","Available Equipment":"Mevcut Ekipmanlar","Full gym · Dumbbells at home":"Tam spor salonu · Evde dumbbell","Health / Limitations":"Sağlık / Kısıtlamalar","Injuries":"Sakatlıklar","Movement Restrictions":"Hareket Kısıtlamaları","Important Notes":"Önemli Notlar","Cancel":"İptal","Save Client":"Danışanı Kaydet","Save":"Kaydet","Client updated ✓":"Danışan güncellendi ✓","Edit Client":"Danışanı Düzenle","Schedule":"Program / Takvim","Add Note":"Not Ekle","More actions":"Diğer Eylemler","Archive client":"Danışanı Arşivle","Client archived":"Danışan arşivlendi","Export data":"Verileri Dışa Aktar","Data export started":"Veri dışa aktarımı başladı","Invite to portal":"Portala Davet Et","Client portal invite sent":"Danışan portalı daveti gönderildi","Overview":"Genel Bakış","Files":"Dosyalar","Client Summary":"Danışan Özeti","Current Weight":"Mevcut Kilo","Body Fat":"Yağ Oranı","Height":"Boy","Program progress":"Program İlerlemesi","of":"/","Training Summary":"Antrenman Özeti","Workouts Completed":"Tamamlanan Antrenmanlar","Workouts Missed":"Kaçırılan Antrenmanlar","Current Streak":"Mevcut Seri","Last Workout":"Son Antrenman","Next Workout":"Sonraki Antrenman","Avg RPE (4 weeks)":"Ort. RPE (4 hafta)","Progress Overview":"İlerleme Genel Bakışı","Last 12 weeks":"Son 12 Hafta","Workout Consistency":"Antrenman Devamlılığı","% completed":"% tamamlandı","Recent Notes":"Son Notlar","All notes":"Tüm Notlar","Today · 08:20":"Bugün · 08:20","Training":"Antrenman","General":"Genel","Injury / Restriction":"Sakatlık / Kısıtlama","General Note":"Genel Not","Training Note":"Antrenman Notu","Progress Note":"İlerleme Notu","Injury / Restriction Note":"Sakatlık / Kısıtlama Notu","Nutrition Note":"Beslenme Notu","New Note":"Yeni Not","Title":"Başlık","Write your note…":"Notunuzu yazın…","Untitled note":"Başlıksız Not","Note added":"Not eklendi","Note archived":"Not arşivlendi","Open a client workspace to add a note":"Not eklemek için bir danışan çalışma alanını açın","Visible to client":"Danışan tarafından görülebilir","Private":"Özel (Gizli)","Workout Name":"Antrenman Adı","Training Day":"Antrenman Günü","Rest Day":"Dinlenme Günü","Duration":"Süre","Coach Notes":"Antrenör Notları","Coach cue":"Antrenör İpucu","e.g. Elbows ~45°, full ROM":"Örn. Dirsekler ~45°, tam hareket açısı","Tap when done":"Bittiğinde dokunun","Not yet":"Henüz değil","Sent":"Gönderildi","pts today":"bugünkü puan","pt to Level":"puan sonraki seviyeye","streak at risk":"seri risk altında","Finish one habit today to keep it":"Seriyi korumak için bugün bir alışkanlığı tamamla","Protect":"Koru","Streak kept":"Seri korundu","Action needed":"İşlem gerekli","Demo video":"Eğitim videosu","Left today":"Bugüne kalan","today":"bugün","Sound":"Ses","Vibrate":"Titreşim","Auto next":"Otomatik sonraki","Start a session or send a check-in":"Bir seans başlat veya durum bildirimi gönder","Workout · message · reminder":"Antrenman · mesaj · hatırlatıcı","Activity logged today":"Bugün aktivite kaydedildi","Upcoming sessions":"Yaklaşan seanslar","This month":"Bu ay","Rest days":"Dinlenme günleri","Tomorrow":"Yarın","Every week repeats · your coach plans it":"Her hafta tekrarlanır — antrenörünüz planlar","Add to phone calendar (.ics)":"Telefon takvimine ekle (.ics)","Remaining today":"Bugün kalan","kcal left":"kalan kcal","Food":"Besin","Amount":"Miktar","Kcal":"Kalori","Eaten":"Tüketilen","Due":"Zamanı","Hydration":"Günlük Su Takibi","to go":"kaldı","L of":"L /","Quick log":"Hızlı Kayıt","Snap a photo":"Fotoğraf çek","AI estimates calories & macros instantly":"AI anında kalori ve makroları tahmin eder","Type text":"Metin yaz","Barcode":"Barkod","Scan package":"Paket tara","Assistant":"Asistan","Chat to log":"Sohbet ile kaydet","One-tap favorites":"Tek dokunuşla favoriler","logged":"kaydedildi","Undo":"Geri Al","Barcode number":"Barkod numarası","Searching…":"Aranıyor…","Product not found in the food database.":"Ürün besin veri tabanında bulunamadı.","per100 g":"100 gramda","Log100 g":"100 g Kaydet","Lookup failed — check your connection.":"Arama başarısız — internet bağlantınızı kontrol edin.","Scan the package barcode or type its number.":"Paket barkodunu tarayın veya numarasını yazın.","Enter the barcode number":"Barkod numarasını girin","Nothing to undo":"Geri alınacak bir şey yok","Water entry removed":"Su kaydı silindi","Fuel Plan":"Beslenme Planı","Scanned product":"Taranan ürün","Health grade":"Sağlık Puanı","Strong week":"Güçlü hafta","Solid week":"İyi hafta","Keep building":"Gelişmeye devam et","protein hit":"protein hedefi tuttu","Personal records":"Kişisel Rekorlar (PR)","No personal records yet":"Henüz rekor kaydedilmedi","Progress photos":"İlerleme Fotoğrafları","Drag to compare":"Karşılaştırmak için kaydırın","Earlier":"Önceki","Latest":"En Son","Session pack":"Seans Paketi","My join code":"Katılım Kodum","Since":"Başlangıç:","Scan to connect this device · re-share anytime":"Bu cihazı bağlamak için tarayın · dilediğinizde paylaşın","Show fullscreen":"Tam ekran göster","Daily check-in sent":"Günlük check-in gönderildi","Done for today":"Bugünlük tamamlandı","Send progress photo":"İlerleme fotoğrafı gönder","Ask a question":"Bir soru sor","Meal log":"Öğün Kaydı","Confirm":"Onayla","Swap whey":"Whey değiştir","Log500ml water":"500 ml su kaydet","Today summary":"Bugünün Özeti","Online · knows your plan":"Çevrimiçi · planınızı biliyor","before this set":"bu setten önce","Next":"Sonraki","Pause":"Duraklat","Rate this set":"Bu seti derecelendir","What does RPE mean?":"RPE ne anlama gelir?","Rate of Perceived Exertion — how hard the set felt":"Algılanan Zorluk Derecesi — setin ne kadar zor hissettirdiği","Easy":"Kolay","4+ reps still in the tank":"Ceprede 4+ tekrar daha var","Warm-up":"Isınma","Comfortable":"Rahat","3 reps left":"3 tekrar kaldı","Light load":"Hafif yük","2 reps left — sweet spot for growth":"2 tekrar kaldı — kas gelişimi için en ideal nokta","Hard":"Zor","1 rep left":"1 tekrar kaldı","Heavy":"Ağır","Max effort":"Maksimum çaba","to failure — no reps left":"tükenişe kadar — hiç tekrar kalmadı","All-out":"Tüm güçle","Tap a number right after your set — your coach reads it and adjusts next week's weight automatically.":"Setinizden hemen sonra bir sayıya dokunun — antrenörünüz bunu görür ve gelecek haftanın ağırlığını ayarlar.","Program name":"Program Adı","Weeks":"Haftalar","Block 2 — Strength":"Blok 2 — Güç","Auto":"Otomatik","Count":"Sayı","Tick":"Onay","Hidden":"Gizli","Show":"Göster","Hide":"Gizle","Value":"Değer","Move up":"Yukarı taşı","Move down":"Aşağı taşı","Habit name":"Alışkanlık Adı","Add from catalogue":"Katalogdan ekle","Custom habit":"Özel Alışkanlık","The student ticks this list on their Today tab.":"Danışan bu listeyi Bugün sekmesinden işaretler.","calculated from the data the app already keeps":"uygulamanın tuttuğu verilerden hesaplanır","No habits yet — add one below":"Henüz alışkanlık yok — aşağıdan ekleyin","All catalogue habits are already added":"Katalogdaki tüm alışkanlıklar zaten eklendi","Habit added":"Alışkanlık eklendi","Habit removed":"Alışkanlık silindi","Habit updated":"Alışkanlık güncellendi","Habit name is required":"Alışkanlık adı gereklidir","Only the coach can manage habits":"Alışkanlıkları sadece antrenör yönetebilir","Hidden habits stay in the record":"Gizli alışkanlıklar kayıtlarda kalır","See all challenges":"Tüm meydan okumaları gör","New personal challenge":"Yeni kişisel meydan okuma","Personal":"Kişisel","Start one yourself — pick a target and chase it.":"Kendin bir tane başlat — hedef seç ve peşinden git.","This one is yours — your coach will see it in the list.":"Bu sana ait — antrenörün listede görecektir.","30-day consistency":"30 Gün İstikrar","Start challenge":"Meydan okumayı başlat","Challenge started":"Meydan okuma başladı","Challenge name is required":"Meydan okuma adı gereklidir","Only you can start this one":"Bunu sadece siz başlatabilirsiniz","Saved · works offline":"Kaydedildi · çevrimdışı çalışır","Add it once — it will be reused offline":"Bir kez ekleyin — çevrimdışı da kullanılacaktır","Product name":"Ürün Adı","Save this product":"Bu ürünü kaydet","Product saved":"Ürün kaydedildi","Recently scanned":"Son tarananlar","Per 100 g":"100 g başına","All exercises":"Tüm Egzersizler","One at a time":"Teker teker","Prev":"Önceki","Voice message":"Sesli Mesaj","Voice message sent":"Sesli mesaj gönderildi","Play":"Oynat","Recording… tap to stop":"Kaydediliyor… durdurmak için dokunun","Hold a quick voice note":"Hızlı bir sesli not tutun","Voice messages are not supported in this browser":"Bu tarayıcıda sesli mesaj desteklenmiyor","Microphone permission was denied":"Mikrofon izni reddedildi","Could not start recording":"Ses kaydı başlatılamadı","Could not play this voice message":"Sesli mesaj çalınamadı","Drink 2L water":"2L su iç","Protein target":"Protein hedefi","Morning check-in":"Sabah check-in’i","Steps 8,000":"8.000 adım","Stretch 10 min":"10 dk esneme","Sleep by 23:00":"23:00’te uyu","No sugary drinks":"Şekerli içecek yok","Walk 20 min":"20 dk yürüyüş","Meditate 5 min":"5 dk meditasyon","5+ veg servings":"5+ porsiyon sebze","On pause":"Duraklatıldı","Fullscreen":"Tam Ekran","Resume":"Devam Et","Skip rest":"Dinlenmeyi geç","Rest done":"Dinlenme bitti","Current program":"Mevcut Program","days / wk":"gün / hf","avg time":"ort. süre","sets / wk":"set / hf","this week":"bu hafta","Next up":"Sıradaki","Volume":"Hacim","Last":"Son","Weekly goal":"Haftalık Hedef","sessions":"seans","total":"toplam","Monday":"Pazartesi","Tuesday":"Salı","Wednesday":"Çarşamba","Thursday":"Perşembe","Friday":"Cuma","Saturday":"Cumartesi","Sunday":"Pazar","Week Split":"Haftalık Bölünme (Split)","Tap a day to assign a workout or rest":"Antrenman veya dinlenme atamak için bir güne dokunun","Rest day":"Dinlenme Günü","No workout assigned":"Antrenman atanmadı","Choose a workout for":"Antrenman seçimi:","Day updated ✓":"Gün güncellendi ✓","Rest day set":"Dinlenme günü ayarlandı","Day cleared":"Gün temizlendi","This week plan":"Bu Haftanın Planı","Recovery is part of the program — come back stronger":"Toparlanma programın bir parçasıdır — daha güçlü dönün","Clear day":"Günü Temizle","No workouts yet — build one first":"Henüz antrenman yok — önce bir tane oluşturun","Assigned workout":"Atanan Antrenman","Add workout":"Antrenman Ekle","Add workout to which day?":"Hangi güne antrenman eklensin?","New workout for this day":"Bu gün için yeni antrenman","Every week":"Her hafta","Workout":"Antrenman","Week plan":"Hafta Planı","Back to calendar":"Takvime dön","training days / week":"antrenman günü / hafta","Rest unplanned days":"Plansız günleri dinlenme yap","Unplanned days set to rest":"Plansız günler dinlenme olarak ayarlandı","Quick week setup":"Hızlı Hafta Kurulumu","Unassigned":"Atanmamış","One workout per day":"Günde tek antrenman","Week updated":"Hafta güncellendi","Pick a workout or rest for each day — repeats every week":"Her gün için antrenman veya dinlenme seçin — her hafta tekrarlanır","Training days adherence":"Antrenman günlerine uyum","last":"son","weeks":"hafta","No data yet":"Henüz veri yok","done / planned · from real logged sessions":"yapılan / planlanan · gerçek kayıtlardan","Copy to":"Kopyala:","Day copied":"Gün kopyalandı","Monthly workout plan":"Aylık Antrenman Planı","Sets":"Set","Rest (sec)":"Dinlenme (sn)","exercises":"egzersiz","est.":"tahmini","working sets":"çalışma seti","Save as Template":"Şablon Olarak Kaydet","Save Workout":"Antrenmanı Kaydet","completed":"tamamlandı","current":"mevcut","planned":"planlanan","Current":"Mevcut","Exercise duplicated":"Egzersiz kopyalandı","Exercise removed":"Egzersiz çıkarıldı","Saved as template":"Şablon olarak kaydedildi","added to workout":"antrenmana eklendi","Workout saved":"Antrenman kaydedildi","loaded into the builder":"oluşturucuya yüklendi","Search exercises…":"Egzersiz ara…","All Equipment":"Tüm Ekipmanlar","All Types":"Tüm Türler","No exercises match your search.":"Aramanızla eşleşen egzersiz bulunamadı.","Add":"Ekle","video & instructions on each card":"her kartta video ve talimatlar","Create Custom Exercise":"Özel Egzersiz Oluştur","Custom exercise form opened":"Özel egzersiz formu açıldı","All":"Tümü","Chest":"Göğüs","Shoulders":"Omuz","Biceps":"Biceps (Ön Kol)","Triceps":"Triceps (Arka Kol)","Quadriceps":"Kuadriseps (Ön Bacak)","Hamstrings":"Hamstring (Arka Bacak)","Glutes":"Glute (Kalça)","Calves":"Kalf (Baldır)","Core":"Karın / Core","Full Body":"Tüm Vücut","Barbell":"Barbell","Dumbbell":"Dumbbell","Cable":"Kablo / Makara","Machine":"Makine","Bodyweight":"Vücut Ağırlığı","Compound":"Bileşik (Compound)","Isolation":"İzole (Isolation)","Video":"Video","Add to Workout":"Antrenmana Ekle","Edit":"Düzenle","Barbell Bench Press":"Barbell Bench Press","Incline Dumbbell Press":"Incline Dumbbell Press","Cable Fly":"Cable Fly (Kablo Açış)","Push-Up":"Push-Up (Şınav)","Barbell Row":"Barbell Row","Lat Pulldown":"Lat Pulldown","Pull-Up":"Pull-Up (Barfiks)","Seated Cable Row":"Seated Cable Row","Overhead Press":"Overhead Press","Lateral Raise":"Lateral Raise (Yana Açış)","Face Pull":"Face Pull","Barbell Curl":"Barbell Curl","Hammer Curl":"Hammer Curl","Triceps Pushdown":"Triceps Pushdown","Skull Crusher":"Skull Crusher","Back Squat":"Back Squat","Leg Press":"Leg Press","Leg Extension":"Leg Extension","Romanian Deadlift":"Romanian Deadlift","Leg Curl":"Leg Curl","Hip Thrust":"Hip Thrust","Standing Calf Raise":"Standing Calf Raise","Dead Bug":"Dead Bug","Farmer's Carry":"Farmer's Carry (Çiftçi Yürüyüşü)","Workout Templates":"Antrenman Şablonları","Reusable programs — build once, assign in seconds":"Tekrar kullanılabilir programlar — bir kez yazın, saniyeler içinde atayın","Legs":"Bacak","4-day split":"4 günlük split","5-day split":"5 günlük split","60 min":"60 dk","55 min":"55 dk","65 min":"65 dk","45 min":"45 dk","70 min":"70 dk","30 min":"30 dk","90 min":"90 dk","Use Template":"Şablonu Kullan","Template duplicated":"Şablon kopyalandı","Template archived":"Şablon arşivlendi","Edited":"Düzenlendi","Day 1 — Push":"1. Gün — Push (İtiş)","Day 2 — Pull":"2. Gün — Pull (Çekiş)","Day 3 — Legs":"3. Gün — Legs (Bacak)","Day 4 — Upper":"4. Gün — Üst Vücut","Day 5 — Lower":"5. Gün — Alt Vücut","Day 1 — Squat":"1. Gün — Squat","Day 2 — Bench":"2. Gün — Bench","Day 3 — Deadlift":"3. Gün — Deadlift","Upper":"Üst Vücut","Lower":"Alt Vücut","Conditioning":"Kondisyon","Template Name":"Şablon Adı","Template updated ✓":"Şablon güncellendi ✓","Editing template":"Şablon düzenleniyor","Update Template":"Şablonu Güncelle","This template has multiple days — pick one to load into the builder":"Bu şablon birden fazla gün içeriyor — oluşturucuya yüklemek için birini seçin","Current builder content will be saved into the template":"Mevcut oluşturucu içeriği şablona kaydedilecek","This template has no exercises yet":"Bu şablonda henüz egzersiz yok","Add exercises first":"Önce egzersiz ekleyin","July 6 — 12, 2026":"6 — 12 Temmuz 2026","Today":"Bugün","Drag events between days to reschedule":"Yeniden planlamak için etkinlikleri günler arasında sürükleyin","Session":"Seans","Appointment":"Randevu","Mon 6":"Pzt 6","Tue 7":"Sal 7","Wed 8":"Çar 8","Thu 9":"Per 9","Fri 10":"Cum 10","Sat 11":"Cmt 11","Sun 12":"Paz 12","Mon":"Pzt","Tue":"Sal","Wed":"Çar","Thu":"Per","Fri":"Cum","Sat":"Cmt","Sun":"Paz","Upcoming":"Yaklaşan","Pull Workout":"Çekiş (Pull) Antrenmanı","Mobility Prep":"Mobilite Hazırlığı","Push Workout":"İtiş (Push) Antrenmanı","Leg Day":"Bacak Günü","Physio appointment":"Fizyoterapi Randevusu","Training Session":"Antrenman Seansı","Rescheduled to":"Yeniden planlandı:","Tap an empty slot to add a session":"Seans eklemek için boş bir alana dokunun","Data across your clients":"Tüm danışanlarınızın verileri","7D":"7G","30D":"30G","3M":"3A","6M":"6A","1Y":"1Y","Weight Progress":"Kilo İlerlemesi","Strength Progression":"Güç Gelişimi","Bench":"Bench","Deadlift":"Deadlift","Workout Completion":"Antrenman Tamamlama","weekly %":"haftalık %","Training Volume":"Antrenman Hacmi","tonnage (t / week)":"toplam tonaj (ton / hafta)","t":"ton","Start":"Başlangıç","Mid":"Orta","Now":"Şimdi","No workout history yet":"Henüz antrenman geçmişi yok","Session history":"Seans Geçmişi","Complete a workout — your progress charts will build themselves":"Antrenmanı tamamlayın — ilerleme grafikleriniz otomatik oluşsun","Log a Bench, Squat or Deadlift session to see your progression":"Gelişiminizi görmek için Bench, Squat veya Deadlift seansı kaydedin","Beat your first logged set to set a PR":"Yeni bir kişisel rekor (PR) kırmak için önceki setinizi aşın","Complete a workout to fill this chart":"Bu grafiği doldurmak için bir antrenman tamamlayın","Weekly check-in":"Haftalık Check-in","Log weight & measurements":"Kilo ve ölçümleri kaydet","your coach sees it instantly":"antrenörünüz anında görür","Save check-in":"Check-in’i Kaydet","Check-in saved — your coach was notified":"Check-in kaydedildi — antrenörünüze bildirildi","Body metrics & progress photos":"Vücut metrikleri ve ilerleme fotoğrafları","Add Progress Photos":"İlerleme Fotoğrafı Ekle","Waist":"Bel","Hips":"Kalça","Arm (R)":"Kol (Sağ)","Thigh":"Uyluk / Bacak","prev":"önceki","Weight History":"Kilo Geçmişi","Measurement history":"Ölçüm Geçmişi","Entry deleted":"Kayıt silindi","Last measurement":"Son ölçüm","No measurements yet":"Henüz ölçüm yok","Weight is required":"Kilo değeri gereklidir","At least two measurements needed for the trend":"Trend için en az iki ölçüm gereklidir","Not enough history for a trend yet":"Trend için henüz yeterli geçmiş yok","No data in this range — showing all time":"Bu aralıkta veri yok — tüm zamanlar gösteriliyor","12 weeks":"12 Hafta","Progress Photos":"İlerleme Fotoğrafları","Front":"Ön","Side":"Yan","Drag the slider to compare":"Karşılaştırmak için kaydırıcıyı sürükleyin","Measurement saved — charts updated":"Ölçüm kaydedildi — grafikler güncellendi","Save Measurement":"Ölçümü Kaydet","Chest (cm)":"Göğüs (cm)","Waist (cm)":"Bel (cm)","Hips (cm)":"Kalça (cm)","Arm (cm)":"Kol (cm)","Thigh (cm)":"Bacak / Uyluk (cm)","Calf (cm)":"Kalf / Baldır (cm)","Date":"Tarih","Protein":"Protein","Carbs":"Karbonhidrat","Fat":"Yağ","% of kcal":"Kalori %’si","Daily Meals":"Günlük Öğünler","Water":"Su","L/day":"L/gün","Breakfast":"Kahvaltı","Snack":"Ara Öğün","Lunch":"Öğle Yemeği","Dinner":"Akşam Yemeği","Pre-Workout":"Antrenman Öncesi","Post-Workout":"Antrenman Sonrası","Before Bed":"Yatmadan Önce","+ Add meal":"+ Öğün ekle","Coach Notes — Nutrition":"Antrenör Notları — Beslenme","Save Note":"Notu Kaydet","Documents & assessments for":"Belgeler ve değerlendirmeler:","Download all":"Tümünü İndir","Upload":"Yükle","Upload dialog opened":"Yükleme penceresi açıldı","Drop files here":"Dosyaları buraya bırakın","or click to browse — PDF, images, documents":"veya seçmek için tıklayın — PDF, görsel, belgeler","File":"Dosya","Type":"Tür","Size":"Boyut","Actions":"İşlemler","Document":"Belge","Archive":"Arşivle","Image":"Görsel","Preview":"Önizleme","File deleted":"Dosya silindi","Manage your workspace":"Çalışma alanınızı yönetin","Profile":"Profil","Account":"Hesap","Notifications":"Bildirimler","Appearance":"Görünüm","Workout Settings":"Antrenman Ayarları","Units":"Birimler","Privacy":"Gizlilik","Security":"Güvenlik","Soroush Karimi":"Soroush Karimi","Certified Strength & Conditioning Coach":"Sertifikalı Güç ve Kondisyon Koçu","Bio":"Biyografi","Tell clients about your coaching experience":"Danışanlarınıza koçluk deneyiminizden bahsedin","Save Changes":"Değişiklikleri Kaydet","Profile saved":"Profil kaydedildi","Plan":"Plan","CoachMint Pro · Unlimited clients":"CoachMint Pro · Sınırsız danışan","Language":"Dil","Timezone":"Saat Dilimi","Response time":"Yanıt Süresi","Shown to clients in chat":"Sohbette danışanlara gösterilir","Session reminders":"Seans hatırlatıcıları","Push + email 24 h before each session":"Her seanstan 24 saat önce anlık bildirim + e-posta","Client completes workout":"Danışan antrenmanı tamamladığında","Notify when a workout is logged":"Bir antrenman kaydedildiğinde bildir","Missed sessions":"Kaçırılan seanslar","Alert when a client misses a session":"Danışan seans kaçırdığında uyar","New client message":"Yeni danışan mesajı","Push when a client sends a message":"Danışan mesaj attığında anlık bildirim gönder","Measurement reminders":"Ölçüm hatırlatıcıları","Weekly digest of due measurements":"Günü gelen ölçümlerin haftalık özeti","New PR achieved":"Yeni rekor (PR) kırıldı","Celebrate personal records instantly":"Kişisel rekorları anında kutla","Summary every Sunday evening":"Her Pazar akşamı özet","Setting saved":"Ayar kaydedildi","Theme":"Tema","Light":"Açık","System":"Sistem","Dark":"Koyu","Accent Color":"Vurgu Rengi","Accent color updated":"Vurgu rengi güncellendi","Theme applied":"Tema uygulandı","Design Template":"Tasarım Şablonu","Default":"Varsayılan","Live Telemetry":"Canlı Telemetri","Squad Readiness":"Takım Hazırlığı","Priority Queue":"Öncelik Sırası","Quick Prescribe":"Hızlı Program Ata","Optimal":"Optimal","Attention":"Dikkat","Roster":"Kadro / Danışanlar","Performance Analytics":"Performans Analitiği","Adherence":"Devamlılık / Uyum","Workouts Done":"Tamamlanan Antrenmanlar","Scheduling":"Zamanlama","Movement Bank":"Hareket Bankası","Dispatch":"Gönderim","Encrypted":"Şifrelenmiş","Coach Toolbox":"Antrenör Araç Çantası","Stopwatch":"Kronometre","Interval timer for sets and rest":"Set ve dinlenme için aralık zamanlayıcı","Default rest timer":"Varsayılan dinlenme sayacı","120 seconds between sets":"Setler arası 120 saniye","Show RPE & RIR fields":"RPE ve RIR alanlarını göster","On all exercise blocks":"Tüm egzersiz bloklarında","Auto-advance program weeks":"Program haftalarını otomatik ilerlet","When all sessions are completed":"Tüm seanslar tamamlandığında","Set display":"Set görünümü","Duplicate on save":"Kaydederken kopyala","Keep source workout intact":"Kaynak antrenmanı değiştirmeden koru","60 sec":"60 sn","120 sec":"120 sn","180 sec":"180 sn","Measurement Units":"Ölçüm Birimleri","Metric (kg · cm)":"Metrik (kg · cm)","Imperial (lb · in)":"İmparatorluk (lb · in)","Applies to weights, measurements and body metrics across the workspace.":"Çalışma alanındaki tüm ağırlık, ölçüm ve vücut metriklerine uygulanır.","Units set to":"Birimler ayarlandı:","Clients see their own data":"Danışanlar yalnızca kendi verilerini görür","Clients see progress photos":"Danışanlar ilerleme fotoğraflarını görür","Only photos the coach approves":"Yalnızca antrenörün onayladığı fotoğraflar","Clients see other clients":"Danışanlar diğer danışanları görür","Disabled by default":"Varsayılan olarak devre dışı","Require consent for photos":"Fotoğraflar için onay iste","Client must accept before upload":"Danışan yüklemeden önce onaylamalıdır","Current Password":"Mevcut Şifre","New Password":"Yeni Şifre","Update Password":"Şifreyi Güncelle","Password updated":"Şifre güncellendi","Two-Factor Authentication":"İki Adımlı Doğrulama (2FA)","Extra security for your coach account":"Antrenör hesabınız için ekstra güvenlik","Active sessions":"Aktif oturumlar","MacBook Pro · Tehran · current":"MacBook Pro · İstanbul · aktif","Sign out others":"Diğer oturumları kapat","Signed out of all other devices":"Diğer tüm cihazlardan çıkış yapıldı","Pages":"Sayfalar","Go to page":"Sayfaya git","No results found.":"Sonuç bulunamadı.","Search clients, workouts, templates, exercises, notes, files…":"Danışan, antrenman, şablon, egzersiz, not veya dosya ara…","Sessions":"Seanslar","Hi":"Merhaba","day streak":"günlük seri","Synced":"Senkronize","Ready to crush your goals today?":"Bugün hedeflerini fethetmeye hazır mısın?","Daily Momentum":"Günlük İvme","Action Needed":"Gerekli Eylemler","All Tasks":"Tüm Görevler","Habits":"Alışkanlıklar","Sleep readiness":"Uyku hazırlığı","Today's Workout":"Bugünün Antrenmanı","Start Workout":"Antrenmana Başla","No workout scheduled today":"Bugün planlanmış antrenman yok","Your coach publishes your plan here":"Antrenörünüz planınızı burada yayınlar","Shared with you":"Sizinle paylaşıldı","Quick check-in":"Hızlı Check-in","How did training feel today?":"Bugün antrenman nasıldı?","Energy":"Enerji","Soreness":"Kas Ağrısı (DOMS)","Sleep":"Uyku","Low":"Düşük","OK":"İyi","None":"Yok","Some":"Biraz","A lot":"Çok","Poor":"Kötü","Fine":"Normal","Great":"Harika","Send check-in":"Check-in Gönder","Check-in sent to your coach":"Check-in antrenörünüze gönderildi","Answer all three first":"Önce üç soruyu da yanıtlayın","Coach notes":"Antrenör notları","Next session":"Sonraki seans","View summary":"Özeti Gör","sets":"set","Set":"Set","Finish Workout":"Antrenmanı Bitir","Skip":"Atla","Workout completed 💪":"Antrenman tamamlandı 💪","My Progress":"İlerlemem","Nutrition Plan":"Beslenme Planı","Your coach has not published a nutrition plan yet":"Antrenörünüz henüz bir beslenme planı yayınlamadı","My Profile":"Profilim","Body Metrics":"Vücut Metrikleri","App language":"Uygulama Dili","Published to":"Yayınlandığı yer:","Workout Builder":"Antrenman Oluşturucu","Publishing to":"Yayınlanıyor:","Builder cleared":"Oluşturucu temizlendi","File attached":"Dosya eklendi","need your reply":"yanıtınızı bekliyor","Needs your reply":"Yanıtınız gerekiyor","Waiting on your reply":"Yanıtınız bekleniyor","All conversations":"Tüm Sohbetler","Type a message…":"Bir mesaj yazın…","Send":"Gönder","Save as note":"Not olarak kaydet","Saved as note":"Not olarak kaydedildi","From chat":"Sohbetten","Form check":"Form Kontrolü","Replies within ~4h":"~4 saat içinde yanıtlar","Message sent":"Mesaj gönderildi","Form check sent":"Form kontrolü gönderildi","Record form check":"Form kontrolü kaydet","Attach file":"Dosya ekle","File picker (demo)":"Dosya seçici (demo)","Video player (demo)":"Video oynatıcı (demo)","Async — no pressure":"Asenkron — baskı yok","Message templates (demo)":"Mesaj şablonları (demo)","No sessions scheduled":"Planlanmış seans yok","Quick Note":"Hızlı Not","New Session":"Yeni Seans","Session type":"Seans Türü","Time":"Saat","Session scheduled ✓":"Seans planlandı ✓","Create and manage nutrition plans for your clients.":"Danışanlarınız için beslenme planları oluşturun ve yönetin.","Active Plans":"Aktif Planlar","Plans Created":"Oluşturulan Planlar","Clients With Nutrition Plans":"Beslenme Planı Olan Danışanlar","Plans Needing Review":"İnceleme Gereken Planlar","Average Daily Calories":"Günlük Ortalama Kalori","Current Plan":"Mevcut Plan","Phase":"Aşama / Faz","Last Updated":"Son Güncelleme","Open Plan":"Planı Aç","Duplicate":"Kopyala","Plan duplicated":"Plan kopyalandı","Plan archived":"Plan arşivlendi","Plan paused":"Plan duraklatıldı","Plan resumed":"Plan sürdürüldü","Basics":"Temel Bilgiler","Journey":"Yolculuk","People & Reward":"Kişiler ve Ödül","Describe your challenge":"Meydan okumanızı açıklayın","e.g. 30-day fat-loss, 4 sessions a week":"Örn. 30 günlük yağ yakımı, haftada 4 seans","AI fills the fields below — you review and edit":"Yapay zeka aşağıdaki alanları doldurur — siz inceler ve düzenlersiniz","Build with AI":"Yapay Zeka ile Oluştur","Drafting…":"Taslak hazırlanıyor…","Describe your challenge first":"Önce meydan okumanızı açıklayın","Challenge drafted ✓":"Meydan okuma taslağı hazır ✓","Monthly AI limit reached":"Aylık AI sınırına ulaşıldı","AI could not draft — try again":"AI taslak hazırlayamadı — tekrar deneyin","Plan created ✓":"Plan oluşturuldu ✓","New Nutrition Plan":"Yeni Beslenme Planı","Nutrition Plan Updated":"Beslenme Planı Güncellendi","Weight Updated":"Kilo Güncellendi","Coach Note Added":"Antrenör Notu Eklendi","Version preview (demo)":"Sürüm önizleme (demo)","Plan Name":"Plan Adı","Start Date":"Başlangıç Tarihi","Plan Type":"Plan Türü","Training Day / Rest Day":"Antrenman Günü / Dinlenme Günü","Target Macros":"Hedef Makrolar","Meal Planner":"Öğün Planlayıcı","Weekly":"Haftalık","Phases":"Aşamalar","Meal Templates":"Öğün Şablonları","Plan Templates":"Plan Şablonları","History":"Geçmiş","Jump to the food log below":"Aşağıdaki besin günlüğüne git","Search food…":"Besin ara…","Per 100g":"100g başına","Custom Food":"Özel Besin","Food name":"Besin Adı","Custom food added":"Özel besin eklendi","Add Food":"Besin Ekle","added to meal":"öğüne eklendi","Category":"Kategori","Alternatives":"Alternatifler","Add Alternative":"Alternatif Ekle","Defined manually by the coach — no automation":"Antrenör tarafından manuel belirlenir — otomasyon yoktur","Daily Target":"Günlük Hedef","Planned":"Planlanan","On target":"Hedefte","Above target":"Hedefin üstünde","Below target":"Hedefin altında","Calculations only — the coach decides":"Yalnızca hesaplama — karar antrenöründür","Meal Total":"Öğün Toplamı","Duplicate Meal":"Öğünü Kopyala","Meal duplicated":"Öğün kopyalandı","Meal deleted":"Öğün silindi","Edit Meal":"Öğünü Düzenle","Meal name":"Öğün Adı","Meal updated ✓":"Öğün güncellendi ✓","Add Meal":"Öğün Ekle","New Meal":"Yeni Öğün","Meal added ✓":"Öğün eklendi ✓","Meal Note":"Öğün Notu","Meal note saved":"Öğün notu kaydedildi","Copy Day":"Günü Kopyala","Paste Day":"Günü Yapıştır","Apply to Week":"Haftaya Uygula","Pasted ✓":"Yapıştırıldı ✓","Applied to week ✓":"Haftaya uygulandı ✓","Meal moved":"Öğün taşındı","Chicken & Rice Lunch":"Tavuk & Pirinç Öğle Yemeği","Meal template created ✓":"Öğün şablonu oluşturuldu ✓","Meals":"Öğünler","Today's Meals":"Bugünkü Öğünler","Today's meals":"Bugünkü öğünler","Open Nutrition Workspace":"Beslenme Alanını Aç","Nutrition × Progress":"Beslenme × İlerleme","Create a plan first":"Önce bir plan oluşturun","Saved":"Kaydedildi","Meal":"Öğün","Data storage":"Veri Depolama","On this device (auto-save)":"Bu cihazda (otomatik kayıt)","Reset demo data":"Demo verilerini sıfırla","Are you sure? Click again":"Emin misiniz? Tekrar tıklayın","Feedback":"Geri Bildirim","Connect Client (Code)":"Danışan Bağla (Kod)","Connect":"Bağlan","Connection code":"Bağlantı Kodu","Connection link":"Bağlantı Linki","Join with connection code":"Bağlantı koduyla katıl","Connected with code":"Kod ile bağlandı","Client connection codes":"Danışan Bağlantı Kodları","Each client has a personal code — share only theirs":"Her danışanın kişisel bir kodu vardır — sadece kendisininkini paylaşın","Personal connection code":"Kişisel bağlantı kodu","Personal code":"Kişisel kod","The client enters this code on the login screen — their profile opens with everything you registered":"Danışan bu kodu giriş ekranına girer — kaydettiğiniz tüm bilgilerle profili açılır","Client added ✓":"Danışan eklendi ✓","Code regenerated ✓":"Kod yeniden üretildi ✓","Regenerate":"Yeniden Üret","Enter the personal code your coach gave you":"Antrenörünüzün verdiği kişisel kodu girin","Connected as":"Şu isimle bağlandı:","Copy connection code":"Bağlantı kodunu kopyala","Link":"Bağlantı","Code":"Kod","One code for your whole workspace — every client joins with it":"Tüm alanınız için tek kod — her danışan bununla katılır","Your clients join your workspace with this code — only your data, only your clients":"Danışanlarınız bu kodla katılır — sadece sizin verileriniz, sadece sizin danışanlarınız","Invalid code":"Geçersiz kod","Connected to your coach ✓":"Antrenörünüze bağlandınız ✓","Copy":"Kopyala","Copied ✓":"Kopyalandı ✓","Share this link or code with your client":"Bu linki veya kodu danışanınızla paylaşın","Simulated in demo — works across devices once backend is live":"Demoda simüle edildi — canlı ortamda tüm cihazlarda çalışır","No events this day":"Bu günde etkinlik yok","Session updated ✓":"Seans güncellendi ✓","Event deleted":"Etkinlik silindi","Duplicated ✓":"Kopyalandı ✓","Delete":"Sil","Edit Session":"Seansı Düzenle","Calendar exported (.ics)":"Takvim dışa aktarıldı (.ics)","Sessions This Week":"Bu Haftaki Seanslar","Total Hours":"Toplam Saat","Busiest Day":"En Yoğun Gün","⚠️ This client already has an event at this time":"⚠️ Bu danışanın bu saatte zaten bir etkinliği var","⚠️ You already have another event at this time":"⚠️ Bu saatte zaten başka bir etkinliğiniz var","✓ No conflicts":"✓ Çakışma yok","Export (.ics)":"Dışa Aktar (.ics)","All Clients":"Tüm Danışanlar","Working Hours":"Çalışma Saatleri","Work starts":"Mesai başlangıcı","Work ends":"Mesai bitişi","Set the hours you coach — the calendar grid and session time pickers use this range":"Koçluk yaptığınız saatleri belirleyin — takvim ızgarası bu aralığı kullanır","Sessions outside this range are still shown — the grid stretches to fit them.":"Bu aralık dışındaki seanslar da gösterilir — ızgara esner.","Quick presets":"Hızlı önayarlar","Current range":"Mevcut aralık","Calendar shows sessions from {a} to {b}":"Takvim {a} ile {b} arasındaki seansları gösterir","h / day":"saat / gün","Working hours updated":"Çalışma saatleri güncellendi","Calendar Type":"Takvim Türü","Auto (follow language)":"Otomatik (dili takip et)","Gregorian (Miladi)":"Miladi (Gregoryen)","Jalali (Shamsi)":"Şemsi (Hicri)","Calendar type updated":"Takvim türü güncellendi","Hours This Week":"Bu Haftaki Saatler","All clients on track ✓":"Tüm danışanlar hedefte ✓","Workout awaiting client":"Danışan bekleyen antrenman","Check-in with a note":"Not ile check-in yap","Re-engage with a message":"Mesaj ile iletişime geç","Attendance":"Katılım Durumu","Attended":"Katıldı","Missed":"Kaçırdı","Not marked":"İşaretlenmedi","Attendance Rate":"Katılım Oranı","Marked attended ✓":"Katıldı olarak işaretlendi ✓","Marked missed — client flagged":"Kaçırdı olarak işaretlendi — uyarı verildi","Attendance cleared":"Katılım temizlendi","Delete client":"Danışanı Sil","Client deleted":"Danışan silindi","At least one client required":"En az bir danışan gereklidir","Attendance history":"Katılım Geçmişi","Current Program":"Mevcut Program","Measurement":"Ölçüm","Sets × Reps × Weight":"Set × Tekrar × Ağırlık","New message":"Yeni Mesaj","You":"Siz","Create Plan":"Plan Oluştur","Add Phase":"Aşama Ekle","Create Meal Template":"Öğün Şablonu Oluştur","Use":"Kullan","Apply to client":"Danışana uygula","then customize":"ardından özelleştirin","View":"Görüntüle","Phase name":"Aşama Adı","120 min":"120 dk","sent you a message":"size bir mesaj gönderdi","New Template":"Yeni Şablon","Please check my form on this set":"Lütfen bu setimdeki formumu kontrol eder misiniz","12 years of experience in hypertrophy and strength programming for competitive and recreational athletes.":"Yarışmacı ve amatör sporcular için hipertrofi ve kuvvet programlamasında 12 yıllık deneyim.","No clients yet":"Henüz danışan yok","Clients join with this code — data syncs live across devices":"Danışanlar bu kodla katılır — veriler cihazlar arasında canlı senkronize olur","Live sync active — data is shared across devices":"Canlı senkronizasyon aktif — veriler cihazlar arasında paylaşılıyor","Sync blocked: ":"Senkronizasyon engellendi: ","Subscription expired — renew to keep editing (data is safe, read-only)":"Abonelik süresi doldu — düzenlemeye devam etmek için yenileyin (veriler güvende, salt okunur)","Subscription expired — renew to keep syncing (data is safe, read-only)":"Abonelik süresi doldu — senkronizasyona devam etmek için yenileyin (veriler güvende, salt okunur)","Client limit reached — upgrade your plan or archive a client":"Danışan sınırına ulaşıldı — planınızı yükseltin veya bir danışanı arşivleyin","Enter a coupon or payment code":"Bir kupon veya ödeme kodu girin","Checking code…":"Kod kontrol ediliyor…","Plan activated ✓ — welcome to ":"Plan etkinleştirildi ✓ — Hoş geldiniz: ","Request registered — pay, then enter your tracking coupon":"Talep alındı — ödeme yapın, ardından takip kuponunuzu girin","Code not found — check and retry":"Kod bulunamadı — kontrol edip tekrar deneyin","This code was already used":"Bu kod daha önce kullanılmış","This code has expired":"Bu kodun süresi dolmuş","Plans":"Planlar","Trial: 5 clients · Basic: 5 · Professional: 30 · Club: 200":"Deneme: 5 danışan · Temel: 5 · Profesyonel: 30 · Kulüp: 200","seats used":"koltuk kullanıldı","Basic":"Temel","Professional":"Profesyonel","Club":"Kulüp","IRT / month":"TL / ay","IRT":"TL","Request":"Talep Et","Pending request":"Bekleyen talep","pay to the merchant, then enter your tracking coupon below":"ödemeyi yapın, ardından takip kuponunuzu aşağıya girin","Coupon / payment code":"Kupon / Ödeme Kodu","Redeem a coupon from support or your payment tracking code":"Destek ekibinden aldığınız kuponu veya ödeme takip kodunuzu tanımlayın","Activate":"Etkinleştir","Valid until":"Geçerlilik süresi:","Activation code":"Aktivasyon kodu","optional — from your purchase":"isteğe bağlı — satın alımınızdan","optional — renewal code":"isteğe bağlı — yenileme kodu","Expired — renew to keep syncing":"Süresi doldu — senkronizasyon için yenileyin","Trial · ":"Deneme · ","Active · ":"Aktif · ","Platform admin":"Platform Yöneticisi","All coaches on this platform — plans, remaining days & access control":"Bu platformdaki tüm antrenörler — planlar, kalan günler ve erişim kontrolü","Remaining":"Kalan","Seats":"Danışan Kontenjanı","days":"gün","Extend":"Uzat","Extend subscription":"Aboneliği Uzat","Grant":"Yetki Ver / Tanımla","Days":"Gün","Days stack on top of any remaining time — granting also restores suspended access":"Günler kalan sürenin üzerine eklenir — süre tanımak askıya alınan erişimi de geri yükler","Subscription granted ✓":"Abonelik tanımlandı ✓","Suspend access":"Erişimi Askıya Al","Restore access":"Erişimi Geri Yükle","Suspended":"Askıya Alındı","Access suspended — coach is read-only":"Erişim askıya alındı — antrenör salt okunur modda","Access restored ✓":"Erişim geri yüklendi ✓","Create coupon":"Kupon Oluştur","Max uses":"Maksimum Kullanım","Code (optional)":"Kod (isteğe bağlı)","Auto-generated":"Otomatik üretilen","Coupon created — share the code":"Kupon oluşturuldu — kodu paylaşın","Coach not found":"Antrenör bulunamadı","Cannot suspend an admin":"Bir yönetici askıya alınamaz","Code already exists":"Kod zaten mevcut","Registered":"Kayıtlı","Trial":"Deneme","Expired":"Süresi Doldu","Refresh":"Yenile","Admin":"Yönetici","Loading…":"Yükleniyor…","Incline Barbell Press":"Incline Barbell Press","Decline Barbell Press":"Decline Barbell Press","Wide-Grip Barbell Press":"Wide-Grip Barbell Press","Dumbbell Bench Press":"Dumbbell Bench Press","Decline Dumbbell Press":"Decline Dumbbell Press","Dumbbell Fly":"Dumbbell Fly","Incline Dumbbell Fly":"Incline Dumbbell Fly","Decline Dumbbell Fly":"Decline Dumbbell Fly","Dumbbell Pullover":"Dumbbell Pullover","Cable Crossover":"Cable Crossover","Incline Cable Fly":"Incline Cable Fly","Cable Chest Press":"Cable Chest Press","Pec Deck Fly":"Pec Deck Fly","Smith Machine Bench Press":"Smith Machine Bench Press","Wide Push-Up":"Wide Push-Up (Geniş Şınav)","Incline Push-Up":"Incline Push-Up","Decline Push-Up":"Decline Push-Up","Chin-Up":"Chin-Up","Close-Grip Lat Pulldown":"Close-Grip Lat Pulldown","Wide-Grip Lat Pulldown":"Wide-Grip Lat Pulldown","One-Arm Lat Pulldown":"Tek Kol Lat Pulldown","Underhand Lat Pulldown":"Underhand Lat Pulldown","Straight-Arm Pulldown":"Straight-Arm Pulldown","Reverse-Grip Barbell Row":"Reverse-Grip Barbell Row","T-Bar Row":"T-Bar Row","Bent-Over Dumbbell Row":"Bent-Over Dumbbell Row","One-Arm Dumbbell Row":"One-Arm Dumbbell Row","Iso Row Machine":"Iso Row Makinesi","Renegade Row":"Renegade Row","Good Morning":"Good Morning","Back Extension":"Back Extension (Ters Mekik)","Seated Military Press":"Seated Military Press","Arnold Press":"Arnold Press","Dumbbell Shoulder Press":"Dumbbell Omuz Presi","Cable Lateral Raise":"Cable Lateral Raise","Front Raise":"Front Raise (Öne Açış)","Cable Front Raise":"Cable Front Raise","Reverse Fly":"Reverse Fly","Cable Rear Delt Fly":"Cable Rear Delt Fly","Reverse Pec Deck":"Reverse Pec Deck","Rear Delt Row":"Rear Delt Row","Upright Row":"Upright Row","Cable Upright Row":"Cable Upright Row","Barbell Shrug":"Barbell Shrug","Dumbbell Shrug":"Dumbbell Shrug","Cable Shrug":"Cable Shrug","Machine Shoulder Press":"Makine Omuz Presi","Band Pull-Apart":"Band Pull-Apart","Band Lateral Raise":"Band Lateral Raise","Cable External Rotation":"Cable External Rotation","Kettlebell Press":"Kettlebell Press","Kettlebell Halo":"Kettlebell Halo","EZ-Bar Curl":"EZ-Bar Curl","Preacher Curl":"Preacher Curl","Reverse Curl":"Reverse Curl","Drag Curl":"Drag Curl","Spider Curl":"Spider Curl","Dumbbell Curl":"Dumbbell Curl","Seated Dumbbell Curl":"Oturarak Dumbbell Curl","Incline Dumbbell Curl":"Incline Dumbbell Curl","Incline Hammer Curl":"Incline Hammer Curl","Concentration Curl":"Concentration Curl","Zottman Curl":"Zottman Curl","Cable Curl":"Cable Curl","Rope Hammer Curl":"Halat Hammer Curl","Cable Preacher Curl":"Cable Preacher Curl","Machine Bicep Curl":"Machine Bicep Curl","Machine Preacher Curl":"Machine Preacher Curl","Close-Grip Bench Press":"Close-Grip Bench Press","Overhead Barbell Extension":"Overhead Barbell Extension","Rope Pushdown":"Rope Pushdown","Reverse-Grip Pushdown":"Reverse-Grip Pushdown","One-Arm Cable Pushdown":"Tek Kol Cable Pushdown","Overhead Rope Extension":"Overhead Rope Extension","Triceps Kickback":"Triceps Kickback","Triceps Dip":"Triceps Dip","Bench Dip":"Bench Dip","Machine Triceps Extension":"Makine Triceps Extension","Assisted Dip Machine":"Destekli Dip Makinesi","Front Squat":"Front Squat","Sumo Squat":"Sumo Squat","Barbell Hack Squat":"Barbell Hack Squat","Walking Lunge":"Walking Lunge","Step-Up":"Step-Up","Sissy Squat":"Sissy Squat","Dumbbell Squat":"Dumbbell Squat","Dumbbell Lunge":"Dumbbell Lunge","Dumbbell Split Squat":"Dumbbell Split Squat","Plie Squat":"Plie Squat","Goblet Squat":"Goblet Squat","Hack Squat Machine":"Hack Squat Makinesi","Bodyweight Squat":"Vücut Ağırlığıyla Squat","Adductor Machine":"Adductor (İç Bacak) Makinesi","Stiff-Leg Deadlift":"Stiff-Leg Deadlift","Seated Leg Curl":"Seated Leg Curl","Standing Leg Curl":"Standing Leg Curl","Glute Ham Raise":"Glute Ham Raise (GHR)","Reverse Hyperextension":"Reverse Hyperextension","Kettlebell Swing":"Kettlebell Swing","Abductor Machine":"Abductor (Dış Bacak) Makinesi","Glute Bridge":"Glute Bridge","Single-Leg Glute Bridge":"Tek Bacak Glute Bridge","Glute Kickback":"Glute Kickback","Cable Kickback":"Cable Kickback","Cable Pull-Through":"Cable Pull-Through","Band Monster Walk":"Band Monster Walk","Seated Calf Raise":"Seated Calf Raise","Barbell Calf Raise":"Barbell Calf Raise","Barbell Seated Calf Raise":"Barbell Seated Calf Raise","Calf Press":"Calf Press","Crunch":"Crunch (Mekik)","Reverse Crunch":"Reverse Crunch","Oblique Crunch":"Oblique Crunch","Russian Twist":"Russian Twist","Hanging Leg Raise":"Hanging Leg Raise","Lying Leg Raise":"Lying Leg Raise","Side Plank":"Side Plank","Cable Crunch":"Cable Crunch","Cable Reverse Crunch":"Cable Reverse Crunch","Cable Russian Twist":"Cable Russian Twist","Pallof Press":"Pallof Press","Ab Crunch Machine":"Ab Crunch Makinesi","Ab Rollout":"Ab Rollout","Wrist Curl":"Wrist Curl","Reverse Wrist Curl":"Reverse Wrist Curl","Dumbbell Wrist Curl":"Dumbbell Wrist Curl","Cable Wrist Curl":"Cable Wrist Curl","Finger Curl":"Finger Curl","Hold the dumbbell to lift":"Kaldırmak için dumbbell’ı tutun","Keep holding until it lifts":"Kalkana kadar tutmaya devam edin","Slide to unlock":"Kilidi açmak için kaydırın","Unlocking…":"Kilit açılıyor…","Your coach invited you":"Antrenörünüz sizi davet etti","Who are you?":"Kimsiniz?","Enter the code your coach gave you":"Antrenörünüzün verdiği kodu girin","Unlocking opens your portal":"Kilit açıldığında portalınız açılır","Connect with your code first":"Önce kodunuzla bağlanın","Pick your name to continue":"Devam etmek için adınızı seçin","Code not found":"Kod bulunamadı","Ask your coach for a new invite code":"Antrenörünüzden yeni bir davet kodu isteyin","Try another code":"Başka bir kod deneyin","Cannot reach the server":"Sunucuya ulaşılamıyor","Check your internet connection and try again":"İnternet bağlantınızı kontrol edip tekrar deneyin","Try again":"Tekrar Dene","Personal code needed":"Kişisel kod gerekli","Ask your coach for your personal invite code":"Antrenörünüzden kişisel davet kodunuzu isteyin","I have a connection code":"Bağlantı kodum var","Your coach":"Antrenörünüz","Forearms":"Ön Kol","Kettlebell":"Kettlebell","Band":"Direnç Bandı","Badge unlocked!":"Rozet Kazanıldı!","Awesome!":"Harika!","Achievements":"Başarılar","Challenge complete":"Meydan okuma tamamlandı","Progress logged":"İlerleme kaydedildi","Badges":"Rozetler","Next badge":"Sıradaki rozet","View all":"Tümünü Gör","Points":"Puan","Workout completed":"Antrenman tamamlandı","First Workout":"İlk Antrenman","10 Workouts":"10 Antrenman","25 Workouts":"25 Antrenman","50 Workouts":"50 Antrenman","100 Workouts":"100 Antrenman","3-Day Streak":"3 Günlük Seri","7-Day Streak":"7 Günlük Seri","14-Day Streak":"14 Günlük Seri","30-Day Streak":"30 Günlük Seri","100-Day Streak":"100 Günlük Seri","10 Check-ins":"10 Check-in","Form Master":"Form Ustası","5 Measurements":"5 Ölçüm","Earn points: workout +10 · check-in +3 · form check +5 · each badge +20":"Puan kazan: Antrenman +10 · Check-in +3 · Form kontrolü +5 · Her rozet +20","Auto workout reminders":"Otomatik Antrenman Hatırlatıcıları","Message clients who skip 3+ days":"3+ gün antrenman kaçıran danışanlara mesaj at","Reminder sent":"Hatırlatıcı gönderildi","Coach reminder":"Antrenör Hatırlatıcısı","Auto reminder":"Otomatik Hatırlatıcı","Reminder from your coach":"Antrenörünüzden hatırlatıcı","Export PDF":"PDF Olarak Aktar","Week PDF":"Haftalık PDF","Nutrition PDF":"Beslenme PDF","Export the full week as a printable PDF":"Tüm haftayı yazdırılabilir PDF olarak dışa aktar","Allow pop-ups to export":"Dışa aktarmak için açılır pencerelere izin verin","Scan to connect":"Bağlanmak için tarayın","Open the CoachMint app — your plan syncs live":"CoachMint uygulamasını açın — planınız canlı senkronize olur","Week Plan":"Haftalık Plan","Muscle Gain":"Kas Kazanımı","Fat Loss":"Yağ Yakımı","Strength":"Güç","Endurance":"Dayanıklılık","Mobility":"Mobilite","Printed from CoachMint on":"CoachMint üzerinden yazdırıldı:","Challenges":"Meydan Okumalar","New Challenge":"Yeni Meydan Okuma","Edit Challenge":"Meydan Okumayı Düzenle","Challenge name":"Meydan Okuma Adı","Challenge type":"Meydan Okuma Türü","Challenge saved ✓":"Meydan okuma kaydedildi ✓","Challenge ended":"Meydan okuma bitti","Challenge deleted":"Meydan okuma silindi","Only the coach can manage challenges":"Meydan okumaları sadece antrenör yönetebilir","End":"Bitir","Ended":"Bitti","No active challenges":"Aktif meydan okuma yok","Design journeys, set targets, celebrate every win":"Hedefler belirleyin, yolculuk tasarlayın, her başarıyı kutlayın","Create a challenge and design the path your clients follow":"Bir meydan okuma oluşturun ve danışanlarınızın izleyeceği yolu çizin","Target":"Hedef","Streak goal":"Seri Hedefi","Habit":"Alışkanlık","Metric":"Metrik","Target value":"Hedef Değeri","Unit":"Birim","workouts":"antrenman","check-ins":"check-in","Check-ins":"Check-in’ler","Manual log":"Manuel Kayıt","Duration (days)":"Süre (gün)","Days left":"Kalan gün","Participants":"Katılımcılar","All active clients":"Tüm aktif danışanlar","No participants yet":"Henüz katılımcı yok","Reward":"Ödül","Badge emoji":"Rozet emojisi","Badge name":"Rozet adı","Challenge Champion":"Meydan Okuma Şampiyonu","Champion":"Şampiyon","September Streak":"Eylül Serisi","Keep your streak alive all month":"Serinizi tüm ay boyunca sürdürün","Path stages":"Aşama adımları","the journey the client walks":"danışanın ilerlediği yol","Add stage":"Aşama Ekle","Stage name":"Aşama Adı","Journey preview":"Yolculuk Önizlemesi","Next stage":"Sonraki Aşama","You are here":"Buradasınız","Log progress":"İlerlemeyi Kaydet","Leaderboard":"Liderlik Tablosu","Average progress":"Ortalama İlerleme","On track":"Hedefte","Behind":"Geride","Nudge sent ✓":"Dürtme gönderildi ✓","You rank":"Sıralamanız:","completed the challenge":"meydan okumayı tamamladı","Video link":"Video Bağlantısı","Watch video":"Videoyu İzle","Paste a YouTube or GIF link — the client sees it on their workout":"YouTube veya GIF bağlantısı yapıştırın — danışan antrenmanında izlesin","GIF links play right inside the workout — other links open in a new tab.":"GIF bağlantıları doğrudan antrenmanın içinde oynatılır — diğer bağlantılar yeni sekmede açılır.","Link must start with http":"Bağlantı http ile başlamalıdır","Video saved ✓":"Video kaydedildi ✓","Video removed":"Video kaldırıldı","Search on YouTube":"YouTube’da Ara","Set a link once — it attaches to this exercise in every workout":"Bağlantıyı bir kez kaydedin — tüm antrenmanlarda bu egzersize eklenir","Saved to video bank ✓":"Video bankasına kaydedildi ✓","Video bank":"Video Bankası","links":"bağlantı","with video":"videolu","Import":"İçe Aktar","Export":"Dışa Aktar","Import video links":"Video bağlantılarını içe aktar","Export video links":"Video bağlantılarını dışa aktar","Paste lines like:":"Şu biçimde yapıştırın:","Name | URL":"İsim | Bağlantı","One link per line: exercise name, then the URL — tab or | separated.":"Her satıra bir bağlantı: Egzersiz adı, sonra bağlantı — sekme veya | ile ayrılmış.","links imported":"bağlantı içe aktarıldı","not matched":"eşleşmedi","No links imported":"Hiçbir bağlantı aktarılmadı","Select and copy manually":"Manuel seçip kopyalayın","Change photo":"Fotoğrafı Değiştir","Remove photo":"Fotoğrafı Kaldır","Photo saved ✓":"Fotoğraf kaydedildi ✓","Photo removed":"Fotoğraf kaldırıldı","Picture is too large":"Resim çok büyük","Could not read the picture":"Resim okunamadı","Tap the photo to change it":"Değiştirmek için fotoğrafa dokunun","Offline mode":"Çevrimdışı Mod","Sync paused — this workspace is full. Your saved data is safe; ask your coach to check the plan.":"Senkronizasyon duraklatıldı — bu alan dolu. Verileriniz güvende; antrenörünüzden planı kontrol etmesini isteyin.","Replies within":"Ortalama yanıt süresi:","Swaps":"Alternatifler","Custom":"Özel","Favorite":"Favori","Exercise name":"Egzersiz Adı","Custom exercise saved ✓":"Özel egzersiz kaydedildi ✓","Exercise deleted":"Egzersiz silindi","Custom exercises sync with your workspace and appear in the builder, templates and the client app":"Özel egzersizler çalışma alanınızla senkronize olur ve oluşturucu, şablonlar ve danışan uygulamasında görünür","Edit Meal Template":"Öğün Şablonunu Düzenle","Edit Plan Template":"Plan Şablonunu Düzenle","No foods — macro-only template":"Besinsiz — yalnızca makro şablonu","Edit Note":"Notu Düzenle","Note updated ✓":"Not güncellendi ✓","No snapshot stored for this entry (older record)":"Bu kayıt için görsel saklanmamış (eski kayıt)","File too large — max 300 KB per file":"Dosya çok büyük — dosya başına maksimum 300 KB","File storage is full — delete some files first":"Dosya depolama alanı dolu — önce birkaç dosya silin","File uploaded ✓":"Dosya yüklendi ✓","This file has no stored content (legacy entry)":"Bu dosyanın içeriği bulunmuyor (eski kayıt)","Downloading":"İndiriliyor","No downloadable files yet":"Henüz indirilebilir dosya yok","files":"dosya","No inline preview for this type — download it instead":"Bu tür için önizleme yok — bunun yerine indirin","No files yet — upload the first document":"Henüz dosya yok — ilk belgeyi yükleyin","Stored in your workspace and synced to every device — max 300 KB per file":"Çalışma alanınızda depolanır ve tüm cihazlara senkronize edilir — dosya başına maks. 300 KB","Photo attached":"Fotoğraf eklendi","Workspace exported ✓":"Çalışma alanı dışa aktarıldı ✓","Current password is incorrect":"Mevcut şifre hatalı","Password updated — other devices signed out":"Şifre güncellendi — diğer cihazların oturumu kapatıldı","Enter your current password":"Mevcut şifrenizi girin","Changing your password signs out every other device":"Şifrenizi değiştirdiğinizde diğer tüm cihazlardan çıkış yapılır","this device":"bu cihaz","Name":"İsim","Connect a client":"Danışan Bağla","Every client gets a personal code (Clients → copy icon). They enter it on the login screen and their device binds to your workspace instantly.":"Her danışan kişisel bir kod alır (Danışanlar → kopyala simgesi). Giriş ekranında girerler ve cihazları çalışma alanınıza anında bağlanır.","Publish a workout":"Antrenman Yayınla","Build it in the Workout Builder, save it to the client — it appears on their phone the moment you save.":"Oluşturucuda yazın, danışana kaydedin — kaydettiğiniz anda telefonunda görünür.","Nutrition plans":"Beslenme Planları","The client sees today's meals, targets and your food swaps in their Nutrition tab.":"Danışan bugünün öğünlerini, hedeflerini ve yemek alternatiflerini Beslenme sekmesinde görür.","Log measurements and approve progress photos — charts update for both of you.":"Ölçümleri kaydedin ve ilerleme fotoğraflarını onaylayın — grafikler ikiniz için de anında güncellenir.","Drafts workouts, analyzes clients and writes your weekly report — you always decide before anything is sent.":"Antrenman taslakları hazırlar, danışanları analiz eder ve haftalık raporunuzu yazar — gönderilmeden önce son karar daima sizindir.","Data syncs live across every signed-in device — offline edits merge automatically":"Giriş yapılmış tüm cihazlarda veriler canlı senkronize olur — çevrimdışı düzenlemeler otomatik birleşir","Your nutrition companion":"Beslenme Yol Arkadaşınız","Log what you eat, ask for meal ideas and let your coach follow your progress.":"Yediklerinizi kaydedin, yemek fikirleri isteyin ve antrenörünüzün takibini sağlayın.","Set up nutrition profile":"Beslenme profilini ayarla","From your profile":"Profilinizden","Set targets":"Hedefleri Belirle","Left":"Kalan","meals":"öğün","What should you eat now?":"Şimdi ne yemelisin?","Based on what is left of your day":"Gününüzden kalan makrolara göre","Log this":"Bunu Kaydet","Log this meal":"Bu öğünü kaydet","Logged":"Kaydedildi","Food log":"Besin Günlüğü","Entry removed":"Girdi silindi","Meal logged ✓":"Öğün kaydedildi ✓","Water logged 💧":"Su kaydedildi 💧","Nutrition Assistant":"Beslenme Asistanı","AI · not medical advice":"Yapay Zeka · tıbbi tavsiye değildir","Hi! Tell me what you ate, or ask what to eat next.":"Merhaba! Ne yediğinizi yazın veya bir sonraki öğünde ne yiyebileceğinizi sorun.","Thinking…":"Düşünüyor…","What should I eat now?":"Şimdi ne yemeliyim?","Food for before my workout":"Antrenman öncesi öğünü","Pre-workout":"Antrenman Öncesi","Photo":"Fotoğraf","attached":"eklendi","Log a meal or ask anything…":"Öğün kaydedin veya dilediğinizi sorun…","Confirm & log":"Onayla ve Kaydet","I found these foods — confirm and I will log them:":"Bu besinleri buldum — onaylayın, kaydedeyim:","I could not find":"Bulamadım","Pick it from the food library or tell me the amount in grams.":"Besin kütüphanesinden seçin veya gramajını belirtin.","You have":"Mevcut:","left today":"bugün kalan","Try":"Dene:","Instead of":"Bunun yerine:","Tell me what you ate (e.g. \"200g chicken and 300g rice\") and I will log it.":"Ne yediğinizi yazın (örn. \"200g tavuk ve 300g pirinç\"), hemen kaydedeyim.","Nutrition profile":"Beslenme Profili","Daily targets":"Günlük Hedefler","Leave empty to follow your coach plan.":"Antrenörünüzün planını takip etmek için boş bırakın.","Allergies / intolerances":"Alerjiler / İntoleranslar","Foods you dislike":"Sevmediğiniz besinler","Favorite foods":"Favori besinler","Cooking time available":"Yemek hazırlama süresi","Wake up":"Uyanma","Bed time":"Yatış","Profile saved ✓":"Profil kaydedildi ✓","Edit profile":"Profili Düzenle","Allergies":"Alerjiler","Dislikes":"Sevmedikleri","Favorites":"Favoriler","Cooking time":"Pişirme Süresi","No foods to log":"Kaydedilecek besin yok","Photo attached — describe your meal":"Fotoğraf eklendi — öğününüzü tarif edin","Quick meal":"Hızlı Öğün","High-protein":"Yüksek Proteinli","Budget meal":"Ekonomik Öğün","Light meal":"Hafif Öğün","No cooking":"Pişirme gerektirmeyen","No food logs for 3 days":"3 gündür besin kaydı yok","Protein below target the last 3 days":"Protein son 3 gündür hedefin altında","Calories off target the last 3 days":"Kalori son 3 gündür hedefin dışında","Hydration well below target today":"Bugünkü su tüketimi hedefin çok altında","Nutrition Health":"Beslenme Sağlığı","Rules":"Kurallar","Needs Attention":"İlgi Gerektiriyor","Action Required":"Eylem Gerekli","All clients with nutrition plans are on track.":"Beslenme planı olan tüm danışanlar hedefte.","Recent insights":"Son Değerlendirmeler","Nutrition monitoring rules":"Beslenme Takip Kuralları","Get notified only when a pattern is real — thresholds, duration and severity are yours to set.":"Yalnızca durum kalıcı olduğunda bildirim alın — eşikleri, süreyi ve önemi siz belirlersiniz.","Protein % of target":"Hedeflenen Protein %","Calories % of target":"Hedeflenen Kalori %","Logging":"Kayıt Tutma","Water % of target":"Hedeflenen Su %","Weight trend vs goal":"Hedefe göre kilo trendi","Threshold %":"Eşik %","Observe":"İzle","Warning":"Uyarı","Alert":"Kritik Uyarı","Example: protein below 85% for 3 days → warning.":"Örnek: Protein 3 gün boyunca %85’in altında kalırsa → uyarı ver.","Rules saved ✓":"Kurallar kaydedildi ✓","Weekly nutrition report":"Haftalık Beslenme Raporu","Protein on target":"Protein hedefte","Below calorie target":"Kalori hedefinin altında","Below protein target":"Protein hedefinin altında","No logs this week":"Bu hafta kayıt yok","Days logged":"Kayıt yapılan gün sayısı","Avg calories":"Ortalama kalori","Avg protein":"Ortalama protein","Consistency":"İstikrar","No food logs this week yet — students log from their Nutrition tab.":"Bu hafta henüz besin kaydı yok — danışanlar Beslenme sekmesinden kayıt yapar.","AI narrative":"Yapay Zeka Değerlendirmesi","AI is not configured on this server — the table above is fully computed locally.":"Bu sunucuda AI yapılandırılmamış — yukarıdaki tablo tamamen yerel olarak hesaplanmıştır.","AI report unavailable right now.":"AI raporu şu anda kullanılamıyor.","days without logs":"kayıtsız gün","vs goal":"hedefe göre","Protein below target":"Protein hedefin altında","Calories off target":"Kalori hedefin dışında","Not logging food":"Besin kaydetmiyor","Hydration low":"Su tüketimi düşük","Weight trend off goal":"Kilo trendi hedeften uzak","last 7 days":"son 7 gün","No food logged yet — the student logs from their Nutrition tab.":"Henüz besin kaydedilmedi — danışan Beslenme sekmesinden kaydeder.","Assistant insights":"Asistan Çıkarımları","No insights yet.":"Henüz çıkarım yok.","Assistant thread":"Asistan Sohbeti","last messages":"son mesajlar","No assistant conversation yet.":"Henüz asistanla sohbet yok.",
 "Primary Muscle":"Birincil Kas","Secondary Muscles":"İkincil Kaslar","Coaching Cues":"Antrenör İpuçları","Common Mistakes":"Yaygın Hatalar","Discipline":"Disiplin","All Disciplines":"Tüm Disiplinler","Bodybuilding & Strength":"Vücut Geliştirme ve Güç","Conditioning & Athletics":"Kondisyon ve Atletizm","Assign to Client":"Danışana Ata","Target":"Hedef","Send to Workout Builder (custom session)":"Antrenman Oluşturucuya Gönder","Add directly to client current routine":"Doğrudan danışanın aktif programına ekle","Coaching Note":"Antrenör Notu","e.g. Focus on tempo and squeeze at peak":"Örnek: Tepe noktada sıkıştırmaya odaklan","Rest (sec)":"Dinlenme (sn)","assigned to":"atandı:","No favorites yet — click the star on any card to create your curated list.":"Henüz favori yok — kendi seçkin listenizi oluşturmak için kartlardaki yıldıza tıklayın.","Target Muscles":"Hedef Kaslar","Execution & Technique Guide":"Uygulama ve Teknik Rehberi","Change or customize video link":"Video bağlantısını değiştir veya özelleştir","Custom YouTube or video link (optional)":"Özel YouTube veya video bağlantısı (isteğe bağlı)","Save custom link":"Özel bağlantıyı kaydet","Reset to default":"Varsayılana sıfırla","CrossFit & Functional":"CrossFit ve Fonksiyonel","Barbell Thruster":"Halter Thruster","Clean and Press":"Clean and Press","Battle Ropes":"Battle Ropes","Rope Climb":"Halata Tırmanma","Dumbbell Snatch":"Dambıl Snatch","Turkish Get-Up":"Turkish Get-Up","Box Jump":"Kutuya Atlama (Box Jump)","Kettlebell Thruster":"Girya Thruster","Fran WOD (21-15-9)":"Fran WOD (21-15-9)","Full-Body MetCon WOD":"Tüm Vücut MetCon WOD","Client":"Danışan","Target RPE / Intensity":"Hedef RPE / Yoğunluk"};
@@ -6625,6 +6692,15 @@ function vDashAth(){
   </div>
   <div class="muted" style="font-size:12px;margin-top:14px">${ic('info',12)} ${t('Phase is derived from each athlete\u2019s program week against the phase ranges you set in Training Phases — no phase is assumed. Counts and countdowns are descriptive only.')}</div>`;
 }
+const kpiStrip=(items,cols=4)=>`<div class="stats${cols===3?' n3':''}">${items.map(([k,v,sub,i,c='accent',tr=''])=>`
+  <div class="card stat">
+    <div class="row" style="justify-content:space-between;align-items:center">
+      <div class="row" style="gap:8px;min-width:0"><span class="icw" style="background:var(--${c}-soft);color:var(${c==='accent'?'--accent-deep':`--${c}`})">${ic(i,16)}</span><span class="k">${t(k)}</span></div>
+      ${tr?`<span class="stat-trend bdg bdg-${c}">${tr}</span>`:''}
+    </div>
+    <div class="v">${v}</div>
+    ${sub?`<div class="muted" style="font-size:11.5px;font-weight:600">${sub}</div>`:''}
+  </div>`).join('')}</div>`;
 function vDash(){
   /* v19.8 — ATHLETICS §11. Checked BEFORE the ui template so the sport always
      owns its dashboard; a sport with no DASH_EXT row keeps everything below. */
@@ -6843,6 +6919,9 @@ function vClients(){
       :`<span class="bdg bdg-gray" style="font-size:10px">${t('Not set')}</span>`};
   const org = currentOrg();
   const isExec = S.workspaceMode === 'executive' && !!org;
+  const pendC=CLIENTS.filter(c=>(DB[c.id]?.workouts||[]).some(w=>!wDone(w))).length;
+  const attC=attentionList().length;
+  const avgStr=CLIENTS.length?Math.round(CLIENTS.reduce((s,c)=>s+(c.streak||0),0)/CLIENTS.length):0;
   return `
   <div class="page-h"><div>
     ${isExec ? `<div class="eyebrow">${t('B2B Gym & Studio OS')} // ${t('Centralized Governance')}</div>` : ''}
@@ -6857,6 +6936,12 @@ function vClients(){
     <button class="btn btn-outline" data-act="qa-item" data-item="Connect Client (Code)">${ic('copy',15)} ${t('Connect')}</button>
     <button class="btn btn-primary" data-act="add-client">${ic('plus',15)} ${t('Add Client')}</button>
   </div></div>
+  ${kpiStrip([
+    ['Total Clients',nf(CLIENTS.length),`${nf(act)} ${t('Active')}`,'users','accent'],
+    ['Active Clients',nf(act),`${nf(Math.max(0,CLIENTS.length-act))} ${t('On Hold')}`,'check','green'],
+    ['Workouts',nf(pendC),t('Pending'),'dumbbell','blue'],
+    ['Attention',nf(attC),`${t('Streak')}: ~${nf(avgStr)} ${t('wk')}`,'bell',attC?'amber':'green']
+  ])}
   ${isExec && S.coachFilter && S.coachFilter !== 'all' ? `
     <div style="margin-bottom:12px;display:flex;align-items:center;gap:8px">
       <span class="chip" style="font-size:12px;background:var(--accent-soft);color:var(--accent-text);font-weight:600">
@@ -6923,7 +7008,7 @@ function vWorkspace(){
      stale S.tab='athletics' with no athletics sport falls through to Overview instead of calling an undefined function. */
   const isRunner=isClientRunner(c)||(isAthletics()||S.tab==='endurance'||S.tab==='athletics');
   const athTab=isClientRunner(c)?[['endurance','Endurance Hub']]:[['endurance','Endurance Hub']];
-  const tabIcons={overview:'chart',endurance:'medal',workouts:'dumbbell',calendar:'calendar',attend:'check',progress:'trending-up',measurements:'ruler',nutrition:'utensils',notes:'note',files:'camera'};
+  const tabIcons={overview:'chart',endurance:'medal',workouts:'dumbbell',calendar:'calendar',attend:'check',progress:'trending-up',measurements:'ruler',nutrition:'utensils',supplements:'pill',notes:'note',files:'camera'};
   
   const notesCount=(NOTES.filter(n=>n.client===c.name||n.pin)||[]).length;
   const filesCount=(DB[c.id]?.photos||[]).length;
@@ -6931,9 +7016,9 @@ function vWorkspace(){
   
   const tabs=[['overview','Overview'],...(isRunner?athTab:[]),
     ['workouts','Workouts'],['calendar','Calendar'],['attend','Attendance'],['progress','Progress'],
-    ['measurements','Measurements'],['nutrition','Nutrition'],['notes','Notes'],['files','Files']];
+    ['measurements','Measurements'],['nutrition','Nutrition'],['supplements','Supplements'],['notes','Notes'],['files','Files']];
   const body={overview:vCOverview,endurance:()=>vClientEnduranceHub(c.id),athletics:()=>vClientEnduranceHub(c.id),workouts:vBuilder,calendar:vCCal,attend:vCAttend,progress:vCProgress,
-    measurements:vMeasure,nutrition:wNutrition,notes:vCNotes,files:vFiles};
+    measurements:vMeasure,nutrition:wNutrition,supplements:()=>window.SuppStudio?window.SuppStudio.renderStudentWorkspaceTab(c.id):'',notes:vCNotes,files:vFiles};
   if(isClientRunner(c)){body.endurance=()=>vClientEnduranceHub(c.id);body.athletics=()=>vClientEnduranceHub(c.id);}else{body.endurance=()=>vClientEnduranceHub(c.id);body.athletics=()=>vClientEnduranceHub(c.id);}
 
   const activeClients=CLIENTS.filter(x=>x.status!=='Archived');
@@ -7579,12 +7664,20 @@ function vCNotes(){
 }
 function vNotes(){
   const types=['All','General','Training','Progress','Injury / Restriction','Nutrition'];
-  const list=NOTES.filter(n=>!n.arch&&(S.nfilter==='All'||n.type===S.nfilter));
+  const allActive=NOTES.filter(n=>!n.arch);
+  const list=allActive.filter(n=>S.nfilter==='All'||n.type===S.nfilter);
+  const sharedN=allActive.filter(n=>n.shared).length;
+  const injN=allActive.filter(n=>n.type==='Injury / Restriction').length;
   return `
   <div class="page-h"><div><h1>${t('Notes')}</h1><div class="sub">${t('Open a client workspace to add a note')}</div></div>
   <button class="btn btn-primary" data-act="qn-open">${ic('plus',15)} ${t('Create Note')}</button></div>
+  ${kpiStrip([
+    ['All notes',nf(allActive.length),t('Notes'),'note','accent'],
+    ['Visible to client',nf(sharedN),t('Client'),'users','green'],
+    ['Injury / Restriction',nf(injN),t('Status'),'alert',injN?'amber':'green']
+  ],3)}
   <div class="row" style="margin-bottom:14px;flex-wrap:wrap">${types.map(x=>`<button class="fchip ${S.nfilter===x?'on':''}" data-act="nfilter" data-t="${x}">${t(x)}</button>`).join('')}</div>
-  <div class="card">${list.length?list.map(n=>noteRow(n,true)).join(''):`<div class="empty" style="margin:14px"><div>${ic('note',24)}</div><b>${t('No results found.')}</b><span class="muted">${t('Try a different filter')}</span></div>`}</div>`;
+  <div class="card"><div class="card-h"><span class="card-t">${ic('note',14)} ${t('Notes')}</span><span class="bdg bdg-gray">${nf(list.length)}</span></div>${list.length?list.map(n=>noteRow(n,true)).join(''):`<div class="empty" style="margin:14px"><div>${ic('note',24)}</div><b>${t('No results found.')}</b><span class="muted">${t('Try a different filter')}</span></div>`}</div>`;
 }
 function vFiles(){
   const fIco=x=>({PDF:'note',Document:'note',Archive:'folder',Image:'image'})[x]||'folder';
@@ -8073,6 +8166,11 @@ function vTemplates(){
   return `
   <div class="page-h"><div><h1>${t('Workout Templates')}</h1><div class="sub">${t('Reusable programs — build once, assign in seconds')}</div></div>
   <button class="btn btn-primary" data-act="tpl-new">${ic('plus',15)} ${t('Create Template')}</button></div>
+  ${kpiStrip([
+    ['Templates',nf(TEMPLATES.length),t('Saved workouts'),'stack','accent'],
+    ['Filtered',nf(list.length),t(S.tsp),'filter','blue'],
+    ['Exercises',nf(EXERCISES.length),t('Exercise Library'),'dumbbell','green']
+  ],3)}
   <div class="row" style="margin-bottom:14px;flex-wrap:wrap">${sports.map(s=>`<button class="fchip ${S.tsp===s?'on':''}" data-act="tsp" data-v="${esc(s)}">${t(s)}</button>`).join('')}</div>
   <div class="excards">${list.length?list.map((tp,i)=>`
     <div class="card tcard">
@@ -8295,15 +8393,32 @@ function vProgressCm(){
 }
 function vProgress(){
   if(PREFS.uiTpl==='coachmint')return vProgressCm();
+  const c=client(S.cid);
+  const ws=DB[c.id]||{};
+  const done=ws.stats?.done||0,miss=ws.stats?.missed||0;
+  const adh=Math.round(done/((done+miss)||1)*100);
   return `
   <div class="page-h"><div><h1>${t('Progress')}</h1><div class="sub">${t('Data across your clients')}</div></div>
   <select class="sel" style="width:auto" data-change="client">${CLIENTS.map(x=>`<option value="${x.id}" ${x.id===S.cid?'selected':''}>${t(x.name)}</option>`).join('')}</select></div>
+  ${kpiStrip([
+    ['Workouts Completed',nf(done),`${t('Missed')}: ${nf(miss)}`,'dumbbell','accent'],
+    ['Adherence',pct(adh),adh>=75?t('On Track'):t('Attention'),'target',adh>=75?'green':'amber'],
+    ['Streak',`${nf(c.streak||0)} ${t('wk')}`,t(c.goal),'flame','blue'],
+    ['Current Weight',uwS(c.weight||null),t(c.prog),'ruler','purple']
+  ])}
   ${vCProgress()}`;
 }
 function vMeasureGlobal(){
+  const c=client(S.cid);
+  const meas=(DB[c.id]&&DB[c.id].measures)||[];
   return `
   <div class="page-h"><div><h1>${t('Measurements')}</h1><div class="sub">${t('Body metrics & progress photos')}</div></div>
   <select class="sel" style="width:auto" data-change="client">${CLIENTS.map(x=>`<option value="${x.id}" ${x.id===S.cid?'selected':''}>${t(x.name)}</option>`).join('')}</select></div>
+  ${kpiStrip([
+    ['Current Weight',uwS(c.weight||null),t(c.name),'ruler','accent'],
+    ['Body Fat',c.bf!=null?`${nf(c.bf)}%`:'—',t(c.goal),'gauge','blue'],
+    ['Measurements',nf(meas.length),meas[0]?esc(t(meas[0].d||'')):'—','chart','green']
+  ],3)}
   ${vMeasure()}`;
 }
 /* v15.7 — every switch/select here is bound to PREFS and persisted */
@@ -8535,6 +8650,11 @@ function vMessages(){
     <button class="btn btn-outline" data-act="announce-open">${ic('bell',15)} ${t('Announce')}</button>
     <button class="btn btn-outline" data-act="msgtpl-open">${ic('edit',15)} ${t('Templates')}</button>
   </div></div>
+  ${kpiStrip([
+    ['All conversations',nf(th.length),t('Messages'),'mail','accent'],
+    ['Needs your reply',nf(need.length),t('Async — no pressure'),'bell',need.length?'amber':'green'],
+    ['Form check',nf(th.filter(x=>x.prio).length),t('Videos'),'camera','blue']
+  ],3)}
   ${need.length?`<div class="card" style="margin-bottom:14px"><div class="card-h"><span class="card-t">${ic('bell',14)} ${t('Needs your reply')}</span><span class="bdg bdg-amber">${nf(need.length)}</span></div>${need.map(row).join('')}</div>`:''}
   ${rest.length?`<div class="card"><div class="card-h"><span class="card-t">${ic('mail',14)} ${t('All conversations')}</span></div>${rest.map(row).join('')}</div>`:''}
   ${!need.length&&!rest.length?`<div class="card"><div class="empty" style="margin:24px 20px"><div>${ic('mail',24)}</div><b>${t('No conversations yet')}</b><span class="muted">${t('Start a chat with a client or send an announcement.')}</span>${CLIENTS.filter(c=>c.status!=='Archived').length?`<div class="row" style="gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px">${CLIENTS.filter(c=>c.status!=='Archived').slice(0,5).map(c=>`<button class="btn btn-outline btn-sm" data-act="open-thread" data-c="${esc(c.name)}">${ic('mail',13)} ${esc(c.name)}</button>`).join('')}</div>`:`<button class="btn btn-primary btn-sm" data-act="announce-open">${ic('bell',14)} ${t('Announce')}</button>`}</div></div>`:''}`;
@@ -9625,8 +9745,13 @@ function vChallenges(){
   const ended=CHALLENGES.filter(ch=>ch.status==='ended');
   return `<div class="page-h"><div><h1>${t('Challenges')}</h1><div class="sub">${t('Design journeys, set targets, celebrate every win')}</div></div>
   <button class="btn btn-primary" data-act="chal-new">${ic('plus',15)} ${t('New Challenge')}</button></div>
-  ${act.length?act.map(chalCard).join(''):`<div class="empty">${ic('trophy',24)}<b>${t('No active challenges')}</b><span class="muted" style="font-size:12.5px">${t('Create a challenge and design the path your clients follow')}</span><button class="btn btn-primary btn-sm" data-act="chal-new" style="margin-top:4px">${ic('plus',14)} ${t('New Challenge')}</button></div>`}
-  ${ended.length?`<div class="sec-t" style="margin:20px 0 10px">${t('Ended')}</div>${ended.map(chalCard).join('')}`:''}`;
+  ${kpiStrip([
+    ['Active',nf(act.length),t('Challenges'),'trophy','accent'],
+    ['Ended',nf(ended.length),t('Completed'),'check','green'],
+    ['Active Clients',nf(CLIENTS.filter(c=>c.status==='Active').length),t('Athletes'),'users','blue']
+  ],3)}
+  ${act.length?`<div class="grid2b">${act.map(chalCard).join('')}</div>`:`<div class="card"><div class="empty" style="margin:18px">${ic('trophy',24)}<b>${t('No active challenges')}</b><span class="muted" style="font-size:12.5px">${t('Create a challenge and design the path your clients follow')}</span><button class="btn btn-primary btn-sm" data-act="chal-new" style="margin-top:4px">${ic('plus',14)} ${t('New Challenge')}</button></div></div>`}
+  ${ended.length?`<div class="sec-t" style="margin:20px 0 10px">${t('Ended')}</div><div class="grid2b">${ended.map(chalCard).join('')}</div>`:''}`;
 }
 /* ---------- coach: challenge detail (leaderboard + big path) ---------- */
 function chalDetail(id){
@@ -13219,15 +13344,16 @@ function mSquad(){
 /* ── LIVE SESSION screen ────────────────────────────────────────────── */
 function mLive(){
   const r=liveRec();
-  const back=`<div class="row" style="gap:8px"><button class="btn btn-ghost btn-icon back-ic" data-act="mhome">${ic('chevL',18)}</button><b style="font-size:15px">${t('Live session')}</b>${r?`<span class="sp"></span><span class="bdg bdg-lime" style="font-size:10px">${t('Recording')}</span>`:''}</div>`;
-  if(!r)return `<div class="mstack">${back}
+  const statusStrip=r?`<div class="row" style="justify-content:space-between;padding:0 2px"><span class="eyebrow" style="color:var(--accent-text);display:inline-flex;align-items:center;gap:6px">${ic('radio',12)} ${t('Live now')}</span><span class="bdg bdg-lime" style="font-size:10px">${t('Recording')}</span></div>`:'';
+  if(!r)return `<div class="mstack">
     <div class="ccard cempty">${ic('clock',24)}<b>${t('No session running')}</b>
-    <span class="muted" style="font-size:12px">${t('Start one from Today, or from an athlete')}</span></div></div>`;
+    <span class="muted" style="font-size:12px">${t('Start one from Today, or from an athlete')}</span>
+    <button class="btn btn-primary btn-sm" style="margin-top:6px" data-act="mhome">${ic('chevL',14).replace('<svg','<svg class="ic flip-rtl"')} ${t('Today')}</button></div></div>`;
   const c=CLIENTS.find(x=>x.id===r.cid);
   const rest=liveRestLeft(r);
   const R=82,C=2*Math.PI*R;
   const dash=rest>0?(C*Math.max(0,Math.min(1,rest/(+r.restSec||90)))).toFixed(1):'0';
-  return `<div class="mstack">${back}
+  return `<div class="mstack">${statusStrip}
     ${c?`<div class="ccard row" style="gap:11px" data-act="mclient" data-cid="${c.id}">
       ${avC(c.name,42)}<div style="flex:1;min-width:0"><b style="font-size:14px">${esc(t(c.name))}</b>
       <div class="muted" style="font-size:11.5px">${esc(t(r.label||t('Session')))}</div></div>
@@ -13291,6 +13417,7 @@ function mJumpDest(){
     ['Messages','mail','mtab','messages'],['More','more','mtab','more'],
     ['Calendar','calendar','mcal',''],['Templates','stack','mtemplates',''],
     ['Create Workout','dumbbell','mworkout',''],['Nutrition','utensils','mnut',''],
+    ['Supplement Studio','pill','mnav','supplements'],
     ['Challenges','trophy','mchal',''],['Settings','gear','msettings','']];
   sportSections().forEach(g=>g.items.forEach(([k,l,i])=>screens.push([l,i,'mnav',k])));
   const actions=[
@@ -13474,45 +13601,34 @@ const announcementBanner=()=>{
 function renderMobile(){
   const unreadN=MSGS.filter(m=>m.from==='client'&&!m.read).length;
   let body='';
-  /* v19.3 — sport sections on mobile. Keyed by the SAME view keys the desktop   rail claims, so a future sport's screens appear here with no new branch. */
-  /* v19.12 — aprof is NOT in SPORT_EXT any more, so sportKey() cannot gate it;
-     the map entry is added only while the sport has athletics sections. The
-     athlete is passed in explicitly (S.mClient) — vAprofile takes a cid. */
   const mvMap={races:vRaces,pbs:vPbs,phases:vPhases,runbuild:vRunBuilder,load:vLoad,wear:vWear};
   if(isAthletics()){mvMap.aprof=vAprofile;mvMap.endurance=vAprofile;mvMap.athletics=vAprofile;}
   const sportMv=mvMap[sportKey(S.mview)];
   if(S.workspaceMode==='executive'&&(S.mview==='tabs'||!S.mview||S.mview==='org'))body=vOrg();
   else if(S.mview==='client')body=mClientView();
   else if(S.mview==='live')body=mLive();
-  else if(S.mview==='builder')body=`<div class="mstack" style="gap:10px"><button class="btn btn-outline btn-sm" data-act="mhome" style="align-self:flex-start">${ic('chevL',14)} ${t('Back')}</button></div>`+vBuilder();
-  else if(S.mview==='org')body=`<div class="mstack" style="gap:10px"><button class="btn btn-outline btn-sm" data-act="mhome" style="align-self:flex-start">${ic('chevL',14)} ${t('Back')}</button></div>`+vOrg();
-  else if(S.mview==='settings')body=`<div class="mstack" style="gap:10px"><button class="btn btn-outline btn-sm" data-act="mhome" style="align-self:flex-start">${ic('chevL',14)} ${t('Back')}</button></div>`+vSettings();
-  else if(S.mview==='nutrition')body=`<div class="mstack" style="gap:10px"><button class="btn btn-outline btn-sm" data-act="mhome" style="align-self:flex-start">${ic('chevL',14)} ${t('Back')}</button></div>`+nNutrition();
-  else if(S.mview==='templates')body=`<div class="mstack" style="gap:10px"><button class="btn btn-outline btn-sm" data-act="mhome" style="align-self:flex-start">${ic('chevL',14)} ${t('Back')}</button></div>`+vTemplates();
+  else if(S.mview==='builder')body=vBuilder();
+  else if(S.mview==='org')body=vOrg();
+  else if(S.mview==='settings')body=vSettings();
+  else if(S.mview==='nutrition')body=nNutrition();
+  else if(S.mview==='supplements')body=(window.SuppStudio?window.SuppStudio.renderCoachView():'');
+  else if(S.mview==='templates')body=vTemplates();
   else if(S.mview==='calendar')body=mCalView();
-  else if(sportMv)body=`<div class="mstack" style="gap:10px"><button class="btn btn-outline btn-sm" data-act="mhome" style="align-self:flex-start">${ic('chevL',14)} ${t('Back')}</button></div>`+sportMv(S.mClient);
+  else if(sportMv)body=sportMv(S.mClient);
   else body=({today:mToday,clients:mClients,messages:mMessages,more:mMore}[S.mtab]||mToday)();
-  /* v19.19 — OVERLAYS live on .mshell, never inside a screen. A descendant   with an animation-driven transform becomes the containing block for   position:fixed children, which is how a bottom sheet ends up pinned to   the wrong box. The FAB sits IN the thumb bar (the coach's thumb is already   there) instead of floating over content. */
   if(S.mview==='live')liveTick();
-  /* v19.20 — mockup header: the brand gives way to a mono SCREEN LABEL
-     (screen · short date), exactly as coachui_2 does on every sub-screen.
-     Jump moves to the thumb bar (mockup tabbar), so the header keeps only
-     AI, theme, messages and the avatar. mview wins over mtab: S.mtab keeps its
-     last value under a sub-screen, so looking it up first mislabelled Live
-     and Athlete as "Messages". */
+  const isThread=S.mview==='tabs'&&S.mtab==='messages'&&!!S.msgThread;
+  const curClient=(S.mview==='client'&&S.mClient!=null)?client(S.mClient):null;
   let mscr='';
-  if(S.mview==='tabs')mscr={today:'Today',clients:'Athletes',messages:'Messages',more:'More'}[S.mtab]||'';
+  if(isThread)mscr=S.msgThread;
+  else if(S.mview==='tabs')mscr={today:'Today',clients:'Athletes',messages:'Messages',more:'More'}[S.mtab]||'';
+  else if(S.mview==='client'&&curClient)mscr=curClient.name;
   else mscr={client:'Athlete',live:'Live session',calendar:'Calendar',settings:'Settings',
-    builder:'Create Workout',nutrition:'Nutrition',templates:'Templates'}[S.mview]||'';
+    builder:'Create Workout',nutrition:'Nutrition',supplements:'Supplement Studio',
+    org:'Gym & Staff',templates:'Templates',aprof:'Endurance Hub'}[S.mview]||'';
   if(!mscr){sportSections().forEach(g=>g.items.forEach(([k,l])=>{if(k===S.mview)mscr=l}))}
-  /* mockup date style: "Fri, Oct 24" — not the locale's 10/24/2026 */
   const mdd=dayDate(TODAY);
   const mdate=lang==='fa'?fmtShortDate(mdd):mdd.toLocaleDateString(dLoc(),{day:'numeric',month:'short'});
-  const mlabel=`${t(mscr||'Today')} · ${mdate}`;
-  /* v19.21 — mockup header pill: Today shows the coach's plan block, the
-     roster shows its count — the same two pills coachui_2 puts right of the
-     screen label. Active timer/stopwatch surfaces here when running so the
-     coach can reach it in 1 tap without a floating corner FAB. */
   let mpillText='';
   if(S.mview==='tabs'&&S.mtab==='today'){
     const pl=AUTH.coach?((AUTH.access&&AUTH.access.plan)||'trial'):t('Coach');
@@ -13520,31 +13636,40 @@ function renderMobile(){
   }else if(S.mview==='tabs'&&S.mtab==='clients'){
     const actN=CLIENTS.filter(c=>c.status==='Active').length;
     mpillText=`${nf(CLIENTS.length)} · ${nf(actN)} ${t('Active')}`;
+  }else if(S.mview==='client'&&curClient){
+    mpillText=esc(t(curClient.status));
   }
   if(S.workspaceMode==='executive'){
     mscr='Executive Console';
     mpillText=t('EXECUTIVE');
   }
   const mscrTitle=t(mscr||'Today');
+  const mEyebrow=isThread
+    ?`${t('Messages')} · ${mdate}`
+    :(S.mview==='client'&&curClient
+      ?`${t('Athlete')} · ${t(curClient.goal)}`
+      :`${t('Coach Desk')} · ${mdate}`);
+  const showBack=isThread||(S.mview!=='tabs'&&S.workspaceMode!=='executive');
+  const backAct=isThread?((S.mHist&&S.mHist.length)?'mhome':'back-inbox'):'mhome';
+  const backBtn=showBack
+    ?`<button class="bk" data-act="${backAct}" aria-label="${t('Back')}" title="${t('Back')}">${ic('chevL',17).replace('<svg','<svg class="ic flip-rtl"')}</button>`
+    :'';
   const tActive=COACH_TIMER.running;
   const tMin=Math.floor(COACH_TIMER.left/60),tSec=COACH_TIMER.left%60;
   const tPill=tActive
-    ?`<button class="mpill mpill-live topbar-timer-btn" data-act="timer-toggle-modal" title="${t('Rest Timer')}">${ic('clock',11)} <b>${nf(`${tMin}:${tSec<10?'0':''}${tSec}`)}</b></button>`
-    :(swRuns?`<button class="mpill mpill-live" data-act="tbx-stopwatch" title="${t('Stopwatch')}">${ic('stopwatch',11)} <span>${t('Live')}</span></button>`:'');
+    ?`<button class="mhead-pill topbar-timer-btn" data-act="timer-toggle-modal" title="${t('Rest Timer')}">${ic('clock',12)} <b>${nf(`${tMin}:${tSec<10?'0':''}${tSec}`)}</b></button>`
+    :(swRuns?`<button class="mhead-pill" data-act="tbx-stopwatch" title="${t('Stopwatch')}">${ic('stopwatch',12)} <span>${t('Live')}</span></button>`:'');
   return `<div class="mshell"${S.mjump?' data-jump':''}${S.msheet?' data-sheet':''}>
     <div class="mhead">
-      <div class="mhead-title">
-        <div class="mhead-scr">${esc(mscrTitle)}</div>
-        <div class="mhead-meta">
-          <span>${esc(mdate)}</span>
-          ${mpillText?`<span class="mhead-dot" aria-hidden="true"></span><span class="mhead-tag">${mpillText}</span>`:''}
-        </div>
+      <div class="mhead-t">
+        <span class="mhead-eyebrow">${esc(mEyebrow)}</span>
+        <div class="mhead-title">${backBtn}<span>${esc(mscrTitle)}</span></div>
       </div>
-      ${tPill}
-      <div class="mhead-actions">
-        <button class="btn btn-ghost btn-icon mhead-ai" data-act="ai-chat-fab" title="${t('AI Assistant')}" aria-label="${t('AI Assistant')}">${ic('robot',18)}</button>
-        <button class="btn btn-ghost btn-icon" data-act="mtab" data-t="messages" aria-label="${t('Messages')}">${ic('mail',18)}${unreadN?`<span class="cdot"></span>`:''}</button>
-        <button class="mhead-av" data-act="mtab" data-t="more" aria-label="${t('More')}">${av(coachName(),44,3)}</button>
+      <div class="mhead-a">
+        ${tPill||(mpillText?`<span class="mhead-pill">${mpillText}</span>`:'')}
+        ${!isThread?`<button class="mhead-ic mhead-ai" data-act="ai-chat-fab" title="${t('AI Assistant')}" aria-label="${t('AI Assistant')}">${ic('robot',16)}</button>`:''}
+        <button class="mhead-ic" data-act="mtab" data-t="messages" title="${t('Messages')}" aria-label="${t('Messages')}">${ic('mail',16)}${unreadN?`<span class="cdot"></span>`:''}</button>
+        <button class="mhead-av" data-act="mtab" data-t="more" title="${t('More')}" aria-label="${t('More')}">${av(coachName(),34,3)}</button>
       </div>
     </div>
     <div class="mmain ${(S.mview==='tabs'&&S.mtab==='messages'&&S.msgThread)?'chatmode':''}">${announcementBanner()}${body}</div>
@@ -13566,9 +13691,9 @@ function mCalView(){
   const dotC={session:'var(--accent-deep)',assess:'var(--blue)',meas:'var(--purple)',appt:'var(--amber)'};
   return `<div class="mstack">
     <div class="ccard" style="display:flex;align-items:center;gap:8px">
-      <button class="btn btn-outline btn-icon" data-act="cal-nav" data-d="-1">${ic('chevL',15)}</button>
+      <button class="btn btn-outline btn-icon" data-act="cal-nav" data-d="-1">${ic('chevL',15).replace('<svg','<svg class="ic flip-rtl"')}</button>
       <b style="flex:1;text-align:center;font-size:13.5px">${weekRange()}</b>
-      <button class="btn btn-outline btn-icon" data-act="cal-nav" data-d="1">${ic('chevR',15)}</button>
+      <button class="btn btn-outline btn-icon" data-act="cal-nav" data-d="1">${ic('chevR',15).replace('<svg','<svg class="ic flip-rtl"')}</button>
     </div>
     <div class="row mcal-days" style="gap:6px;overflow-x:auto;padding-bottom:2px">
       ${[0,1,2,3,4,5,6].map(d=>{const dots=EVENTS.filter(e=>e.day===d).slice(0,3).map(e=>dotC[e.type]);
@@ -13587,19 +13712,32 @@ function mCalView(){
 function mToday(){
   const today=EVENTS.filter(e=>e.day===TODAY).sort((a,b)=>a.start-b.start);
   const att=attentionList();
+  const activeCount=CLIENTS.filter(c=>c.status==='Active').length;
+  const doneT=today.filter(e=>e.start+e.dur<=NOW||e.att).length;
+  const live=liveRec();
+  const cmdRail=`<div class="mcmd-rail">
+    <button class="mcmd-pill${live?' live':''}" data-act="${live?'live-open':'live-start'}">${ic(live?'radio':'play',14)} ${t(live?'Live now':'Start session')}</button>
+    <button class="mcmd-pill" data-act="add-client">${ic('users',14)} ${t('Add Client')}</button>
+    <button class="mcmd-pill" data-act="mworkout">${ic('dumbbell',14)} ${t('Create Workout')}</button>
+    <button class="mcmd-pill" data-act="mnav" data-v="supplements">${ic('pill',14)} ${t('Supplement Studio')}</button>
+    <button class="mcmd-pill" data-act="mcal">${ic('calendar',14)} ${t('Calendar')}</button>
+    <button class="mcmd-pill" data-act="msheet">${ic('zap',14)} ${t('Quick log')}</button>
+    <button class="mcmd-pill" data-act="mnut">${ic('utensils',14)} ${t('Nutrition')}</button>
+    <button class="mcmd-pill" data-act="timer-toggle-modal">${ic('clock',14)} ${t('Rest Timer')}</button>
+  </div>`;
   /* v18.35 — CoachMint template: cockpit Today (telemetry header + KPI strip
      + manifest rows). Same data + same data-act hooks as the default view. */
   if(PREFS.uiTpl==='coachmint'){
-    const doneT=today.filter(e=>e.start+e.dur<=NOW).length;
-    const kpi=(k,v)=>`<div class="cm-kpi"><span class="k">${t(k)}</span><b>${v}</b></div>`;
+    const kpi=(k,v,act,extra='')=>`<button class="cm-kpi" style="text-align:start;cursor:pointer" data-act="${act}" ${extra}><span class="k">${t(k)}</span><b>${v}</b></button>`;
     return `<div class="mstack">
     <div class="ccard" style="padding:16px 14px">
       <div class="eyebrow" style="font-size:10px">${t('Live Telemetry')} // ${fmtFullDate(dayDate(TODAY))}</div>
       <b style="font-size:17px;display:block;margin-top:6px">${AUTH.coach?t('Welcome back')+', '+esc(coachFirst()):t('Welcome back, Coach')}</b>
       <div class="cm-kpis" style="grid-template-columns:repeat(3,1fr);margin-top:12px">
-        ${kpi('Sessions Today',nf(today.length))}${kpi('Completed',nf(doneT))}${kpi('Attention',nf(att.length))}
+        ${kpi('Sessions Today',`${nf(doneT)}/${nf(today.length)}`,'mcal')}${kpi('Active Athletes',nf(activeCount),'mtab','data-t="clients"')}${kpi('Attention',nf(att.length),'mtab','data-t="messages"')}
       </div>
     </div>
+    ${cmdRail}
     <div class="ccard" style="padding:6px 14px">
       <div class="card-t" style="padding:10px 0 4px">${ic('clock',14)} ${t("Today's Schedule")}</div>
       ${today.length?today.map(ev=>{const st=evState(ev);const cc=CLIENTS.find(c=>c.name===ev.client);
@@ -13639,6 +13777,21 @@ function mToday(){
     &&(!running||e.id!==running.id)&&(!heroEv||e.id!==heroEv.id))
     .sort((a,b)=>a.start-b.start);
   return `<div class="mstack">
+    <div class="mcmd-kpis">
+      <button class="mcmd-kpi" data-act="mcal">
+        <span class="k">${t('Sessions Today')}</span>
+        <span class="v">${nf(doneT)}/${nf(today.length)}</span>
+      </button>
+      <button class="mcmd-kpi" data-act="mtab" data-t="clients">
+        <span class="k">${t('Active Athletes')}</span>
+        <span class="v">${nf(activeCount)}</span>
+      </button>
+      <button class="mcmd-kpi${att.length?' hot':''}" data-act="mtab" data-t="messages">
+        <span class="k">${t('Attention')}</span>
+        <span class="v">${nf(att.length)}</span>
+      </button>
+    </div>
+    ${cmdRail}
     ${mNow()}
     ${mRail()}
     ${mSignals()}
@@ -13678,13 +13831,17 @@ function mClientListHtml(){
   }
   return list.map(c=>{
     const stc=c.status==='Active'?'on':((c.status==='On Hold'||c.status==='Paused')?'hold':'off');
+    const unread=MSGS.filter(m=>m.client===c.name&&m.from==='client'&&!m.read).length;
     return `<div class="ccard" data-act="mclient" data-cid="${c.id}" style="cursor:pointer;padding:12px 14px">
-      <div class="row" style="gap:11px">${avC(c.name,40)}
+      <div class="row" style="gap:10px">${avC(c.name,40)}
         <div style="flex:1;min-width:0">
-          <b style="font-size:13.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${t(c.name)}</b>
-          <div class="muted" style="font-size:11.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${t(c.goal)} · ${t(c.prog)}</div>
+          <div class="row" style="gap:6px;flex-wrap:nowrap">
+            <b style="font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${t(c.name)}</b>
+            <span class="mstat ${stc}" style="flex:none"><i class="dot"></i>${t(c.status)}</span>
+          </div>
+          <div class="muted" style="font-size:11.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${t(c.goal)} · ${t(c.prog)}${c.week?` · ${t('Week')} ${nf(c.week)}`:''}</div>
         </div>
-        <span class="mstat ${stc}"><i class="dot"></i>${t(c.status)}</span>
+        <button class="mhead-ic" style="width:32px;height:32px" data-act="mmsg" data-c="${esc(c.name)}" title="${t('Messages')}" aria-label="${t('Messages')}">${ic('mail',14)}${unread?`<span class="cdot"></span>`:''}</button>
         ${ic('chevR',15).replace('<svg','<svg class="ic flip-rtl"')}
       </div>
     </div>`}).join('')||`<div class="ccard" style="text-align:center;color:var(--ink3)">${t('No results found.')}</div>`;
@@ -13727,8 +13884,8 @@ function mThread(name){
   const ms=MSGS.filter(m=>m.client===name);
   return `<div class="mchat">
     <div class="mchat-h">
-      <button class="btn btn-ghost btn-icon back-ic" data-act="back-inbox" aria-label="${t('Back')}">${ic('chevL',18)}</button>
-      ${avC(name,36)}<div style="flex:1;min-width:0"><b style="font-size:13.5px">${t(name)}</b><div class="muted" style="font-size:10.5px">${c?t(c.goal):''}</div></div>
+      ${avC(name,34)}<div style="flex:1;min-width:0"><b style="font-size:13px">${t(name)}</b><div class="muted" style="font-size:10.5px">${c?t(c.goal):''}</div></div>
+      ${c?`<button class="btn btn-outline btn-xs" data-act="mclient" data-cid="${c.id}">${ic('user',12)} ${t('Athlete')}</button>`:''}
       <span class="bdg bdg-gray" style="font-size:9.5px">${t('Replies within ~4h')}</span>
     </div>
     <div id="mthrbody" class="mchat-b">${ms.map(m=>bubble(m)).join('')}</div>
@@ -13760,7 +13917,6 @@ function mMore(){
      bar and AI has its own FAB, so neither needs a row here any more. */
   const quick=[
     ['Messages','mail','mtab','messages'],
-    ['Gym & Staff','building','mnav','org'],
     ['Add Client','users','add-client',''],
     ['Add Measurement','ruler','m-add',''],
     ['Create Note','note','qn-open',coachFirstClient()],
@@ -13769,6 +13925,7 @@ function mMore(){
     ['Create Workout','dumbbell','mworkout',''],
     ['Templates','stack','mtemplates',''],
     ['Nutrition','utensils','mnut',''],
+    ['Supplement Studio','pill','mnav','supplements'],
     ['Challenges','trophy','mchal','']];
   const ath=[];sportSections().forEach(g=>g.items.forEach(([k,l,i])=>ath.push([l,i,'mnav',k])));
   /* data-t rides alongside data-v: `mtab` reads data-t, `mnav` reads data-v,
@@ -13802,7 +13959,7 @@ function mMore(){
     ${ath.length?grp('Endurance Hub',ath):''}
     <div class="msec">${t('Account')}</div>
     <div class="stg">
-      ${(org && isOwnerOrMgr) ? acctRow(isExec ? 'user' : 'building', isExec ? 'Switch to Coach Desk' : 'Switch to Executive Console', isExec ? 'Personal training workspace' : 'Multi-branch command center', 'set-ws-mode', `data-mode="${isExec ? 'coach' : 'executive'}"`) : ''}
+      ${isExec ? acctRow('user', 'Switch to Coach Desk', 'Personal training workspace', 'set-ws-mode', 'data-mode="coach"') : ''}
       ${acctRow('copy','Connect Client (Code)','Share code or QR','qa-item','data-item="Connect Client (Code)"')}
       ${acctRow('gear','Settings','Language · Sport · Payments','msettings')}
       ${pwaCanShow()?acctRow('download','Install App','Add FormaDock to your home screen','pwa-install'):''}
@@ -13889,12 +14046,19 @@ function mClientView(){
     else ns={eb:t('Next step'),title:t('No session scheduled'),sub:t('Plan one on the calendar'),
       act:'ns-new',btn:t('Schedule Session'),icon:'calendar',data:''};
   }
+  const inSupp=(window.SuppStudio&&window.SuppStudio.renderStudentWorkspaceTab)
+    ?window.SuppStudio.renderStudentWorkspaceTab(c.id)
+    :`<div class="muted" style="font-size:12px">${t('No results found.')}</div>`;
+  const suppCount=(window.SuppStudio&&window.SuppStudio.state&&Array.isArray(window.SuppStudio.state.plans))
+    ?window.SuppStudio.state.plans.filter(p=>Number(p.student_id)===Number(c.id)&&p.status!=='archived').length
+    :0;
   /* pill tabs — the SAME keys and data-act="tab" the desktop workspace uses.
      attentionList() sends tab:'measurements' (a DESKTOP tab key); the mobile
      pill row carries that content under 'progress', so map it — otherwise the
      "Measurement due" signal silently fell back to Overview. */
   const mTabs=[['overview','Overview','chart',0],['workouts','Workouts','dumbbell',assigned.length],
-    ['nutrition','Nutrition','utensils',nPlanOf(c.name)?1:0],['progress','Progress','trending-up',(db.measures||[]).length],
+    ['nutrition','Nutrition','utensils',nPlanOf(c.name)?1:0],['supplements','Supplements','pill',suppCount],
+    ['progress','Progress','trending-up',(db.measures||[]).length],
     ['messages','Messages','mail',unread],['notes','Notes','note',notes.length],['files','Files','camera',files.length]];
   const wantTab=S.tab==='measurements'?'progress':S.tab;
   const cur=mTabs.some(x=>x[0]===wantTab)?wantTab:'overview';
@@ -13904,6 +14068,7 @@ function mClientView(){
   let bodyHTML;
   if(cur==='workouts')bodyHTML=`<div class="ccard">${inTrain}</div>`;
   else if(cur==='nutrition')bodyHTML=`<div class="ccard">${inNut}</div>`;
+  else if(cur==='supplements')bodyHTML=`<div class="ccard">${inSupp}</div>`;
   else if(cur==='progress')bodyHTML=`<div class="ccard">${inMeas}</div>`;
   else if(cur==='notes')bodyHTML=`<div class="ccard">${inNotes}</div>`;
   else if(cur==='files')bodyHTML=`<div class="ccard">${inFiles}</div>`;
@@ -13911,14 +14076,19 @@ function mClientView(){
     mAcc('train','dumbbell','Training',`${nf(db.stats.done)} ✓ / ${nf(db.stats.missed)} ✗`,inTrain)+
     mAcc('meas','gauge','Measurements',meas.length?esc(t(meas[0].d||'')):t('—'),inMeas)+
     mAcc('nut','utensils','Nutrition',nPlanOf(c.name)?t('Plan set'):t('—'),inNut)+
+    mAcc('supplements','pill','Supplement Studio',suppCount?`${nf(suppCount)}`:t('—'),inSupp)+
     mAcc('notes','note',t('Notes'),nf(notes.length),inNotes)+
     mAcc('files','camera','Files',nf(files.length),inFiles)+
     mAcc('more','more','More actions','',inMore);
   return `<div class="mstack">
-    <div class="row" style="gap:8px">
-      <button class="btn btn-ghost btn-icon back-ic" data-act="mhome">${ic('chevL',18)}</button>
-      <b style="font-size:15px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(t(c.name))}</b>
-      ${stBdg(c.status)}</div>
+    <div class="mcmd-rail">
+      <button class="mcmd-pill" data-act="mmsg" data-c="${esc(c.name)}">${ic('mail',14)} ${t('Messages')}${unread?` (${nf(unread)})`:''}</button>
+      <button class="mcmd-pill" data-act="mworkout">${ic('dumbbell',14)} ${t('Create Workout')}</button>
+      <button class="mcmd-pill" data-act="mnut-client" data-c="${esc(c.name)}">${ic('utensils',14)} ${t('Nutrition')}</button>
+      <button class="mcmd-pill" data-act="mnav" data-v="supplements">${ic('pill',14)} ${t('Supplement Studio')}</button>
+      <button class="mcmd-pill" data-act="qn-open" data-c="${esc(c.name)}">${ic('note',14)} ${t('Add Note')}</button>
+      <button class="mcmd-pill" data-act="ec-open" data-c="${esc(c.name)}">${ic('edit',14)} ${t('Edit Client')}</button>
+    </div>
     <div class="s" style="margin:0;color:var(--ink3);font-size:12px">${esc(t(c.goal))} · ${t('Program')}: ${esc(t(c.prog))}${c.week?` · ${t('Week')} ${nf(c.week)}`:''}</div>
 
     <div class="ccard mns">
@@ -13980,11 +14150,12 @@ function vClient(){
   const headEyebrow={today:pmH.name?esc(t(pmH.name)):`${t('Week')} ${nf(pmH.wk)}/${nf(pmH.weeks)}`,chat:esc(wsOwnerName()||t('Coach')),profile:t('My Profile'),
     workouts:pmH.name?esc(t(pmH.name)):t('Training'),
     nutrition:tgH?`${t('Fuel Plan')} · ${nf(tgH.kcal)} kcal`:t('Fuel Plan'),
+    supplements:t('Supplement Plan'),
     progress:t('Daily Report'),sessions:esc(monthYr)};
-  const ptabTitle={today:'Today',workouts:'Training',progress:'Progress',nutrition:'Nutrition',sessions:'Calendar',chat:'Messages',profile:'Profile'};
+  const ptabTitle={today:'Today',workouts:'Training',progress:'Progress',nutrition:'Nutrition',supplements:'Supplements',sessions:'Calendar',chat:'Messages',profile:'Profile'};
   /* v18.71 — guard: a stale/unknown ptab (old localStorage) must never make
      `undefined()` blow up the whole portal — fall back to Today. */
-  const ptabView={today:cToday,workouts:cWorkouts,progress:cProgress,nutrition:cNutrition,sessions:cSessions,chat:cChat,profile:cProfile};
+  const ptabView={today:cToday,workouts:cWorkouts,progress:cProgress,nutrition:cNutrition,supplements:()=>window.SuppStudio?window.SuppStudio.renderStudentPortal():'',sessions:cSessions,chat:cChat,profile:cProfile};
   /* v18.94 — the Nutrition Assistant is now its OWN screen (mockup cell 05).
      It used to be an inline card glued to the end of Nutrition, but mockup cell
      04 ends at the quick-log block — the assistant is a separate full view.
@@ -14004,7 +14175,7 @@ function vClient(){
     :`<div class="chead">
           <div class="chead-t">
             <span class="chead-eyebrow">${headEyebrow[S.ptab]||headEyebrow.today}</span>
-            <div class="chead-title">${(S.ptab==='sessions'||S.ptab==='profile')?`<button class="bk" data-act="cnav" data-t="today" aria-label="${t('Back')}">${ic('chevL',17)}</button>`:''}${t(ptabTitle[S.ptab]||'Today')}</div>
+            <div class="chead-title">${(S.ptab==='sessions'||S.ptab==='profile'||S.ptab==='supplements')?`<button class="bk" data-act="cnav" data-t="today" aria-label="${t('Back')}">${ic('chevL',17)}</button>`:''}${t(ptabTitle[S.ptab]||'Today')}</div>
           </div>
           <div class="chead-a">${headA[S.ptab]!=null?headA[S.ptab]:headFull}</div>
         </div>`;
@@ -14233,6 +14404,7 @@ function cToday(){
     <!-- v18.111 — HABITS moved DOWN, past the hero/ring, exactly as the
          approved layout asked: the six habit rows no longer own the top of
          the screen. The accordion header already carries count + chevron. -->
+    ${window.SuppStudio?window.SuppStudio.renderStudentTodayCard(c):''}
     <div class="cc hab-card">
       <div class="hab-hd ${S.habOpen===false?'':'open'}" data-act="hab-toggle">
         <span class="hab-ic">${ic('flame',18)}</span>
@@ -14675,6 +14847,7 @@ function cNutrition(){
       </div>
       <button class="fchip" style="margin-top:8px" data-act="nprof-open">${ic('edit',12)} ${t('Edit profile')}</button>
     </div>`:''}
+    ${window.SuppStudio?window.SuppStudio.renderStudentNutritionBanner(c):''}
   </div>`;
 }
 /* v18.94 — the Nutrition Assistant as a SCREEN (mockup 05): a .cbody wrapper
@@ -16944,7 +17117,7 @@ function vWear(){
 }
 
 /* ================= SHELL / RENDER ================= */
-function currentView(){const m={dash:vDash,clients:vClients,org:vOrg,'org-overview':()=>{S.view='org';S.orgTab='overview';return vOrg();},'org-staff':()=>{S.view='org';S.orgTab='staff';return vOrg();},'org-branches':()=>{S.view='org';S.orgTab='branches';return vOrg();},'org-reassign':()=>{S.view='org';S.orgTab='reassign';return vOrg();},'org-machines':()=>{S.view='org';S.orgTab='machines';return vOrg();},wspace:vWorkspace,endurance:()=>{S.view='wspace';S.tab='endurance';return vWorkspace();},athletics:()=>{S.view='wspace';S.tab='endurance';return vWorkspace();},builder:vBuilder,library:vLibrary,templates:vTemplates,calendar:vCalendar,progress:vProgress,measure:vMeasureGlobal,notes:vNotes,messages:vMessages,nutrition:nNutrition,challenges:vChallenges,settings:vSettings,races:vRaces,pbs:vPbs,phases:vPhases,runbuild:vRunBuilder,load:vLoad,wear:vWear};
+function currentView(){const m={dash:vDash,clients:vClients,org:vOrg,'org-overview':()=>{S.view='org';S.orgTab='overview';return vOrg();},'org-staff':()=>{S.view='org';S.orgTab='staff';return vOrg();},'org-branches':()=>{S.view='org';S.orgTab='branches';return vOrg();},'org-reassign':()=>{S.view='org';S.orgTab='reassign';return vOrg();},'org-machines':()=>{S.view='org';S.orgTab='machines';return vOrg();},wspace:vWorkspace,endurance:()=>{S.view='wspace';S.tab='endurance';return vWorkspace();},athletics:()=>{S.view='wspace';S.tab='endurance';return vWorkspace();},builder:vBuilder,library:vLibrary,templates:vTemplates,calendar:vCalendar,progress:vProgress,measure:vMeasureGlobal,notes:vNotes,messages:vMessages,nutrition:nNutrition,supplements:()=>window.SuppStudio?window.SuppStudio.renderCoachView():'',challenges:vChallenges,settings:vSettings,races:vRaces,pbs:vPbs,phases:vPhases,runbuild:vRunBuilder,load:vLoad,wear:vWear};
   /* v19.1 — a view the current sport does not own (or a stale key from an old
      bookmark) must not throw; fall back to the dashboard instead. v19.7 made
      that a real gate: sportKey() also drops keys no selected sport owns. */
@@ -16966,14 +17139,22 @@ function shell(inner){
     return false;
   };
 
-  /* v18.118 — regrouped from 2 sections to 3. `Messages` moved OUT of "Manage"
-     (it is a daily communication tool, not a configuration screen) and the
-     three numbers screens got their own "Today" group, so the rail scans as:
-     who/what → today's numbers → configuration. */
   const nav={
-    workspaces:[['dash','Dashboard','grid'],['clients','Clients','users'],['builder','Workouts','dumbbell'],['calendar','Calendar','calendar'],['messages','Messages','mail']],
-    today:[['progress','Progress','chart'],['measure','Measurements','ruler'],['nutrition','Nutrition','utensils']],
-    manage:[['org','Gym & Staff','building'],['challenges','Challenges','trophy'],['templates','Templates','stack'],['library','Exercise Library','book'],['notes','Notes','note']]
+    workspaces:[
+      ['dash','Dashboard','grid'],
+      ['clients','Clients','users'],
+      ['builder','Workouts','dumbbell'],
+      ['calendar','Calendar','calendar'],
+      ['messages','Messages','mail'],
+      ['progress','Progress','chart'],
+      ['measure','Measurements','ruler'],
+      ['nutrition','Nutrition','utensils'],
+      ['supplements','Supplement Studio','pill'],
+      ['challenges','Challenges','trophy'],
+      ['templates','Templates','stack'],
+      ['library','Exercise Library','book'],
+      ['notes','Notes','note']
+    ]
   };
 
   const execNav = {
@@ -16986,6 +17167,7 @@ function shell(inner){
       ['clients', 'Club Master Roster', 'users'],
       ['builder', 'Workout Programming', 'dumbbell'],
       ['nutrition', 'Nutrition Hub', 'utensils'],
+      ['supplements', 'Supplement Studio', 'pill'],
       ['org-reassign', 'Anti-Poaching Transfer', 'refresh'],
       ['org-machines', 'Smart Equipment & QR', 'dumbbell']
     ],
@@ -17011,12 +17193,12 @@ function shell(inner){
     </div>` : `
     <div class="brand" style="cursor:pointer" data-act="nav" data-view="dash"><div class="brand-mark">${CM(19)}</div><div><div class="brand-name">FORMADOCK</div><div class="brand-tag">${t('HYBRID ATHLETIC OS & GYM HUB')}</div></div></div>`;
 
-  const wsSwitcher = (hasOrg && isOwnerOrMgr) ? `
+  const wsSwitcher = isExec ? `
     <div class="ws-mode-sw">
-      <button class="btn btn-xs ${isExec ? 'btn-primary' : 'btn-ghost'}" data-act="set-ws-mode" data-mode="executive" title="${t('Executive')}">
+      <button class="btn btn-xs btn-primary" data-act="set-ws-mode" data-mode="executive" title="${t('Executive')}">
         ${ic('building', 13)} <span class="txt">${t('Executive')}</span>
       </button>
-      <button class="btn btn-xs ${!isExec ? 'btn-primary' : 'btn-ghost'}" data-act="set-ws-mode" data-mode="coach" title="${t('Coach Desk')}">
+      <button class="btn btn-xs btn-ghost" data-act="set-ws-mode" data-mode="coach" title="${t('Coach Desk')}">
         ${ic('user', 13)} <span class="txt">${t('Coach Desk')}</span>
       </button>
     </div>` : '';
@@ -17030,8 +17212,6 @@ function shell(inner){
     <nav class="nav">
       <div class="nav-sec">${t('Workspace')}</div>${nav.workspaces.map(navIt).join('')}
       ${extNav}
-      <div class="nav-sec">${t('Today')}</div>${nav.today.map(navIt).join('')}
-      <div class="nav-sec">${t('Manage')}</div>${nav.manage.map(navIt).join('')}
     </nav>`;
 
   const execQuotaBadge = isExec ? `
@@ -17065,7 +17245,7 @@ function shell(inner){
         <div class="menu">
           ${AUTH.coach&&AUTH.coach.role==='admin'?`<a class="menu-it" href="/admin.html" target="_blank" rel="noopener" style="color:var(--accent-text)">${ic('zap',15)} ${t('Command Center')} ↗</a>`:''}
           ${AUTH.coach&&(AUTH.coach.role==='admin'||AUTH.coach.role==='support')?`<a class="menu-it" href="/support" target="_blank" rel="noopener" style="color:var(--accent-text)">${ic('mail',15)} ${t('Support Desk')} ↗</a>`:''}
-          ${(hasOrg && isOwnerOrMgr) ? `<div class="menu-it" data-act="set-ws-mode" data-mode="${isExec ? 'coach' : 'executive'}">${ic(isExec ? 'user' : 'building', 15)} ${isExec ? t('Switch to Coach Desk') : t('Switch to Executive Console')}</div>` : ''}
+          ${isExec ? `<div class="menu-it" data-act="set-ws-mode" data-mode="coach">${ic('user', 15)} ${t('Switch to Coach Desk')}</div>` : ''}
           <div class="menu-it" data-act="nav" data-view="settings">${ic('gear',15)} ${t('Settings')}</div>
           <div class="menu-it" data-act="switch-role">${ic('users',15)} ${t('Switch role')}</div>
           <div class="menu-it" data-act="signout" style="color:var(--red)">${ic('x',15)} ${t('Sign out')}</div>
@@ -17075,28 +17255,39 @@ function shell(inner){
   </aside>
   <div class="main">
     <div class="topbar">
-      <button class="btn btn-ghost btn-icon hamb" data-act="hamb">${ic('grid',18)}</button>
-      <div class="searchbox" data-act="palette">${ic('search',16)}<span style="flex:1">${t('Search clients, foods, plans, meals…')}</span><kbd>⌘K</kbd></div>
+      <button class="btn btn-ghost btn-icon hamb" data-act="hamb" aria-label="${t('Menu')}">${ic('grid',18)}</button>
+      <div class="searchbox" data-act="palette" role="button" tabindex="0" aria-label="${t('Search clients, foods, plans, meals…')}">${ic('search',15)}<span>${t('Search clients, foods, plans, meals…')}</span><kbd>⌘K</kbd></div>
       <span class="sp"></span>
-      ${branchSelectorBtn()}
+      ${isExec ? branchSelectorBtn() : ''}
       ${execQuotaBadge}
-      ${themeBtn('btn-outline btn-sm')}
-      <div class="row" style="gap:6px;flex:none">${themeBtn('btn-outline btn-sm')}${langBtn('btn-outline btn-sm')}</div>
-      <button class="btn btn-outline btn-sm" data-act="support-open" title="${t('Support')}">${ic('help',14)} <span class="hide-sm">${t('Support')}</span></button>
-      ${isExec ? `<span class="bdg bdg-lime hide-sm">${ic('building',12)} ${t('Executive')}</span>` : `${timerBtn('btn-outline btn-sm')}<span class="bdg bdg-gray">${ic('dumbbell',12)} ${ONBOARD.sport?t(ONBOARD.sport):t('Coach')}</span>`}
+      ${isExec ? `<span class="bdg bdg-lime topbar-sport hide-sm">${ic('building',12)} ${t('Executive')}</span>` : `${timerBtn('btn-outline btn-sm')}<span class="bdg bdg-gray topbar-sport hide-sm">${ic('dumbbell',12)} ${ONBOARD.sport?t(ONBOARD.sport):t('Coach')}</span>`}
+      <div class="topbar-util">
+        ${themeBtn('btn-ghost btn-sm')}
+        ${langBtn('btn-ghost btn-sm')}
+        <button class="btn btn-ghost btn-sm" data-act="support-open" title="${t('Support')}" aria-label="${t('Support')}">${ic('help',14)} <span class="hide-sm">${t('Support')}</span></button>
+      </div>
       <div class="mwrap" data-mw>
-        <button class="btn btn-dark" data-act="mw">${ic('plus',16)} <span class="txt">${t('Quick Add')}</span> ${ic('chevD',13)}</button>
+        <button class="btn btn-primary topbar-cta" data-act="mw">${ic('plus',15)} <span class="txt">${t('Quick Add')}</span> ${ic('chevD',13)}</button>
         <div class="menu"><div class="menu-hd">${t('Create')}</div>
           ${[['Add Client','users'],['Connect Client (Code)','copy'],['Create Workout','dumbbell'],['Create Nutrition Plan','utensils'],['Add Measurement','ruler'],['Schedule Session','calendar'],['Create Template','stack'],['Create Note','note'],['Create Challenge','trophy']].map(([l,i])=>`<div class="menu-it" data-act="qa-item" data-item="${l}">${ic(i,15)} ${t(l)}</div>`).join('')}
         </div>
       </div>
       <div class="mwrap" data-mw>
-        <button class="btn btn-ghost btn-icon" data-act="mw" style="position:relative">${ic('bell',18)}<span style="position:absolute;top:6px;inset-inline-end:7px;width:8px;height:8px;border-radius:50%;background:var(--accent-deep);border:2px solid var(--bg)"></span></button>
+        <button class="topbar-ic" data-act="mw" aria-label="${t('Notifications')}" title="${t('Notifications')}">${ic('bell',17)}${NOTIFS.some(n=>n.un)?`<span class="tdot"></span>`:''}</button>
         <div class="menu" style="min-width:300px"><div class="menu-hd row" style="justify-content:space-between">${t('Notifications')} <a class="lnk" style="font-size:11.5px" data-act="markread">${t('Mark all read')}</a></div>
         ${NOTIFS.map(n=>`<div class="menu-it" style="align-items:flex-start" data-act="notif-open" data-t="${esc(n.t)}"><span style="width:8px;height:8px;border-radius:50%;background:${n.un?'var(--accent-deep)':'var(--line)'};margin-top:6px;flex:none"></span><div><div style="font-weight:${n.un?600:500}">${t(n.t)}</div><div class="muted" style="font-size:11.5px">${t(n.d)}</div></div></div>`).join('')}
         </div>
       </div>
-      ${av(coachName(),34,3)}
+      <div class="mwrap" data-mw>
+        <button class="topbar-av" data-act="mw" title="${esc(coachName())}" aria-label="${esc(coachName())}">${av(coachName(),36,3)}</button>
+        <div class="menu" style="min-width:210px">
+          <div class="menu-hd">${esc(coachName())}</div>
+          ${isExec ? `<div class="menu-it" data-act="set-ws-mode" data-mode="coach">${ic('user', 15)} ${t('Switch to Coach Desk')}</div>` : ''}
+          <div class="menu-it" data-act="nav" data-view="settings">${ic('gear',15)} ${t('Settings')}</div>
+          <div class="menu-it" data-act="switch-role">${ic('users',15)} ${t('Switch role')}</div>
+          <div class="menu-it" data-act="signout" style="color:var(--red)">${ic('x',15)} ${t('Sign out')}</div>
+        </div>
+      </div>
     </div>
     <div class="content">${announcementBanner()}${S.view==='dash'?gettingStartedBanner():''}${inner}</div>
     ${aiFab()}
@@ -21359,17 +21550,40 @@ document.addEventListener('click',e=>{
       if(el.classList.contains('btn'))el.style.borderColor='var(--red)';
       toast('Are you sure? Click again');
       break}
-    case 'mtab':{S.mview='tabs';S.mtab=el.dataset.t;
+    case 'mtab':{S.mHist=[];S.mview='tabs';S.mtab=el.dataset.t;
       if(el.dataset.t!=='messages')S.msgThread=null;
-      render();break}
-    case 'mclient':{S.mClient=+el.dataset.cid;S.mview='client';loadClientProgram(S.mClient);render();break}
-    case 'mmsg':{S.msgThread=el.dataset.c;MSGS.forEach(m=>{if(m.client===S.msgThread&&m.from==='client')m.read=true});
-      S.mview='tabs';S.mtab='messages';render();break}
-    /* v19.12 — Back from §3 returns to the athlete it belongs to, not to the
-       More tab it no longer appears in. Every other sport screen keeps 'tabs'. */
-    case 'mhome':S.mview=(S.mview==='aprof')?'client':(S.mview==='live'?(S.mLiveFrom||'tabs'):'tabs');render();break;
-    /* v19.3 — sport sections from the mobile More menu */
-    case 'mnav':S.mview=el.dataset.v;render();window.scrollTo({top:0});break;
+      render();window.scrollTo({top:0});break}
+    case 'mclient':{S.mHist=S.mHist||[];
+      if(!(S.mview==='client'&&S.mClient===+el.dataset.cid)){
+        S.mHist.push({v:S.mview||'tabs',t:S.mtab||'today',cid:S.mClient,msg:S.msgThread});
+      }
+      S.mClient=+el.dataset.cid;S.mview='client';loadClientProgram(S.mClient);render();window.scrollTo({top:0});break}
+    case 'mmsg':{S.mHist=S.mHist||[];
+      S.mHist.push({v:S.mview||'tabs',t:S.mtab||'today',cid:S.mClient,msg:S.msgThread});
+      S.msgThread=el.dataset.c;MSGS.forEach(m=>{if(m.client===S.msgThread&&m.from==='client')m.read=true});
+      S.mview='tabs';S.mtab='messages';render();window.scrollTo({top:0});break}
+    /* Back stack: pops previous mobile screen (including chat thread or athlete workspace) */
+    case 'mhome':{
+      if(S.mview==='tabs'&&S.mtab==='messages'&&S.msgThread){
+        const prev=(S.mHist&&S.mHist.length)?S.mHist.pop():null;
+        S.msgThread=null;
+        if(prev&&prev.v!=='tabs'){S.mview=prev.v;if(prev.cid!=null)S.mClient=prev.cid;if(prev.t)S.mtab=prev.t;}
+        render();window.scrollTo({top:0});break;
+      }
+      const prev=(S.mHist&&S.mHist.length)?S.mHist.pop():null;
+      if(prev){
+        S.mview=prev.v||'tabs';
+        if(prev.t)S.mtab=prev.t;
+        if(prev.cid!=null)S.mClient=prev.cid;
+        S.msgThread=prev.msg||null;
+      }else{
+        S.mview=(S.mview==='aprof')?'client':(S.mview==='live'?(S.mLiveFrom||'tabs'):'tabs');
+      }
+      render();window.scrollTo({top:0});break}
+    /* v19.3 — sport & tool sections from the mobile menus */
+    case 'mnav':{S.mHist=S.mHist||[];
+      if(S.mview!==el.dataset.v)S.mHist.push({v:S.mview||'tabs',t:S.mtab||'today',cid:S.mClient,msg:S.msgThread});
+      S.mview=el.dataset.v;render();window.scrollTo({top:0});break}
     /* ═══════ v19.19 — MOBILE FLOOR wiring ═══════
        Every action below reaches a real store write; nothing here is a stub.
        The timer is anchored to `startedAt` inside liveSec(), so none of these   handlers need to run on an interval — only the Live screen repaints, and
@@ -21377,12 +21591,16 @@ document.addEventListener('click',e=>{
     case 'live-start':{
       const cid=+el.dataset.cid||(CLIENTS.find(c=>c.status!=='Archived')||{}).id;
       if(!cid){toast(t('Add a client first'));break}
+      S.mHist=S.mHist||[];
+      if(S.mview!=='live')S.mHist.push({v:S.mview||'tabs',t:S.mtab||'today',cid:S.mClient,msg:S.msgThread});
       S.mLiveFrom=(S.mview==='client')?'client':'tabs';
       if(liveRec())liveEnd();               /* one session at a time */
       liveStart(cid,el.dataset.eid?+el.dataset.eid:null);
       S.mClient=cid;S.mview='live';render();window.scrollTo({top:0});break}
     case 'live-open':{
       const r=liveRec();if(!r)break;
+      S.mHist=S.mHist||[];
+      if(S.mview!=='live')S.mHist.push({v:S.mview||'tabs',t:S.mtab||'today',cid:S.mClient,msg:S.msgThread});
       S.mLiveFrom=(S.mview==='client')?'client':'tabs';
       S.mClient=r.cid;S.mview='live';render();window.scrollTo({top:0});break}
     case 'live-set':liveSet(+el.dataset.d);render();break;
@@ -21427,11 +21645,12 @@ document.addEventListener('click',e=>{
     /* ── roster filter + accordions ── */
     case 'mc-filter':S.mcf=el.dataset.f;render();break;
     case 'macc':{const k=el.dataset.k;S.macc=S.macc||{};S.macc[k]=!S.macc[k];render();break}
-    case 'mworkout':if(S.mClient!=null)S.cid=S.mClient;S.mview='builder';loadClientProgram(S.cid);render();break;
+    case 'mworkout':S.mHist=S.mHist||[];if(S.mview!=='builder')S.mHist.push({v:S.mview||'tabs',t:S.mtab||'today',cid:S.mClient,msg:S.msgThread});if(S.mClient!=null)S.cid=S.mClient;S.mview='builder';loadClientProgram(S.cid);render();window.scrollTo({top:0});break;
     case 'wp-open':if(S.mClient!=null)S.cid=S.mClient;weekPlanModal('plan');render();break; // v18.63 — mobile client view: week plan + add workout
-    case 'msettings':S.mview='settings';render();break;
-    case 'mtemplates':S.mview='templates';render();break;
+    case 'msettings':S.mHist=S.mHist||[];if(S.mview!=='settings')S.mHist.push({v:S.mview||'tabs',t:S.mtab||'today',cid:S.mClient,msg:S.msgThread});S.mview='settings';render();window.scrollTo({top:0});break;
+    case 'mtemplates':S.mHist=S.mHist||[];if(S.mview!=='templates')S.mHist.push({v:S.mview||'tabs',t:S.mtab||'today',cid:S.mClient,msg:S.msgThread});S.mview='templates';render();window.scrollTo({top:0});break;
     case 'mnut':case 'mnut-client':{
+      S.mHist=S.mHist||[];if(S.mview!=='nutrition')S.mHist.push({v:S.mview||'tabs',t:S.mtab||'today',cid:S.mClient,msg:S.msgThread});
       const cName = el.dataset.c || (S.mClient != null ? (client(S.mClient)||{}).name : null);
       if(cName){
         const pIdx = NPLANS.findIndex(p => p.client === cName);
@@ -21446,7 +21665,7 @@ document.addEventListener('click',e=>{
       window.scrollTo({top:0});
       break;
     }
-    case 'mcal':S.mview='calendar';S.selDay=S.selDay??TODAY;render();break;
+    case 'mcal':S.mHist=S.mHist||[];if(S.mview!=='calendar')S.mHist.push({v:S.mview||'tabs',t:S.mtab||'today',cid:S.mClient,msg:S.msgThread});S.mview='calendar';S.selDay=S.selDay??TODAY;render();window.scrollTo({top:0});break;
     case 'photo-mode':{
       S.photoMode = el.dataset.mode || 'split';
       render();
@@ -21568,8 +21787,14 @@ document.addEventListener('click',e=>{
       break;
     }
     case 'toast':toast(el.dataset.msg||'Done');break;
+    default: if(window.SuppStudio&&window.SuppStudio.handleAction(a,el,e))break;
   }
 });
+window.__FD={
+  get S(){return S},get CLIENTS(){return CLIENTS},get EVENTS(){return EVENTS},get DB(){return DB},
+  get AUTH(){return AUTH},get CLOUD(){return CLOUD},get lang(){return lang},get TODAY(){return TODAY},
+  t,nf,esc,ic,avC,stBdg,toast,openModal,closeModal,render,isoToday,wsCode,client
+};
 document.addEventListener('change',e=>{
   if(e.target.matches('.exb [data-bf]')){render();return}
   const el=e.target.closest('[data-change]');if(!el)return;
@@ -21770,6 +21995,7 @@ window.addEventListener('hashchange',()=>{
   }
   const m=location.hash.match(/join=([A-Za-z0-9-]{4,24})/)||sParams.get('join');
   if(m){S.joinCode=(typeof m==='string'?m:m[1]).toUpperCase();S.loginRole='client'}
+  try{window.addEventListener('hashchange',()=>{if(/join=([A-Za-z0-9-]{4,24})/i.test(location.hash))location.reload()})}catch(e){}
   const r=location.hash.match(/reset=(rs_[A-Za-z0-9]+)/)||sParams.get('reset');
   if(r){S.resetToken=typeof r==='string'?r:r[1];S.loginRole='coach';S.authMode='login'}
   const modeMatch=location.hash.match(/mode=([a-z]+)/)||sParams.get('mode');
@@ -21782,20 +22008,20 @@ window.addEventListener('hashchange',()=>{
   }
 
   // 2. Direct view dispatch (e.g. #org, #org-overview, #org-staff, #org-machines, #dash, #clients)
-  const vMatch=location.hash.match(/(?:view=|^#?)([a-z-]+)/);
+  const vMatch=location.hash.match(/view=([a-z-]+)/);
   let v=sParams.get('view');
-  if(!isExplicitAuth && rawHash){
+  if(!isExplicitAuth && !m && !r && rawHash){
     const cand=rawHash.split('&')[0].split('=')[0];
-    if(cand.startsWith('org') || ['dash','clients','builder','calendar','messages','progress','measure','nutrition','challenges','templates','library','notes','settings','wspace'].includes(cand)){
+    if(cand.startsWith('org') || ['dash','clients','builder','calendar','messages','progress','measure','nutrition','supplements','challenges','templates','library','notes','settings','wspace'].includes(cand)){
       v=cand;
     }
   }
-  if(!v && vMatch && !isExplicitAuth) v=vMatch[1];
+  if(!v && vMatch && !isExplicitAuth && !m && !r) v=vMatch[1];
 
   const cidParam=sParams.get('cid');if(cidParam)S.cid=+cidParam;
   const tabParam=sParams.get('tab');if(tabParam)S.tab=tabParam;
   if(sParams.get('timer')==='open'){setTimeout(openTimerModal,400);}
-  if(v){
+  if(v && !S.joinCode && !S.resetToken){
     S.role='coach';
     if(v.startsWith('org')){
       S.view='org';
@@ -21889,16 +22115,13 @@ syncCustomEx(); // re-append workspace custom exercises after the static bank
 if(S.joinCode)freshWorkspace();
 (async()=>{ // Phase-1 bootstrap: session first, then tenant-owned code
   try{
-    if(!AUTH.token){
-      try{AUTH.token=localStorage.getItem('co-auth')||''}catch(e){}
+    if(!S.joinCode && !S.resetToken){
+      if(!AUTH.token){
+        try{AUTH.token=localStorage.getItem('co-auth')||''}catch(e){}
+      }
+      if(AUTH.token)await authMe();
+      if(AUTH.coach)adoptAccount(AUTH.coach);
     }
-    if(AUTH.token)await authMe();
-    // v16.4 — the local payload must belong to the signed-in coach. On a
-    // shared device (or two tabs) STORE_KEY may still hold the PREVIOUS
-    // coach's clients; without this wipe the first sync pushes them into this
-    // coach's workspace (the exact cross-tenant leak adoptAccount fixes at
-    // login — this covers the reload path too).
-    if(AUTH.coach)adoptAccount(AUTH.coach);
     // Session resume: a valid stored token (a buyer who just signed up on the
     // shop and tapped "Open the app", or a returning coach reloading) goes
     // straight into the workspace instead of role-chooser → login form.
@@ -21923,8 +22146,8 @@ if(S.joinCode)freshWorkspace();
     }
     let join=null;try{join=JSON.parse(localStorage.getItem('co-join')||'null')}catch(e){}
     // A signed-in coach always syncs their OWN workspace — never a stale code.
-    let code=(AUTH.coach&&AUTH.ws&&AUTH.ws.code)?AUTH.ws.code:'';
-    if(S.org && S.org.workspaceCode && !S.isGymOwner){
+    let code=(!S.joinCode&&AUTH.coach&&AUTH.ws&&AUTH.ws.code)?AUTH.ws.code:'';
+    if(!S.joinCode && S.org && S.org.workspaceCode && !S.isGymOwner){
       let targetPref = null;
       try { targetPref = localStorage.getItem('co-ws-target'); } catch (e) {}
       if(targetPref !== 'personal') code = S.org.workspaceCode;

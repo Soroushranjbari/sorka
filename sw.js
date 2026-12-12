@@ -1,4 +1,4 @@
-const CACHE = 'co-os-v20-05';
+const CACHE = 'co-os-v20-06';
 
 /* v18.22 — Web Push: show the OS notification and focus/open the app. */
 self.addEventListener('push', e => {
@@ -25,7 +25,7 @@ self.addEventListener('notificationclick', e => {
 // index.html). It must be precached or an offline first load gets a shell
 // with no logic. Same-origin assets are cache-first, so it also stops being
 // re-downloaded on every navigation.
-const ASSETS = ['./', './index.html', './client/app.js', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './vendor/lucide/lucide.min.js'];
+const ASSETS = ['./', './index.html', './client/supplements.js', './client/app.js', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './vendor/lucide/lucide.min.js'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
@@ -47,7 +47,7 @@ self.addEventListener('fetch', e => {
   /* App shell & bundles (app.js, index.html): NETWORK-FIRST. Online the app bundle
      must ALWAYS come from the network so updates land immediately; the cache is
      the offline fallback. */
-  if (e.request.mode === 'navigate' || url.pathname.endsWith('app.js') || url.pathname.endsWith('index.html')) {
+  if (e.request.mode === 'navigate' || url.pathname.endsWith('app.js') || url.pathname.endsWith('supplements.js') || url.pathname.endsWith('index.html')) {
     e.respondWith(
       fetch(e.request).then(res => {
         const copy = res.clone();

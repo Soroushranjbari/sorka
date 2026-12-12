@@ -18,6 +18,7 @@
 import { mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { createRequire } from 'node:module';
+import { withLock } from './guard.mjs';
 
 const DATABASE_URL = (process.env.DATABASE_URL || process.env.POSTGRES_URL || process.env.PGURL || '').trim();
 
@@ -102,6 +103,7 @@ function db() {
   // survive a crash. Some network/OneDrive filesystems refuse WAL — fall
   // back to the default journal silently in that case.
   try { d.pragma('journal_mode = WAL'); } catch {}
+  try { d.pragma('foreign_keys = ON'); } catch {}
   d.pragma('synchronous = NORMAL');
   d.exec(`
     create table if not exists kv (
@@ -421,5 +423,173 @@ export function dbInfo() {
     postgresHost: host,
     postgresOk: isPostgres() ? !cbOpenUntil : true,
     lastDbError: isProd ? (_lastDbError ? _lastDbError.replace(/postgres(ql)?:\/\/[^@]+@/gi, 'postgres://***@').slice(0, 160) : null) : _lastDbError
+  };
+}
+
+/* ---------- Portable Relational SQL Client (SQLite / Postgres / D1) ---------- */
+function toPgSql(sql) {
+  let idx = 0;
+  let out = '';
+  let inSingle = false;
+  for (let i = 0; i < sql.length; i++) {
+    const ch = sql[i];
+    if (ch === "'") {
+      if (inSingle && sql[i + 1] === "'") { out += "''"; i++; continue; }
+      inSingle = !inSingle;
+      out += ch;
+    } else if (ch === '?' && !inSingle) {
+      idx++;
+      out += '$' + idx;
+    } else {
+      out += ch;
+    }
+  }
+  return out;
+}
+
+function splitStatements(sql) {
+  return String(sql || '')
+    .split(/;\s*(?:\r?\n|$)/)
+    .map((s) => s.trim())
+    .filter((s) => s && !s.startsWith('--'));
+}
+
+/**
+ * Portable relational SQL facade over the active backend (D1, SQLite, or Postgres).
+ * Always accepts `?` placeholders and returns plain row objects / arrays.
+ */
+export function sqlClient() {
+  const wrapD1 = (d1) => ({
+    async exec(sql) {
+      for (const stmt of splitStatements(sql)) {
+        await d1.prepare(stmt).run();
+      }
+    },
+    async all(sql, params = []) {
+      const res = await d1.prepare(sql).bind(...params).all();
+      return (res && res.results) || [];
+    },
+    async get(sql, params = []) {
+      const row = await d1.prepare(sql).bind(...params).first();
+      return row || null;
+    },
+    async run(sql, params = []) {
+      const res = await d1.prepare(sql).bind(...params).run();
+      return { changes: (res && res.meta && res.meta.changes) || 0 };
+    },
+    async transaction(fn) {
+      return withLock('d1:tx', () => fn(wrapD1(d1)));
+    }
+  });
+
+  const wrapSqlite = () => {
+    const conn = db();
+    const txApi = {
+      async exec(sql) { conn.exec(sql); },
+      async all(sql, params = []) { return conn.prepare(sql).all(...params); },
+      async get(sql, params = []) { return conn.prepare(sql).get(...params) || null; },
+      async run(sql, params = []) {
+        const info = conn.prepare(sql).run(...params);
+        return { changes: info.changes || 0 };
+      }
+    };
+    return {
+      ...txApi,
+      async transaction(fn) {
+        return withLock('sqlite:tx', async () => {
+          conn.exec('BEGIN IMMEDIATE');
+          try {
+            const out = await fn(txApi);
+            conn.exec('COMMIT');
+            return out;
+          } catch (e) {
+            try { conn.exec('ROLLBACK'); } catch {}
+            throw e;
+          }
+        });
+      }
+    };
+  };
+
+  return {
+    async exec(sql) {
+      if (isD1()) return wrapD1(getD1()).exec(sql);
+      if (isSqlite()) return wrapSqlite().exec(sql);
+      if (cbAllow()) {
+        try {
+          const p = await pool();
+          await p.query(sql);
+          cbOk();
+          return;
+        } catch (e) { cbFail('sql-exec', e); }
+      }
+      return wrapSqlite().exec(sql);
+    },
+    async all(sql, params = []) {
+      if (isD1()) return wrapD1(getD1()).all(sql, params);
+      if (isSqlite()) return wrapSqlite().all(sql, params);
+      if (cbAllow()) {
+        try {
+          const p = await pool();
+          const r = await p.query(toPgSql(sql), params);
+          cbOk();
+          return r.rows || [];
+        } catch (e) { cbFail('sql-all', e); }
+      }
+      return wrapSqlite().all(sql, params);
+    },
+    async get(sql, params = []) {
+      if (isD1()) return wrapD1(getD1()).get(sql, params);
+      if (isSqlite()) return wrapSqlite().get(sql, params);
+      if (cbAllow()) {
+        try {
+          const p = await pool();
+          const r = await p.query(toPgSql(sql), params);
+          cbOk();
+          return r.rows[0] || null;
+        } catch (e) { cbFail('sql-get', e); }
+      }
+      return wrapSqlite().get(sql, params);
+    },
+    async run(sql, params = []) {
+      if (isD1()) return wrapD1(getD1()).run(sql, params);
+      if (isSqlite()) return wrapSqlite().run(sql, params);
+      if (cbAllow()) {
+        try {
+          const p = await pool();
+          const r = await p.query(toPgSql(sql), params);
+          cbOk();
+          return { changes: r.rowCount || 0 };
+        } catch (e) { cbFail('sql-run', e); }
+      }
+      return wrapSqlite().run(sql, params);
+    },
+    async transaction(fn) {
+      if (isD1()) return wrapD1(getD1()).transaction(fn);
+      if (isSqlite()) return wrapSqlite().transaction(fn);
+      if (cbAllow()) {
+        const p = await pool();
+        const client = await p.connect();
+        try {
+          await client.query('BEGIN');
+          const txApi = {
+            async exec(s) { await client.query(s); },
+            async all(s, pr = []) { const r = await client.query(toPgSql(s), pr); return r.rows || []; },
+            async get(s, pr = []) { const r = await client.query(toPgSql(s), pr); return r.rows[0] || null; },
+            async run(s, pr = []) { const r = await client.query(toPgSql(s), pr); return { changes: r.rowCount || 0 }; }
+          };
+          const out = await fn(txApi);
+          await client.query('COMMIT');
+          cbOk();
+          return out;
+        } catch (e) {
+          try { await client.query('ROLLBACK'); } catch {}
+          throw e;
+        } finally {
+          client.release();
+        }
+      }
+      return wrapSqlite().transaction(fn);
+    }
   };
 }

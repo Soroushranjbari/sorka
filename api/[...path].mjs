@@ -40,6 +40,7 @@ import shopAccount from '../backend/handlers/shop-account.mjs';
 import orgHandler from '../backend/handlers/org.mjs';
 import adminHandler from '../backend/handlers/admin.mjs';
 import supportHandler from '../backend/handlers/support.mjs';
+import supplementsHandler from '../backend/handlers/supplements.mjs';
 
 /* Hop-by-hop / framing headers must NOT be copied onto the synthetic Request —
    undici sets its own and a stale content-length makes it throw. */
@@ -134,6 +135,7 @@ export default async function handler(req, res) {
     else if (inner.startsWith('export/')) out = await exportHandler(webReq);
     else if (inner.startsWith('strava/')) out = await stravaHandler(webReq);
     else if (inner.startsWith('org/') || clean === 'org') out = await orgHandler(webReq);
+    else if (inner.startsWith('supplements/') || clean === 'supplements') out = await supplementsHandler(webReq);
     else if (clean === 'data') out = await dataHandler(webReq);
     /* v18.103 — /api/media and /api/media/<id> */
     else if (clean === 'media' || inner.startsWith('media/')) out = await mediaHandler(webReq);

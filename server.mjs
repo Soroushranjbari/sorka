@@ -81,6 +81,7 @@ const stravaFn = await import('./backend/handlers/strava.mjs');
 const orgFn = await import('./backend/handlers/org.mjs');
 const adminFn = await import('./backend/handlers/admin.mjs');
 const supportFn = await import('./backend/handlers/support.mjs');
+const supplementsFn = await import('./backend/handlers/supplements.mjs');
 
 // Vercel maps "/api/auth/signup" -> handler URL "/api/auth/signup" (rewrite),
 // so the handler sees the full path. Reproduce that here.
@@ -97,6 +98,7 @@ const ROUTES = [
   { re: /^\/api\/chat\/(.*)$/, fn: chatFn.default },
   { re: /^\/api\/strava\/(.*)$/, fn: stravaFn.default },
   { re: /^\/api\/org\/?(.*)$/, fn: orgFn.default },
+  { re: /^\/api\/supplements\/?(.*)$/, fn: supplementsFn.default },
   { re: /^\/api\/health\/?$/, fn: healthFn.default },
   { re: /^\/shop\/api\/checkout\/?$/, fn: shopCheckoutFn.default },
   { re: /^\/shop\/api\/account\/(.*)$/, fn: shopAccountFn.default }

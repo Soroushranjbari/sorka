@@ -18,6 +18,7 @@ const ok = (name, cond, extra) => {
 console.log('== APP SHELL & UI RENDERING ==');
 
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const suppJs = readFileSync(new URL('../client/supplements.js', import.meta.url), 'utf8');
 const appJs = readFileSync(new URL('../client/app.js', import.meta.url), 'utf8');
 
 class MockElement {
@@ -113,14 +114,15 @@ sandbox.window = sandbox;
 const context = vm.createContext(sandbox);
 
 try {
+  vm.runInContext(suppJs, context);
   vm.runInContext(appJs, context);
-  ok('app.js boots without top-level errors', true);
+  ok('app.js and supplements.js boot without top-level errors', true);
 } catch (e) {
-  ok('app.js boots without top-level errors', false, e.message);
+  ok('app.js and supplements.js boot without top-level errors', false, e.message);
 }
 
 // 1. Desktop views across all 3 languages
-const views = ['dash', 'clients', 'org', 'wspace', 'workouts', 'calendar', 'progress', 'nutrition', 'templates', 'exlib', 'notes', 'messages', 'settings', 'help', 'endurance', 'wear'];
+const views = ['dash', 'clients', 'org', 'wspace', 'workouts', 'calendar', 'progress', 'nutrition', 'supplements', 'templates', 'exlib', 'notes', 'messages', 'settings', 'help', 'endurance', 'wear'];
 const langs = ['en', 'fa', 'tr'];
 
 for (const l of langs) {
@@ -136,7 +138,7 @@ for (const l of langs) {
 }
 
 // 2. Workspace tabs
-const tabs = ['overview', 'workouts', 'calendar', 'nutrition', 'progress', 'measurements', 'notes', 'messages', 'files', 'endurance', 'settings'];
+const tabs = ['overview', 'workouts', 'calendar', 'nutrition', 'supplements', 'progress', 'measurements', 'notes', 'messages', 'files', 'endurance', 'settings'];
 for (const tab of tabs) {
   try {
     vm.runInContext(`S.view = "wspace"; S.cid = 1; S.tab = "${tab}"; render();`, context);
@@ -146,9 +148,26 @@ for (const tab of tabs) {
   }
 }
 
+// 2b. All 10 Supplement Studio tabs + Student Portal Supplement view
+const suppTabs = ['overview', 'library', 'plans', 'schedule', 'stacks', 'safety', 'tracking', 'analytics', 'reviews', 'settings'];
+for (const st of suppTabs) {
+  try {
+    vm.runInContext(`S.view = "supplements"; SuppStudio.handleAction("supp-tab", { dataset: { tab: "${st}" } });`, context);
+    ok(`supplement studio tab [${st}] renders`, true);
+  } catch (e) {
+    ok(`supplement studio tab [${st}] renders`, false, e.message);
+  }
+}
+try {
+  vm.runInContext(`S.role = "client"; S.cid = 1; S.ptab = "supplements"; render(); S.role = "coach";`, context);
+  ok('student portal supplements view renders', true);
+} catch (e) {
+  ok('student portal supplements view renders', false, e.message);
+}
+
 // 3. Mobile views
 sandbox.innerWidth = 375;
-const mviews = ['today', 'clients', 'client', 'more', 'live', 'thread', 'nutrition', 'builder', 'settings', 'templates', 'calendar', 'races', 'pbs', 'org'];
+const mviews = ['today', 'clients', 'client', 'more', 'live', 'thread', 'nutrition', 'supplements', 'builder', 'settings', 'templates', 'calendar', 'races', 'pbs', 'org'];
 for (const l of langs) {
   vm.runInContext(`lang = "${l}"; applyLang();`, context);
   for (const mv of mviews) {

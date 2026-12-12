@@ -22,6 +22,7 @@ import shopAccount from './backend/handlers/shop-account.mjs';
 import orgHandler from './backend/handlers/org.mjs';
 import adminHandler from './backend/handlers/admin.mjs';
 import supportHandler from './backend/handlers/support.mjs';
+import supplementsHandler from './backend/handlers/supplements.mjs';
 
 const json = (status, obj) => secure(new Response(JSON.stringify(obj), {
   status,
@@ -105,6 +106,7 @@ export default {
         if (pathname.startsWith('/api/export/')) return await exportHandler(apiReq);
         if (pathname.startsWith('/api/strava/')) return await stravaHandler(apiReq);
         if (clean === '/api/org' || pathname.startsWith('/api/org/')) return await orgHandler(apiReq);
+        if (clean === '/api/supplements' || pathname.startsWith('/api/supplements/')) return await supplementsHandler(apiReq);
         if (clean === '/api/data') return await dataHandler(apiReq);
         if (clean === '/api/media' || pathname.startsWith('/api/media/')) return await mediaHandler(apiReq);
         if (pathname.startsWith('/api/chat/')) return await chatHandler(apiReq);
