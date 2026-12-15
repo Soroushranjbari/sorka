@@ -8,7 +8,7 @@
 //   POST /api/billing/admin-suspend  (Bearer admin, {email|id, suspended})    -> freeze/restore access
 //   POST /api/billing/issue-coupon   (x-api-key: ADMIN_API_KEY, shop server-to-server) -> {coupons:[...]}
 import { store, j, bearerOf, sessionOf, accountById, accessOf, timingSafeEqual } from '../lib/saas.mjs';
-import { PLANS, planOf, countSeats, quotaCheck, publicBilling, normCoupon, newPayId, grantSub, adminEmails, redeemForAccount } from '../lib/billing.mjs';
+import { PLANS, IR_PRICING, planOf, countSeats, quotaCheck, publicBilling, publicWallet, pushLedger, normCoupon, newPayId, grantSub, adminEmails, redeemForAccount } from '../lib/billing.mjs';
 import { readJsonCapped, tooLarge, badJson, rateLimit, ipOf, tooMany, secure, withLock } from '../lib/guard.mjs';
 /* Billing bodies are tiny (codes/plan ids) — 64 KB is generous. */
 const BILL_MAX_BYTES = 64_000;
@@ -60,7 +60,7 @@ async function meBilling(req, st) {
       announcement = { title: ann.title || '', message: ann.message || '', tone: ann.tone || 'info', updatedAt: ann.updatedAt || 0 };
     }
   } catch {}
-  return j(200, { ok: true, billing, quota: { plan: plan.id, max: plan.maxClients, used: seats }, plans: Object.values(PLANS), announcement });
+  return j(200, { ok: true, billing, wallet: publicWallet(acct), irPricing: IR_PRICING, quota: { plan: plan.id, max: plan.maxClients, used: seats }, plans: Object.values(PLANS), announcement });
 }
 
 async function redeem(req, st) {
@@ -293,6 +293,148 @@ async function issueCoupon(req, st) {
   });
 }
 
+async function walletTopup(req, st) {
+  const s = await sessionOf(st, bearerOf(req));
+  if (!s) return j(401, { ok: false, error: 'unauthorized' });
+  const acct = await accountById(st, s.coachId);
+  if (!acct) return j(401, { ok: false, error: 'unauthorized' });
+  if (process.env.NODE_ENV === 'production' && !/^(1|true|yes)$/i.test(process.env.ALLOW_DEMO_CHECKOUT || '')) {
+    return j(503, { ok: false, error: 'payment-gateway-not-configured' });
+  }
+  const { data: body, err } = await readSmall(req);
+  if (err) return err;
+  const kind = String(body?.kind || 'topup');
+  const itemId = String(body?.itemId || '');
+
+  return withLock(`acct:${acct.email}`, async () => {
+    const cur = (await st.get(`acct:${acct.email}`, { type: 'json' })) || acct;
+    const payId = newPayId();
+    let amountToman = 0;
+
+    if (kind === 'topup') {
+      amountToman = Math.round(Number(body?.amountToman) || 0);
+      if (amountToman < 50_000 || amountToman > 50_000_000) {
+        return j(400, { ok: false, error: 'bad-amount' });
+      }
+      cur.walletBalanceToman = (Number(cur.walletBalanceToman) || 0) + amountToman;
+      pushLedger(cur, { id: payId, type: 'topup', amountToman, note: 'Wallet top-up' });
+    } else if (kind === 'pack') {
+      const pack = IR_PRICING.seatPacks[itemId];
+      if (!pack) return j(400, { ok: false, error: 'bad-pack' });
+      amountToman = pack.priceToman;
+      cur.seatCredits = (Number(cur.seatCredits) || 0) + pack.credits;
+      pushLedger(cur, { id: payId, type: 'pack', amountToman: -amountToman, credits: pack.credits, note: pack.name });
+    } else if (kind === 'pass') {
+      const pass = IR_PRICING.coachPasses[itemId];
+      if (!pass) return j(400, { ok: false, error: 'bad-pass' });
+      amountToman = pass.priceToman;
+      grantSub(cur, { planId: pass.id, days: pass.days, provider: 'wallet-ir', tracking: payId });
+      try {
+        if (cur.workspaceId) {
+          const w = await st.get(`ws:${cur.workspaceId}`, { type: 'json' });
+          if (w) { w.plan = cur.plan; w.status = 'active'; await st.setJSON(`ws:${cur.workspaceId}`, w); }
+        }
+      } catch {}
+      pushLedger(cur, { id: payId, type: 'pass', amountToman: -amountToman, note: pass.name });
+    } else {
+      return j(400, { ok: false, error: 'bad-kind' });
+    }
+
+    await st.setJSON(`acct:${cur.email}`, cur);
+    await st.setJSON(`pay:${payId}`, {
+      id: payId, coachId: cur.id, planId: itemId || kind, amount: amountToman, currency: 'IRT',
+      provider: 'ir-demo', tracking: payId, status: 'paid', createdAt: Date.now()
+    });
+    await pushIdx(st, 'index:payments', payId);
+    const plan = planOf(cur);
+    let seats = 0;
+    try {
+      if (cur.workspaceId) {
+        const m = await st.get(`ws-meta:${cur.workspaceId}`, { type: 'json' });
+        if (m && m.data) seats = countSeats(m.data);
+      }
+    } catch {}
+    return j(200, { ok: true, billing: publicBilling(cur), wallet: publicWallet(cur), quota: { plan: plan.id, max: plan.maxClients, used: seats } });
+  });
+}
+
+async function clientActivate(req, st) {
+  const s = await sessionOf(st, bearerOf(req));
+  if (!s) return j(401, { ok: false, error: 'unauthorized' });
+  const acct = await accountById(st, s.coachId);
+  if (!acct) return j(401, { ok: false, error: 'unauthorized' });
+  const { data: body, err } = await readSmall(req);
+  if (err) return err;
+  const clientId = body?.clientId;
+  const method = String(body?.method || 'auto');
+  if (clientId == null || clientId === '') return j(400, { ok: false, error: 'missing-client' });
+
+  return withLock(`acct:${acct.email}`, async () => {
+    const cur = (await st.get(`acct:${acct.email}`, { type: 'json' })) || acct;
+    if (!cur.workspaceId) return j(404, { ok: false, error: 'no-workspace' });
+    const ws = await st.get(`ws:${cur.workspaceId}`, { type: 'json' });
+    if (!ws || !ws.code) return j(404, { ok: false, error: 'no-workspace' });
+
+    return withLock(`data:${ws.code}`, async () => {
+      const meta = await st.get(`ws-meta:${ws.id}`, { type: 'json' });
+      const list = meta?.data?.CLIENTS;
+      if (!Array.isArray(list)) return j(404, { ok: false, error: 'client-not-found' });
+      const client = list.find((c) => c && String(c.id) === String(clientId));
+      if (!client) return j(404, { ok: false, error: 'client-not-found' });
+
+      const credits = Number(cur.seatCredits) || 0;
+      const bal = Number(cur.walletBalanceToman) || 0;
+      const fee = IR_PRICING.clientPassToman;
+      const payId = newPayId();
+      let usedMethod = '';
+
+      if (method === 'credit' || (method === 'auto' && credits >= 1)) {
+        if (credits < 1) return j(402, { ok: false, error: 'insufficient-credits', wallet: publicWallet(cur) });
+        cur.seatCredits = credits - 1;
+        usedMethod = 'credit';
+        pushLedger(cur, { id: payId, type: 'activate', credits: -1, note: `Activate ${client.name || client.id}` });
+      } else if (method === 'wallet' || (method === 'auto' && bal >= fee)) {
+        if (bal < fee) return j(402, { ok: false, error: 'insufficient-balance', requiredToman: fee, wallet: publicWallet(cur) });
+        cur.walletBalanceToman = bal - fee;
+        usedMethod = 'wallet';
+        pushLedger(cur, { id: payId, type: 'activate', amountToman: -fee, note: `Activate ${client.name || client.id}` });
+      } else if (method === 'direct') {
+        if (process.env.NODE_ENV === 'production' && !/^(1|true|yes)$/i.test(process.env.ALLOW_DEMO_CHECKOUT || '')) {
+          return j(503, { ok: false, error: 'payment-gateway-not-configured' });
+        }
+        usedMethod = 'direct';
+        pushLedger(cur, { id: payId, type: 'activate-direct', amountToman: fee, note: `Direct 30d pass: ${client.name || client.id}` });
+        await st.setJSON(`pay:${payId}`, {
+          id: payId, coachId: cur.id, planId: 'client_30d', amount: fee, currency: 'IRT',
+          provider: 'ir-demo', tracking: payId, status: 'paid', createdAt: Date.now()
+        });
+        await pushIdx(st, 'index:payments', payId);
+      } else {
+        return j(402, { ok: false, error: 'insufficient-balance', requiredToman: fee, wallet: publicWallet(cur) });
+      }
+
+      const now = Date.now();
+      const base = Math.max(now, Number(client.passExpiresAt) || 0);
+      client.passExpiresAt = base + IR_PRICING.clientPassDays * 86400_000;
+      client.passStatus = 'active';
+      const rev = Date.now();
+      meta.rev = rev;
+      meta.updatedAt = rev;
+      await st.setJSON(`ws-meta:${ws.id}`, meta);
+      try { await st.setJSON(`ws-rev:${ws.id}`, { rev }); } catch {}
+      await st.setJSON(`acct:${cur.email}`, cur);
+
+      return j(200, {
+        ok: true,
+        method: usedMethod,
+        rev,
+        client: { id: client.id, name: client.name, passExpiresAt: client.passExpiresAt, passStatus: client.passStatus },
+        wallet: publicWallet(cur)
+      });
+    });
+  });
+}
+
 export default async (req) => {
   const st = store();
   const segs = new URL(req.url).pathname.split('/').filter(Boolean);
@@ -314,6 +456,8 @@ export default async (req) => {
     if (req.method === 'POST' && action === 'admin-grant') return secure(await adminGrant(req, st));
     if (req.method === 'POST' && action === 'admin-suspend') return secure(await adminSuspend(req, st));
     if (req.method === 'POST' && action === 'issue-coupon') return secure(await issueCoupon(req, st));
+    if (req.method === 'POST' && action === 'wallet-topup') return secure(await walletTopup(req, st));
+    if (req.method === 'POST' && action === 'client-activate') return secure(await clientActivate(req, st));
     return j(404, { ok: false, error: 'not-found' });
   } catch (e) {
     return j(500, { ok: false, error: 'server-error' });

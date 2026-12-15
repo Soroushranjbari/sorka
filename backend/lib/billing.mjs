@@ -14,6 +14,9 @@ export const PLANS = {
   basic:          { id: 'basic',          name: 'Basic',          tier: 'solo', maxClients: 5,   maxCoaches: 1,  maxBranches: 1, maxStorageMB: 100 },
   professional:   { id: 'professional',   name: 'Professional',   tier: 'solo', maxClients: 30,  maxCoaches: 1,  maxBranches: 1, maxStorageMB: 2048 },
   elite:          { id: 'elite',          name: 'Elite',          tier: 'solo', maxClients: 500, maxCoaches: 1,  maxBranches: 1, maxStorageMB: 5120 },
+  pass_3m:        { id: 'pass_3m',        name: '3-Month Pass',   tier: 'solo', maxClients: 500, maxCoaches: 1,  maxBranches: 1, maxStorageMB: 2048 },
+  pass_6m:        { id: 'pass_6m',        name: '6-Month Pass',   tier: 'solo', maxClients: 500, maxCoaches: 1,  maxBranches: 1, maxStorageMB: 2048 },
+  pass_12m:       { id: 'pass_12m',       name: '1-Year Pass',    tier: 'solo', maxClients: 500, maxCoaches: 1,  maxBranches: 1, maxStorageMB: 5120 },
   club:           { id: 'club',           name: 'Club',           tier: 'gym',  maxClients: 200, maxCoaches: 5,  maxBranches: 1, maxStorageMB: 10240 },
 
   // Gym & Multi-Branch Enterprise tiers
@@ -159,6 +162,45 @@ export async function redeemForAccount(st, acct, rawCode) {
     const plan = planOf(cur);
     return { ok: true, billing: publicBilling(cur), quota: { plan: plan.id, max: plan.maxClients, used: seats }, access: accessOf(cur) };
   }));
+}
+
+export const IR_PRICING = {
+  currency: 'IRT',
+  trialDays: 14,
+  clientPassDays: 30,
+  clientPassToman: 200_000,
+  coachPasses: {
+    pass_3m:  { id: 'pass_3m',  name: '3-Month Coach Pass', nameFa: 'حق ورود ۳ ماهه مربی', days: 90,  priceToman: 500_000 },
+    pass_6m:  { id: 'pass_6m',  name: '6-Month Coach Pass', nameFa: 'حق ورود ۶ ماهه مربی', days: 180, priceToman: 900_000 },
+    pass_12m: { id: 'pass_12m', name: '1-Year Coach Pass',  nameFa: 'حق ورود سالانه مربی', days: 365, priceToman: 1_500_000 }
+  },
+  seatPacks: {
+    pack_5:  { id: 'pack_5',  name: '5-Client Pack',  nameFa: 'بسته ۵ شاگرد',  credits: 5,  priceToman: 900_000 },
+    pack_10: { id: 'pack_10', name: '10-Client Pack', nameFa: 'بسته ۱۰ شاگرد', credits: 10, priceToman: 1_600_000 },
+    pack_25: { id: 'pack_25', name: '25-Client Pack', nameFa: 'بسته ۲۵ شاگرد', credits: 25, priceToman: 3_500_000 }
+  }
+};
+
+export function publicWallet(acct) {
+  return {
+    balanceToman: Math.max(0, Math.round(Number(acct?.walletBalanceToman) || 0)),
+    seatCredits: Math.max(0, Math.round(Number(acct?.seatCredits) || 0)),
+    ledger: Array.isArray(acct?.walletLedger) ? acct.walletLedger.slice(0, 30) : []
+  };
+}
+
+export function pushLedger(acct, entry) {
+  const list = Array.isArray(acct.walletLedger) ? acct.walletLedger : [];
+  list.unshift({
+    id: entry.id || newPayId(),
+    at: entry.at || Date.now(),
+    type: entry.type || 'info',
+    amountToman: Math.round(Number(entry.amountToman) || 0),
+    credits: Math.round(Number(entry.credits) || 0),
+    note: String(entry.note || '').slice(0, 140)
+  });
+  acct.walletLedger = list.slice(0, 50);
+  return acct.walletLedger;
 }
 
 export const adminEmails = () =>

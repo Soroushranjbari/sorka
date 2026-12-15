@@ -418,6 +418,9 @@ const PLANS={
   basic:{name:'Basic',nameEs:'Básico',nameDe:'Basic',nameFr:'Basic',prices:{'1m':5,'3m':14,'6m':26,'12m':50},max:5},
   professional:{name:'Professional',nameEs:'Profesional',nameDe:'Professional',nameFr:'Professional',prices:{'1m':14,'3m':38,'6m':72,'12m':140},max:30},
   elite:{name:'Elite',nameEs:'Élite',nameDe:'Elite',nameFr:'Elite',prices:{'1m':24,'3m':65,'6m':125,'12m':240},max:'50+'},
+  pass_3m:{name:'3-Month Coach Pass (IR)',nameEs:'Pase 3 Meses (IR)',nameDe:'3-Monats-Pass (IR)',nameFr:'Pass 3 Mois (IR)',prices:{'1m':500000,'3m':500000,'6m':500000,'12m':500000},irt:true,days:90,max:'Unlimited'},
+  pass_6m:{name:'6-Month Coach Pass (IR)',nameEs:'Pase 6 Meses (IR)',nameDe:'6-Monats-Pass (IR)',nameFr:'Pass 6 Mois (IR)',prices:{'1m':900000,'3m':900000,'6m':900000,'12m':900000},irt:true,days:180,max:'Unlimited'},
+  pass_12m:{name:'1-Year Coach Pass (IR)',nameEs:'Pase 1 Año (IR)',nameDe:'1-Jahres-Pass (IR)',nameFr:'Pass 1 An (IR)',prices:{'1m':1500000,'3m':1500000,'6m':1500000,'12m':1500000},irt:true,days:365,max:'Unlimited'},
   gym_trial:{name:'Club Free Trial',nameEs:'Prueba gratuita Club',nameDe:'Club-Testphase',nameFr:'Essai gratuit Club',prices:{'1m':0,'3m':0,'6m':0,'12m':0},max:25},
   club:{name:'Club',nameEs:'Club',nameDe:'Club',nameFr:'Club',prices:{'1m':45,'3m':122,'6m':234,'12m':450},max:200},
   gym_studio:{name:'Gym Studio',nameEs:'Gym Studio',nameDe:'Gym Studio',nameFr:'Gym Studio',prices:{'1m':35,'3m':95,'6m':180,'12m':350},max:100},
@@ -659,7 +662,7 @@ const TR={
 
 const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
-const SOLO_PLANS=['trial','basic','professional','elite'];
+const SOLO_PLANS=['trial','basic','professional','elite','pass_3m','pass_6m','pass_12m'];
 const GYM_PLANS=['gym_trial','gym_studio','gym_chain','gym_enterprise','club'];
 let initialPlan=PLANS[params.get('plan')]?params.get('plan'):'professional';
 let currentPortal=params.get('portal') || (GYM_PLANS.includes(initialPlan)?'org':'coach');
@@ -694,11 +697,11 @@ function renderPlans(){
     plan = planList[0][0];
   }
 
-  $('plans').innerHTML=planList.map(([id,p])=>{const amt=priceOf(id);return`
+  $('plans').innerHTML=planList.map(([id,p])=>{const amt=priceOf(id);const isIrt=!!p.irt;const perLbl=isIrt?(p.days===90?t('3 months'):p.days===180?t('6 months'):t('1 year')):cyclePer();return`
     <div class="plan ${id===plan?'on':''}" data-plan="${id}" role="button" tabindex="0">
       <span class="dot"></span>
       <span class="nm"><b>${lang==='es'?(p.nameEs||p.name):(lang==='de'?(p.nameDe||p.name):(lang==='fr'?(p.nameFr||p.name):p.name))}</b><span>${nf(p.max)} ${lang==='es'?'atletas':(lang==='de'?'Athleten':(lang==='fr'?'athlètes':'clients'))}</span></span>
-      <span class="pr"><b>${amt?curSym()+money(amt):t('Free')}</b><span>${amt?nf(currency)+' / '+cyclePer():t('14 days')}</span></span>
+      <span class="pr"><b>${amt?(isIrt?money(amt)+' Toman':curSym()+money(amt)):t('Free')}</b><span>${amt?(isIrt?perLbl:nf(currency)+' / '+perLbl):t('14 days')}</span></span>
     </div>`;}).join('');
   document.querySelectorAll('.plan').forEach(el=>el.addEventListener('click',()=>{plan=el.dataset.plan;renderPlans();renderSummary()}));
   renderSummary();
@@ -732,10 +735,10 @@ function renderSummary(){
   const p=PLANS[plan],amt=priceOf(plan),trial=isTrialPlan(plan),isGym=currentPortal==='org'||plan==='gym_trial';
   $('s-plan').textContent=lang==='es'?(p.nameEs||p.name):p.name;
   $('s-max').textContent=nf(p.max);
-  $('s-total').textContent=amt?curSym()+money(amt)+' '+currency:t('Free');
+  $('s-total').textContent=amt?(p.irt?money(amt)+' Toman':curSym()+money(amt)+' '+currency):t('Free');
   // The trial IS the signup: the password becomes required, the gateway note
   // and the coupon wording no longer apply, and the button says "start" not "pay".
-  setT($('t-1m'),trial?'14 days':(cycle==='3m'?'3 months':cycle==='6m'?'6 months':cycle==='12m'?'1 year':'1 month'));
+  setT($('t-1m'),trial?'14 days':(p.irt?(p.days===90?'3 months':p.days===180?'6 months':'1 year'):(cycle==='3m'?'3 months':cycle==='6m'?'6 months':cycle==='12m'?'1 year':'1 month')));
   setT($('t-title'),trial?(isGym?'Create your free club account':'Create your free account'):'Complete your purchase');
   setT($('t-sub'),trial?(isGym?'14 days of full club management — no credit card required.':'14 days of full access — no credit card required.'):'Pay securely, then receive your activation code instantly.');
   setT($('t-pass'),trial?'Password':'Password (optional — creates your account)');
@@ -912,7 +915,8 @@ $('payBtn').addEventListener('click',async()=>{
        payment callback (server-side, see shop/api/checkout.mjs). Demo: call
        the checkout API directly to simulate a successful payment. */
     if(window.fdTrack)window.fdTrack('begin_checkout',{plan_id:plan});
-    const r=await fetch((API_BASE||'')+'/shop/api/checkout',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({planId:plan,cycle,currency,email,name,phone,country,address,postalCode,attribution:window.fdAttribution?window.fdAttribution():undefined})});
+    const checkoutCur = PLANS[plan]?.irt ? 'IRT' : currency;
+    const r=await fetch((API_BASE||'')+'/shop/api/checkout',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({planId:plan,cycle,currency:checkoutCur,email,name,phone,country,address,postalCode,attribution:window.fdAttribution?window.fdAttribution():undefined})});
     const d=await r.json().catch(()=>null);
     if(!r.ok||!d||!d.ok)throw new Error(d&&d.error||'failed');
     if(window.fdTrack)window.fdTrack('purchase',{transaction_id:d.ref,plan_id:plan,currency});
@@ -941,6 +945,7 @@ $('payBtn').addEventListener('click',async()=>{
             localStorage.setItem('co-auth',sd.token);
             localStorage.setItem('coach-os-shop-token',sd.token);
             localStorage.setItem('coach-os-email',email);
+            if(sd.redeemed)localStorage.removeItem('coach-os-coupon');
           }catch(e){}
           if(window.fdTrack)window.fdTrack('sign_up',{plan_id:plan,method:'checkout'});
         }else if(sd&&sd.error==='email-taken'){acct='exists'}

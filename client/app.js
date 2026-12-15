@@ -55,6 +55,8 @@ play:'<polygon points="6 4 20 12 6 20 6 4" fill="currentColor" stroke="none"/>',
 // the map, so ic() silently emitted an empty <svg> (blank buttons).
 refresh:'<path d="M21 12a9 9 0 1 1-3-6.7"/><polyline points="21 3 21 9 15 9"/>',
 pause:'<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>',
+link:'<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+unlink:'<path d="m18.84 12.25 1.72-1.71a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="m5.17 11.75-1.71 1.71a5 5 0 0 0 7.07 7.07l1.71-1.71"/><line x1="2" y1="2" x2="22" y2="22"/>',
 image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="1.5"/><path d="m21 15-5-5L5 21"/>',
 qr:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3z"/><path d="M14 21h3"/><path d="M21 14v3"/><path d="M18 18h3v3h-3z"/>',
 /* v18.36 — toolbox FAB icons: robot (AI), toolbox (coach tools), stopwatch */
@@ -65,6 +67,7 @@ stopwatch:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M1
 trophy:'<circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/>',
 flag:'<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/>',
 pill:'<path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/>',
+mic:'<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/>',
 shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>'};
 /* v18.40 — LUCIDE ICON BANK bridge. Resolution order in ic(): the legacy P
    map above first (zero visual regression for existing screens), then
@@ -130,6 +133,12 @@ const FA={'Calf':'ساق پا','Rest Timer':'تایمر استراحت','Smart c
 'Saved workouts':'برنامه‌های ذخیره‌شده','New workout':'تمرین جدید','Load into the builder':'بارگذاری در سازنده','Workout deleted':'تمرین حذف شد','No saved workouts yet — build one below':'هنوز برنامه‌ای ذخیره نشده — از پایین بسازید',
 'Could not load coaches':'بارگذاری مربی‌ها ناموفق بود','Admin error':'خطای ادمین','Retry':'تلاش دوباره','Search by name or email':'جستجو با نام یا ایمیل',
 'Client Retention & Health':'ماندگاری و سلامت شاگردان','Retention':'ماندگاری','Active Athletes':'شاگردان فعال','athletes on hold / inactive':'شاگرد غیرفعال / در انتظار','High engagement predicts 92% renewal':'تعامل بالا پیش‌بینی‌کننده ۹۲٪ تمدید است','Roster Health Breakdown':'وضعیت سلامت شاگردان','On Track':'در مسیر هدف','Check-in':'پیگیری','At Risk':'در معرض خطر','Nudge':'ارسال پیام','Shortcuts':'میان‌برها','AI Coach Intelligence':'هوش مصنوعی مربی','Weekly Briefing':'خلاصه هفتگی','Auto Daily':'تحلیل روزانه','Squad Adherence':'میزان پایبندی تیم','completion rate across':'نرخ تکمیل در کل','clients with':'شاگرد با','completed workouts.':'تمرین انجام‌شده.','Recovery Flag':'هشدار ریکاوری','Progression Milestone':'پیشرفت و ارتقا','Open Smart Reports':'مشاهده گزارش هوشمند','Client Check-ins':'پیام به شاگردان','Missed 2 sessions — risk of drop-off':'۲ جلسه غیبت — ریسک انصراف','missed sessions':'جلسه غیبت','risk of drop-off':'ریسک انصراف','All athletes on track — no drop-off risk detected':'تمام شاگردان در مسیر هدف هستند — ریسک انصرافی مشاهده نشد','Team Check-in':'وضعیت تعامل تیم','All client messages and check-ins answered.':'تمام پیام‌ها و چک‌این‌های شاگردان پاسخ داده شده است.','is on':'در حال گذراندن برنامه','(Week':'(هفته',
+'Toman':'تومان','Pass':'پاس','Pass needed':'نیاز به فعال‌سازی','30d Pass':'پاس ۳۰ روزه','Wallet & Iran Billing':'کیف پول و پرداخت ایران','Wallet Balance':'موجودی کیف پول','Seat Credits':'اعتبار صندلی شاگرد','Top up Wallet':'شارژ کیف پول','Seat Packs':'بسته‌های اعتباری','Coach Entry Pass':'حق ورود مربی','Charge Wallet':'پرداخت و شارژ کیف پول','Amount (Toman)':'مبلغ (تومان)','3-Month Pass':'حق ورود ۳ ماهه','6-Month Pass':'حق ورود ۶ ماهه','1-Year Pass':'حق ورود سالانه','Client 30-Day Pass':'پاس ۳۰ روزه شاگرد','Use 1 Seat Credit':'مصرف ۱ اعتبار صندلی','Pay from Wallet':'پرداخت از کیف پول','Direct Single Payment':'پرداخت مستقیم بانکی','Client 30-day pass activated ✓':'پاس ۳۰ روزه شاگرد فعال شد ✓','Wallet charged ✓':'کیف پول با موفقیت شارژ شد ✓','Seat pack added ✓':'بسته اعتباری اضافه شد ✓','Coach Entry Pass activated ✓':'حق ورود مربی فعال شد ✓','14-day free trial · Coach Entry Pass (3m: 500k · 6m: 900k · 1y: 1.5M Toman) · 200k Toman per active client/30d':'۱۴ روز رایگان · حق ورود مربی (۳ماهه: ۵۰۰هزار · ۶ماهه: ۹۰۰هزار · سالانه: ۱.۵میلیون تومان) · هر شاگرد فعال: ۲۰۰هزار تومان/۳۰ روز',
+'Microphone permission denied — allow mic access or type below':'دسترسی میکروفون رد شد — اجازه میکروفون را بدهید یا پایین تایپ کنید','No microphone found on this device':'میکروفونی روی این دستگاه پیدا نشد','No speech detected — tap mic and try again':'صدایی تشخیص داده نشد — روی میکروفون بزنید و دوباره بگویید',
+'Strava & Wearables':'استراوا و پوشیدنی‌ها',
+'Muscle Volume':'حجم عضلانی زنده','sets':'ست','Quick Stamp Dock':'داک افزودن سریع','1-click add':'۱-کلیکی','Quick command: Bench 4x10 80kg, Squat 5x5 100kg…':'فرمان سریع: پرس سینه ۴×۱۰ ۸۰، اسکوات ۵×۵ ۱۰۰…','Add All':'افزودن همه','Add exercises to see live muscle volume balance':'برای دیدن تعادل حجم عضلانی، حرکت اضافه کنید','Added':'اضافه شد',
+'Muscle Bundles':'پکیج‌های عضلانی','Quick Stamp':'مهر سریع حرکت','Stamp Block':'افزودن پکیج','Chest Push Trio':'سه حرکت طلایی سینه','Back Width & Thickness':'عرض و ضخامت زیربغل','Quad & Glute Foundation':'پایه قدرتی پا و باسن','Delts & Arms Finisher':'فینیشر سرشانه و بازو','Posterior Chain & Glutes':'پشت پا و باسن','Core & Conditioning':'شکم و ثبات مرکزی','Filter exercises…':'فیلتر نام حرکت…','Browse Library':'مرور کتابخانه کامل','Cue, RPE, Tempo, Video':'تذکر، RPE، تمپو و ویدیو','Duplicate':'تکثیر حرکت','Move up':'انتقال به بالا','Move down':'انتقال به پایین','bundle added':'پکیج اضافه شد','No matching exercises':'حرکتی با این نام پیدا نشد','Weekly Sessions':'جلسات هفتگی','No workout yet for this day':'برای این روز هنوز برنامه‌ای ثبت نشده','Build a separate workout for':'یک برنامه مجزا برای روز','using Muscle Bundles, Quick Stamp, or Command Bar':'با پکیج‌های عضلانی، مهر سریع یا فرمان سریع بسازید','Copy from':'کپی از','Cloned to':'کپی شد به',
+'Superset':'سوپرست','Tri-set':'تری‌ست','Giant Set':'جاینت‌ست','Rounds':'راند','Link with previous as Superset':'لینک به حرکت قبلی (سوپرست)','Unlink from group':'جدا کردن از گروه','Dissolve group':'لغو گروه','Add Section':'افزودن تیتر بخش','Section title…':'عنوان بخش (مثلاً گرم‌کردن، پمپاژ)…','Set Style':'نوع ست','Normal':'عادی','Drop Set':'دراپ‌ست','Rest-Pause':'رست-پاز','Pyramid':'هرمی','Chest & Back Superset':'سوپرست سینه و زیربغل','Arm Pump Superset':'سوپرست جلوبازو و پشت‌بازو','Linked as Superset':'به صورت سوپرست متصل شد','Group unlinked':'اتصال گروه جدا شد','Tip: Use SS: Ex1 + Ex2 for instant superset':'نکته: برای سوپرست سریع از SS: حرکت ۱ + حرکت ۲ استفاده کنید','Main Lift':'حرکت اصلی','Add exercises, pick a 1-click Muscle Bundle, or use voice/command below':'حرکت اضافه کنید، از پکیج‌های عضلانی ۱-کلیکی استفاده کنید یا با فرمان سریع/صوتی بنویسید',
 'Sign in to CoachMint':'ورود به CoachMint','Choose your role':'نقشت را انتخاب کن','I am a Coach':'مربی هستم','Manage clients, build workouts, track progress':'مدیریت شاگردان، ساخت تمرین، پیگیری پیشرفت','I am a Client':'شاگرد هستم','See your workouts, progress and nutrition':'تمرین‌ها، پیشرفت و تغذیه‌ات را ببین','Back':'بازگشت','Coach sign in':'ورود مربی','Create coach account':'ساخت حساب مربی','Create account':'ساخت حساب','Have an account?':'حساب داری؟','Full name':'نام کامل','Your name':'نام شما','8+ characters':'۸+ نویسه','14-day free trial · no card required':'۱۴ روز آزمایشی رایگان · بدون نیاز به کارت','Welcome back to your workspace':'به فضای کاری‌ات خوش برگشتی','Explore the demo':'مشاهده‌ی دمو','Demo mode — sign up to save online':'حالت دمو — برای ذخیره‌ی آنلاین ثبت‌نام کن','Creating your account…':'در حال ساخت حساب…','Signing in…':'در حال ورود…','Welcome':'خوش آمدی','Could not reach server':'ارتباط با سرور برقرار نشد','Enter name, valid email, password 8+ chars':'نام، ایمیل معتبر و رمز ۸+ نویسه وارد کن','Enter email and password':'ایمیل و رمز را وارد کن','Demo — not signed in':'دمو — وارد نشده‌ای','Demo: any credentials work':'دمو: هر ایمیل و رمزی کار می‌کند','Choose your account (demo)':'حساب دمو را انتخاب کن','Demo client account':'حساب دموی شاگرد — پورتال همگام با مربی را ببین','Continue':'ادامه',
 "Here's what's happening with your clients today.":'خلاصه‌ی امروز شاگردانت این‌جاست.','Wed, Jul 8 2026':'چهارشنبه، ۱۷ تیر ۱۴۰۵',
 'Total Clients':'کل شاگردان','Active Clients':'شاگردان فعال','Sessions Today':'جلسات امروز','Upcoming Sessions':'جلسات پیش‌رو','This week':'این هفته',
@@ -2607,11 +2616,6 @@ const clientShoes = c => {
   return c.shoes;
 };
 const sportSections=()=>{
-  const coachIsRunner = ONBOARD.sport === 'Running & Endurance';
-  const hasRunnerClient = CLIENTS.some(c => c.status !== 'Archived' && isClientRunner(c));
-  if (coachIsRunner || hasRunnerClient) {
-    return SPORT_EXT['Running & Endurance'] ? SPORT_EXT['Running & Endurance'].groups : [];
-  }
   const e=SPORT_EXT[ONBOARD.sport];
   return (e&&Array.isArray(e.groups))?e.groups:[];
 };
@@ -2622,7 +2626,7 @@ const sportSections=()=>{
    renderMobile()'s sport dispatch alike. Adding a sport = adding rows above;
    this function never changes. */
 const ATH_KEYS=Object.keys(SPORT_EXT).flatMap(s=>SPORT_EXT[s].groups.flatMap(g=>g.items.map(i=>i[0])));
-const sportKey=k=>(ATH_KEYS.indexOf(k)>=0&&!sportSections().some(g=>g.items.some(i=>i[0]===k)))?'dash':k;
+const sportKey=k=>(k!=='wear'&&ATH_KEYS.indexOf(k)>=0&&!sportSections().some(g=>g.items.some(i=>i[0]===k)))?'dash':k;
 /* v19.8 — ATHLETICS §11. The spec's coach route is
    `f:()=>isAthletic()?vCoachAth():vCoachBase()` — an athletics sport owns the
    WHOLE dashboard, not an extra card on it. One row per sport; a sport with no
@@ -3192,13 +3196,15 @@ async function authLogin(){
     try { pendingCoupon = localStorage.getItem('coach-os-coupon'); } catch(e) {}
     if (pendingCoupon) {
       try {
-        const { ok: rOk, d: rData } = await authApi('/api/billing/redeem', {
+        const { status: rStatus, ok: rOk, d: rData } = await authApi('/api/billing/redeem', {
           method: 'POST',
           body: JSON.stringify({ code: pendingCoupon, coupon: pendingCoupon })
         });
         if (rOk && rData && rData.ok) {
           AUTH.access = rData.access || AUTH.access;
           if (rData.billing) BILL.info = rData.billing;
+          try { localStorage.removeItem('coach-os-coupon'); } catch(e) {}
+        } else if (rStatus === 404 || rStatus === 409 || rStatus === 410) {
           try { localStorage.removeItem('coach-os-coupon'); } catch(e) {}
         }
       } catch(e) {}
@@ -4408,7 +4414,7 @@ const BILL={info:null,quota:null,redeemCode:'',adminCoaches:null,adminLoaded:fal
 const shopEmail=()=>{try{return String(localStorage.getItem('coach-os-email')||'').trim()}catch(e){return ''}};
 const shopCoupon=()=>{try{return String(localStorage.getItem('coach-os-coupon')||'').trim()}catch(e){return ''}};
 /* Plan ids arrive raw from the API ('professional') — always show the label. */
-const PLAN_LABEL={trial:'Trial',basic:'Basic',professional:'Professional',elite:'Elite',gym_trial:'Club Trial',gym_studio:'Gym Studio',gym_chain:'Gym Chain',gym_enterprise:'Enterprise',club:'Club'};
+const PLAN_LABEL={trial:'Trial',basic:'Basic',professional:'Professional',elite:'Elite',pass_3m:'3-Month Pass',pass_6m:'6-Month Pass',pass_12m:'1-Year Pass',gym_trial:'Club Trial',gym_studio:'Gym Studio',gym_chain:'Gym Chain',gym_enterprise:'Enterprise',club:'Club'};
 const PAID_ADMIN_PLANS=['basic','professional','elite','gym_studio','gym_chain','gym_enterprise','club'];
 const planLbl=p=>t(PLAN_LABEL[p]||p||'Trial');
 const billExpiryLbl=()=>{
@@ -4487,6 +4493,8 @@ async function billRefresh(){
     const {ok,d}=await authApi('/api/billing/me');
     if(ok&&d&&d.ok){
       BILL.info=d.billing;
+      BILL.wallet=d.wallet||{balanceToman:0,seatCredits:0,ledger:[]};
+      BILL.irPricing=d.irPricing||null;
       BILL.announcement=d.announcement||null;
       // Prefer the server's seat count (it's authoritative and counts the
       // STORED workspace payload). The local re-computation is only a fallback
@@ -4497,7 +4505,7 @@ async function billRefresh(){
   }catch(e){}
 }
 const billSeats=()=>CLIENTS.filter(c=>c&&c.status!=='Archived').length;
-const planMaxClients=()=>({trial:5,basic:5,professional:30,elite:500,gym_trial:25,gym_studio:100,gym_chain:600,gym_enterprise:3000,club:200}[(AUTH.access&&AUTH.access.plan)||'trial']||5);
+const planMaxClients=()=>({trial:5,basic:5,professional:30,elite:500,pass_3m:500,pass_6m:500,pass_12m:500,gym_trial:25,gym_studio:100,gym_chain:600,gym_enterprise:3000,club:200}[(AUTH.access&&AUTH.access.plan)||'trial']||5);
 /* 'suspended' is a distinct access status (admin freeze) that the server also
    enforces with 402 sub-suspended — it must count as read-only here too, or the
    coach gets no warning before editing and then a misleading quota toast. */
@@ -4541,6 +4549,101 @@ async function billRequest(planId){
       toast(t('Request registered — pay, then enter your tracking coupon'));
       S.view='settings';S.stab='account';render();
     } else toast(t('Could not reach server'));
+  }catch(e){toast(t('Could not reach server'))}
+}
+const fmtToman=n=>`${nf(Math.max(0,Math.round(Number(n)||0)).toLocaleString('en-US'))} ${t('Toman')}`;
+const clientPassDaysLeft=c=>(c&&c.passExpiresAt&&c.passExpiresAt>Date.now())?Math.max(1,Math.ceil((c.passExpiresAt-Date.now())/86400000)):0;
+const clientPassBadge=c=>{
+  const d=clientPassDaysLeft(c);
+  if(d>0)return `<span class="bdg bdg-green" title="${t('30-day client portal pass')}">${ic('check',11)} ${nf(d)}d ${t('Pass')}</span>`;
+  return `<span class="bdg bdg-amber" title="${t('Activate 30-day client portal pass')}">${ic('clock',11)} ${t('Pass needed')}</span>`;
+};
+function walletTopupModal(tab='topup'){
+  const w=BILL.wallet||{balanceToman:0,seatCredits:0,ledger:[]};
+  const ir=BILL.irPricing||{clientPassToman:200000,coachPasses:{pass_3m:{id:'pass_3m',days:90,priceToman:500000},pass_6m:{id:'pass_6m',days:180,priceToman:900000},pass_12m:{id:'pass_12m',days:365,priceToman:1500000}},seatPacks:{pack_5:{id:'pack_5',credits:5,priceToman:900000},pack_10:{id:'pack_10',credits:10,priceToman:1600000},pack_25:{id:'pack_25',credits:25,priceToman:3500000}}};
+  const passes=Object.values(ir.coachPasses||{});
+  const packs=Object.values(ir.seatPacks||{});
+  openModal(`
+    <div class="modal-h"><h3>${ic('cart',17)} ${t('Wallet & Iran Billing')}</h3><button class="btn btn-ghost btn-icon" data-act="modal-x">${ic('x',17)}</button></div>
+    <div class="modal-b" style="padding:18px">
+      <div class="row" style="gap:12px;margin-bottom:14px;flex-wrap:wrap">
+        <div class="card" style="flex:1;min-width:160px;padding:12px;background:var(--bg2)"><div class="muted" style="font-size:11.5px">${t('Wallet Balance')}</div><b style="font-size:18px">${fmtToman(w.balanceToman)}</b></div>
+        <div class="card" style="flex:1;min-width:160px;padding:12px;background:var(--bg2)"><div class="muted" style="font-size:11.5px">${t('Seat Credits')}</div><b style="font-size:18px">${nf(w.seatCredits)} ${t('clients')}</b></div>
+      </div>
+      <div class="tabs" style="margin-bottom:12px">
+        <button class="tab ${tab==='topup'?'on':''}" data-act="wallet-open" data-tab="topup">${t('Top up Wallet')}</button>
+        <button class="tab ${tab==='pack'?'on':''}" data-act="wallet-open" data-tab="pack">${t('Seat Packs')}</button>
+        <button class="tab ${tab==='pass'?'on':''}" data-act="wallet-open" data-tab="pass">${t('Coach Entry Pass')}</button>
+      </div>
+      ${tab==='topup'?`
+        <div class="sub" style="margin-bottom:10px">${t('Charge your wallet and activate any client for 30 days at 200,000 Toman per client.')}</div>
+        <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:12px">
+          ${[200000,500000,1000000,2000000].map(a=>`<button class="btn btn-outline btn-sm" onclick="document.getElementById('wt-amt').value=${a}">${fmtToman(a)}</button>`).join('')}
+        </div>
+        <div class="field"><label class="lbl">${t('Amount (Toman)')}</label><input class="inp" id="wt-amt" type="number" min="50000" step="50000" value="600000"></div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center" data-act="wallet-topup-do" data-kind="topup">${ic('check',15)} ${t('Charge Wallet')}</button>
+      `:tab==='pack'?`
+        <div class="sub" style="margin-bottom:10px">${t('Buy discounted 30-day client seat credits — use anytime, never expires.')}</div>
+        ${packs.map(p=>`<div class="set-row" style="padding:10px 0"><div><b>${lang==='fa'?esc(p.nameFa||p.name):esc(p.name)}</b><div class="muted" style="font-size:12px">${nf(p.credits)} ${t('clients')} · ${fmtToman(Math.round(p.priceToman/p.credits))}/${t('client')}</div></div><button class="btn btn-primary btn-sm" data-act="wallet-topup-do" data-kind="pack" data-id="${esc(p.id)}">${fmtToman(p.priceToman)}</button></div>`).join('')}
+      `:`
+        <div class="sub" style="margin-bottom:10px">${t('14-day free trial included. Choose a Coach Entry Pass to keep your workspace active:')}</div>
+        ${passes.map(p=>`<div class="set-row" style="padding:10px 0"><div><b>${lang==='fa'?esc(p.nameFa||p.name):esc(p.name)}</b><div class="muted" style="font-size:12px">${nf(p.days)} ${t('days')}</div></div><button class="btn btn-primary btn-sm" data-act="wallet-topup-do" data-kind="pass" data-id="${esc(p.id)}">${fmtToman(p.priceToman)}</button></div>`).join('')}
+      `}
+    </div>`);
+}
+async function walletTopupDo(kind,itemId){
+  if(!AUTH.token){toast(t('Sign in to use wallet billing'));return}
+  const body={kind,itemId:itemId||''};
+  if(kind==='topup'){
+    const amt=+($('wt-amt')?.value||0);
+    if(amt<50000){toast(t('Minimum top-up is 50,000 Toman'));return}
+    body.amountToman=amt;
+  }
+  toast(t('Processing payment…'));
+  try{
+    const {ok,d}=await authApi('/api/billing/wallet-topup',{method:'POST',body:JSON.stringify(body)});
+    if(!ok||!d||!d.ok){toast(t(billErr(d)||'Payment failed'));return}
+    BILL.wallet=d.wallet||BILL.wallet;
+    if(d.billing){BILL.info=d.billing;AUTH.access=Object.assign({},AUTH.access,{status:d.billing.status,plan:d.billing.plan});}
+    if(d.quota)BILL.quota=d.quota;
+    closeModal();render();
+    toast(kind==='topup'?t('Wallet charged ✓'):kind==='pack'?t('Seat pack added ✓'):t('Coach Entry Pass activated ✓'));
+  }catch(e){toast(t('Could not reach server'))}
+}
+function clientActivateModal(cid){
+  const c=CLIENTS.find(x=>String(x.id)===String(cid));
+  if(!c)return;
+  const w=BILL.wallet||{balanceToman:0,seatCredits:0};
+  const fee=(BILL.irPricing&&BILL.irPricing.clientPassToman)||200000;
+  const dl=clientPassDaysLeft(c);
+  openModal(`
+    <div class="modal-h"><h3>${ic('check',17)} ${t('Client 30-Day Pass')} — ${esc(t(c.name))}</h3><button class="btn btn-ghost btn-icon" data-act="modal-x">${ic('x',17)}</button></div>
+    <div class="modal-b" style="padding:18px">
+      <div class="row" style="gap:10px;margin-bottom:14px;flex-wrap:wrap">
+        <div class="card" style="flex:1;padding:10px 12px;background:var(--bg2)"><div class="muted" style="font-size:11px">${t('Wallet Balance')}</div><b>${fmtToman(w.balanceToman)}</b></div>
+        <div class="card" style="flex:1;padding:10px 12px;background:var(--bg2)"><div class="muted" style="font-size:11px">${t('Seat Credits')}</div><b>${nf(w.seatCredits)}</b></div>
+      </div>
+      <div class="sub" style="margin-bottom:14px">${dl>0?`${t('Current pass active')}: ${nf(dl)} ${t('days left')} (${t('extends +30 days')})`:t('Activate this client portal for 30 days (workouts, player, timer, nutrition, chat).')}</div>
+      <div class="stack" style="gap:8px">
+        <button class="btn ${w.seatCredits<1?'btn-outline':'btn-primary'}" style="justify-content:space-between${w.seatCredits<1?';opacity:.45;cursor:not-allowed':''}" ${w.seatCredits<1?'disabled':''} data-act="cl-pass-do" data-cid="${c.id}" data-m="credit"><span>${ic('stack',15)} ${t('Use 1 Seat Credit')}</span><span>${nf(w.seatCredits)} ${t('available')}</span></button>
+        <button class="btn btn-outline" style="justify-content:space-between${w.balanceToman<fee?';opacity:.45;cursor:not-allowed':''}" ${w.balanceToman<fee?'disabled':''} data-act="cl-pass-do" data-cid="${c.id}" data-m="wallet"><span>${ic('cart',15)} ${t('Pay from Wallet')}</span><span>${fmtToman(fee)}</span></button>
+        <button class="btn btn-outline" style="justify-content:space-between" data-act="cl-pass-do" data-cid="${c.id}" data-m="direct"><span>${ic('zap',15)} ${t('Direct Single Payment')}</span><span>${fmtToman(fee)}</span></button>
+        <button class="btn btn-ghost btn-sm" data-act="wallet-open" data-tab="topup">${ic('plus',14)} ${t('Top up Wallet / Buy Seat Pack')}</button>
+      </div>
+    </div>`);
+}
+async function clientActivateDo(cid,method){
+  if(!AUTH.token){toast(t('Sign in to activate client passes'));return}
+  toast(t('Activating 30-day pass…'));
+  try{
+    const {ok,d}=await authApi('/api/billing/client-activate',{method:'POST',body:JSON.stringify({clientId:cid,method})});
+    if(!ok||!d||!d.ok){toast(t(billErr(d)||'Activation failed'));return}
+    const c=CLIENTS.find(x=>String(x.id)===String(cid));
+    if(c&&d.client){c.passExpiresAt=d.client.passExpiresAt;c.passStatus=d.client.passStatus;}
+    if(d.wallet)BILL.wallet=d.wallet;
+    if(d.rev)CLOUD.rev=d.rev;
+    closeModal();render();
+    toast(t('Client 30-day pass activated ✓'));
   }catch(e){toast(t('Could not reach server'))}
 }
 const billErr=d=>{
@@ -6962,6 +7065,7 @@ function vClients(){
       <div class="row" style="gap:6px;flex-wrap:wrap">
         <span class="chip" title="${t('Sport Discipline')}">${SPORT_ICONS[clientSport(c)]||'🏅'} ${t(clientSport(c))}</span>
         <span class="chip">${t(c.goal)}</span>
+        ${AUTH.token?clientPassBadge(c):''}
         ${(DB[c.id]?.workouts||[]).some(w=>!wDone(w))?`<span class="bdg bdg-lime">${ic('dumbbell',11)} ${t('Pending')}</span>`:''}
         ${isClientRunner(c)?profBdg(c.id):''}
         ${c.streak?`<span class="chip">${ic('flame',13)} ${esc(streakLbl(c))}</span>`:''}
@@ -6974,6 +7078,7 @@ function vClients(){
       <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line2);padding-top:10px">
         <span class="muted" style="font-size:12px;display:flex;align-items:center;gap:6px;min-width:0">${ic('calendar',13)}<span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${t(c.next)}</span></span>
         <div class="row" style="gap:4px">
+          ${AUTH.token?`<button class="btn btn-outline btn-xs" title="${t('Activate / Extend 30d Pass')}" data-act="cl-pass-modal" data-cid="${c.id}">${ic('zap',12)} ${t('30d Pass')}</button>`:''}
           ${isExec ? `<button class="btn btn-ghost btn-icon btn-sm" title="${t('Reassign Coach')}" data-act="org-reassign-modal" data-cid="${c.id}">${ic('refresh',13)}</button>` : ''}
           <span class="lnk" style="font-size:12.5px;flex:none">${t('Open')} ${ic('arrowR',13)}</span>
         </div>
@@ -6989,8 +7094,9 @@ function vClients(){
       ${isExec ? `<td><span class="chip" style="font-size:11px">${ic('user',11)} ${esc(coachNameOf(c.assignedCoachId))}</span></td><td><span class="chip" style="font-size:11px">${ic('building',11)} ${esc(branchNameOf(c.branchId))}</span></td>` : ''}
       <td><span class="chip" style="font-size:11.5px">${SPORT_ICONS[clientSport(c)]||'🏅'} ${t(clientSport(c))}</span></td><td>${t(c.goal)}</td><td>${uwS(c.weight||null)}</td><td>${t(c.prog)}</td><td>${t(c.next)}</td>
       <td class="hide-md">${c.streak||c.dayStreak?`${ic('flame',13)} ${esc(streakLbl(c))}`:'—'}</td>
-      <td><div class="row" style="gap:6px;flex-wrap:wrap">${stBdg(c.status)}${(DB[c.id]?.workouts||[]).some(w=>!wDone(w))?`<span class="bdg bdg-lime">${ic('dumbbell',11)} ${t('Pending')}</span>`:''}${isClientRunner(c)?profBdg(c.id):''}</div></td>
+      <td><div class="row" style="gap:6px;flex-wrap:wrap">${stBdg(c.status)}${AUTH.token?clientPassBadge(c):''}${(DB[c.id]?.workouts||[]).some(w=>!wDone(w))?`<span class="bdg bdg-lime">${ic('dumbbell',11)} ${t('Pending')}</span>`:''}${isClientRunner(c)?profBdg(c.id):''}</div></td>
       <td style="text-align:end;white-space:nowrap">
+        ${AUTH.token?`<button class="btn btn-outline btn-xs" title="${t('Activate / Extend 30d Pass')}" data-act="cl-pass-modal" data-cid="${c.id}">${ic('zap',12)} ${t('30d Pass')}</button>`:''}
         ${isExec ? `<button class="btn btn-ghost btn-icon" title="${t('Reassign Coach')}" data-act="org-reassign-modal" data-cid="${c.id}">${ic('refresh',14)}</button>` : ''}
         <button class="btn btn-ghost btn-icon" title="${t('Copy connection code')}" data-act="copy-code" data-code="${esc(joinCodeOf(c))}">${ic('copy',15)}</button>
         <button class="btn btn-ghost btn-icon" title="${t('Edit Client')}" data-act="ec-open" data-c="${esc(c.name)}">${ic('edit',15)}</button>
@@ -7047,9 +7153,10 @@ function vWorkspace(){
   ${pendingBanner}
   <div class="ws-head">
   <div class="ws-id">
+    <div class="ws-id-top">
       <div class="ws-id-l">
         <div class="ws-av">
-          ${avC(c.name,58)}
+          ${avC(c.name,52)}
           <span class="ws-on" style="background:${c.status==='Active'?'var(--green)':'var(--ink3)'}"></span>
         </div>
         <div style="min-width:0">
@@ -7057,22 +7164,11 @@ function vWorkspace(){
             <h1>${t(c.name)}</h1>
             ${stBdg(c.status)}
             <span class="bdg bdg-gray">${SPORT_ICONS[clientSport(c)]||'🏅'} ${t(clientSport(c))}</span>
-          </div>
-          <div class="ws-meta">
-            <span>${t('Goal')}: <b>${t(c.goal)}</b></span>
-            <span class="sep">·</span>
-            <span>${t('Program')}: <b>${t(c.prog)}</b>${pmW.wk?` · ${t('Week')} ${nf(pmW.wk)}/${nf(pmW.weeks)}`:''}</span>
-            <span class="sep">·</span>
-            <span>${t('Frequency')}: <b>${t(c.freq)}</b></span>
-            ${np?`<span class="sep">·</span><span>${t('Nutrition')}: <b>${esc(t(np.name))}</b></span>`:''}
-            <span class="sep">·</span>
             <span class="ws-code" data-act="copy-code" data-code="${esc(joinCodeOf(c))}" title="${t('Copy connection code')}">${ic('copy',11)} ${esc(joinCodeOf(c))}</span>
-            ${c.email?`<span class="sep">·</span><span class="muted">${esc(c.email)}</span>`:''}
-            ${c.nid?`<span class="sep">·</span><span class="muted">ID: <b>${esc(c.nid)}</b></span>`:''}
           </div>
         </div>
       </div>
-      
+
       <div class="ws-act">
         <div class="ws-switch">
           <button title="${t('Previous client')}: ${esc(prevC?.name||'')}" data-act="open-client" data-cid="${prevC?.id||1}">${ic('chevL',14)}</button>
@@ -7081,8 +7177,8 @@ function vWorkspace(){
         </div>
         <button class="btn btn-outline btn-sm" data-act="nav" data-view="messages">${ic('mail',14)} ${t('Messages')}</button>
         <button class="btn btn-outline btn-sm" data-act="ec-open" data-c="${esc(c.name)}">${ic('edit',14)} ${t('Edit Client')}</button>
+        <button class="btn btn-outline btn-sm" data-act="tab" data-tab="notes">${ic('note',14)} ${t('Add Note')}</button>
         <button class="btn btn-sm ws-btn-ai" data-act="ai-analyze" data-c="${esc(c.name)}">${ic('zap',14)} ${t('AI Analysis')}</button>
-        <button class="btn btn-dark btn-sm" data-act="tab" data-tab="notes">${ic('note',14)} ${t('Add Note')}</button>
         <div class="mwrap" data-mw><button class="btn btn-ghost btn-icon" data-act="mw" title="${t('More actions')}">${ic('more',16)}</button>
           <div class="menu"><div class="menu-hd">${t('More actions')}</div>
             <div class="menu-it" data-act="fc-reports" data-c="${esc(c.name)}">${ic('ruler',15)} ${t('Form reports')}</div>
@@ -7100,6 +7196,14 @@ function vWorkspace(){
       </div>
     </div>
 
+    <div class="ws-meta-pills">
+      <span class="ws-meta-chip">${ic('target',12)} ${t('Goal')}: <b>${t(c.goal)}</b></span>
+      <span class="ws-meta-chip">${ic('dumbbell',12)} ${t('Program')}: <b>${t(c.prog)}</b>${pmW.wk?` · ${t('Week')} ${nf(pmW.wk)}/${nf(pmW.weeks)}`:''}</span>
+      <span class="ws-meta-chip">${ic('calendar',12)} ${t('Weekly Sessions')}: <b>${t(c.freq)}</b></span>
+      ${np?`<span class="ws-meta-chip">${ic('utensils',12)} ${t('Nutrition')}: <b>${esc(t(np.name))}</b></span>`:''}
+      ${c.email?`<span class="ws-meta-chip">${ic('mail',12)} ${esc(c.email)}</span>`:''}
+      ${c.nid?`<span class="ws-meta-chip">ID: <b>${esc(c.nid)}</b></span>`:''}
+    </div>
   </div>
 
   <div class="ws-tabs">${tabs.map(([k,l])=>{
@@ -7285,28 +7389,246 @@ function vCAttend(){
 function loadClientProgram(cid){
   const c=CLIENTS.find(x=>x.id===cid);if(!c)return;
   const ws=(DB[cid]&&DB[cid].workouts)||[];
-  S.wEdit=null; // v18.64 — the auto-prefill is a starting point, NOT an edit
   const cur=ws[0]; // newest first (b-save unshifts)
   if(cur&&cur.exercises&&cur.exercises.length){
     BUILDER.length=0;cur.exercises.forEach(x=>BUILDER.push({...x}));
     S.wname=cur.name+' — '+c.name;
     S.wday=cur.day||'Monday';S.wdur=cur.dur||'60 min';S.wnote=cur.note||'';
+    S.wEdit=String(cur.id);
   }else{
     BUILDER.length=0;
     S.wname='New Workout — '+c.name;
     S.wday='Monday';S.wdur='60 min';S.wnote='';
+    S.wEdit=null;
   }
+  S.exOpen=null;
+}
+function switchBuilderDay(d){
+  const target=FULLDAYS.includes(d)?d:'Monday';
+  const prev=S.wday||'Monday';
+  if(prev===target)return;
+  const wnEl=$('w-name'),wdEl=$('w-dur'),ntEl=$('w-note');
+  if(wnEl)S.wname=wnEl.value;
+  if(wdEl)S.wdur=wdEl.value;
+  if(ntEl)S.wnote=ntEl.value;
+  const drafts=S.dayDrafts||(S.dayDrafts={});
+  if(BUILDER.length||S.wnote||S.wEdit){
+    drafts[S.cid+':'+prev]={wname:S.wname,wdur:S.wdur,wnote:S.wnote,wEdit:S.wEdit,exs:BUILDER.map(x=>({...x}))};
+  }else{
+    delete drafts[S.cid+':'+prev];
+  }
+  S.wday=target;
+  S.exOpen=null;
+  const c=client(S.cid);
+  const key=S.cid+':'+target;
+  if(drafts[key]){
+    const dr=drafts[key];
+    BUILDER.length=0;(dr.exs||[]).forEach(x=>BUILDER.push({...x}));
+    S.wname=dr.wname||(t(target)+' — '+c.name);
+    S.wdur=dr.wdur||'60 min';S.wnote=dr.wnote||'';S.wEdit=dr.wEdit||null;
+    fillVids();return;
+  }
+  const dw=(DB[S.cid]?.workouts||[]).find(w=>w.day===target);
+  if(dw){
+    BUILDER.length=0;(dw.exercises||[]).forEach(x=>BUILDER.push({...x}));fillVids();
+    S.wname=dw.name+' — '+c.name;S.wdur=dw.dur||'60 min';S.wnote=dw.note||'';S.wEdit=String(dw.id);
+  }else{
+    BUILDER.length=0;
+    S.wname=t(target)+' — '+c.name;S.wdur='60 min';S.wnote='';S.wEdit=null;
+  }
+}
+function parseCoachWhisperMulti(text){
+  const parts=String(text||'').split(/[,،;\n]+/).map(s=>s.trim()).filter(Boolean);
+  return parts.map(p=>parseCoachWhisper(p));
+}
+function parseCommandBlock(text){
+  const raw=String(text||'').trim();
+  if(!raw)return {isSS:false,items:[]};
+  const hasPrefix=/^(ss|superset|triset|سوپرست|تری‌ست)\s*[:\-]/i.test(raw);
+  const clean=raw.replace(/^(ss|superset|triset|سوپرست|تری‌ست)\s*[:\-]\s*/i,'');
+  const hasPlus=/\+/.test(clean);
+  const parts=clean.split(/[,،;\n+]+/).map(s=>s.trim()).filter(Boolean);
+  const items=parts.map(p=>parseCoachWhisper(p));
+  return {isSS:(hasPrefix||hasPlus)&&items.length>=2,items};
+}
+const SET_STYLE_META={drop:['🔻','Drop Set'],rest_pause:['⏸','Rest-Pause'],pyramid:['🔺','Pyramid'],amrap:['🔥','AMRAP']};
+function workoutGroupMap(list){
+  const arr=Array.isArray(list)?list:[];
+  const map={};let li=0;const L='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  let i=0;
+  while(i<arr.length){
+    const g=arr[i]&&arr[i].grp;
+    let j=i+1;
+    if(g){while(j<arr.length&&arr[j]&&arr[j].grp===g)j++;}
+    const len=j-i;
+    if(g&&len>=2){
+      const letter=L[li%L.length];li++;
+      const kind=len===2?'Superset':len===3?'Tri-set':'Giant Set';
+      const idxs=[];for(let k=i;k<j;k++)idxs.push(k);
+      for(let k=i;k<j;k++)map[k]={grp:g,letter,code:letter+(k-i+1),pos:k-i,len,kind,idxs};
+    }
+    i=j;
+  }
+  return map;
+}
+function cleanBuilderGroups(){
+  let i=0;
+  while(i<BUILDER.length){
+    const g=BUILDER[i]&&BUILDER[i].grp;
+    let j=i+1;
+    if(g){while(j<BUILDER.length&&BUILDER[j]&&BUILDER[j].grp===g)j++;}
+    if(g&&j-i<2)delete BUILDER[i].grp;
+    i=j;
+  }
+}
+const MUSCLE_BUNDLES=[
+  {id:'ss_cb',title:'Chest & Back Superset',tag:'Superset',isSS:true,items:[['Barbell Bench Press',4,10,75,0],['Barbell Row',4,10,70,90]]},
+  {id:'ss_arm',title:'Arm Pump Superset',tag:'Superset',isSS:true,items:[['Barbell Curl',3,12,25,0],['Triceps Pushdown',3,12,25,60]]},
+  {id:'chest',title:'Chest Push Trio',tag:'Chest',items:[['Barbell Bench Press',4,8,80,120],['Incline Dumbbell Press',3,10,28,90],['Cable Fly',3,12,15,60]]},
+  {id:'back',title:'Back Width & Thickness',tag:'Back',items:[['Lat Pulldown',4,10,55,90],['Barbell Row',4,8,70,120],['Seated Cable Row',3,12,50,75]]},
+  {id:'legs',title:'Quad & Glute Foundation',tag:'Legs',items:[['Back Squat',4,6,100,150],['Leg Press',3,10,120,120],['Romanian Deadlift',3,10,70,90],['Standing Calf Raise',4,15,40,45]]},
+  {id:'delts',title:'Delts & Arms Finisher',tag:'Arms',items:[['Overhead Press',4,8,45,120],['Lateral Raise',3,12,10,60],['Barbell Curl',3,10,30,60],['Triceps Pushdown',3,12,25,60]]},
+  {id:'glutes',title:'Posterior Chain & Glutes',tag:'Glutes',items:[['Hip Thrust',4,10,90,120],['Romanian Deadlift',3,10,70,90],['Leg Curl',3,12,40,60]]},
+  {id:'core',title:'Core & Conditioning',tag:'Core',items:[['Plank',3,45,0,45],['Hanging Leg Raise',3,12,0,45],['Russian Twist',3,20,10,45]]}
+];
+function resolveExIndex(name){
+  const low=String(name||'').toLowerCase();
+  const exact=EXERCISES.findIndex(e=>e.n.toLowerCase()===low);
+  if(exact>=0)return exact;
+  return EXERCISES.findIndex(e=>e.n.toLowerCase().includes(low));
+}
+function builderVolumeBar(){
+  if(!BUILDER.length)return `<div class="st-vol-grid"><span class="muted" style="font-size:11.5px">${ic('activity',13)} ${t('Add exercises, pick a 1-click Muscle Bundle, or use voice/command below')}</span></div>`;
+  const map={};
+  BUILDER.forEach(b=>{const ex=EXERCISES[b.ex];if(!ex)return;const m=ex.m||'Other';map[m]=(map[m]||0)+(+b.sets||0);});
+  const entries=Object.entries(map).sort((a,b)=>b[1]-a[1]);
+  return `<div class="st-vol-grid">
+    <span class="muted" style="font-size:11px;font-weight:700;display:inline-flex;align-items:center;gap:4px">${ic('activity',12)} ${t('Muscle Volume')}:</span>
+    ${entries.map(([m,sets])=>{
+      const pct=Math.min(100,Math.max(15,Math.round((sets/12)*100)));
+      const clr=sets>=6?'var(--accent-deep)':sets>=3?'#3b82f6':'#f59e0b';
+      return `<div class="st-vol-pill"><span>${esc(tmus(m))}</span><div class="st-vol-bar"><div class="st-vol-fill" style="width:${pct}%;background:${clr}"></div></div><b>${nf(sets)}</b></div>`;
+    }).join('')}
+  </div>`;
+}
+function builderDockExList(){
+  const mus=S.dockMus||'All';
+  const q=(S.dockQ||'').trim().toLowerCase();
+  const exs=EXERCISES.map((ex,idx)=>({ex,idx})).filter(x=>{
+    const mOk=mus==='All'||(x.ex.m||'').toLowerCase().includes(mus.toLowerCase());
+    if(!mOk)return false;
+    if(!q)return true;
+    return x.ex.n.toLowerCase().includes(q)||t(x.ex.n).toLowerCase().includes(q)||(x.ex.m||'').toLowerCase().includes(q);
+  }).slice(0,16);
+  if(!exs.length)return `<div class="muted" style="font-size:12px;padding:10px 4px;text-align:center">${t('No matching exercises')}</div>`;
+  return exs.map(({ex,idx})=>`<button type="button" class="tl-row click" style="padding:7px 9px;border-radius:9px;border:1px solid var(--line2);background:var(--bg2);text-align:start;justify-content:space-between;width:100%" data-act="dock-stamp" data-i="${idx}">
+    <div style="min-width:0;flex:1"><div style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(t(ex.n))}</div><div class="muted" style="font-size:10.5px">${esc(tmus(ex.m))} · ${esc(t(ex.e||''))}</div></div>
+    <span class="bdg bdg-gray" style="font-size:10px;flex:none">+ 3×10</span>
+  </button>`).join('');
+}
+function builderQuickDock(c){
+  const tab=S.dockTab||'bundles';
+  const mus=S.dockMus||'All';
+  const mList=['All','Chest','Back','Legs','Shoulders','Arms','Core'];
+  const pmB=progMeta(c);
+  return `<div class="stack" style="position:sticky;top:76px;gap:12px">
+    <div class="card" style="padding:13px">
+      <div class="row" style="justify-content:space-between;margin-bottom:9px">
+        <span class="card-t">${ic('zap',14)} ${t('Quick Stamp Dock')}</span>
+        <span class="bdg bdg-lime" style="font-size:10px">${t('1-click add')}</span>
+      </div>
+      <div class="st-seg">
+        <button type="button" class="${tab==='bundles'?'on':''}" data-act="dock-tab" data-tab="bundles">${ic('zap',12)} ${t('Muscle Bundles')}</button>
+        <button type="button" class="${tab==='exercises'?'on':''}" data-act="dock-tab" data-tab="exercises">${ic('target',12)} ${t('Quick Stamp')}</button>
+      </div>
+      ${tab==='bundles'?`
+        <div class="stack" style="gap:7px;max-height:420px;overflow-y:auto">
+          ${MUSCLE_BUNDLES.map(bn=>{
+            const totSets=bn.items.reduce((a,it)=>a+it[1],0);
+            const names=bn.items.map(it=>t(it[0])).join(' · ');
+            return `<button type="button" class="st-bundle" data-act="dock-bundle" data-bid="${bn.id}">
+              <div class="row" style="justify-content:space-between;gap:6px;width:100%">
+                <b style="font-size:12.5px">${bn.isSS?`${ic('link',11)} `:''}${esc(t(bn.title))}</b>
+                <span class="bdg ${bn.isSS?'bdg-blue':'bdg-lime'}" style="font-size:10px;flex:none">${bn.isSS?t('Superset'):`+${nf(bn.items.length)} · ${nf(totSets)} ${t('sets')}`}</span>
+              </div>
+              <div class="muted" style="font-size:11px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%">${esc(names)}</div>
+            </button>`;
+          }).join('')}
+        </div>
+      `:`
+        <input class="inp" id="dock-q-inp" style="padding:6px 9px;font-size:12px;margin-bottom:8px" placeholder="${t('Filter exercises…')}" value="${esc(S.dockQ||'')}" oninput="S.dockQ=this.value;const l=$('dock-ex-list');if(l)l.innerHTML=builderDockExList();">
+        <div class="row" style="gap:4px;flex-wrap:wrap;margin-bottom:8px">
+          ${mList.map(m=>`<button type="button" class="fchip ${mus===m?'on':''}" style="padding:3px 7px;font-size:10.5px" data-act="dock-mus" data-m="${m}">${t(m==='All'?'All':m)}</button>`).join('')}
+        </div>
+        <div id="dock-ex-list" class="stack" style="gap:5px;max-height:310px;overflow-y:auto">
+          ${builderDockExList()}
+        </div>
+      `}
+      <button type="button" class="btn btn-outline btn-sm" style="width:100%;justify-content:center;margin-top:9px" data-act="pk">${ic('book',13)} ${t('Browse Library')}</button>
+    </div>
+    <div class="card" style="padding:11px 13px">
+      <div class="row" style="justify-content:space-between;margin-bottom:7px"><span class="card-t" style="font-size:12.5px">${ic('dumbbell',13)} ${t('Program')}</span><span class="bdg bdg-gray" style="font-size:10px">${t('Week')} ${nf(pmB.wk)}/${nf(pmB.weeks)}</span></div>
+      <div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px">
+        ${Array.from({length:Math.min(pmB.weeks,12)},(_,i)=>{const w=i+1;const st=w<pmB.wk?'done':w===pmB.wk?'cur':'';
+        return `<span class="fchip ${st==='cur'?'on':''}" style="padding:3px 0;text-align:center;justify-content:center;font-size:10.5px;${st==='done'?'opacity:.65':''}" data-act="toast" data-msg="${t('Week')} ${nf(w)} — ${t(st==='done'?'completed':st==='cur'?'current':'planned')}">${st==='done'?'✓':nf(w)}</span>`}).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+window.cmdBarPreview=v=>{
+  const box=$('cmd-bar-prev');if(!box)return;
+  const {isSS,items}=parseCommandBlock(v);
+  if(!items.length){box.innerHTML='';return;}
+  const ssChip=isSS?`<span class="bdg bdg-blue" style="font-size:11px">${ic('link',11)} ${t(items.length===2?'Superset':items.length===3?'Tri-set':'Giant Set')}</span>`:'';
+  box.innerHTML=ssChip+items.map(p=>`<span class="bdg bdg-lime" style="font-size:11px">${esc(t(p.exName))} · ${nf(p.sets)}×${nf(p.reps)} · ${nf(p.kg)}kg</span>`).join('');
+};
+function renderBuilderList(){
+  const gmap=workoutGroupMap(BUILDER);
+  let html='';
+  let i=0;
+  const secBar=(idx,val)=>`<div class="st-sec-bar">
+    <span style="color:var(--accent-deep);display:inline-flex">${ic('list',13)}</span>
+    <input type="text" data-sec-bi="${idx}" value="${esc(val)}" maxlength="80" placeholder="${t('Section title…')}">
+    <button type="button" class="btn btn-ghost btn-icon" style="width:24px;height:24px;color:var(--ink3)" data-act="b-sec-del" data-bi="${idx}" title="${t('Delete')}">${ic('x',12)}</button>
+  </div>`;
+  while(i<BUILDER.length){
+    const gm=gmap[i];
+    if(gm&&gm.pos===0){
+      if(BUILDER[i].sec!=null)html+=secBar(i,BUILDER[i].sec);
+      const kindLbl=t(gm.kind);
+      const end=i+gm.len;
+      html+=`<div class="st-ss-group">
+        <div class="st-ss-head">
+          <div class="row" style="gap:7px">
+            <span class="st-ss-badge">${ic('link',11)} ${kindLbl} ${gm.letter}</span>
+            <span class="muted" style="font-size:11px;font-weight:600">${nf(gm.len)} ${t('exercises')} · ${nf(BUILDER[i].sets)} ${t('Rounds')}</span>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" style="padding:2px 8px;font-size:11px;color:var(--ink2)" data-act="b-ss-split" data-grp="${esc(gm.grp)}">${ic('unlink',12)} ${t('Dissolve group')}</button>
+        </div>`;
+      for(let k=i;k<end;k++){
+        if(k>i&&BUILDER[k].sec!=null)html+=secBar(k,BUILDER[k].sec);
+        html+=exBlock(BUILDER[k],k,{code:gmap[k].code,inSS:true});
+      }
+      html+=`</div>`;
+      i=end;
+    }else{
+      if(BUILDER[i].sec!=null)html+=secBar(i,BUILDER[i].sec);
+      html+=exBlock(BUILDER[i],i,{code:nf(i+1),inSS:false});
+      i++;
+    }
+  }
+  return html;
 }
 function vBuilder(){
   const c=client(S.cid);
   const wval=()=>`${S.wname.split(' — ')[0]} — ${t(c.name)}`;
-  /* Standalone page (nav → Workouts) gets a header with a client picker —
-     previously the ONLY way to target a client was to open their workspace
-     first. Inside a client workspace the header is redundant (the client is
-     fixed by the context) so it is skipped there. */
   const standalone=S.view==='builder';
+  const saved=DB[c.id].workouts||[];
+  const byDay={};
+  saved.forEach((w,wi)=>{const d=w.day||'Monday';(byDay[d]=byDay[d]||[]).push({w,wi});});
+  const totSets=BUILDER.reduce((a,b)=>a+(+b.sets||0),0);
   return `
-  ${standalone?`<div class="page-h"><div><h1>${t('Workout Builder')}</h1><div class="sub">${nf(BUILDER.length)} ${t('exercises')} · ${t('est.')} ${t(S.wdur)} · ~${nf(BUILDER.reduce((a,b)=>a+b.sets,0))} ${t('working sets')}</div></div>
+  ${standalone?`<div class="page-h"><div><h1>${t('Workout Builder')}</h1><div class="sub">${nf(BUILDER.length)} ${t('exercises')} · ${t('est.')} ${t(S.wdur)} · ~${nf(totSets)} ${t('working sets')}</div></div>
   <div class="row"><span class="muted" style="font-size:12.5px;font-weight:600">${t('Publishing to')}</span><select class="sel" style="width:auto" data-change="client">${CLIENTS.map(x=>`<option value="${x.id}" ${x.id===S.cid?'selected':''}>${t(x.name)}</option>`).join('')}</select></div></div>`:''}
   ${S.tplEdit!=null&&TEMPLATES[S.tplEdit]?`<div class="card" style="padding:12px 16px;border-color:var(--acc-line);background:var(--accent-soft);display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">
     ${ic('edit',15)}<div style="flex:1;min-width:0"><b style="font-size:13px">${t('Editing template')}: ${esc(TEMPLATES[S.tplEdit].n)}</b><div class="muted" style="font-size:11.5px">${t('Update Template')} → ${nf(BUILDER.length)} ${t('exercises')}</div></div>
@@ -7314,85 +7636,149 @@ function vBuilder(){
     <button class="btn btn-outline btn-sm" data-act="tpl-edit-x">${t('Cancel')}</button>
   </div>`:''}
   <div class="bgrid">
-    <div class="stack">
-      <div class="card" style="padding:14px 18px">
-        <div class="card-h" style="padding:0 0 10px"><span class="card-t">${ic('dumbbell',14)} ${t('Saved workouts')} — ${t(c.name)}</span><button class="btn btn-outline btn-sm" data-act="w-new">${ic('plus',13)} ${t('New workout')}</button></div>
-        ${(DB[c.id].workouts||[]).length?DB[c.id].workouts.map((w,wi)=>`
-        <div class="tl-row">
-          <span class="bdg ${w.status==='assigned'?'bdg-lime':'bdg-gray'}" style="flex:none;font-size:10px">${t(w.status==='assigned'?'Pending':w.status==='completed'?'completed':'planned')}</span>
-          <div style="flex:1;min-width:0"><div style="font-weight:600">${esc(w.name||t('New workout'))}</div><div class="muted" style="font-size:11.5px">${t(w.day)} · ${t(w.dur)} · ${nf(w.exercises.length)} ${t('exercises')}</div></div>
-          <button class="btn btn-ghost btn-icon" data-act="w-load" data-wi="${wi}" title="${t('Load into the builder')}" style="color:var(--ink3)">${ic('edit',14)}</button>
-          <button class="btn btn-ghost btn-icon" data-act="w-del" data-wi="${wi}" title="${t('Delete')}" style="color:var(--red)">${ic('trash',14)}</button>
-        </div>`).join('')
-        :`<div class="muted" style="font-size:12.5px;padding:6px 0">${t('No saved workouts yet — build one below')}</div>`}
-      </div>
-      <div class="card" style="padding:18px">
-        <div class="fgrid">
-          <div class="field"><label class="lbl">${t('Workout Name')}</label><input class="inp" id="w-name" value="${esc(wval())}"></div>
-          <div class="field"><label class="lbl">${t('Training Day')}</label><select class="sel" id="w-day" data-change="wday">${['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'].map(d=>`<option value="${d}" ${d===S.wday?'selected':''}>${t(d)}</option>`).join('')}</select></div>
-          <div class="field"><label class="lbl">${t('Duration')}</label><input class="inp" id="w-dur" value="${esc(t(S.wdur))}"></div>
-          <div class="field"><label class="lbl">${t('Coach Notes')}</label><input class="inp" id="w-note" value="${esc(t(S.wnote))}"></div>
+    <div class="stack" style="gap:10px">
+      <div class="st-studio">
+        <div class="st-head-row">
+          <input class="st-name-inp" id="w-name" value="${esc(wval())}" placeholder="${t('Workout Name')}">
+          <select class="sel st-day-sel" id="w-day" data-change="wday">${FULLDAYS.map(d=>`<option value="${d}" ${d===S.wday?'selected':''}>${t(d)}</option>`).join('')}</select>
+          <input class="st-dur-inp" id="w-dur" value="${esc(t(S.wdur))}" title="${t('Duration')}">
+          <button type="button" class="btn btn-outline btn-sm" data-act="w-new">${ic('plus',13)} ${t('New workout')}</button>
         </div>
-        <div class="row" style="background:var(--accent-soft);border:1px solid var(--acc-line);border-radius:10px;padding:9px 12px;font-size:12.5px;color:var(--accent-ink);flex-wrap:wrap;gap:6px">${ic('users',14)} ${t('Save Workout')} → ${t('Published to')} <b>${t(c.name)}</b> (${t('Visible to client')}) <span style="opacity:.5">·</span> ${ic('calendar',13)} ${t('Training Day')}: <b>${t(S.wday)}</b>${S.calReturn?` <span class="bdg bdg-gray" style="font-size:10px">${t('Back to calendar')}</span>`:''}</div>
+        <div class="st-week-strip">
+          ${FULLDAYS.map((d,di)=>{
+            const list=byDay[d]||[];
+            const on=S.wday===d;
+            const has=list.length>0;
+            return `<button type="button" class="st-day-pill ${on?'on':''} ${has?'has':''}" data-act="wday-pill" data-d="${d}" title="${esc(t(d))}">
+              <span>${esc(t(DAYS[di]))}</span>
+              <span class="st-day-dot">${has?`● ${nf(list.length)}`:'—'}</span>
+            </button>`;
+          }).join('')}
+        </div>
+        ${saved.length?`<div class="st-saved-strip">
+          <span class="muted" style="font-size:11px;font-weight:700;display:inline-flex;align-items:center;gap:4px">${ic('folder',12)} ${t('Saved workouts')}:</span>
+          ${saved.map((w,wi)=>{
+            const active=S.wEdit!=null&&String(S.wEdit)===String(w.id);
+            const dIdx=FULLDAYS.indexOf(w.day);
+            const dLbl=dIdx>=0?t(DAYS[dIdx]):t(w.day||'—');
+            return `<div class="st-w-chip ${active?'on':''}">
+              <button type="button" data-act="w-load" data-wi="${wi}">${esc(w.name||t('New workout'))} <span style="opacity:.65">· ${esc(dLbl)} (${nf((w.exercises||[]).length)})</span></button>
+              <button type="button" data-act="w-del" data-wi="${wi}" title="${t('Delete')}" style="color:var(--red);margin-inline-start:2px">${ic('x',11)}</button>
+            </div>`;
+          }).join('')}
+        </div>`:''}
+        <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap">
+          <span class="bdg bdg-lime" style="font-size:11px;flex:none">${ic('users',12)} ${t(c.name)}</span>
+          <input class="inp" id="w-note" style="flex:1;min-width:160px;padding:6px 10px;font-size:12.5px" value="${esc(t(S.wnote))}" placeholder="${t('Coach Notes')}…">
+          ${S.calReturn?`<span class="bdg bdg-gray" style="font-size:10px">${t('Back to calendar')}</span>`:''}
+        </div>
+        ${builderVolumeBar()}
       </div>
-      <div id="exList">${BUILDER.map((b,i)=>exBlock(b,i)).join('')}
-        <div class="row" style="gap:8px;margin-top:6px">
-          <button class="btn btn-outline" style="flex:1;justify-content:center;border-style:dashed;padding:13px" data-act="pk">${ic('plus',15)} ${t('Add Exercise')}</button>
-          <button class="btn btn-outline" style="gap:6px;padding:13px 18px;font-weight:700;color:var(--accent-text);border-color:var(--acc-line)" data-act="coach-whisper" title="${t('Coach Whisper — Hands-Free Voice Logger')}">🎙️ ${t('Coach Whisper')}</button>
+      <div id="exList">${BUILDER.length?`${BUILDER.length?`<div class="row" style="justify-content:space-between;gap:8px;margin-bottom:7px;flex-wrap:wrap">
+        <button type="button" class="fchip" style="padding:3px 9px;font-size:11px" data-act="b-add-sec">${ic('plus',11)} ${t('Add Section')}</button>
+        <span class="muted" style="font-size:11px">${t('Tip: Use SS: Ex1 + Ex2 for instant superset')}</span>
+      </div>`:''}${renderBuilderList()}`:`<div class="card" style="padding:14px 16px;margin-bottom:8px;border-style:dashed;border-color:var(--acc-line);background:var(--bg2);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+        <div>
+          <b style="font-size:13px">${t(S.wday)} — ${t('No workout yet for this day')}</b>
+          <div class="muted" style="font-size:11.5px;margin-top:2px">${t('Build a separate workout for')} ${t(S.wday)} ${t('using Muscle Bundles, Quick Stamp, or Command Bar')}</div>
+        </div>
+        ${saved.length?`<div class="row" style="gap:5px;flex-wrap:wrap"><span class="muted" style="font-size:11px">${t('Copy from')}:</span>${saved.slice(0,4).map((w,wi)=>`<button type="button" class="fchip" style="padding:3px 8px;font-size:11px" data-act="w-clone-day" data-wi="${wi}">${esc(w.name)}</button>`).join('')}</div>`:''}
+      </div>`}
+        <div class="card" style="padding:11px 13px;margin-top:4px;border-color:var(--acc-line);background:linear-gradient(135deg,var(--accent-soft),transparent)">
+          <div class="row" style="gap:8px;flex-wrap:wrap">
+            <span style="color:var(--accent-deep);display:inline-flex">${ic('zap',15)}</span>
+            <input class="inp" id="cmd-bar-inp" style="flex:1;min-width:220px;font-size:13px;padding:7px 10px" placeholder="${t('Quick command: Bench 4x10 80kg, Squat 5x5 100kg…')}" oninput="cmdBarPreview(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();document.querySelector('[data-act=cmd-add]')?.click();}">
+            <button type="button" class="btn btn-primary btn-sm" data-act="cmd-add">${ic('plus',13)} ${t('Add All')}</button>
+          </div>
+          <div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap">
+            <button type="button" class="btn btn-outline btn-sm" style="flex:1;min-width:160px;justify-content:center;border-style:dashed" data-act="pk">${ic('plus',13)} ${t('Add Exercise')}</button>
+            <button type="button" class="btn btn-sm st-whisper-btn" data-act="coach-whisper" title="${t('Coach Whisper — Hands-Free Voice Logger')}">${ic('mic',13)} <span>${t('Coach Whisper')}</span></button>
+          </div>
+          <div id="cmd-bar-prev" class="row" style="gap:6px;flex-wrap:wrap;margin-top:6px"></div>
         </div>
       </div>
-      <div class="card" style="padding:14px 18px">
-        <div class="row" style="flex-wrap:wrap"><span class="muted" style="font-size:12.5px">${nf(BUILDER.length)} ${t('exercises')} · ${t('est.')} ${t(S.wdur)} · ~${nf(BUILDER.reduce((a,b)=>a+b.sets,0))} ${t('working sets')}</span><span class="sp"></span>
-        <button class="btn btn-ghost" data-act="b-cancel">${t('Cancel')}</button>
-        <button class="btn btn-outline" data-act="coach-whisper" title="${t('Coach Whisper — Hands-Free Voice Logger')}">🎙️ ${t('Coach Whisper')}</button>
-        <button class="btn btn-outline" data-act="ai-draft" title="${t('AI Workout Assistant')}">${ic('zap',15)} ${t('AI Draft')}</button>
-        <button class="btn btn-outline" data-act="print-workout" title="${t('Print / PDF')}">${ic('download',15)} ${t('Print / PDF')}</button>
-        <button class="btn btn-outline" data-act="export-pdf" data-kind="week" title="${t('Export the full week as a printable PDF')}">${ic('download',15)} ${t('Week PDF')}</button>
-        <button class="btn btn-outline" data-act="b-tpl">${S.tplEdit!=null?t('Update Template'):t('Save as Template')}</button>
-        <button class="btn btn-primary" data-act="b-save">${ic('check',15)} ${t('Save Workout')}</button></div>
+      <div class="card st-action-bar">
+        <div class="st-action-top">
+          <span id="st-tot-meta" class="muted" style="font-size:12px;font-weight:600">${nf(BUILDER.length)} ${t('exercises')} · ${t('est.')} ${t(S.wdur)} · ~${nf(totSets)} ${t('working sets')}</span>
+          <div class="st-action-grp">
+            <button type="button" class="btn btn-outline btn-sm" data-act="ai-draft" title="${t('AI Workout Assistant')}">${ic('zap',14)} ${t('AI Draft')}</button>
+            <button type="button" class="btn btn-outline btn-sm" data-act="print-workout" title="${t('Print / PDF')}">${ic('download',14)} ${t('Print / PDF')}</button>
+            <button type="button" class="btn btn-outline btn-sm" data-act="export-pdf" data-kind="week" title="${t('Export the full week as a printable PDF')}">${ic('download',14)} ${t('Week PDF')}</button>
+          </div>
+        </div>
+        <div class="st-action-bot">
+          <button type="button" class="btn btn-outline btn-sm" data-act="b-cancel" style="color:var(--ink2)">${t('Cancel')}</button>
+          <div class="st-action-grp">
+            <button type="button" class="btn btn-outline btn-sm" data-act="b-tpl">${S.tplEdit!=null?t('Update Template'):t('Save as Template')}</button>
+            <button type="button" class="btn btn-primary" data-act="b-save">${ic('check',15)} ${t('Save Workout')}</button>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="card" style="position:sticky;top:76px">
-      <!-- v18.69 — the Week Split sidebar was removed (redundant): the client
-           calendar is THE place to plan the week (v18.65) and Quick week setup
-           lives in its header (v18.67); the builder's own Training Day select
-           still assigns the day on save. -->
-      <div class="card-h"><span class="card-t">${ic('dumbbell',14)} ${t('Program')} — ${t('Week')} ${nf(progMeta(c).wk)}/${nf(progMeta(c).weeks)}</span></div>
-      <div style="padding:10px">
-        ${(()=>{const pmB=progMeta(c);return Array.from({length:pmB.weeks},(_,i)=>{const w=i+1;const st=w<pmB.wk?'done':w===pmB.wk?'cur':'';
-        return `<div class="wk-it ${st}" data-act="toast" data-msg="${t('Week')} ${nf(w)} — ${t(st==='done'?'completed':st==='cur'?'current':'planned')}">
-        ${st==='done'?ic('check',14):`<span style="width:14px;text-align:center;font-size:12px">${st==='cur'?'▶':nf(w)}</span>`}
-        <span>${t('Week')} ${nf(w)}</span>${st==='cur'?`<span class="sp"></span><span class="bdg bdg-lime">${t('Current')}</span>`:''}</div>`}).join('')})()}
-      </div>
-    </div>
+    ${builderQuickDock(c)}
   </div>`;
 }
-function exBlock(b,i){
-  const ex=EXERCISES[b.ex];
-  return `<div class="exb" draggable="true" data-bi="${i}">
-    <span class="grip">${ic('grip',16)}</span><div class="ex-num">${nf(i+1)}</div>
-    <div class="ex-main">
-      <div class="row" style="flex-wrap:wrap;gap:8px"><b style="font-size:14px">${t(ex.n)}</b><span class="chip">${tmus(ex.m)}</span></div>
-      <div class="ex-grid" style="margin-top:9px">
-        <div class="mi"><span>${t('Sets')}</span><input type="number" value="${b.sets}" min="1" data-bf="sets"></div>
-        <div class="mi"><span>${t('Reps')}</span><input type="number" value="${b.reps}" min="1" data-bf="reps"></div>
-        <div class="mi"><span>${t('Weight (kg)')}</span><input type="number" value="${b.kg}" min="0" data-bf="kg"></div>
-        <div class="mi"><span>${t('Rest (sec)')}</span><input type="number" value="${b.rest}" step="15" min="0" data-bf="rest"></div>
+function exBlock(b,i,meta){
+  const ex=EXERCISES[b.ex]||{n:'Exercise',m:'Full Body'};
+  const open=S.exOpen===i;
+  const code=meta&&meta.code?meta.code:nf(i+1);
+  const inSS=!!(meta&&meta.inSS);
+  const stm=b.st&&SET_STYLE_META[b.st]?SET_STYLE_META[b.st]:null;
+  return `<div class="exb st-row" draggable="true" data-bi="${i}">
+    <div class="st-row-main">
+      <span class="grip">${ic('grip',15)}</span><div class="ex-num">${code}</div>
+      <div class="st-ex-info">
+        <span class="st-ex-title">${esc(t(ex.n))}</span>
+        <div class="st-ex-sub">
+          <span class="chip" style="padding:1px 6px;font-size:10px">${esc(tmus(ex.m))}</span>
+          ${stm?`<span class="st-style-bdg">${stm[0]} ${t(stm[1])}</span>`:''}
+          ${!open&&b.note?`<span class="muted" style="font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">· ${esc(t(b.note))}</span>`:''}
+          ${b.vid?`<span class="bdg bdg-lime" style="font-size:9.5px;padding:0 5px">▶</span>`:''}
+        </div>
       </div>
-      <div class="mi" style="margin-top:9px"><span>${t('Coach cue')}</span><input type="text" value="${esc(t(b.note||''))}" data-bf="note" maxlength="140" placeholder="${t('e.g. Elbows ~45°, full ROM')}"></div>
-      <div style="margin-top:9px;display:flex;gap:6px;flex-wrap:wrap">
-        <span class="chip">${b.rpe}</span><span class="chip">${b.rir}</span><span class="chip">${t('Tempo')} ${b.tempo}</span>
-        ${b.note?`<span class="chip" style="background:var(--accent-soft);color:var(--accent-ink)">${esc(t(b.note))}</span>`:''}
-        ${b.vid?`<span class="chip" style="background:var(--accent-soft);color:var(--accent-ink)">▶ ${t('Video')} ✓</span>`:''}
+      <div class="st-metrics">
+        <input class="st-num" type="number" value="${b.sets}" min="1" data-bf="sets" title="${t('Sets')}">
+        <span class="st-sep">×</span>
+        <input class="st-num" type="number" value="${b.reps}" min="1" data-bf="reps" title="${t('Reps')}">
+        <span class="st-sep">·</span>
+        <button type="button" class="st-nudge" data-act="b-preset" data-bi="${i}" data-dkg="-2.5" title="-2.5kg">−</button>
+        <input class="st-num st-kg" type="number" value="${b.kg}" min="0" data-bf="kg" title="${t('Weight (kg)')}"><span class="st-unit">kg</span>
+        <button type="button" class="st-nudge" data-act="b-preset" data-bi="${i}" data-dkg="2.5" title="+2.5kg">+</button>
+        <span class="st-sep">·</span>
+        <input class="st-num" type="number" value="${b.rest}" step="15" min="0" data-bf="rest" title="${t('Rest (sec)')}"><span class="st-unit">s</span>
+      </div>
+      <div class="st-acts">
+        ${BUILDER.length>=2?(inSS
+          ?`<button type="button" class="btn btn-ghost btn-icon st-link-on" data-act="b-unlink" data-bi="${i}" title="${t('Unlink from group')}">${ic('unlink',13)}</button>`
+          :`<button type="button" class="btn btn-ghost btn-icon" data-act="b-link" data-bi="${i}" title="${t('Link with previous as Superset')}" style="color:var(--ink3)">${ic('link',13)}</button>`):''}
+        <button type="button" class="btn btn-ghost btn-icon" data-act="b-det" data-bi="${i}" title="${t('Cue, RPE, Tempo, Video')}" style="${open?'color:var(--accent-deep);background:var(--accent-soft)':'color:var(--ink3)'}">${ic('gear',14)}</button>
+        <button type="button" class="btn btn-ghost btn-icon" data-act="b-dup" data-bi="${i}" title="${t('Duplicate')}" style="color:var(--ink3)">${ic('copy',14)}</button>
+        <button type="button" class="btn btn-ghost btn-icon" data-act="b-del" data-bi="${i}" title="${t('Delete')}" style="color:var(--red)">${ic('trash',14)}</button>
       </div>
     </div>
-    <div class="row" style="gap:2px;align-items:flex-start">
-      <button class="btn btn-ghost btn-icon" data-act="b-vid" data-bi="${i}" title="${t('Video link')}" style="${b.vid?'color:var(--accent-deep)':'color:var(--ink3)'}">${ic('play',15)}</button>
-      <button class="btn btn-ghost btn-icon" data-act="b-up" data-bi="${i}">${ic('chevL',15)}</button>
-      <button class="btn btn-ghost btn-icon" data-act="b-dn" data-bi="${i}">${ic('chevR',15)}</button>
-      <button class="btn btn-ghost btn-icon" data-act="b-dup" data-bi="${i}">${ic('copy',15)}</button>
-      <button class="btn btn-ghost btn-icon" data-act="b-del" data-bi="${i}" style="color:var(--red)">${ic('trash',15)}</button>
-    </div>
+    ${open?`<div class="st-drawer">
+      <div class="st-drawer-grid">
+        <div class="mi"><span>${t('Coach cue')}</span><input type="text" value="${esc(t(b.note||''))}" data-bf="note" maxlength="140" placeholder="${t('e.g. Elbows ~45°, full ROM')}"></div>
+        <div class="mi"><span>RPE</span><input type="text" value="${esc(b.rpe||'RPE 8')}" data-bf="rpe" maxlength="16"></div>
+        <div class="mi"><span>RIR</span><input type="text" value="${esc(b.rir||'RIR 2')}" data-bf="rir" maxlength="16"></div>
+        <div class="mi"><span>${t('Tempo')}</span><input type="text" value="${esc(b.tempo||'2-0-1-0')}" data-bf="tempo" maxlength="20"></div>
+      </div>
+      <div class="row" style="gap:5px;flex-wrap:wrap;align-items:center">
+        <span class="muted" style="font-size:10.5px;font-weight:700">${t('Set Style')}:</span>
+        ${[['normal','Normal'],['drop','Drop Set'],['rest_pause','Rest-Pause'],['pyramid','Pyramid'],['amrap','AMRAP']].map(([k,lbl])=>`<button type="button" class="fchip ${(b.st||'normal')===k?'on':''}" style="padding:2px 8px;font-size:11px" data-act="b-style" data-bi="${i}" data-st="${k}">${t(lbl)}</button>`).join('')}
+        <span class="sp"></span>
+        <button type="button" class="fchip ${b.sec!=null?'on':''}" style="padding:2px 8px;font-size:11px" data-act="b-row-sec" data-bi="${i}">${ic('list',11)} ${t('Add Section')}</button>
+      </div>
+      <div class="row" style="gap:5px;flex-wrap:wrap;align-items:center">
+        ${[['3×10',3,10],['4×8',4,8],['4×10',4,10],['5×5',5,5]].map(([lbl,s,r])=>`<button type="button" class="fchip ${b.sets===s&&b.reps===r?'on':''}" style="padding:2px 8px;font-size:11px" data-act="b-preset" data-bi="${i}" data-s="${s}" data-r="${r}">${lbl}</button>`).join('')}
+        <button type="button" class="fchip" style="padding:2px 7px;font-size:11px" data-act="b-preset" data-bi="${i}" data-dkg="-5">-5kg</button>
+        <button type="button" class="fchip" style="padding:2px 7px;font-size:11px" data-act="b-preset" data-bi="${i}" data-dkg="5">+5kg</button>
+        <span class="sp"></span>
+        <button type="button" class="btn btn-outline btn-sm" style="padding:3px 9px;font-size:11px" data-act="b-vid" data-bi="${i}">${ic('play',12)} ${t('Video link')}${b.vid?' ✓':''}</button>
+        <button type="button" class="btn btn-ghost btn-icon" style="width:26px;height:26px" data-act="b-up" data-bi="${i}" title="${t('Move up')}">${ic('chevL',14)}</button>
+        <button type="button" class="btn btn-ghost btn-icon" style="width:26px;height:26px" data-act="b-dn" data-bi="${i}" title="${t('Move down')}">${ic('chevR',14)}</button>
+      </div>
+    </div>`:''}
   </div>`;
 }
 function vCCal(){
@@ -8423,7 +8809,7 @@ function vMeasureGlobal(){
 }
 /* v15.7 — every switch/select here is bound to PREFS and persisted */
 function vSettings(){
-  const tabs=[['profile','Profile'],['account','Account'],['notifications','Notifications'],['appearance','Appearance'],['calendar','Calendar'],['workout','Workout Settings'],['units','Units'],['privacy','Privacy'],['security','Security'],...(AUTH.coach&&AUTH.coach.role==='admin'?[['admin','Admin']]:[])];
+  const tabs=[['profile','Profile'],['account','Account'],['wear','Strava & Wearables'],['notifications','Notifications'],['appearance','Appearance'],['calendar','Calendar'],['workout','Workout Settings'],['units','Units'],['privacy','Privacy'],['security','Security'],...(AUTH.coach&&AUTH.coach.role==='admin'?[['admin','Admin']]:[])];
   const sw=(path,on)=>`<label class="sw"><input type="checkbox" ${on?'checked':''} data-act="pref-sw" data-k="${path}"><i></i></label>`;
   const sug=suggestedPlan();
   const panels={
@@ -8448,7 +8834,21 @@ function vSettings(){
     ${AUTH.token&&BILL.info&&BILL.info.lastCode?`<div class="set-row"><div><span class="t">${t('Activation code')}</span><div class="d" style="letter-spacing:.1em;font-weight:700">${esc(BILL.info.lastCode)}</div></div></div>`:''}
     ${AUTH.token?`
     <div class="set-row"><div><span class="t">${t('Clients')}</span><div class="d">${nf(billSeats())} / ${nf(planMaxClients())} ${t('seats used')}</div></div><div class="seg" style="min-width:150px"><div style="height:8px;border-radius:99px;background:var(--line2);overflow:hidden"><div style="height:100%;width:${Math.min(100,Math.round(billSeats()/Math.max(1,planMaxClients())*100))}%;background:${billOverQuota()?'var(--red)':'var(--accent)'}"></div></div></div></div>`:''}
-    ${AUTH.token?`<div class="fs-t" style="margin-top:18px">${t('Plans & billing')}</div>
+    ${AUTH.token?`<div class="fs-t" style="margin-top:18px">${t('Wallet & Iran Billing')}</div>
+    <div class="card" style="padding:16px;margin:6px 0 8px;background:var(--bg2)">
+      <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:10px">
+        <div><div class="muted" style="font-size:11.5px">${t('Wallet Balance')}</div><b style="font-size:16px">${fmtToman(BILL.wallet?.balanceToman||0)}</b></div>
+        <div><div class="muted" style="font-size:11.5px">${t('Seat Credits')}</div><b style="font-size:16px">${nf(BILL.wallet?.seatCredits||0)} ${t('clients')}</b></div>
+        <div class="row" style="gap:6px;flex-wrap:wrap">
+          <button class="btn btn-primary btn-sm" data-act="wallet-open" data-tab="topup">${ic('plus',13)} ${t('Top up Wallet')}</button>
+          <button class="btn btn-outline btn-sm" data-act="wallet-open" data-tab="pack">${ic('stack',13)} ${t('Seat Packs')}</button>
+          <button class="btn btn-outline btn-sm" data-act="wallet-open" data-tab="pass">${ic('check',13)} ${t('Coach Entry Pass')}</button>
+        </div>
+      </div>
+      <div class="sub">${t('14-day free trial · Coach Entry Pass (3m: 500k · 6m: 900k · 1y: 1.5M Toman) · 200k Toman per active client/30d')}</div>
+      ${(BILL.wallet?.ledger||[]).length?`<div style="margin-top:10px;border-top:1px solid var(--line2);padding-top:8px">${(BILL.wallet.ledger||[]).slice(0,4).map(l=>`<div class="row" style="justify-content:space-between;font-size:11.5px;padding:3px 0"><span class="muted">${esc(l.note||l.type)}</span><b>${l.credits?`${l.credits>0?'+':''}${nf(l.credits)} ${t('clients')}`:fmtToman(Math.abs(l.amountToman||0))}</b></div>`).join('')}</div>`:''}
+    </div>
+    <div class="fs-t" style="margin-top:18px">${t('Plans & billing')}</div>
     <div class="card" style="padding:16px;margin:6px 0 4px;background:var(--bg2)">
       <b style="font-size:13.5px">${t('Plans')}</b>
       <div class="sub" style="margin:2px 0 10px">${t('Trial: 5 clients · Basic: 5 · Professional: 30 · Club: 200')}</div>
@@ -8529,6 +8929,7 @@ function vSettings(){
     <div class="muted" style="font-size:11.5px;margin-top:8px">${t('Changing your password signs out every other device')}</div>
     <div class="set-row" style="margin-top:10px"><div><span class="t">${t('Two-Factor Authentication')}</span><div class="d">${t('Extra security for your coach account')}</div></div>${sw('sec.tfa',PREFS.sec.tfa)}</div>
     <div class="set-row"><div><span class="t">${t('Active sessions')}</span><div class="d">${AUTH.coach?esc(AUTH.coach.email):t('Demo — not signed in')} · ${t('this device')}</div></div><button class="btn btn-outline btn-sm" data-act="pw-others" ${AUTH.coach?'':'disabled style="opacity:.5"'}>${t('Sign out others')}</button></div></div>`,
+  wear:vWear(),
   admin:(()=>{const q=(S.admQ||'').toLowerCase();
     const list=(BILL.adminCoaches||[]).filter(c=>!q||(c.email||'').toLowerCase().includes(q)||(c.name||'').toLowerCase().includes(q));
     return `<div class="card" style="padding:16px 22px;margin-bottom:14px;border-color:var(--acc-line);background:linear-gradient(135deg,var(--accent-soft),transparent)">
@@ -14551,7 +14952,7 @@ function cWorkouts(){
     </div>
     <div class="sec" style="justify-content:space-between">
       <div class="row" style="gap:8px"><span class="sec-t">${ic('dumbbell',14)} ${t('Workouts')}</span><span class="muted mono">${nf(list.length)} ${t('total')}</span></div>
-      <button class="btn btn-outline btn-xs" data-act="coach-whisper" style="gap:4px;font-weight:700;color:var(--accent-text);border-color:var(--acc-line)">🎙️ ${t('Coach Whisper')}</button>
+      <button class="btn btn-xs" data-act="coach-whisper" style="gap:6px;font-weight:700;background:var(--accent-soft);color:var(--accent-text,var(--accent));border:1px solid var(--acc-line);border-radius:99px;padding:4px 10px">${ic('mic',12)} ${t('Coach Whisper')}</button>
     </div>
     <div class="filters">
       ${['All','Pending','Completed'].map(v=>`<button class="fchip ${f===v?'on':''}" data-act="cwfilter" data-v="${v}">${t(v)} ${nf(cnt(v))}</button>`).join('')}
@@ -15721,12 +16122,15 @@ function cPlayer(){
         <button class="btn btn-outline btn-sm" data-act="wiz-step" data-d="-1" ${wiz<=0?'disabled':''} style="flex:1;justify-content:center">${ic('chevL',13)} ${t('Prev')}</button>
         <button class="btn btn-outline btn-sm" data-act="wiz-step" data-d="1" ${wiz>=w.exercises.length-1?'disabled':''} style="flex:1;justify-content:center">${t('Next')} ${ic('chevR',13)}</button>
       </div>`:''}
-      ${shown.map(({e,ei})=>{const ex=EXERCISES[e.ex];
+      ${shown.map(({e,ei})=>{const ex=EXERCISES[e.ex]||{n:'Exercise',m:'Full Body'};
+      const pGmap=workoutGroupMap(w.exercises);const pg=pGmap[ei];
+      const stm=e.st&&SET_STYLE_META[e.st]?SET_STYLE_META[e.st]:null;
+      const isNextSS=pg&&pg.pos<pg.len-1;
       const pv=e.note?prevOf(ex.n):null;
       const pvDelta=pv?Math.round((e.kg-pv.kg)*10)/10:0;
-      return `<div class="ccard" style="margin-bottom:10px">
-        <div class="exh"><b>${t(ex.n)}</b><span class="tgt">${nf(e.sets)} × ${nf(e.reps)} @ ${nf(e.kg)} kg</span></div>
-        <div class="row" style="gap:6px;margin:3px 0 6px;flex-wrap:wrap"><span class="chip">${tmus(ex.m)}</span><span class="chip">${t('Rest')} ${nf(e.rest)}s</span></div>
+      return `${e.sec?`<div class="muted" style="font-size:11px;font-weight:800;padding:6px 4px 4px;color:var(--accent)">▸ ${esc(e.sec)}</div>`:''}<div class="ccard" style="margin-bottom:10px${pg?';border-inline-start:3px solid var(--accent)':''}">
+        <div class="exh"><b>${pg?`<span class="badge b-lime" style="margin-inline-end:6px">${pg.code}</span>`:''}${t(ex.n)}</b><span class="tgt">${nf(e.sets)} × ${nf(e.reps)} @ ${nf(e.kg)} kg</span></div>
+        <div class="row" style="gap:6px;margin:3px 0 6px;flex-wrap:wrap"><span class="chip">${tmus(ex.m)}</span><span class="chip">${t('Rest')} ${nf(e.rest)}s</span>${pg?`<span class="badge b-blue">${t(pg.kind)} ${pg.letter}</span>`:''}${stm?`<span class="badge b-purple">${stm[0]} ${t(stm[1])}</span>`:''}</div>
         ${e.note?`<div class="exnote">
           <div class="cue-h"><span class="cue-av">${esc(cueIni)}</span>
             <div class="t"><b>${t('Coach cue')}</b><span>${esc(cw)} · ${t('before this set')}</span></div>
@@ -15740,7 +16144,7 @@ function cPlayer(){
         <div class="settbl">
           <div class="sth"><span>${t('Set')}</span><span>kg</span><span>${t('Reps')}</span><span>${ic('check',12)}</span></div>
           ${Array.from({length:e.sets},(_,si)=>{const key=ei+'-'+si;const ck=S.player.checked.has(key);
-          return `<div class="str ${ck?'done':''}" data-act="togset" data-k="${key}" data-rest="${e.rest}" role="button" tabindex="0" style="cursor:pointer">
+          return `<div class="str ${ck?'done':''}" data-act="togset" data-k="${key}" data-rest="${isNextSS?15:e.rest}" role="button" tabindex="0" style="cursor:pointer">
             <span class="setn">${nf(si+1)}</span><b>${nf(e.kg)}</b><b>${nf(e.reps)}</b>
             <span class="go">${ck?ic('check',12):''}</span></div>`}).join('')}
         </div>
@@ -16003,9 +16407,9 @@ function vFromVo2(targetVo2) {
 }
 function paceMinKm(vMPerMin) {
   if (!vMPerMin || vMPerMin <= 0) return '—';
-  const secPerKm = 60000 / vMPerMin;
+  const secPerKm = Math.round(60000 / vMPerMin);
   const m = Math.floor(secPerKm / 60);
-  const s = Math.round(secPerKm % 60);
+  const s = secPerKm % 60;
   return m + ':' + String(s).padStart(2, '0') + '/km';
 }
 function vdotPaces(vdot) {
@@ -16264,8 +16668,20 @@ function vClientEnduranceHub(cid){
     <button class="btn btn-dark btn-sm" data-act="cl-set-runner" data-cid="${c.id}">${ic('zap',13)} ${t('Set as Runner')}</button>
   </div>` : '';
 
+  const sub = S.enduranceSub || 'overview';
+  const subTabs = [
+    ['overview', 'Overview'],
+    ['races', 'Races'],
+    ['phases', 'Training Phases'],
+    ['runbuild', 'Run Builder'],
+    ['load', 'Training Load'],
+    ['pbs', 'Personal Bests'],
+    ['wear', 'Strava']
+  ];
+  const subBar = `<div class="tabs" style="margin-bottom:14px">${subTabs.map(([k,l])=>`<button class="tab ${sub===k?'on':''}" data-act="endurance-sub" data-sub="${k}">${t(l)}</button>`).join('')}</div>`;
+
   const hubHeader = `
-  <div class="row" style="justify-content:space-between;align-items:center;margin:10px 0 16px;flex-wrap:wrap;gap:10px">
+  <div class="row" style="justify-content:space-between;align-items:center;margin:10px 0 12px;flex-wrap:wrap;gap:10px">
     <div class="row" style="gap:10px;align-items:center">
       <span class="icw" style="background:var(--accent-soft);color:var(--accent-deep)">${ic('medal',17)}</span>
       <div>
@@ -16275,11 +16691,32 @@ function vClientEnduranceHub(cid){
     </div>
     <div class="row" style="gap:8px">
       ${cst.connected ? `<button class="btn btn-outline btn-sm" data-act="wear-sync" data-cid="${c.id}" ${cst.syncing?'disabled':''}>${ic('refresh-cw',13)} ${cst.syncing?t('Syncing…'):t('Sync Strava')}</button>` : `<button class="btn btn-outline btn-sm" data-act="wear-connect" data-cid="${c.id}">${ic('watch',13)} ${t('Connect Strava')}</button>`}
-      <button class="btn btn-primary btn-sm" data-act="ap-save" data-cid="${c.id}">${ic('check',15)} ${t('Save profile')}</button>
+      ${sub==='overview'?`<button class="btn btn-primary btn-sm" data-act="ap-save" data-cid="${c.id}">${ic('check',15)} ${t('Save profile')}</button>`:''}
     </div>
   </div>`;
 
-  return `${hubHeader}
+  if (sub === 'races') return `${hubHeader}${subBar}${vRaces()}`;
+  if (sub === 'phases') return `${hubHeader}${subBar}${vPhases()}`;
+  if (sub === 'runbuild') return `${hubHeader}${subBar}${vRunBuilder()}`;
+  if (sub === 'load') { S.loadAth = String(c.id); return `${hubHeader}${subBar}${vLoad()}`; }
+  if (sub === 'pbs') { S.pbAth = String(c.id); return `${hubHeader}${subBar}${vPbs()}`; }
+  if (sub === 'wear') {
+    return `${hubHeader}${subBar}
+    <div class="card" style="padding:18px;margin-bottom:14px">
+      <div class="row" style="justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+        <div>
+          <b style="font-size:15px">Strava · ${esc(c.name)}</b>
+          <div class="muted" style="font-size:12.5px;margin-top:2px">${cst.connected ? `${t('Connected')}${cst.athlete?.name?' · '+esc(cst.athlete.name):''}` : t('Not Connected — connect Strava to sync GPS runs, splits and pace')}</div>
+        </div>
+        <div class="row" style="gap:8px">
+          ${cst.connected ? `<button class="btn btn-primary btn-sm" data-act="wear-sync" data-cid="${c.id}" ${cst.syncing?'disabled':''}>${ic('refresh-cw',13)} ${cst.syncing?t('Syncing…'):t('Sync Strava')}</button><button class="btn btn-outline btn-sm" data-act="wear-disc" data-cid="${c.id}">${t('Disconnect')}</button>` : `<button class="btn btn-primary btn-sm" data-act="wear-connect" data-cid="${c.id}">${ic('watch',13)} ${t('Connect Strava')}</button>`}
+          <button class="btn btn-ghost btn-sm" data-act="stab-go" data-k="wear">${ic('gear',13)} ${t('Settings')}</button>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  return `${hubHeader}${subBar}
   ${notRunnerBanner}
   ${kpisHtml}
   ${vInjuryRiskCard(c.name)}
@@ -18825,24 +19262,44 @@ function parseCoachWhisper(transcript){
 
   let exIdx = 0;
   let exName = (EXERCISES && EXERCISES[0] && EXERCISES[0].n) || 'Bench Press';
+  const findEx = re => (EXERCISES || []).findIndex(e => re.test(e.n || '') || re.test(t(e.n || '')));
   const exDict = [
-    { keys: ['پرس سینه', 'سینه', 'bench press', 'chest press'], idx: 0, en: 'Bench Press' },
-    { keys: ['بالا سینه', 'incline press', 'incline dumbbell'], idx: 1, en: 'Incline Dumbbell Press' },
-    { keys: ['اسکات', 'اسکوات', 'squat', 'back squat'], idx: 2, en: 'Barbell Squat' },
-    { keys: ['ددلیفت', 'لیفت', 'deadlift', 'rdl'], idx: 3, en: 'Deadlift' },
-    { keys: ['زیر بغل', 'لت', 'pulldown', 'lat pulldown', 'row', 'قایقی'], idx: 4, en: 'Lat Pulldown' },
-    { keys: ['سرشانه', 'پرس سرشانه', 'overhead press', 'shoulder press'], idx: 5, en: 'Overhead Press' },
-    { keys: ['جلو بازو', 'bicep', 'curl'], idx: 6, en: 'Dumbbell Curl' },
-    { keys: ['پشت بازو', 'tricep', 'pushdown'], idx: 7, en: 'Tricep Extension' },
-    { keys: ['پرس پا', 'leg press'], idx: 8, en: 'Leg Press' },
-    { keys: ['شنا', 'push up', 'pushup'], idx: 9, en: 'Push-up' },
-    { keys: ['بارفیکس', 'pull up', 'pullup'], idx: 10, en: 'Pull-up' }
+    { keys: ['بالا سینه', 'incline press', 'incline dumbbell', 'incline bench'], match: /incline.*press|incline.*bench/i },
+    { keys: ['پرس سینه', 'سینه', 'bench press', 'chest press'], match: /barbell bench press|bench press/i },
+    { keys: ['اسکات', 'اسکوات', 'squat', 'back squat'], match: /back squat|barbell squat|\bsquat\b/i },
+    { keys: ['ددلیفت', 'لیفت', 'deadlift', 'rdl'], match: /deadlift|romanian deadlift/i },
+    { keys: ['زیر بغل', 'لت', 'lat pulldown', 'pulldown'], match: /lat pulldown/i },
+    { keys: ['قایقی', 'زیربغل هالتر', 'barbell row', 'cable row', 'row'], match: /barbell row|seated cable row|\brow\b/i },
+    { keys: ['پرس سرشانه', 'سرشانه', 'overhead press', 'shoulder press'], match: /overhead press|shoulder press/i },
+    { keys: ['جلو بازو', 'bicep', 'curl'], match: /dumbbell curl|barbell curl|\bcurl\b/i },
+    { keys: ['پشت بازو', 'tricep', 'pushdown'], match: /tricep|pushdown/i },
+    { keys: ['پرس پا', 'leg press'], match: /leg press/i },
+    { keys: ['شنا', 'push up', 'push-up', 'pushup'], match: /push-up|push up/i },
+    { keys: ['بارفیکس', 'pull up', 'pull-up', 'pullup'], match: /pull-up|pull up/i }
   ];
-  for(const item of exDict){
-    if(item.keys.some(k => low.includes(k))){
-      exIdx = item.idx;
-      exName = (EXERCISES && EXERCISES[item.idx] && EXERCISES[item.idx].n) || item.en;
-      break;
+  let matched = false;
+  // 1) Try exact/partial match against full EXERCISES catalogue first
+  const cleanPhrase = low.replace(/\d+\s*(?:x|\*|در)\s*\d+/gi, ' ').replace(/\d+(?:\.\d+)?\s*(?:کیلو|kg|kilo|ست|set|sets|تکرار|rep|reps)/gi, ' ').replace(/\s+/g, ' ').trim();
+  if (cleanPhrase.length >= 3 && Array.isArray(EXERCISES)) {
+    const exact = EXERCISES.findIndex(e => e.n.toLowerCase() === cleanPhrase || t(e.n).toLowerCase() === cleanPhrase);
+    const sub = exact >= 0 ? exact : EXERCISES.findIndex(e => e.n.toLowerCase().includes(cleanPhrase) || t(e.n).toLowerCase().includes(cleanPhrase));
+    if (sub >= 0) {
+      exIdx = sub;
+      exName = EXERCISES[sub].n;
+      matched = true;
+    }
+  }
+  // 2) Fallback to Persian/English shorthand aliases resolved dynamically against EXERCISES
+  if (!matched) {
+    for (const item of exDict) {
+      if (item.keys.some(k => low.includes(k))) {
+        const realIdx = findEx(item.match);
+        if (realIdx >= 0) {
+          exIdx = realIdx;
+          exName = EXERCISES[realIdx].n;
+        }
+        break;
+      }
     }
   }
 
@@ -18875,17 +19332,22 @@ function parseCoachWhisper(transcript){
 function updateWhisperPreview(parsed){
   const elBox = $('whisper-preview-card');
   if(!elBox) return;
+  const list = Array.isArray(parsed) ? parsed : [parsed];
+  const first = list[0];
+  if(!first) return;
   elBox.innerHTML = `
   <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px">
-    <span class="bdg bdg-lime" style="font-weight:700">✓ ${t('Recorded')}</span>
-    <span class="muted" style="font-size:11.5px">${t('Publishing to')} <b>${esc(parsed.client.name)}</b></span>
+    <span class="bdg bdg-lime" style="font-weight:700">✓ ${t('Recorded')} (${nf(list.length)})</span>
+    <span class="muted" style="font-size:11.5px">${t('Publishing to')} <b>${esc(first.client.name)}</b></span>
   </div>
-  <div style="font-size:16px;font-weight:800;color:var(--ink);margin-bottom:6px">${esc(t(parsed.exName))}</div>
-  <div class="row" style="gap:14px;font-size:13px;color:var(--ink2);flex-wrap:wrap">
-    <span><b>${nf(parsed.sets)}</b> ${t('Sets')}</span>
-    <span><b>${nf(parsed.reps)}</b> ${t('Reps')}</span>
-    <span><b>${nf(parsed.kg)}</b> kg</span>
-  </div>`;
+  ${list.map(p=>`<div style="padding:5px 0;${list.length>1?'border-top:1px solid var(--line2)':''}">
+    <div style="font-size:15px;font-weight:800;color:var(--ink);margin-bottom:4px">${esc(t(p.exName))}</div>
+    <div class="row" style="gap:14px;font-size:12.5px;color:var(--ink2);flex-wrap:wrap">
+      <span><b>${nf(p.sets)}</b> ${t('Sets')}</span>
+      <span><b>${nf(p.reps)}</b> ${t('Reps')}</span>
+      <span><b>${nf(p.kg)}</b> kg</span>
+    </div>
+  </div>`).join('')}`;
 }
 
 function whisperStartListening(){
@@ -18918,23 +19380,41 @@ function whisperStartListening(){
     }
     const txtArea = $('whisper-transcript');
     if(txtArea) txtArea.value = transcript;
-    const p = parseCoachWhisper(transcript);
-    updateWhisperPreview(p);
+    const list = parseCoachWhisperMulti(transcript);
+    if(list.length) updateWhisperPreview(list);
   };
-  recog.onerror = () => {
+  let hadError = false;
+  recog.onerror = e => {
+    hadError = true;
     if(wave) wave.classList.remove('whisper-pulse');
     if(micBtn) micBtn.style.background = '';
-    if(st) st.textContent = t('Speak or type exercise shorthand');
+    const err = e && e.error;
+    if(err === 'not-allowed' || err === 'service-not-allowed'){
+      if(st) st.textContent = t('Microphone permission denied — allow mic access or type below');
+      toast(t('Microphone permission denied — allow mic access or type below'));
+    } else if(err === 'audio-capture'){
+      if(st) st.textContent = t('No microphone found on this device');
+      toast(t('No microphone found on this device'));
+    } else if(err === 'no-speech'){
+      if(st) st.textContent = t('No speech detected — tap mic and try again');
+    } else {
+      if(st) st.textContent = t('Speak or type exercise shorthand');
+    }
   };
   recog.onend = () => {
     if(wave) wave.classList.remove('whisper-pulse');
     if(micBtn) micBtn.style.background = '';
-    if(st) st.textContent = t('Recorded') + ' ✓';
-    whisPlayChimeSafe();
+    if(!hadError){
+      if(st) st.textContent = t('Recorded') + ' ✓';
+      whisPlayChimeSafe();
+    }
   };
   try {
     recog.start();
-  } catch(e){}
+  } catch(e){
+    if(wave) wave.classList.remove('whisper-pulse');
+    if(micBtn) micBtn.style.background = '';
+  }
 }
 
 function coachWhisperModal(){
@@ -18944,7 +19424,7 @@ function coachWhisperModal(){
 
   openModal(`
   <div class="modal-h">
-    <h3>🎙️ ${t('Coach Whisper — Hands-Free Voice Logger')}</h3>
+    <h3 class="row" style="gap:8px">${ic('mic',18)} ${t('Coach Whisper — Hands-Free Voice Logger')}</h3>
     <button class="btn btn-ghost btn-icon" data-act="modal-x">${ic('x',17)}</button>
   </div>
   <div class="modal-b" style="padding:18px">
@@ -18957,8 +19437,8 @@ function coachWhisperModal(){
         <span class="bar" style="height:28px"></span>
       </div>
 
-      <button id="whisper-mic-btn" class="btn btn-primary" data-act="whisper-listen" style="width:68px;height:68px;border-radius:50%;font-size:26px;display:grid;place-items:center;box-shadow:0 0 20px rgba(200,240,75,0.25)" title="${t('Coach Whisper')}">
-        🎙️
+      <button id="whisper-mic-btn" class="btn btn-primary" data-act="whisper-listen" style="width:72px;height:72px;border-radius:50%;color:var(--accent-ink);display:grid;place-items:center;box-shadow:0 0 24px rgba(200,240,75,0.35),inset 0 1px 0 rgba(255,255,255,0.35)" title="${t('Coach Whisper')}">
+        ${ic('mic',28)}
       </button>
 
       <span id="whisper-status" class="bdg bdg-lime" style="font-size:12px;padding:3px 10px">${t('Listening… speak athlete, exercise, weight or reps')}</span>
@@ -18994,8 +19474,8 @@ function coachWhisperModal(){
     const ta = $('whisper-transcript');
     if(ta && ta.addEventListener){
       ta.addEventListener('input', () => {
-        const p = parseCoachWhisper(ta.value);
-        updateWhisperPreview(p);
+        const list = parseCoachWhisperMulti(ta.value);
+        if(list.length) updateWhisperPreview(list);
       });
     }
   }, 100);
@@ -19769,7 +20249,13 @@ document.addEventListener('click',e=>{
       if(cc){closeModal();S.tab='overview';if(isNarrow()){S.mClient=cc.id;S.mview='client'}else{S.view='wspace';S.cid=cc.id}loadClientProgram(cc.id);render()}
       else render();break}
     case 'bill-redeem':billRedeem();break;
+    case 'endurance-sub':S.enduranceSub=el.dataset.sub||'overview';render();break;
+    case 'stab-go':S.view='settings';S.stab=el.dataset.k||'wear';render();break;
     case 'bill-request':billRequest(el.dataset.p);break;
+    case 'wallet-open':walletTopupModal(el.dataset.tab||'topup');break;
+    case 'wallet-topup-do':walletTopupDo(el.dataset.kind||'topup',el.dataset.id||'');break;
+    case 'cl-pass-modal':clientActivateModal(el.dataset.cid);break;
+    case 'cl-pass-do':clientActivateDo(el.dataset.cid,el.dataset.m||'auto');break;
     case 'demo-signin':S.role='coach';S.workspaceMode='coach';S.view='dash';render();toast(t('Demo mode — sign up to save online'));cloudEnsure();break;
     case 'signin':S.role='coach';S.view='dash';render();toast('Welcome back, Coach');cloudEnsure();break;
     /* v19.8 — ATHLETICS §11 dashboard filters */
@@ -20820,7 +21306,13 @@ document.addEventListener('click',e=>{
       if(w&&w.status==='completed'&&wDone(w))break; // v18.62 — stale (last week's) completion is re-tickable
       const k=el.dataset.k;
       if(S.player.checked.has(k))S.player.checked.delete(k);
-      else{S.player.checked.add(k);S.player.lastKey=k;startRest(+el.dataset.rest)}
+      else{
+        S.player.checked.add(k);S.player.lastKey=k;startRest(+el.dataset.rest);
+        if(S.player.wiz!=null&&w&&Array.isArray(w.exercises)){
+          const ei=+String(k).split('-')[0];const gm=workoutGroupMap(w.exercises)[ei];
+          if(gm&&gm.pos<gm.len-1)S.player.wiz=ei+1;
+        }
+      }
       if(w){w.ck=[...S.player.checked];w.rpeM={...S.player.rpe}} // v18.61 — persist ticks (render→saveData below)
       render();break}
     case 'rpe':{if(!S.player)break;S.player.rpe[el.dataset.k]=+el.dataset.v;
@@ -20957,10 +21449,61 @@ document.addEventListener('click',e=>{
     case 'pk-add':{const ex=EXERCISES[+el.dataset.i];
       BUILDER.push({ex:+el.dataset.i,sets:3,reps:10,kg:20,rest:90,rpe:'RPE 8',rir:'RIR 2',tempo:'2-0-1-0',note:''});fillVids();
       render();pickerModal();toast(ex.n+' '+t('added to workout'));break}
-    case 'b-dup':BUILDER.splice(+el.dataset.bi+1,0,{...BUILDER[+el.dataset.bi]});render();toast('Exercise duplicated');break;
-    case 'b-del':BUILDER.splice(+el.dataset.bi,1);render();toast('Exercise removed');break;
-    case 'b-up':{const i=+el.dataset.bi;if(i>0){[BUILDER[i-1],BUILDER[i]]=[BUILDER[i],BUILDER[i-1]];render()}break}
-    case 'b-dn':{const i=+el.dataset.bi;if(i<BUILDER.length-1){[BUILDER[i+1],BUILDER[i]]=[BUILDER[i],BUILDER[i+1]];render()}break}
+    case 'b-dup':{const bi=+el.dataset.bi;BUILDER.splice(bi+1,0,{...BUILDER[bi]});if(S.exOpen===bi)S.exOpen=bi+1;render();toast('Exercise duplicated');break}
+    case 'b-del':{const bi=+el.dataset.bi;BUILDER.splice(bi,1);cleanBuilderGroups();if(S.exOpen===bi)S.exOpen=null;else if(S.exOpen>bi)S.exOpen--;render();toast('Exercise removed');break}
+    case 'b-up':{const i=+el.dataset.bi;if(i>0){[BUILDER[i-1],BUILDER[i]]=[BUILDER[i],BUILDER[i-1]];cleanBuilderGroups();if(S.exOpen===i)S.exOpen=i-1;else if(S.exOpen===i-1)S.exOpen=i;render()}break}
+    case 'b-dn':{const i=+el.dataset.bi;if(i<BUILDER.length-1){[BUILDER[i+1],BUILDER[i]]=[BUILDER[i],BUILDER[i+1]];cleanBuilderGroups();if(S.exOpen===i)S.exOpen=i+1;else if(S.exOpen===i+1)S.exOpen=i;render()}break}
+    case 'b-det':{const i=+el.dataset.bi;S.exOpen=S.exOpen===i?null:i;render();break}
+    case 'b-link':{
+      const i=+el.dataset.bi;
+      if(BUILDER.length<2)break;
+      const a=i>0?i-1:0, bIdx=i>0?i:1;
+      const g=BUILDER[a].grp||BUILDER[bIdx].grp||('g'+Date.now().toString(36));
+      BUILDER[a].grp=g;BUILDER[bIdx].grp=g;
+      render();toast(t('Linked as Superset')+' ✓');break;
+    }
+    case 'b-unlink':{
+      const i=+el.dataset.bi;if(!BUILDER[i])break;
+      delete BUILDER[i].grp;cleanBuilderGroups();
+      render();toast(t('Group unlinked'));break;
+    }
+    case 'b-ss-split':{
+      const g=el.dataset.grp;
+      BUILDER.forEach(x=>{if(x&&x.grp===g)delete x.grp});
+      render();toast(t('Group unlinked'));break;
+    }
+    case 'b-style':{
+      const b=BUILDER[+el.dataset.bi];if(!b)break;
+      const st=el.dataset.st||'normal';
+      if(st==='normal')delete b.st;else b.st=st;
+      render();break;
+    }
+    case 'b-add-sec':{
+      if(!BUILDER.length)break;
+      const idx=(S.exOpen!=null&&BUILDER[S.exOpen])?S.exOpen:0;
+      if(BUILDER[idx].sec==null)BUILDER[idx].sec=t('Main Lift');
+      render();break;
+    }
+    case 'b-row-sec':{
+      const b=BUILDER[+el.dataset.bi];if(!b)break;
+      if(b.sec==null)b.sec='';else delete b.sec;
+      render();break;
+    }
+    case 'b-sec-del':{
+      const b=BUILDER[+el.dataset.bi];if(b)delete b.sec;
+      render();break;
+    }
+    case 'wday-pill':{
+      switchBuilderDay(el.dataset.d||'Monday');
+      render();break;
+    }
+    case 'w-clone-day':{
+      const w=(DB[S.cid]?.workouts||[])[+el.dataset.wi];if(!w)break;
+      BUILDER.length=0;(w.exercises||[]).forEach(x=>BUILDER.push({...x}));fillVids();
+      S.wname=(w.name||t(S.wday))+' — '+client(S.cid).name;S.wdur=w.dur||'60 min';S.wnote=w.note||'';
+      S.wEdit=null;S.exOpen=null;
+      render();toast(`${t('Cloned to')} ${t(S.wday)} ✓`);break;
+    }
     case 'b-save':{const n=$('w-name');if(n)S.wname=n.value;const d=$('w-day');if(d)S.wday=d.value;
       const note=$('w-note');if(note)S.wnote=note.value;
       /* Never publish an exercise-less workout (same rule as the v18.64
@@ -20999,18 +21542,19 @@ document.addEventListener('click',e=>{
       }
       if(di>=0)dbS.split[di]={t:'w',w:nid};
       S.wEdit=nid; /* re-save in the same session updates this workout, not a copy */
-      /* v18.63 — if this save came from the calendar's "New workout for this
-         day", land back on the calendar so the coach sees the new assignment. */
+      if(S.dayDrafts)delete S.dayDrafts[dbCid+':'+S.wday];
       if(isNarrow()){S.mview='client';S.mClient=S.cid}
-      else{S.view='wspace';S.tab=S.calReturn?'calendar':'overview';window.scrollTo({top:0})}
+      else if(S.calReturn){S.view='wspace';S.tab='calendar';window.scrollTo({top:0})}
       S.calReturn=false;
       render();toast(t('Published to')+' '+t(client(S.cid).name)+' ✓ · '+t(S.wday));break}
-    case 'w-new':{BUILDER.length=0;S.wname='New Workout — '+client(S.cid).name;S.wdur='60 min';S.wnote='';S.tplEdit=null;S.wEdit=null;
+    case 'w-new':{BUILDER.length=0;S.wname=t(S.wday||'Monday')+' — '+client(S.cid).name;S.wdur='60 min';S.wnote='';S.tplEdit=null;S.wEdit=null;S.exOpen=null;
+      if(S.dayDrafts)delete S.dayDrafts[S.cid+':'+(S.wday||'Monday')];
       /* v18.64 — KEEP the current Training Day + calendar-return: starting a
          fresh draft must not silently reset the day the coach just picked.
          Already in the workspace? Stay there (no jump to the standalone page). */
       if(isNarrow()){S.mview='builder'}else if(S.view!=='wspace')S.view='builder';render();window.scrollTo({top:0});break}
-    case 'b-cancel':{BUILDER.length=0;S.wname='New Workout';S.wdur='60 min';S.wnote='';S.tplEdit=null;S.wEdit=null;
+    case 'b-cancel':{BUILDER.length=0;S.wname=t(S.wday||'Monday')+' — '+client(S.cid).name;S.wdur='60 min';S.wnote='';S.tplEdit=null;S.wEdit=null;S.exOpen=null;
+      if(S.dayDrafts)delete S.dayDrafts[S.cid+':'+(S.wday||'Monday')];
       render();toast(t('Builder cleared'));break}
     case 'w-load':{const w=(DB[S.cid].workouts||[])[+el.dataset.wi];if(!w)break;
       BUILDER.length=0;(w.exercises||[]).forEach(x=>BUILDER.push({...x}));fillVids();
@@ -21695,13 +22239,53 @@ document.addEventListener('click',e=>{
     }
     case 'whisper-parse-apply':{
       const ta = $('whisper-transcript');
-      const p = parseCoachWhisper((ta && ta.value) || '');
-      BUILDER.push({ ex: p.exIndex, sets: p.sets, reps: p.reps, kg: p.kg, rpe: 8, rest: 90 });
+      const items = parseCoachWhisperMulti((ta && ta.value) || '');
+      if(!items.length){ toast(t('Speak or type exercise shorthand')); break; }
+      items.forEach(p => BUILDER.push({ ex: p.exIndex, sets: p.sets, reps: p.reps, kg: p.kg, rest: 90, rpe: 'RPE 8', rir: 'RIR 2', tempo: '2-0-1-0', note: '' }));
       whisPlayChimeSafe();
       closeModal();
       render();
-      toast(t('Recorded') + ': ' + t(p.exName) + ' (' + nf(p.sets) + 'x' + nf(p.reps) + ' @ ' + nf(p.kg) + 'kg) ✓');
+      toast(items.length > 1 ? `${nf(items.length)} ${t('exercises')} ${t('Added')} ✓` : `${t('Recorded')}: ${t(items[0].exName)} (${nf(items[0].sets)}×${nf(items[0].reps)} @ ${nf(items[0].kg)}kg) ✓`);
       break;
+    }
+    case 'cmd-add':{
+      const inp=$('cmd-bar-inp');
+      const {isSS,items}=parseCommandBlock(inp&&inp.value);
+      if(!items.length){toast(t('Type or paste at least one exercise'));break;}
+      const grp=isSS?('g'+Date.now().toString(36)):null;
+      items.forEach(p=>BUILDER.push({ex:p.exIndex,sets:p.sets,reps:p.reps,kg:p.kg,rest:90,rpe:'RPE 8',rir:'RIR 2',tempo:'2-0-1-0',note:'',...(grp?{grp}:{})}));
+      render();
+      toast(`${nf(items.length)} ${t('exercises')} ${t('Added')} ✓${isSS?' · '+t('Superset'):''}`);
+      break;
+    }
+    case 'dock-tab':S.dockTab=el.dataset.tab||'bundles';render();break;
+    case 'dock-bundle':{
+      const bn=MUSCLE_BUNDLES.find(b=>b.id===el.dataset.bid);if(!bn)break;
+      const grp=bn.isSS?('g'+Date.now().toString(36)):null;
+      let added=0;
+      bn.items.forEach(([name,sets,reps,kg,rest])=>{
+        const idx=resolveExIndex(name);
+        if(idx>=0){BUILDER.push({ex:idx,sets,reps,kg,rest,rpe:'RPE 8',rir:'RIR 2',tempo:'2-0-1-0',note:'',...(grp?{grp}:{})});added++;}
+      });
+      if(added){fillVids();render();toast(`${t(bn.title)} · +${nf(added)} ${t('exercises')} ${t('Added')} ✓`);}
+      break;
+    }
+    case 'dock-mus':S.dockMus=el.dataset.m||'All';render();break;
+    case 'dock-stamp':{
+      const idx=+el.dataset.i;
+      if(!Number.isNaN(idx)&&EXERCISES[idx]){
+        BUILDER.push({ex:idx,sets:3,reps:10,kg:20,rest:90,rpe:'RPE 8',rir:'RIR 2',tempo:'2-0-1-0',note:''});
+        render();
+        toast(`${t(EXERCISES[idx].n)} ${t('Added')} ✓`);
+      }
+      break;
+    }
+    case 'b-preset':{
+      const b=BUILDER[+el.dataset.bi];if(!b)break;
+      if(el.dataset.s)b.sets=+el.dataset.s;
+      if(el.dataset.r)b.reps=+el.dataset.r;
+      if(el.dataset.dkg)b.kg=Math.max(0,+(Number(b.kg||0)+Number(el.dataset.dkg)).toFixed(1));
+      render();break;
     }
     case 'race-fueling':{
       raceFuelingModal(el.dataset.id);
@@ -21796,7 +22380,13 @@ window.__FD={
   t,nf,esc,ic,avC,stBdg,toast,openModal,closeModal,render,isoToday,wsCode,client
 };
 document.addEventListener('change',e=>{
-  if(e.target.matches('.exb [data-bf]')){render();return}
+  if(e.target.matches('.exb [data-bf]')){
+    const vg=document.querySelector('.st-studio .st-vol-grid');
+    if(vg){const d=document.createElement('div');d.innerHTML=builderVolumeBar();if(d.firstElementChild)vg.replaceWith(d.firstElementChild);}
+    const tm=$('st-tot-meta');
+    if(tm)tm.textContent=`${nf(BUILDER.length)} ${t('exercises')} · ${t('est.')} ${t(S.wdur)} · ~${nf(BUILDER.reduce((a,b)=>a+(+b.sets||0),0))} ${t('working sets')}`;
+    return;
+  }
   const el=e.target.closest('[data-change]');if(!el)return;
   if(el.dataset.change==='run-btype'){runReadAll();const d=S.runDraft;
     if(d&&d.blocks&&d.blocks[+el.dataset.i]){d.blocks[+el.dataset.i].t=el.value;renderRunEditor()}return}
@@ -21808,7 +22398,7 @@ document.addEventListener('change',e=>{
   /* v18.64 — the builder's Training Day select must sync on change: previously
      its value only reached S.wday at save time, so ANY re-render (adding or
      editing an exercise) silently reverted the coach's day choice. */
-  if(el.dataset.change==='wday'){S.wday=el.value;render()}
+  if(el.dataset.change==='wday'){switchBuilderDay(el.value);render()}
   if(el.dataset.change==='lang'){lang=el.value;applyLang();render();toast(lang==='es'?'Idioma cambiado a Español':(lang==='de'?'Sprache auf Deutsch geändert':(lang==='fr'?'Langue passée en Français':(lang==='tr'?'Dil Türkçe olarak değiştirildi':(lang==='fa'?'زبان به فارسی تغییر کرد':'Language switched to English')))))}
   if(el.dataset.change==='calclient'){S.calfClient=el.value;render()}
   /* v15.7 — persisted selects (rest timer, response time) */
@@ -21836,11 +22426,16 @@ document.addEventListener('change',e=>{
   }
 });
 document.addEventListener('input',e=>{
+  if(e.target.matches('[data-sec-bi]')){
+    const it=BUILDER[+e.target.dataset.secBi];
+    if(it){it.sec=String(e.target.value).slice(0,80);saveData();}
+    return;
+  }
   if(e.target.matches('.exb [data-bf]')){
     const box=e.target.closest('.exb');const it=BUILDER[+box.dataset.bi];
     if(it){
-      /* v18.71 — 'note' is free text (coach cue); the others stay numeric. */
-      if(e.target.dataset.bf==='note')it.note=String(e.target.value).slice(0,140);
+      /* v18.71 — 'note', 'rpe', 'rir', 'tempo' are free text; others stay numeric. */
+      if(['note','rpe','rir','tempo'].includes(e.target.dataset.bf))it[e.target.dataset.bf]=String(e.target.value).slice(0,e.target.dataset.bf==='note'?140:24);
       else it[e.target.dataset.bf]=Math.max(0,+e.target.value||0);
       saveData();
     }
@@ -21883,7 +22478,7 @@ document.addEventListener('dragover',e=>{
 document.addEventListener('drop',e=>{
   if(!drag)return;e.preventDefault();
   const b=e.target.closest('.exb');
-  if(drag.t==='ex'&&b&&+b.dataset.bi!==drag.i){const it=BUILDER.splice(drag.i,1)[0];BUILDER.splice(+b.dataset.bi,0,it);render();return}
+  if(drag.t==='ex'&&b&&+b.dataset.bi!==drag.i){const it=BUILDER.splice(drag.i,1)[0];BUILDER.splice(+b.dataset.bi,0,it);cleanBuilderGroups();render();return}
   const col=e.target.closest('.cal-col');
   if(drag.t==='ev'&&col){const ev=EVENTS.find(x=>x.id===drag.id);
     const rect=col.getBoundingClientRect();

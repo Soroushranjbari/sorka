@@ -22,10 +22,14 @@ import { normCoupon } from '../lib/billing.mjs';
 const COACH_OS_URL = (process.env.COACH_OS_URL || '').replace(/\/+$/, '');
 const ADMIN_API_KEY = process.env.ADMIN_API_KEY || '';
 const CYCLE_DAYS = { '1m': 30, '3m': 90, '6m': 180, '12m': 365 };
+const PASS_DAYS = { pass_3m: 90, pass_6m: 180, pass_12m: 365 };
 const PRICES = {
   basic:          { '1m': 5,   '3m': 14,  '6m': 26,  '12m': 50 },
   professional:   { '1m': 14,  '3m': 38,  '6m': 72,  '12m': 140 },
   elite:          { '1m': 24,  '3m': 65,  '6m': 125, '12m': 240 },
+  pass_3m:        { '1m': 500000,  '3m': 500000,  '6m': 500000,  '12m': 500000 },
+  pass_6m:        { '1m': 900000,  '3m': 900000,  '6m': 900000,  '12m': 900000 },
+  pass_12m:       { '1m': 1500000, '3m': 1500000, '6m': 1500000, '12m': 1500000 },
   club:           { '1m': 45,  '3m': 122, '6m': 234, '12m': 450 },
   gym_studio:     { '1m': 35,  '3m': 95,  '6m': 180, '12m': 350 },
   gym_chain:      { '1m': 85,  '3m': 230, '6m': 440, '12m': 850 },
@@ -153,7 +157,8 @@ export default async (req) => {
   } catch {}
   const pay = simulatePayment({ planId, cycle, email, name: body?.name, phone: body?.phone, seq });
   if (!pay.ok) return j(400, { ok: false, error: pay.error });
-  const out = await issueCoupon(planId, codeFor(pay.ref, planId), durationDays);
+  const effectiveDays = PASS_DAYS[planId] || durationDays;
+  const out = await issueCoupon(planId, codeFor(pay.ref, planId), effectiveDays);
   if (!out.ok) return j(502, { ok: false, error: out.error });
   // Purchase confirmation with the activation code — the buyer keeps the code
   // even if they close the tab. Real email only when RESEND_API_KEY is set
@@ -163,6 +168,9 @@ export default async (req) => {
       basic: 'Basic',
       professional: 'Professional',
       elite: 'Elite',
+      pass_3m: '3-Month Coach Pass',
+      pass_6m: '6-Month Coach Pass',
+      pass_12m: '1-Year Coach Pass',
       club: 'Club',
       gym_studio: 'Gym Studio',
       gym_chain: 'Gym Chain',
@@ -182,7 +190,7 @@ export default async (req) => {
       }
       if (Object.keys(cleanAttr).length) attribution = cleanAttr;
     }
-    const currency = body?.currency === 'USD' ? 'USD' : 'EUR';
+    const currency = (PASS_DAYS[planId] || body?.currency === 'IRT') ? 'IRT' : (body?.currency === 'USD' ? 'USD' : 'EUR');
     const order = {
       ref: pay.ref, email,
       name: String(body?.name || '').trim().slice(0, 80),

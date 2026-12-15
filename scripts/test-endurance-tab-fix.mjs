@@ -86,7 +86,7 @@ test('Client 6 renders Training Pace Zones', ws6Endurance.includes('Training Pac
 // 2. Client 1 (Ali Rezaei - default non-runner)
 evalIn("S.cid = 1; S.view = 'wspace'; S.tab = 'overview';");
 let ws1Overview = evalIn("vWorkspace()");
-test('Client 1 has Endurance Hub tab available', ws1Overview.includes('data-tab="endurance"'));
+test('Client 1 (non-runner) hides Endurance Hub tab in overview', !ws1Overview.includes('data-tab="endurance"'));
 
 // Click Endurance Hub tab on Client 1
 evalIn("S.tab = 'endurance';");

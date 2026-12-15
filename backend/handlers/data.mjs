@@ -259,6 +259,27 @@ async function handlePutLocked(st, req, code) {
     const cur = await metaOf(st, ws);
     const curRev = (cur && cur.rev) || 0;
     if (want !== curRev) return j(409, { ok: false, rev: curRev });
+    // Preserve server-authoritative client 30-day pass fields so clients/coaches
+    // cannot forge passExpiresAt via PUT /api/data.
+    if (Array.isArray(data.CLIENTS)) {
+      const prevMap = new Map();
+      if (cur && cur.data && Array.isArray(cur.data.CLIENTS)) {
+        for (const pc of cur.data.CLIENTS) {
+          if (pc && pc.id != null) prevMap.set(String(pc.id), pc);
+        }
+      }
+      for (const nc of data.CLIENTS) {
+        if (!nc || nc.id == null) continue;
+        const prev = prevMap.get(String(nc.id));
+        if (prev && prev.passExpiresAt != null) {
+          nc.passExpiresAt = prev.passExpiresAt;
+          nc.passStatus = prev.passStatus || 'active';
+        } else {
+          delete nc.passExpiresAt;
+          delete nc.passStatus;
+        }
+      }
+    }
     if (coach && !ws.owner) {
       ws.owner = ownerOf(coach);
       ws.claimedAt = now;

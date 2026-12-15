@@ -647,6 +647,66 @@ try {
   const gMsgs = guestViewAfter.d?.tickets?.[0]?.messages || [];
   ok('customer sees public reply & NEVER sees internal note', gMsgs.some((m) => m.body.includes('Redeem')) && !gMsgs.some((m) => m.body.includes('Internal check')), gMsgs);
 
+  console.log('== Iran Wallet, Seat Packs & Client 30d Pass ==');
+  const irCoach = await j('/api/auth/signup', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ name: 'IR Coach', email: `ircoach_${Date.now()}@example.com`, password: 'Str0ngPass!1' })
+  });
+  ok('IR coach signup -> 200', irCoach.status === 200 && !!irCoach.d?.token, irCoach.d);
+  const irTok = irCoach.d?.token;
+  const irWs = irCoach.d?.workspace?.code;
+  const irPut = await j(`/api/data?code=${irWs}`, {
+    method: 'PUT',
+    headers: { 'content-type': 'application/json', authorization: `Bearer ${irTok}` },
+    body: JSON.stringify({ rev: 0, data: { v: 13, CLIENTS: [{ id: 101, name: 'Ali IR', status: 'Active', passExpiresAt: Date.now() + 999 * 86400000 }] } })
+  });
+  ok('PUT /api/data with forged passExpiresAt -> 200', irPut.status === 200, irPut.d);
+  const irGet1 = await j(`/api/data?code=${irWs}`, { headers: { authorization: `Bearer ${irTok}` } });
+  ok('Anti-tampering stripped forged passExpiresAt on PUT', !irGet1.d?.data?.CLIENTS?.[0]?.passExpiresAt, irGet1.d?.data?.CLIENTS?.[0]);
+
+  const noBalAct = await j('/api/billing/client-activate', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', authorization: `Bearer ${irTok}` },
+    body: JSON.stringify({ clientId: 101, method: 'auto' })
+  });
+  ok('client-activate with empty wallet/credits -> 402 insufficient-balance', noBalAct.status === 402 && noBalAct.d?.error === 'insufficient-balance', noBalAct.d);
+
+  const topupRes = await j('/api/billing/wallet-topup', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', authorization: `Bearer ${irTok}` },
+    body: JSON.stringify({ kind: 'topup', amountToman: 500000 })
+  });
+  ok('wallet-topup 500k Toman -> 200', topupRes.status === 200 && topupRes.d?.wallet?.balanceToman === 500000, topupRes.d);
+
+  const packRes = await j('/api/billing/wallet-topup', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', authorization: `Bearer ${irTok}` },
+    body: JSON.stringify({ kind: 'pack', itemId: 'pack_5' })
+  });
+  ok('wallet-topup pack_5 -> 200 & +5 seatCredits', packRes.status === 200 && packRes.d?.wallet?.seatCredits === 5, packRes.d);
+
+  const passRes = await j('/api/billing/wallet-topup', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', authorization: `Bearer ${irTok}` },
+    body: JSON.stringify({ kind: 'pass', itemId: 'pass_3m' })
+  });
+  ok('wallet-topup pass_3m -> 200 & plan=pass_3m', passRes.status === 200 && passRes.d?.billing?.plan === 'pass_3m', passRes.d);
+
+  const actCredit = await j('/api/billing/client-activate', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', authorization: `Bearer ${irTok}` },
+    body: JSON.stringify({ clientId: 101, method: 'credit' })
+  });
+  ok('client-activate via credit -> 200 & 4 credits left', actCredit.status === 200 && actCredit.d?.wallet?.seatCredits === 4 && actCredit.d?.client?.passExpiresAt > Date.now(), actCredit.d);
+
+  const actWallet = await j('/api/billing/client-activate', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', authorization: `Bearer ${irTok}` },
+    body: JSON.stringify({ clientId: 101, method: 'wallet' })
+  });
+  ok('client-activate via wallet -> 200 & 300k Toman left', actWallet.status === 200 && actWallet.d?.wallet?.balanceToman === 300000, actWallet.d);
+
   const sw = await fetch(`${BASE}/sw.js`);
   ok('GET /sw.js -> 200', sw.status === 200, sw.status);
 } catch (e) {
