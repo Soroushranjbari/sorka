@@ -4449,8 +4449,20 @@ function boot(){
           ctx.beginPath();ctx.arc(rx,ym,2.4,0,6.283);ctx.fill();
         });
       }
-      // horizon timeline
-      ctx.strokeStyle='rgba('+ACC+',.28)';ctx.beginPath();ctx.moveTo(0,hy);ctx.lineTo(W,hy);ctx.stroke();
+      // Horizon timeline with subtle traveling ECG heartbeat pulse
+      ctx.strokeStyle='rgba('+ACC+',.30)';ctx.lineWidth=1.1;ctx.beginPath();
+      if(REDUCED){
+        ctx.moveTo(0,hy);ctx.lineTo(W,hy);
+      }else{
+        var ecgX=((now*.075)%(W+140))-70;
+        ctx.moveTo(0,hy);
+        if(ecgX-22>0)ctx.lineTo(ecgX-22,hy);
+        ctx.lineTo(ecgX-14,hy-3);ctx.lineTo(ecgX-8,hy+2);
+        ctx.lineTo(ecgX-3,hy-13);ctx.lineTo(ecgX+3,hy+9);
+        ctx.lineTo(ecgX+9,hy-4);ctx.lineTo(ecgX+15,hy);
+        ctx.lineTo(W,hy);
+      }
+      ctx.stroke();
       var showLabels=W>640;
       ctx.fillStyle='rgba('+ACC+',.35)';ctx.font='600 9px Inter,sans-serif';ctx.textAlign='center';
       for(var h=7;h<=20;h++){var hx=W/2+(h-clock)*pxh;if(hx<-40||hx>W+40)continue;var hour=((h%24)+24)%24;
@@ -4463,18 +4475,19 @@ function boot(){
         var active=clock>=s.t&&clock<s.t+s.d,done=clock>=s.t+s.d;
         if(active)training++;
         var a=active?.85:done?.14:.32;
-        // Barbell session block
-        ctx.fillStyle='rgba('+ACC+','+(active?.22:.07)+')';
+        // Barbell session block (with smooth lift animation when active)
+        var by=hy+(active&&!REDUCED?-Math.abs(Math.sin(now/420))*5.5:0);
+        ctx.fillStyle='rgba('+ACC+','+(active?.24:.07)+')';
         ctx.strokeStyle='rgba('+ACC+','+a+')';
         ctx.lineWidth=1.2;
         // Center bar
-        ctx.fillRect(x-bw/2,hy-1.5,bw,3);
-        ctx.strokeRect(x-bw/2,hy-1.5,bw,3);
+        ctx.fillRect(x-bw/2,by-1.5,bw,3);
+        ctx.strokeRect(x-bw/2,by-1.5,bw,3);
         // Weight plates on left & right ends
-        ctx.fillRect(x-bw/2+4,hy-7,4,14);ctx.strokeRect(x-bw/2+4,hy-7,4,14);
-        ctx.fillRect(x-bw/2+9.5,hy-5,3,10);ctx.strokeRect(x-bw/2+9.5,hy-5,3,10);
-        ctx.fillRect(x+bw/2-8,hy-7,4,14);ctx.strokeRect(x+bw/2-8,hy-7,4,14);
-        ctx.fillRect(x+bw/2-12.5,hy-5,3,10);ctx.strokeRect(x+bw/2-12.5,hy-5,3,10);
+        ctx.fillRect(x-bw/2+4,by-7,4,14);ctx.strokeRect(x-bw/2+4,by-7,4,14);
+        ctx.fillRect(x-bw/2+9.5,by-5,3,10);ctx.strokeRect(x-bw/2+9.5,by-5,3,10);
+        ctx.fillRect(x+bw/2-8,by-7,4,14);ctx.strokeRect(x+bw/2-8,by-7,4,14);
+        ctx.fillRect(x+bw/2-12.5,by-5,3,10);ctx.strokeRect(x+bw/2-12.5,by-5,3,10);
         if(!done){if(showLabels){ctx.fillStyle='rgba('+ACC+','+(active?.9:.4)+')';ctx.font=(active?'700 ':'600 ')+'8px Inter,sans-serif';
           ctx.fillText(s.n,x,hy+18);}
           if(active){var p=(now/700)%1;ctx.fillStyle='rgba('+ACC+','+(0.5*(1-p))+')';ctx.beginPath();ctx.arc(x,hy,6+p*16,0,6.283);ctx.fill();}}
