@@ -4391,12 +4391,30 @@ function boot(){
     function draw(now){
       ctx.clearRect(0,0,W,H);
       var hy=H*.46, clock=T0+(sy/Math.max(1,total()))*DAY, pxh=Math.max(90,W*.085);
-      // floor grid in perspective (subtle)
-      ctx.strokeStyle='rgba('+ACC+',.05)';ctx.lineWidth=1;ctx.beginPath();
-      for(var i=0;i<=9;i++){var y=hy+(H-hy)*Math.pow(i/9,1.6);ctx.moveTo(0,y);ctx.lineTo(W,y);}
-      var step=64,off=((sy*.5)+now*.028)%step;ctx.beginPath();
-      for(var x=-step;x<=W+step;x+=step){var s=(x-W/2)/W;ctx.moveTo(x-off+Math.abs(s)*140,hy);ctx.lineTo(x-off+Math.abs(s)*70,H);}
+      // Running track lanes in perspective (8 lanes)
+      var lanes=8, trackH=H-hy;
+      for(var ln=0;ln<lanes;ln++){
+        var y0=hy+trackH*Math.pow(ln/lanes,1.45), y1=hy+trackH*Math.pow((ln+1)/lanes,1.45);
+        if(ln%2===0){ctx.fillStyle='rgba('+ACC+',.016)';ctx.fillRect(0,y0,W,y1-y0);}
+      }
+      ctx.strokeStyle='rgba('+ACC+',.09)';ctx.lineWidth=1;ctx.beginPath();
+      for(var i=0;i<=lanes;i++){var y=hy+trackH*Math.pow(i/lanes,1.45);ctx.moveTo(0,y);ctx.lineTo(W,y);}
       ctx.stroke();
+      // Moving track distance & lane markers
+      var step=140,off=((sy*.6)+now*.035)%step;
+      ctx.strokeStyle='rgba('+ACC+',.07)';ctx.setLineDash([4,4]);ctx.beginPath();
+      for(var x=-step;x<=W+step;x+=step){
+        var tx=x-off, s=(tx-W/2)/W;
+        ctx.moveTo(tx+s*60,hy);ctx.lineTo(tx+s*180,H);
+      }
+      ctx.stroke();ctx.setLineDash([]);
+      if(W>640){
+        ctx.fillStyle='rgba('+ACC+',.18)';ctx.font='700 8px Inter,sans-serif';ctx.textAlign='left';
+        for(var ln=0;ln<lanes;ln++){
+          var ym=hy+trackH*((Math.pow(ln/lanes,1.45)+Math.pow((ln+1)/lanes,1.45))/2);
+          ctx.fillText('0'+(ln+1),18,ym+3);
+        }
+      }
       // horizon timeline
       ctx.strokeStyle='rgba('+ACC+',.28)';ctx.beginPath();ctx.moveTo(0,hy);ctx.lineTo(W,hy);ctx.stroke();
       var showLabels=W>640;
