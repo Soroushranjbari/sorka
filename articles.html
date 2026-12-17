@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FormaDock — Resources, Guides &amp; Coaching Science</title>
+<meta name="description" content="FormaDock Resources Hub: Interactive Coach Brochure, User Guide &amp; Academy, 24/7 Support, and technical deep-dives on biomechanics, ACWR, InBody OCR, and nutrition.">
+<link rel="icon" type="image/svg+xml" href="/icons/formadock-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#07080a; --bg2:#0b0d10;
+  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
+  --txt:#eef1f4; --mut:#9aa3ad; --dim:#6b7480;
+  --acc:#C6F14E; --acc-ink:#161c04; --acc-dim:rgba(198,241,78,.12); --acc-line:rgba(198,241,78,.42);
+  --disp:'Space Grotesk','Vazirmatn','Segoe UI',system-ui,sans-serif;
+  --body:'Inter','Vazirmatn','Segoe UI',system-ui,sans-serif;
+  --e:cubic-bezier(.22,.61,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{
+  background:var(--bg);color:var(--txt);font-family:var(--body);font-size:15px;line-height:1.65;
+  overflow-x:clip;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(640px circle at 50% 0%,rgba(198,241,78,.055),transparent 65%);
+}
+html[dir="rtl"] body{font-family:'Vazirmatn',var(--body)}
+html[dir="rtl"] .display{font-family:'Vazirmatn',var(--disp);letter-spacing:0;text-transform:none}
+::selection{background:var(--acc);color:var(--acc-ink)}
+a{color:inherit;text-decoration:none}
+button,input{font-family:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+svg{display:block}
+.ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.mark{fill:currentColor;stroke:none;flex:none}
+.wm{font-family:var(--disp);font-style:italic;font-weight:700;letter-spacing:.025em;white-space:nowrap;transform:skewX(-8deg);transform-origin:left center}
+
+/* Header — exact match with shop/index.html */
+#nav{
+  position:sticky;top:0;z-index:90;display:flex;align-items:center;justify-content:space-between;
+  padding:15px 28px;background:rgba(7,8,10,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);gap:14px;
+}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .mark{width:22px;height:22px;color:var(--acc)}
+.logo .wm{font-size:13px}
+.nav-links{display:flex;gap:26px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+html[dir="rtl"] .nav-links{letter-spacing:0;text-transform:none;font-size:13px}
+.nav-links a:hover,.nav-links a.active{color:var(--txt)}
+.nav-links a.active{color:var(--acc)}
+.nav-cta{display:flex;align-items:center;gap:10px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:13px 22px;border-radius:12px;font-size:12px;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;transition:transform .25s var(--e),box-shadow .25s,background .2s,border-color .2s;
+  white-space:nowrap;
+}
+html[dir="rtl"] .btn{letter-spacing:0;text-transform:none;font-size:13px}
+.btn.acc{background:var(--acc);color:var(--acc-ink)}
+.btn.acc:hover{transform:translateY(-2px);box-shadow:0 12px 36px -8px var(--acc-line)}
+.btn.ghost{border:1px solid var(--line2);color:var(--txt);background:rgba(255,255,255,.03)}
+.btn.ghost:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.24);transform:translateY(-2px)}
+.nav-cta .btn{padding:10px 16px}
+#menuBtn{display:none;padding:8px;border:1px solid var(--line2);border-radius:10px;color:var(--txt)}
+
+/* Language Picker */
+.lang-picker{position:relative;display:inline-block;z-index:95}
+.lang-btn{
+  display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line2);border-radius:999px;
+  padding:7px 12px 7px 10px;color:var(--txt);font-size:12px;font-weight:600;
+  background:rgba(255,255,255,.03);transition:all .2s var(--e);
+}
+.lang-btn:hover,.lang-picker.open .lang-btn{border-color:var(--acc-line);background:rgba(255,255,255,.07)}
+.lang-btn .globe-ic{width:14px;height:14px;color:var(--acc)}
+.lang-btn .chev-ic{width:11px;height:11px;color:var(--mut);transition:transform .2s}
+.lang-picker.open .lang-btn .chev-ic{transform:rotate(180deg);color:var(--acc)}
+.lang-menu{
+  position:absolute;top:calc(100% + 10px);right:0;width:220px;padding:8px;
+  background:rgba(13,16,21,.96);backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,.12);border-radius:16px;box-shadow:0 18px 45px -8px rgba(0,0,0,.75);
+  opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-8px) scale(.97);transition:all .2s var(--e);
+}
+html[dir="rtl"] .lang-menu{right:auto;left:0}
+.lang-picker.open .lang-menu{opacity:1;visibility:visible;pointer-events:auto;transform:none}
+.lang-opt{
+  display:flex;align-items:center;justify-content:space-between;width:100%;padding:8px 10px;
+  border-radius:10px;font-size:12.5px;color:var(--txt);text-align:start;
+}
+.lang-opt:hover{background:rgba(255,255,255,.06)}
+.lang-opt.on{background:var(--acc-dim);color:var(--acc);font-weight:700}
+
+/* Mobile Drawer */
+#menu{
+  position:fixed;inset:0;z-index:120;background:rgba(7,8,10,.96);backdrop-filter:blur(16px);
+  display:none;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;
+}
+#menu.open{display:flex}
+#menu a{font-size:18px;font-weight:600;color:var(--txt)}
+#menuClose{position:absolute;top:18px;right:22px;padding:8px;border:1px solid var(--line2);border-radius:10px}
+
+/* Main Content */
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.hero{padding:clamp(54px,7vw,96px) 0 clamp(36px,5vw,60px);border-bottom:1px solid var(--line)}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:600;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--mut);margin-bottom:16px;
+}
+html[dir="rtl"] .eyebrow{letter-spacing:0;text-transform:none;font-size:12.5px}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--acc)}
+.display{font-family:var(--disp);font-weight:700;letter-spacing:-.02em;line-height:1.06}
+.hero h1{font-size:clamp(32px,4.8vw,58px);max-width:860px;margin-bottom:18px}
+.hero p{color:var(--mut);font-size:clamp(15px,1.35vw,18px);max-width:640px;margin-bottom:28px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+
+/* 3 Clean Resource Pillars */
+.pillars-sec{padding:clamp(40px,5vw,64px) 0;border-bottom:1px solid var(--line)}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pillar{
+  border:1px solid var(--line);border-radius:16px;
+  background:linear-gradient(160deg,rgba(255,255,255,.035) 0%,rgba(255,255,255,.01) 100%);
+  padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;
+  transition:border-color .3s var(--e),transform .3s var(--e);
+}
+.pillar:hover{border-color:var(--acc-line);transform:translateY(-3px)}
+.pillar-ic{
+  width:38px;height:38px;border-radius:10px;display:grid;place-items:center;
+  background:var(--acc-dim);border:1px solid rgba(198,241,78,.25);color:var(--acc);
+}
+.pillar h3{font-family:var(--disp);font-size:18px;margin-bottom:6px}
+html[dir="rtl"] .pillar h3{font-family:'Vazirmatn',var(--disp)}
+.pillar p{font-size:13.5px;color:var(--mut);line-height:1.65}
+.pillar-link{font-size:12.5px;font-weight:700;color:var(--acc);display:inline-flex;align-items:center;gap:6px}
+
+/* Blog & Deep Dives Section */
+.blog-sec{padding:clamp(44px,6vw,76px) 0 clamp(64px,8vw,100px)}
+.blog-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.blog-head h2{font-size:clamp(24px,3vw,36px)}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:26px}
+.cats{display:flex;gap:8px;flex-wrap:wrap}
+.cat-btn{
+  padding:8px 15px;border-radius:999px;font-size:12.5px;font-weight:600;
+  border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--mut);
+  transition:all .2s var(--e);
+}
+.cat-btn:hover{border-color:var(--line2);color:var(--txt)}
+.cat-btn.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.search-inp{
+  width:min(320px,100%);padding:10px 14px;border-radius:10px;
+  border:1px solid var(--line2);background:var(--bg2);color:var(--txt);font-size:13.5px;outline:none;
+}
+.search-inp:focus{border-color:var(--acc)}
+
+.art-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.art-card{
+  border:1px solid var(--line);border-radius:16px;
+  background:rgba(255,255,255,.02);padding:24px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:18px;
+  transition:border-color .3s var(--e),transform .3s var(--e);
+}
+.art-card:hover{border-color:var(--acc-line);transform:translateY(-3px)}
+.art-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--dim)}
+.art-tag{color:var(--acc);font-weight:600}
+.art-card h3{font-family:var(--disp);font-size:17px;line-height:1.4;margin:10px 0 8px}
+html[dir="rtl"] .art-card h3{font-family:'Vazirmatn',var(--disp)}
+.art-card p{font-size:13.5px;color:var(--mut);line-height:1.65}
+.art-foot{display:flex;align-items:center;justify-content:space-between;padding-top:14px;border-top:1px solid var(--line)}
+.read-btn{font-size:12.5px;font-weight:700;color:var(--txt);display:inline-flex;align-items:center;gap:6px}
+.read-btn:hover{color:var(--acc)}
+
+/* Reader Modal */
+.modal-bg{
+  position:fixed;inset:0;z-index:130;background:rgba(5,6,7,.84);backdrop-filter:blur(8px);
+  display:none;align-items:center;justify-content:center;padding:18px;
+}
+.modal-bg.open{display:flex}
+.modal{
+  width:100%;max-width:760px;max-height:88vh;background:var(--bg2);
+  border:1px solid var(--line2);border-radius:18px;display:flex;flex-direction:column;overflow:hidden;
+}
+.modal-head{
+  padding:16px 24px;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.modal-body{padding:28px 26px;overflow-y:auto;display:flex;flex-direction:column;gap:16px}
+.modal-body h1{font-family:var(--disp);font-size:clamp(22px,2.8vw,28px);line-height:1.3}
+html[dir="rtl"] .modal-body h1{font-family:'Vazirmatn',var(--disp)}
+.modal-body h4{font-size:16px;color:var(--acc);margin-top:6px}
+.modal-body p,.modal-body li{font-size:14.5px;color:var(--mut);line-height:1.8}
+.modal-body ul{padding-inline-start:20px;display:flex;flex-direction:column;gap:8px}
+.modal-body li b{color:var(--txt)}
+.modal-foot{
+  padding:16px 24px;border-top:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+
+/* Footer — exact match with shop/index.html */
+footer{background:#050607;border-top:1px solid var(--line);padding:64px 0 34px}
+.f-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:36px}
+.f-brand2 .logo{margin-bottom:14px}
+.f-brand2 p{color:var(--dim);font-size:13px;max-width:280px}
+.f-col b{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-bottom:14px}
+.f-col a{display:block;font-size:13.5px;color:var(--mut);padding:5px 0}
+.f-col a:hover{color:var(--txt)}
+.f-soon{display:block;font-size:13.5px;color:var(--mut);padding:5px 0;opacity:.5}
+.f-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:48px;padding-top:24px;font-size:12px;color:var(--dim)}
+
+@media(max-width:960px){
+  .nav-links,.nav-cta .btn{display:none}
+  #menuBtn{display:inline-flex}
+  .pillars,.art-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  #nav{padding:12px 16px}
+  .wrap{padding:0 16px}
+  .pillars,.art-grid,.f-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header id="nav">
+  <a class="logo" href="/">
+    <svg class="mark" viewBox="0 0 120 100" aria-hidden="true"><path d="M20 18c0-2.2 1.8-4 4-4h78c2.8 0 4.8 2.8 3.4 5.4L88.2 43.5c-1.1 2-3.1 3.3-5.6 3.3H38v6.2h44c2.8 0 4.8 2.8 3.4 5.4L75.2 77.5c-1.1 2-3.1 3.3-5.6 3.3H38V84c0 2.2-1.8 4-4 4H24c-2.2 0-4-1.8-4-4V18z"/></svg>
+    <span class="wm">FORMA<span style="color:var(--acc)">DOCK</span></span>
+  </a>
+  <nav class="nav-links" id="navLinks"></nav>
+  <div class="nav-cta">
+    <div class="lang-picker" id="langPicker">
+      <button id="langToggle" class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false">
+        <svg class="globe-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20M12 2a14.5 14.5 0 0 1 0 20M2 12h20"/></svg>
+        <span id="curLangName">English</span>
+        <svg class="chev-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="lang-menu" id="langMenu" role="menu"></div>
+    </div>
+    <a class="btn ghost" id="navSignIn" href="/app#coach-login">Sign In</a>
+    <a class="btn acc" id="navSignUp" href="/app#coach-signup">Sign Up</a>
+    <button id="menuBtn" aria-label="Menu">
+      <svg class="ic" style="width:20px;height:20px" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<div id="menu">
+  <button id="menuClose" aria-label="Close"><svg class="ic" style="width:20px;height:20px" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  <div id="mobileLinks" style="display:flex;flex-direction:column;align-items:center;gap:18px"></div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:8px">
+    <a class="btn ghost" id="mSignIn" href="/app#coach-login">Sign In</a>
+    <a class="btn acc" id="mSignUp" href="/app#coach-signup">Sign Up</a>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow" id="heroEyebrow"></div>
+    <h1 class="display" id="heroTitle"></h1>
+    <p id="heroSub"></p>
+    <div class="hero-actions">
+      <a class="btn acc" href="/brochure" id="heroBtn1"></a>
+      <a class="btn ghost" href="#blog" id="heroBtn2"></a>
+    </div>
+  </section>
+
+  <section class="pillars-sec">
+    <div class="pillars" id="pillars"></div>
+  </section>
+
+  <section class="blog-sec" id="blog">
+    <div class="blog-head">
+      <div>
+        <div class="eyebrow" id="blogEyebrow"></div>
+        <h2 class="display" id="blogTitle"></h2>
+      </div>
+      <input class="search-inp" id="searchInp" type="search">
+    </div>
+    <div class="toolbar">
+      <div class="cats" id="cats"></div>
+    </div>
+    <div class="art-grid" id="grid"></div>
+  </section>
+</main>
+
+<div class="modal-bg" id="readerModal">
+  <article class="modal">
+    <div class="modal-head">
+      <span class="art-tag" id="mCat" style="font-size:12.5px"></span>
+      <button class="btn ghost" id="mClose" style="padding:7px 13px"></button>
+    </div>
+    <div class="modal-body" id="mBody"></div>
+    <div class="modal-foot">
+      <a class="btn ghost" href="/brochure" id="mBtnBrochure" style="padding:10px 16px"></a>
+      <a class="btn acc" href="/app" id="mBtnApp" style="padding:10px 16px"></a>
+    </div>
+  </article>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="f-brand2">
+        <a class="logo" href="/">
+          <svg class="mark" viewBox="0 0 120 100" aria-hidden="true"><path d="M20 18c0-2.2 1.8-4 4-4h78c2.8 0 4.8 2.8 3.4 5.4L88.2 43.5c-1.1 2-3.1 3.3-5.6 3.3H38v6.2h44c2.8 0 4.8 2.8 3.4 5.4L75.2 77.5c-1.1 2-3.1 3.3-5.6 3.3H38V84c0 2.2-1.8 4-4 4H24c-2.2 0-4-1.8-4-4V18z"/></svg>
+          <span class="wm">FORMA<span style="color:var(--acc)">DOCK</span></span>
+        </a>
+        <p id="fDesc"></p>
+      </div>
+      <div class="f-col"><b>Product</b><a href="/#product">Dashboard</a><a href="/#product">Workouts</a><a href="/#product">Nutrition</a><a href="/#pricing">Pricing</a></div>
+      <div class="f-col"><b>Company</b><a href="/#s14">Manifesto</a><a href="/resources">Resources Hub</a><a href="/brochure">Coach Brochure</a><a href="/guide">User Guide</a><a href="/support">Support</a><a href="/shop/account.html">Billing</a></div>
+      <div class="f-col"><b>Legal</b><span class="f-soon">Privacy</span><span class="f-soon">Terms</span><span class="f-soon">Imprint</span></div>
+    </div>
+    <div class="f-bottom"><span>© 2026 FormaDock. All rights reserved.</span><span id="fTag"></span></div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  const LANGS = [
+    { code: 'en', name: 'English', dir: 'ltr' },
+    { code: 'fa', name: 'فارسی', dir: 'rtl' },
+    { code: 'es', name: 'Español', dir: 'ltr' },
+    { code: 'de', name: 'Deutsch', dir: 'ltr' },
+    { code: 'fr', name: 'Français', dir: 'ltr' }
+  ];
+
+  const UI = {
+    en: {
+      nav: { product: 'Product', how: 'How it works', pricing: 'Pricing', resources: 'Resources', support: 'Support' },
+      signIn: 'Sign In', signUp: 'Sign Up',
+      heroEyebrow: 'FormaDock Resources',
+      heroTitle: 'Guides, Coaching Science & Platform Deep-Dives',
+      heroSub: 'Everything coaches and gym owners need to master FormaDock: interactive system brochure, step-by-step academy, and technical articles.',
+      heroBtn1: 'Open Flipbook Brochure', heroBtn2: 'Browse Articles',
+      pillars: [
+        { href: '/brochure', title: 'Interactive Coach Brochure', desc: '14-page Flipbook showcasing every FormaDock module—ready to browse or share with your team.', cta: 'Open Flipbook →' },
+        { href: '/guide', title: 'User Guide & Academy', desc: 'Step-by-step walkthroughs for join codes, workouts, nutrition, camera form check, and multi-branch gyms.', cta: 'Open User Guide →' },
+        { href: '/support', title: '24/7 Support Center', desc: 'Ask our grounded AI assistant anytime or open a tracked support ticket with our specialists.', cta: 'Go to Support →' }
+      ],
+      blogEyebrow: 'Coaching Blog & Architecture',
+      blogTitle: 'Technical & Sports-Science Articles',
+      search: 'Search articles (e.g. camera, ACWR, InBody, supplements)...',
+      cats: { all: 'All Topics', biomechanics: 'Biomechanics & AI', nutrition: 'Nutrition & Supplements', endurance: 'Endurance Hub', management: 'Gyms & Growth' },
+      readMore: 'Read article →', close: 'Close',
+      mBtnBrochure: 'View in Brochure', mBtnApp: 'Open FormaDock App',
+      fDesc: 'The operating system for fitness coaches and gyms. Hybrid Athletic OS & Gym Hub.',
+      fTag: 'Made for coaches and gyms who mean business.'
+    },
+    fa: {
+      nav: { product: 'محصول', how: 'نحوه کار', pricing: 'تعرفه‌ها', resources: 'منابع و آموزش', support: 'پشتیبانی' },
+      signIn: 'ورود', signUp: 'شروع رایگان',
+      heroEyebrow: 'مرکز منابع FormaDock',
+      heroTitle: 'راهنماها، مقالات علم ورزش و توضیحات تکمیلی سیستم',
+      heroSub: 'هر آنچه مربیان و مدیران باشگاه برای شناخت کامل و تسلط بر FormaDock نیاز دارند؛ از بروشور تعاملی تا مقالات تخصصی بیومکانیک و تغذیه.',
+      heroBtn1: 'باز کردن بروشور تعاملی', heroBtn2: 'مشاهده مقالات',
+      pillars: [
+        { href: '/brochure', title: 'بروشور تعاملی مربیان (Flipbook)', desc: 'معرفی کامل ۱۴ صفحه‌ای تمام امکانات سیستم؛ آماده ورق‌زدن و ارسال مستقیم به همکاران و باشگاه‌ها.', cta: 'باز کردن بروشور ←' },
+        { href: '/guide', title: 'آکادمی و راهنمای گام‌به‌گام', desc: 'آموزش عملی اتصال شاگرد با کد، طراحی تمرین، اسکن InBody، دوربین ۳۳ نقطه‌ای و مدیریت شعب.', cta: 'ورود به راهنما ←' },
+        { href: '/support', title: 'مرکز پشتیبانی ۲۴ ساعته', desc: 'پرسش از دستیار هوشمند پشتیبانی در هر لحظه یا ثبت تیکت مستقیم با کد پیگیری.', cta: 'مرکز پشتیبانی ←' }
+      ],
+      blogEyebrow: 'بلاگ تخصصی مربیان',
+      blogTitle: 'مقالات علم ورزش و معماری فنی',
+      search: 'جستجو در مقالات (مثلاً: دوربین، ACWR، مکمل، InBody)...',
+      cats: { all: 'همه موضوعات', biomechanics: 'بیومکانیک و هوش مصنوعی', nutrition: 'تغذیه و مکمل', endurance: 'ورزش‌های استقامتی', management: 'مدیریت باشگاه و رشد' },
+      readMore: 'مطالعه مقاله ←', close: 'بستن',
+      mBtnBrochure: 'مشاهده در بروشور', mBtnApp: 'اجرا در اپلیکیشن',
+      fDesc: 'سیستم‌عامل مربیان و باشگاه‌های حرفه‌ای. Hybrid Athletic OS & Gym Hub.',
+      fTag: 'ساخته‌شده برای مربیان و باشگاه‌های حرفه‌ای.'
+    },
+    es: {
+      nav: { product: 'Producto', how: 'Cómo funciona', pricing: 'Precios', resources: 'Recursos', support: 'Soporte' },
+      signIn: 'Entrar', signUp: 'Registrarse',
+      heroEyebrow: 'Recursos FormaDock',
+      heroTitle: 'Guías, Ciencia Deportiva y Artículos Técnicos',
+      heroSub: 'Todo lo que entrenadores y clubes necesitan para dominar FormaDock: folleto interactivo, academia paso a paso y artículos especializados.',
+      heroBtn1: 'Abrir Folleto Flipbook', heroBtn2: 'Explorar Artículos',
+      pillars: [
+        { href: '/brochure', title: 'Folleto Interactivo', desc: 'Flipbook de 14 páginas con cada módulo de FormaDock listo para compartir con tu equipo.', cta: 'Abrir Folleto →' },
+        { href: '/guide', title: 'Guía y Academia', desc: 'Tutoriales paso a paso sobre códigos de acceso, rutinas, nutrición y clubes multisede.', cta: 'Ir a la Guía →' },
+        { href: '/support', title: 'Soporte 24/7', desc: 'Consulta a nuestro asistente IA o abre un ticket con nuestro equipo técnico.', cta: 'Ir a Soporte →' }
+      ],
+      blogEyebrow: 'Blog y Arquitectura',
+      blogTitle: 'Artículos Técnicos y de Rendimiento',
+      search: 'Buscar artículos (cámara, ACWR, InBody)...',
+      cats: { all: 'Todos', biomechanics: 'Biomecánica e IA', nutrition: 'Nutrición y Suplementos', endurance: 'Resistencia', management: 'Clubes y Crecimiento' },
+      readMore: 'Leer artículo →', close: 'Cerrar',
+      mBtnBrochure: 'Ver en Folleto', mBtnApp: 'Abrir App',
+      fDesc: 'El sistema operativo para entrenadores y gimnasios. Hybrid Athletic OS & Gym Hub.',
+      fTag: 'Hecho para entrenadores y clubes exigentes.'
+    },
+    de: {
+      nav: { product: 'Produkt', how: 'Funktionsweise', pricing: 'Preise', resources: 'Ressourcen', support: 'Support' },
+      signIn: 'Anmelden', signUp: 'Registrieren',
+      heroEyebrow: 'FormaDock Ressourcen',
+      heroTitle: 'Leitfäden, Trainingswissenschaft & Deep-Dives',
+      heroSub: 'Alles für Trainer und Studios: interaktive Broschüre, Schritt-für-Schritt-Akademie und Fachartikel.',
+      heroBtn1: 'Flipbook-Broschüre öffnen', heroBtn2: 'Artikel ansehen',
+      pillars: [
+        { href: '/brochure', title: 'Interaktive Broschüre', desc: '14-seitiges Flipbook mit allen FormaDock-Modulen zum Durchblättern und Teilen.', cta: 'Broschüre öffnen →' },
+        { href: '/guide', title: 'Handbuch & Akademie', desc: 'Anleitungen für Zugangscodes, Trainingspläne, Ernährung, Kamera-Check und Studios.', cta: 'Zum Handbuch →' },
+        { href: '/support', title: '24/7 Support-Center', desc: 'Frag jederzeit unsere Support-KI oder erstelle ein Ticket für unser Team.', cta: 'Zum Support →' }
+      ],
+      blogEyebrow: 'Coaching-Blog & Technik',
+      blogTitle: 'Fachartikel & System-Einblicke',
+      search: 'Artikel suchen (Kamera, ACWR, InBody)...',
+      cats: { all: 'Alle Themen', biomechanics: 'Biomechanik & KI', nutrition: 'Ernährung & Supplements', endurance: 'Ausdauer', management: 'Studio & Wachstum' },
+      readMore: 'Artikel lesen →', close: 'Schließen',
+      mBtnBrochure: 'In Broschüre ansehen', mBtnApp: 'App öffnen',
+      fDesc: 'Das Betriebssystem für Fitnesstrainer und Studios. Hybrid Athletic OS & Gym Hub.',
+      fTag: 'Gemacht für professionelle Coaches und Clubs.'
+    },
+    fr: {
+      nav: { product: 'Produit', how: 'Fonctionnement', pricing: 'Tarifs', resources: 'Ressources', support: 'Support' },
+      signIn: 'Connexion', signUp: 'S’inscrire',
+      heroEyebrow: 'Ressources FormaDock',
+      heroTitle: 'Guides, Science du Sport & Articles Techniques',
+      heroSub: 'Tout pour maîtriser FormaDock : brochure interactive, académie étape par étape et articles approfondis.',
+      heroBtn1: 'Ouvrir la Brochure', heroBtn2: 'Voir les Articles',
+      pillars: [
+        { href: '/brochure', title: 'Brochure Interactive', desc: 'Flipbook de 14 pages présentant chaque module FormaDock, prêt à partager.', cta: 'Ouvrir la Brochure →' },
+        { href: '/guide', title: 'Guide & Académie', desc: 'Tutoriels détaillés sur les codes d’accès, séances, nutrition et clubs multi-sites.', cta: 'Voir le Guide →' },
+        { href: '/support', title: 'Support 24/7', desc: 'Posez vos questions à notre IA ou ouvrez un ticket avec nos spécialistes.', cta: 'Aller au Support →' }
+      ],
+      blogEyebrow: 'Blog & Architecture',
+      blogTitle: 'Articles Techniques & Performance',
+      search: 'Rechercher (caméra, ACWR, InBody)...',
+      cats: { all: 'Tout', biomechanics: 'Biomécanique & IA', nutrition: 'Nutrition & Compléments', endurance: 'Endurance', management: 'Clubs & Croissance' },
+      readMore: 'Lire l’article →', close: 'Fermer',
+      mBtnBrochure: 'Voir dans la Brochure', mBtnApp: 'Ouvrir l’App',
+      fDesc: 'Le système d’exploitation des coachs et salles de sport. Hybrid Athletic OS & Gym Hub.',
+      fTag: 'Conçu pour les coachs et clubs exigeants.'
+    }
+  };
+
+  const ARTICLES = [
+    {
+      slug: 'camera-biomechanics-33pt',
+      cat: 'biomechanics',
+      en: {
+        time: '4 min read',
+        title: 'Sensor-Free Biomechanics: How 33-Point Camera Vision Measures Knee Valgus & Squat Depth',
+        summary: 'How real-time browser pose estimation tracks 33 landmarks, automates rep counting with Zero-Touch AI, and builds joint-risk heatmaps.',
+        sections: [
+          { h: 'Beyond Manual Video Review', p: 'Guessing squat depth or knee tracking from chat videos slows coaches down. FormaDock’s Camera Form Check processes 33 skeletal keypoints live in the browser without extra wearables.' },
+          { h: 'Automated Biomechanical Signals', list: ['<b>Knee Valgus Detection:</b> Flags inward knee collapse relative to hip-ankle alignment.', '<b>Squat Depth & Symmetry:</b> Measures joint angles and left-right balance.', '<b>Zero-Touch Auto-Detect AI:</b> Classifies movements and counts valid reps hands-free.', '<b>Joint Risk Heatmap SVG:</b> Visualizes joint load distribution for coach review.'] }
+        ]
+      },
+      fa: {
+        time: '۴ دقیقه مطالعه',
+        title: 'بیومکانیک بدون سنسور: چطور دوربین ۳۳ نقطه‌ای والگوس زانو و عمق اسکات را می‌سنجد؟',
+        summary: 'تشریح نحوه پردازش زنده ۳۳ نقطه اسکلت روی مرورگر، شمارش خودکار تکرارها با Zero-Touch AI و تولید نقشه حرارتی مفاصل.',
+        sections: [
+          { h: 'فراتر از بررسی دستی ویدیوها', p: 'حدس زدن عمق اسکات یا انحراف زانو از روی ویدیوهای ارسالی دقت علمی ندارد. ماژول Camera Form Check در FormaDock بدون نیاز به سنسور پوشیدنی، ۳۳ نقطه کلیدی اسکلت را در لحظه تحلیل می‌کند.' },
+          { h: 'شاخص‌های استخراج‌شده خودکار', list: ['<b>تشخیص والگوس زانو:</b> هشدار انحراف زانو به داخل نسبت به خط ران و مچ پا.', '<b>عمق اسکات و تقارن:</b> اندازه‌گیری زاویه مفاصل و تعادل چپ و راست.', '<b>تشخیص خودکار حرکت (Zero-Touch AI):</b> شناسایی نوع حرکت و شمارش تکرار بدون لمس گوشی.', '<b>نقشه حرارتی مفاصل (Heatmap SVG):</b> گزارش بصری فشار روی مفاصل برای مربی.'] }
+        ]
+      }
+    },
+    {
+      slug: 'acwr-strava-endurance-hub',
+      cat: 'endurance',
+      en: {
+        time: '5 min read',
+        title: 'ACWR & Shoe Wear Telemetry: Coaching Runners, Cyclists & Triathletes with Strava',
+        summary: 'Using two-way Strava sync and Acute:Chronic Workload Ratio (ACWR) to prevent overtraining and time race tapering.',
+        sections: [
+          { h: 'Acute:Chronic Workload Ratio (ACWR)', p: 'Spikes in weekly training load are a primary driver of endurance injuries. FormaDock compares 7-day acute load against 28-day chronic load so coaches keep athletes in the 0.8–1.3 sweet spot.' },
+          { h: 'Built-in Endurance Tools', list: ['<b>2-Way Strava Sync:</b> Imports distance, pace, heart rate, elevation, and splits.', '<b>Shoe Mileage Tracking:</b> Alerts coaches and athletes before racing/training shoes wear out.', '<b>Race Calendar (.ics):</b> Structures macrocycles and tapering directly to the athlete’s calendar.'] }
+        ]
+      },
+      fa: {
+        time: '۵ دقیقه مطالعه',
+        title: 'نسبت بار حاد به مزمن (ACWR) و پایش کفش؛ راهنمای مربیان دو و تری‌اتلون',
+        summary: 'چطور اتصال دوطرفه Strava به همراه محاسبه علمی ACWR از بیش‌تمرینی و آسیب‌های دوندگان جلوگیری می‌کند.',
+        sections: [
+          { h: 'علم نسبت بار حاد به مزمن (ACWR)', p: 'افزایش ناگهانی حجم یا شدت تمرین عامل اصلی آسیب‌های استقامتی است. هاب استقامت FormaDock فشار ۷ روز اخیر را با میانگین ۲۸ روز مقایسه می‌کند تا ورزشکار در ناحیه امن (0.8 تا 1.3) بماند.' },
+          { h: 'ابزارهای اختصاصی استقامت', list: ['<b>همگام‌سازی دوطرفه Strava:</b> دریافت خودکار مسافت، پیس، ضربان قلب و ارتفاع.', '<b>پایش استهلاک کفش:</b> ثبت کیلومتر هر جفت کفش و هشدار قبل از فرسایش.', '<b>تقویم مسابقات (.ics):</b> زمان‌بندی دقیق بلوک‌های تمرینی و تیپرینگ تا روز مسابقه.'] }
+        ]
+      }
+    },
+    {
+      slug: 'supplement-studio-nutrition-safety',
+      cat: 'nutrition',
+      en: {
+        time: '4 min read',
+        title: 'Supplement Studio & Clinical Nutrition Safety: Timing, Dosing & Screening',
+        summary: 'Separating training-day vs rest-day macros, screening disordered-eating signals, and running stack safety checks.',
+        sections: [
+          { h: 'Dynamic Macros & Clinical Guardrails', p: 'FormaDock splits protein, carbs, and fats across training and rest days while running an automatic safety referral filter whenever disordered-eating patterns appear.' },
+          { h: 'Inside Supplement Studio', list: ['<b>Time-of-Day Protocol:</b> Morning, pre-workout, intra, post-workout, and night schedules.', '<b>Stack Interaction Analysis:</b> Flags potential overlaps and validates Stack Safe status.', '<b>Daily Adherence Tracking:</b> Athletes log intake in one tap while coaches monitor compliance.'] }
+        ]
+      },
+      fa: {
+        time: '۴ دقیقه مطالعه',
+        title: 'مهندسی استک مکمل و ایمنی بالینی تغذیه: از زمان‌بندی دوز تا فیلتر اختلالات',
+        summary: 'آشنایی با Supplement Studio، تفکیک دوز روز تمرین و استراحت، تحلیل تداخلات و فیلتر ایمنی رژیم غذایی.',
+        sections: [
+          { h: 'تفکیک ماکروها و فیلتر ایمنی بالینی', p: 'در FormaDock پروتئین، کربوهیدرات و چربی برای روزهای تمرین و استراحت جداگانه تنظیم می‌شوند و فیلتر ایمنی بالینی در صورت مشاهده الگوهای پرخطر غذایی هشدار ارجاع می‌دهد.' },
+          { h: 'قابلیت‌های استودیو مکمل', list: ['<b>تایم‌لاین دقیق مصرف:</b> تفکیک وعده‌های صبح، قبل، حین، بعد تمرین و شب.', '<b>تحلیل تداخلات (Stack Analysis):</b> بررسی هوشمند تداخل مکمل‌ها و تایید ایمنی.', '<b>پایش پایبندی شاگرد:</b> ثبت روزانه مصرف مکمل توسط ورزشکار و گزارش به مربی.'] }
+        ]
+      }
+    },
+    {
+      slug: 'inbody-ocr-smart-gym',
+      cat: 'biomechanics',
+      en: {
+        time: '3 min read',
+        title: 'InBody OCR & Smart Gym Machines: Turning Body Scans into Warmup Progressions',
+        summary: 'Eliminating manual body-composition data entry and linking gym machine QR codes to personalized warmup sets.',
+        sections: [
+          { h: 'Multi-Scan Biometric Deltas', p: 'FormaDock’s InBody OCR parser extracts weight, skeletal muscle mass (SMM), body fat percentage (PBF), and BMR automatically, plotting deltas across months.' },
+          { h: 'Smart Machine Registry', list: ['<b>Machine QR & Codes:</b> Register Matrix or Technogym stations (e.g., LP-01).', '<b>Auto Warmup Progression:</b> Calculates exact warmup loads from the athlete’s logged PRs.'] }
+        ]
+      },
+      fa: {
+        time: '۳ دقیقه مطالعه',
+        title: 'اسکن InBody OCR و دستگاه‌های هوشمند باشگاه: تبدیل عدد به برنامه گرم‌کردن',
+        summary: 'حذف تایپ دستی برگه‌های آنالیز بدن، محاسبه دلتای تغییرات ماهانه و اتصال کد/QR دستگاه‌های باشگاه به ست‌های گرم‌کردن.',
+        sections: [
+          { h: 'روند تغییرات بیومتریک', p: 'موتور InBody OCR ارقام وزن، توده عضلانی (SMM)، درصد چربی (PBF) و BMR را استخراج کرده و دلتای تغییرات را در طول ماه‌ها مقایسه می‌کند.' },
+          { h: 'رجیستری دستگاه‌های هوشمند', list: ['<b>شناسه و QR اختصاصی دستگاه:</b> مانند LP-01 برای دستگاه‌های Matrix یا Technogym.', '<b>محاسبه گرم‌کردن خودکار:</b> پیشنهاد وزنه‌های گرم‌کردن بر اساس رکورد ثبت‌شده شاگرد.'] }
+        ]
+      }
+    },
+    {
+      slug: 'multi-branch-gym-rbac-viral',
+      cat: 'management',
+      en: {
+        time: '4 min read',
+        title: 'Scaling from Solo Coach to Multi-Branch Gym: RBAC, Join Codes & Story Cards',
+        summary: 'Managing up to 25 branches, role-based access control, official QR PDF exports, and organic growth via 1080×1920 Story cards.',
+        sections: [
+          { h: 'Organization & Multi-Branch Control', p: 'Gym Studio, Chain, and Enterprise tiers support up to 25 branches and 100 coaches with strict RBAC separating owners, coaches, reception, and support staff.' },
+          { h: 'Organic Coach Branding', list: ['<b>1080×1920 Instagram Story Cards:</b> Athletes share branded PR cards after workouts.', '<b>Official QR PDF Exports:</b> Print or send branded programs via WhatsApp with personal join QR codes.', '<b>Challenges & Weekly Check-ins:</b> Boost retention with Health Grades and before/after comparisons.'] }
+        ]
+      },
+      fa: {
+        time: '۴ دقیقه مطالعه',
+        title: 'مقیاس‌پذیری از مربی تکی تا باشگاه چندشعبه‌ای + رشد ارگانیک با کارت استوری',
+        summary: 'مدیریت تا ۲۵ شعبه، سطوح دسترسی RBAC، خروجی رسمی QR و تبدیل هر رکورد شاگرد به تبلیغ اینستاگرامی.',
+        sections: [
+          { h: 'ساختار سازمانی و شعب', p: 'پلن‌های Gym Studio تا Enterprise امکان مدیریت تا ۲۵ شعبه و ۱۰۰ مربی را با تفکیک نقش مدیر، مربی، پذیرش و پشتیبانی فراهم می‌کنند.' },
+          { h: 'رشد برند مربی', list: ['<b>کارت استوری ۱۰۸۰×۱۹۲۰ اینستاگرام:</b> اشتراک‌گذاری رکورد شاگرد با برند شما در پایان تمرین.', '<b>خروجی چاپی رسمی + QR اختصاصی:</b> چاپ یا ارسال PDF برنامه با کد QR اتصال شاگرد.', '<b>چالش‌ها و چک‌این هفتگی:</b> امتیاز سلامت، مقایسه قبل و بعد و کاهش ریزش شاگرد.'] }
+        ]
+      }
+    },
+    {
+      slug: 'ai-copilot-coach-decides',
+      cat: 'management',
+      en: {
+        time: '3 min read',
+        title: 'AI Copilot Philosophy: “AI Drafts, the Coach Decides”',
+        summary: 'How resilient multi-model fallback chains generate workout and nutrition drafts in seconds while keeping coaches in full control.',
+        sections: [
+          { h: 'Speed Without Surrendering Control', p: 'AI Copilot summarizes intake assessments and drafts structured training or nutrition blocks in seconds—nothing reaches the athlete until the coach reviews and approves it.' },
+          { h: 'Resilient Architecture', list: ['<b>Automatic Fallback Chain:</b> Keeps AI assistance available without hidden per-API fees.', '<b>24/7 Support & Academy:</b> Grounded AI support paired with human ticket specialists at /support.'] }
+        ]
+      },
+      fa: {
+        time: '۳ دقیقه مطالعه',
+        title: 'دستیار هوش مصنوعی مربی: فلسفه «AI پیشنهاد می‌دهد، مربی تصمیم می‌گیرد»',
+        summary: 'چطور AI Copilot با زنجیره مدل‌های پایدار پیش‌نویس برنامه و تحلیل فرم ارزیابی را در ثانیه‌ها آماده می‌کند.',
+        sections: [
+          { h: 'سرعت بالا با کنترل کامل مربی', p: 'خلاصه‌سازی فرم ارزیابی شاگرد و چیدن پیش‌نویس اولیه تمرین یا رژیم توسط AI Copilot انجام می‌شود، اما هیچ برنامه‌ای بدون تایید نهایی مربی ارسال نمی‌شود.' },
+          { h: 'معماری پایدار', list: ['<b>زنجیره جایگزینی خودکار (Fallback Chain):</b> سرویس همیشه در دسترس بدون هزینه پنهان برای مربی.', '<b>پشتیبانی ۲۴/۷:</b> دستیار هوشمند پاسخگویی کنار تیکت انسانی در /support و /guide.'] }
+        ]
+      }
+    }
+  ];
+
+  let lang = (function () {
+    const u = new URLSearchParams(window.location.search).get('lang');
+    if (u && UI[u]) return u;
+    try {
+      const s = localStorage.getItem('co-lang') || localStorage.getItem('fd-support-lang') || localStorage.getItem('coach-os-locale');
+      if (s && UI[s]) return s;
+    } catch {}
+    return 'en';
+  })();
+
+  let activeCat = 'all';
+  let query = '';
+
+  const navLinks = document.getElementById('navLinks');
+  const mobileLinks = document.getElementById('mobileLinks');
+  const langPicker = document.getElementById('langPicker');
+  const langToggle = document.getElementById('langToggle');
+  const langMenu = document.getElementById('langMenu');
+  const curLangName = document.getElementById('curLangName');
+  const menuBtn = document.getElementById('menuBtn');
+  const menuEl = document.getElementById('menu');
+  const menuClose = document.getElementById('menuClose');
+  const searchInp = document.getElementById('searchInp');
+  const catsEl = document.getElementById('cats');
+  const gridEl = document.getElementById('grid');
+  const modal = document.getElementById('readerModal');
+  const mCat = document.getElementById('mCat');
+  const mBody = document.getElementById('mBody');
+  const mClose = document.getElementById('mClose');
+
+  function getArtContent(a) {
+    return a[lang] || a.en;
+  }
+
+  function renderAll() {
+    const t = UI[lang] || UI.en;
+    const meta = LANGS.find((l) => l.code === lang) || LANGS[0];
+    document.documentElement.lang = meta.code;
+    document.documentElement.dir = meta.dir;
+    curLangName.textContent = meta.name;
+
+    // Nav links (5 clean links, exact same rhythm as shop/index.html)
+    const navHtml = `
+      <a href="/#product">${t.nav.product}</a>
+      <a href="/#how">${t.nav.how}</a>
+      <a href="/#pricing">${t.nav.pricing}</a>
+      <a href="/resources" class="active">${t.nav.resources}</a>
+      <a href="/support">${t.nav.support}</a>
+    `;
+    navLinks.innerHTML = navHtml;
+    mobileLinks.innerHTML = navHtml;
+    document.getElementById('navSignIn').textContent = t.signIn;
+    document.getElementById('navSignUp').textContent = t.signUp;
+    document.getElementById('mSignIn').textContent = t.signIn;
+    document.getElementById('mSignUp').textContent = t.signUp;
+
+    langMenu.innerHTML = LANGS.map((l) => `
+      <button type="button" class="lang-opt ${l.code === lang ? 'on' : ''}" data-lang="${l.code}">
+        <span>${l.name}</span>
+        <span style="font-size:10px;opacity:.7">${l.code.toUpperCase()}</span>
+      </button>
+    `).join('');
+
+    // Hero & Pillars
+    document.getElementById('heroEyebrow').textContent = t.heroEyebrow;
+    document.getElementById('heroTitle').textContent = t.heroTitle;
+    document.getElementById('heroSub').textContent = t.heroSub;
+    document.getElementById('heroBtn1').textContent = t.heroBtn1;
+    document.getElementById('heroBtn2').textContent = t.heroBtn2;
+
+    const icons = [
+      '<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>',
+      '<path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',
+      '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>'
+    ];
+    document.getElementById('pillars').innerHTML = t.pillars.map((p, i) => `
+      <a class="pillar" href="${p.href}">
+        <div>
+          <div class="pillar-ic"><svg class="ic" viewBox="0 0 24 24">${icons[i]}</svg></div>
+          <h3>${p.title}</h3>
+          <p>${p.desc}</p>
+        </div>
+        <span class="pillar-link">${p.cta}</span>
+      </a>
+    `).join('');
+
+    // Blog
+    document.getElementById('blogEyebrow').textContent = t.blogEyebrow;
+    document.getElementById('blogTitle').textContent = t.blogTitle;
+    searchInp.placeholder = t.search;
+    mClose.textContent = t.close;
+    document.getElementById('mBtnBrochure').textContent = t.mBtnBrochure;
+    document.getElementById('mBtnApp').textContent = t.mBtnApp;
+    document.getElementById('fDesc').textContent = t.fDesc;
+    document.getElementById('fTag').textContent = t.fTag;
+
+    catsEl.innerHTML = Object.entries(t.cats).map(([id, label]) => `
+      <button type="button" class="cat-btn ${id === activeCat ? 'on' : ''}" data-cat="${id}">${label}</button>
+    `).join('');
+
+    renderGrid();
+  }
+
+  function renderGrid() {
+    const t = UI[lang] || UI.en;
+    const q = query.trim().toLowerCase();
+    const list = ARTICLES.filter((a) => {
+      if (activeCat !== 'all' && a.cat !== activeCat) return false;
+      if (!q) return true;
+      const c = getArtContent(a);
+      return (c.title + ' ' + c.summary + ' ' + t.cats[a.cat]).toLowerCase().includes(q);
+    });
+
+    if (!list.length) {
+      gridEl.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:42px;color:var(--dim);">—</div>`;
+      return;
+    }
+
+    gridEl.innerHTML = list.map((a) => {
+      const c = getArtContent(a);
+      return `
+        <article class="art-card">
+          <div>
+            <div class="art-meta">
+              <span class="art-tag">${t.cats[a.cat]}</span>
+              <span>${c.time}</span>
+            </div>
+            <h3>${c.title}</h3>
+            <p>${c.summary}</p>
+          </div>
+          <div class="art-foot">
+            <button type="button" class="read-btn" data-slug="${a.slug}">${t.readMore}</button>
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
+  function openArticle(slug) {
+    const art = ARTICLES.find((a) => a.slug === slug);
+    if (!art) return;
+    const t = UI[lang] || UI.en;
+    const c = getArtContent(art);
+    mCat.textContent = `${t.cats[art.cat]} · ${c.time}`;
+    mBody.innerHTML = `
+      <h1>${c.title}</h1>
+      <p>${c.summary}</p>
+      ${c.sections.map((s) => `
+        <h4>${s.h}</h4>
+        ${s.p ? `<p>${s.p}</p>` : ''}
+        ${s.list ? `<ul>${s.list.map((li) => `<li>${li}</li>`).join('')}</ul>` : ''}
+      `).join('')}
+    `;
+    modal.classList.add('open');
+    try { history.replaceState(null, '', '#article-' + slug); } catch {}
+  }
+
+  langToggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    langPicker.classList.toggle('open');
+  });
+  document.addEventListener('click', () => langPicker.classList.remove('open'));
+  langMenu.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-lang]');
+    if (!btn) return;
+    lang = btn.getAttribute('data-lang');
+    try {
+      localStorage.setItem('co-lang', lang);
+      localStorage.setItem('fd-support-lang', lang);
+      localStorage.setItem('coach-os-locale', lang);
+    } catch {}
+    langPicker.classList.remove('open');
+    renderAll();
+  });
+
+  menuBtn.addEventListener('click', () => menuEl.classList.add('open'));
+  menuClose.addEventListener('click', () => menuEl.classList.remove('open'));
+
+  catsEl.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-cat]');
+    if (!btn) return;
+    activeCat = btn.getAttribute('data-cat');
+    renderAll();
+  });
+  searchInp.addEventListener('input', (e) => { query = e.target.value; renderGrid(); });
+  gridEl.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-slug]');
+    if (btn) openArticle(btn.getAttribute('data-slug'));
+  });
+  mClose.addEventListener('click', () => modal.classList.remove('open'));
+  modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape') modal.classList.remove('open'); });
+
+  renderAll();
+  const hm = (window.location.hash || '').match(/article-([a-z0-9-]+)/);
+  if (hm) openArticle(hm[1]);
+})();
+</script>
+</body>
+</html>

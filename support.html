@@ -326,7 +326,7 @@ const fmtDate = (ts) => ts ? new Date(ts).toLocaleString('en-US',{month:'short',
 
 let lang = 'en';
 try {
-  const saved = localStorage.getItem('fd-support-lang') || localStorage.getItem('coach-os-locale');
+  const saved = localStorage.getItem('co-lang') || localStorage.getItem('fd-support-lang') || localStorage.getItem('coach-os-locale');
   if (saved === 'es' || saved === 'de' || saved === 'fr' || saved === 'fa' || saved === 'en') lang = saved;
 } catch(e){}
 
@@ -439,7 +439,7 @@ async function api(path, opts = {}){
 
 function setLang(nl){
   lang = ['en','es','de','fr','fa'].includes(nl) ? nl : 'en';
-  try { localStorage.setItem('fd-support-lang', lang); } catch(e){}
+  try { localStorage.setItem('fd-support-lang', lang); localStorage.setItem('co-lang', lang); localStorage.setItem('coach-os-locale', lang); } catch(e){}
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
 }

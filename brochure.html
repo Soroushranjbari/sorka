@@ -1,0 +1,1687 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>FormaDock — بروشور تعاملی معرفی امکانات برای مربیان و باشگاه‌ها</title>
+<meta name="description" content="بروشور تعاملی (Flipbook) معرفی کامل امکانات سیستم‌عامل مربیگری FormaDock با طراحی Material 3: طراحی تمرین، آنالیز دوربین ۳۳ نقطه‌ای، InBody OCR، استودیو مکمل، هاب استقامت Strava، دستیار هوش مصنوعی و مدیریت باشگاه.">
+<meta property="og:title" content="FormaDock — بروشور معرفی امکانات برای مربیان">
+<meta property="og:description" content="همه ابزارهای مربیگری، آنالیز بیومکانیک، تغذیه، مکمل و مدیریت باشگاه در یک پلتفرم یکپارچه.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="icons/formadock-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@600;700&family=Vazirmatn:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+<style>
+/* Stitch Material 3 Dark Design Tokens (from project 8854123377711544811) */
+:root {
+  --bg: #0E0E12;
+  --surface: #131317;
+  --surface-low: #1B1B1F;
+  --surface-card: #1F1F23;
+  --surface-high: #2A292E;
+  --surface-highest: #353439;
+  --outline: #958EA0;
+  --outline-variant: #353439;
+  --on-surface: #E4E1E7;
+  --on-surface-variant: #CBC3D7;
+
+  --primary: #D0BCFF;
+  --on-primary: #3C0091;
+  --primary-container: #5516BE;
+  --on-primary-container: #E9DDFF;
+
+  --secondary: #9DDF2E;
+  --on-secondary: #213600;
+  --secondary-container: #334F00;
+  --on-secondary-container: #D4FF93;
+
+  --tertiary: #FFB869;
+  --on-tertiary: #482900;
+  --tertiary-container: #673D00;
+  --on-tertiary-container: #FFDCBB;
+
+  --error: #FFB4AB;
+  --error-container: #93000A;
+  --on-error-container: #FFDAD6;
+
+  --brand-violet: #8B5CF6;
+  --brand-lime: #A3E635;
+  --strava-orange: #FC4C02;
+  --cyan: #38BDF8;
+
+  --font-display: 'Readex Pro', 'Vazirmatn', sans-serif;
+  --font-body: 'Vazirmatn', system-ui, sans-serif;
+  --font-mono: 'Space Mono', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  background-image:
+    radial-gradient(ellipse 60% 45% at 50% 0%, rgba(139, 92, 246, 0.10), transparent 70%),
+    radial-gradient(circle at 12% 88%, rgba(157, 223, 46, 0.06), transparent 45%);
+}
+
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+
+.ms {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 18px;
+  line-height: 1;
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  flex-shrink: 0;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.shell { display: flex; flex-direction: column; height: 100dvh; width: 100vw; }
+
+/* Top Bar */
+.topbar {
+  height: 58px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: rgba(19, 19, 23, 0.92);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--outline-variant);
+  z-index: 40;
+  flex-shrink: 0;
+}
+
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-mark {
+  width: 34px; height: 34px; border-radius: 8px;
+  background: var(--secondary);
+  color: var(--on-secondary);
+  display: grid; place-items: center;
+  font-family: var(--font-mono); font-weight: 700; font-size: 14px;
+}
+.brand-info b { display: block; font-family: var(--font-display); font-size: 15px; color: var(--on-surface); }
+.brand-info span { display: block; font-size: 11px; color: var(--outline); }
+
+.top-actions { display: flex; align-items: center; gap: 8px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 600;
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-high);
+  color: var(--on-surface);
+  transition: all 120ms ease-out;
+  white-space: nowrap;
+}
+.btn:hover { background: var(--surface-highest); border-color: var(--outline); }
+.btn-acc {
+  background: var(--secondary);
+  color: var(--on-secondary);
+  border-color: var(--secondary);
+  font-weight: 700;
+}
+.btn-acc:hover { filter: brightness(1.06); }
+.btn-primary {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-color: var(--primary-container);
+}
+.btn-icon { padding: 7px 9px; }
+
+/* Stage & Book */
+.stage {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 60px;
+  perspective: 2600px;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.nav-arrow {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 44px; height: 44px; border-radius: 9999px;
+  background: var(--surface-high);
+  border: 1px solid var(--outline-variant);
+  color: var(--on-surface);
+  display: grid; place-items: center;
+  z-index: 30;
+  transition: all 150ms ease-out;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+.nav-arrow:hover:not(:disabled) {
+  border-color: var(--primary);
+  color: var(--primary);
+  transform: translateY(-50%) scale(1.06);
+}
+.nav-arrow:disabled { opacity: 0.25; cursor: not-allowed; }
+.nav-prev { right: 14px; }
+.nav-next { left: 14px; }
+
+.book-wrap {
+  position: relative;
+  width: 100%; max-width: 1160px;
+  height: 100%; max-height: 690px;
+  display: flex; align-items: center; justify-content: center;
+  transform-style: preserve-3d;
+}
+
+.book {
+  position: relative;
+  width: 100%; height: 100%;
+  display: flex; flex-direction: row;
+  border-radius: 12px;
+  box-shadow: 0 28px 75px rgba(0, 0, 0, 0.8), 0 0 0 1px var(--outline-variant);
+  background: var(--bg);
+  transition: max-width 0.35s cubic-bezier(0.2, 0, 0, 1);
+  transform-style: preserve-3d;
+}
+.book.single-cover { max-width: 575px; }
+
+/* Center Spine Shadow */
+.book:not(.single-cover)::after {
+  content: '';
+  position: absolute; top: 0; bottom: 0; left: 50%; width: 40px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg,
+    rgba(0,0,0,0) 0%,
+    rgba(0,0,0,0.45) 44%,
+    rgba(255,255,255,0.05) 50%,
+    rgba(0,0,0,0.48) 56%,
+    rgba(0,0,0,0) 100%
+  );
+  pointer-events: none; z-index: 15;
+}
+
+/* Stacked Paper Edges */
+.book:not(.single-cover)::before {
+  content: '';
+  position: absolute; inset: 4px -7px;
+  border-radius: 14px;
+  background: repeating-linear-gradient(90deg, rgba(255,255,255,0.05) 0 1px, var(--bg) 1px 3px);
+  border: 1px solid var(--outline-variant);
+  z-index: -1; pointer-events: none;
+}
+
+.page-slot {
+  flex: 1; height: 100%; position: relative; overflow: hidden;
+  background: var(--surface);
+  display: flex; flex-direction: column;
+}
+.book:not(.single-cover) .page-slot:first-child {
+  border-radius: 0 12px 12px 0;
+  border-left: 1px solid var(--outline-variant);
+}
+.book:not(.single-cover) .page-slot:last-child { border-radius: 12px 0 0 12px; }
+.book.single-cover .page-slot { border-radius: 12px; }
+
+/* Animated 3D Flip Layer */
+.flip-overlay {
+  position: absolute; top: 0; bottom: 0; width: 50%;
+  z-index: 25; transform-style: preserve-3d; pointer-events: none;
+}
+.flip-overlay.single-mode { width: 100%; }
+.flip-face {
+  position: absolute; inset: 0; backface-visibility: hidden; overflow: hidden;
+  background: var(--surface);
+  box-shadow: 0 14px 44px rgba(0, 0, 0, 0.7);
+}
+.flip-face-back { transform: rotateY(180deg); }
+
+/* Page Inner (Material 3 Surface Layout) */
+.page-inner {
+  height: 100%; width: 100%;
+  padding: 20px 24px 16px;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--surface-highest) transparent;
+}
+.page-inner::-webkit-scrollbar { width: 5px; }
+.page-inner::-webkit-scrollbar-thumb { background: var(--surface-highest); border-radius: 99px; }
+
+.page-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  border-bottom: 1px solid var(--outline-variant);
+  padding-bottom: 10px; flex-shrink: 0;
+}
+
+.badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 10px; border-radius: 9999px;
+  font-size: 11.5px; font-weight: 500;
+}
+.badge-primary { background: var(--primary-container); color: var(--on-primary-container); }
+.badge-secondary { background: var(--secondary-container); color: var(--on-secondary-container); }
+.badge-tertiary { background: var(--tertiary-container); color: var(--on-tertiary-container); }
+.badge-num {
+  padding: 3px 8px; border-radius: 4px;
+  background: var(--surface-high); border: 1px solid var(--outline-variant);
+  color: var(--on-surface-variant);
+  font-family: var(--font-mono); font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.page-body { flex: 1; display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+.page-title {
+  font-family: var(--font-display);
+  font-size: clamp(19px, 2.1vw, 24px);
+  font-weight: 700; line-height: 1.32;
+  color: var(--on-surface);
+}
+.page-lead { font-size: 12.6px; line-height: 1.68; color: var(--on-surface-variant); }
+
+.page-foot {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-top: 9px; border-top: 1px solid var(--outline-variant);
+  font-size: 11px; color: var(--outline); flex-shrink: 0;
+}
+
+/* Material 3 Card Components (matching Stitch BookletSpreadMobile) */
+.card-elevated {
+  border-radius: 8px;
+  background: var(--surface-card);
+  border: 1px solid var(--outline-variant);
+  padding: 14px 16px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.card-elevated-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding-bottom: 8px; border-bottom: 1px solid var(--outline-variant);
+}
+.card-elevated-head h3 {
+  font-size: 14px; font-weight: 700; color: var(--on-surface);
+  display: flex; align-items: center; gap: 6px;
+}
+
+.card-outlined {
+  border-radius: 8px;
+  background: var(--surface-low);
+  border: 1px solid var(--outline-variant);
+  padding: 12px 14px;
+  display: flex; align-items: flex-start; gap: 10px;
+}
+.card-outlined h4 { font-size: 12.8px; font-weight: 600; color: var(--on-surface); margin-bottom: 2px; }
+.card-outlined p { font-size: 11.6px; line-height: 1.6; color: var(--on-surface-variant); }
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+.stack { display: flex; flex-direction: column; gap: 8px; }
+
+.kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.kpi-tile {
+  border-radius: 8px;
+  background: var(--surface-low);
+  border: 1px solid var(--outline-variant);
+  padding: 9px 6px;
+  text-align: center;
+}
+.kpi-tile strong {
+  display: block; font-family: var(--font-mono); font-size: 16px; font-weight: 700;
+  color: var(--secondary); font-variant-numeric: tabular-nums;
+}
+.kpi-tile small { font-size: 10.8px; color: var(--on-surface-variant); }
+
+.sched-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 6px 0; border-bottom: 1px solid var(--outline-variant);
+  font-size: 12.5px;
+}
+.sched-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.sched-row span.time { font-family: var(--font-mono); font-size: 11.5px; color: var(--on-surface-variant); }
+
+.compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.compare-box { border-radius: 8px; padding: 11px 12px; border: 1px solid var(--outline-variant); }
+.compare-box.bad { background: rgba(147, 0, 10, 0.16); border-color: rgba(255, 180, 171, 0.28); }
+.compare-box.good { background: rgba(51, 79, 0, 0.22); border-color: rgba(157, 223, 46, 0.35); }
+.compare-box h4 { font-size: 12.5px; margin-bottom: 6px; display: flex; align-items: center; gap: 5px; }
+.compare-box.bad h4 { color: var(--error); }
+.compare-box.good h4 { color: var(--secondary); }
+.compare-box ul { list-style: none; display: flex; flex-direction: column; gap: 5px; font-size: 11.4px; color: var(--on-surface-variant); }
+
+/* Cover Pages */
+.cover-page {
+  background:
+    radial-gradient(circle at 18% 15%, rgba(139, 92, 246, 0.20), transparent 46%),
+    radial-gradient(circle at 85% 85%, rgba(157, 223, 46, 0.14), transparent 48%),
+    var(--surface);
+}
+.cover-hero { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+.cover-title { font-family: var(--font-display); font-size: clamp(23px, 2.7vw, 30px); font-weight: 700; line-height: 1.28; }
+.cover-title span { color: var(--secondary); }
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; font-weight: 500; padding: 5px 10px; border-radius: 9999px;
+  background: var(--surface-high); border: 1px solid var(--outline-variant); color: var(--on-surface);
+}
+
+/* Pricing Cards */
+.plan-card {
+  border-radius: 8px; padding: 10px 12px;
+  background: var(--surface-low); border: 1px solid var(--outline-variant);
+}
+.plan-card.featured {
+  background: rgba(85, 22, 190, 0.18);
+  border-color: rgba(208, 188, 255, 0.40);
+}
+.plan-card b { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--on-surface); margin-bottom: 4px; }
+.plan-card b em { font-style: normal; font-family: var(--font-mono); color: var(--secondary); font-size: 11px; }
+.plan-card span { font-size: 11.2px; color: var(--on-surface-variant); line-height: 1.55; display: block; }
+
+/* Bottom Bar */
+.bottombar {
+  height: 54px; padding: 0 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: var(--surface-low);
+  border-top: 1px solid var(--outline-variant);
+  z-index: 40; flex-shrink: 0;
+}
+.dots { display: flex; align-items: center; gap: 6px; }
+.dot { width: 8px; height: 8px; border-radius: 9999px; background: var(--surface-highest); transition: all 150ms ease-out; }
+.dot.active { width: 24px; background: var(--primary); }
+.pager-info { font-size: 12px; color: var(--on-surface-variant); display: flex; align-items: center; gap: 10px; }
+
+/* TOC Modal */
+.toc-backdrop {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.72); backdrop-filter: blur(6px);
+  z-index: 90; display: none; align-items: center; justify-content: center; padding: 16px;
+}
+.toc-backdrop.open { display: flex; }
+.toc-modal {
+  width: 100%; max-width: 580px; max-height: 82vh;
+  background: var(--surface); border: 1px solid var(--outline-variant); border-radius: 12px;
+  padding: 18px; display: flex; flex-direction: column; gap: 12px; overflow: hidden;
+}
+.toc-list { overflow-y: auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.toc-item {
+  text-align: right; padding: 10px 12px; border-radius: 8px;
+  border: 1px solid var(--outline-variant); background: var(--surface-low);
+  transition: all 120ms ease-out;
+}
+.toc-item:hover, .toc-item.current { border-color: var(--primary); background: rgba(85, 22, 190, 0.22); }
+.toc-item small { display: block; font-family: var(--font-mono); font-size: 10px; color: var(--secondary); }
+.toc-item b { font-size: 12.2px; color: var(--on-surface); }
+
+/* Toast */
+.toast {
+  position: fixed; bottom: 70px; left: 50%; transform: translateX(-50%) translateY(16px);
+  background: var(--secondary); color: var(--on-secondary);
+  font-size: 12.5px; font-weight: 700; padding: 8px 16px; border-radius: 9999px;
+  opacity: 0; pointer-events: none; transition: all 220ms cubic-bezier(0.2, 0, 0, 1); z-index: 100;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@media (max-width: 960px) {
+  .stage { padding: 12px 10px; }
+  .nav-arrow { width: 36px; height: 36px; opacity: 0.9; }
+  .nav-prev { right: 6px; }
+  .nav-next { left: 6px; }
+  .book, .book.single-cover { max-width: 540px; }
+  .book:not(.single-cover)::after, .book:not(.single-cover)::before { display: none; }
+  .book:not(.single-cover) .page-slot:first-child { border-radius: 12px; border-left: none; }
+  .page-inner { padding: 18px 16px; }
+  .hide-mobile { display: none !important; }
+  .toc-list { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .grid-2, .compare-grid { grid-template-columns: 1fr; }
+  .topbar { padding: 0 12px; }
+}
+
+@media print {
+  html, body { overflow: visible; height: auto; background: var(--bg); }
+  .topbar, .bottombar, .nav-arrow, .toc-backdrop, .toast { display: none !important; }
+  .stage { padding: 0; overflow: visible; display: block; }
+  .book-wrap, .book { display: block; max-width: none; height: auto; box-shadow: none; }
+  .print-only-all { display: block !important; }
+  .interactive-book { display: none !important; }
+  .print-page {
+    page-break-after: always; break-after: page; min-height: 95vh;
+    border: 1px solid var(--outline-variant); border-radius: 12px; margin-bottom: 16px; background: var(--surface) !important;
+  }
+}
+.print-only-all { display: none; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">FD</div>
+      <div class="brand-info">
+        <b>FormaDock</b>
+        <span>دفترچه دیجیتال معرفی سیستم به مربیان</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn" id="btnToc" title="فهرست صفحات"><span class="ms">menu_book</span> <span class="hide-mobile">فهرست</span></button>
+      <button class="btn btn-icon" id="btnSound" title="صدای ورق زدن"><span class="ms" id="soundIcon">volume_up</span></button>
+      <button class="btn hide-mobile" id="btnPrint" title="چاپ یا ذخیره PDF"><span class="ms">print</span> PDF</button>
+      <button class="btn" id="btnShare" title="کپی لینک بروشور"><span class="ms">share</span> <span class="hide-mobile">کپی لینک</span></button>
+      <a class="btn btn-acc" href="/app">ورود به اپ <span class="ms" style="font-size:15px;">arrow_back</span></a>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+    <button class="nav-arrow nav-prev" id="btnPrev" aria-label="صفحه قبل"><span class="ms">chevron_right</span></button>
+    <div class="book-wrap interactive-book" id="bookWrap">
+      <div class="book" id="book"></div>
+    </div>
+    <div class="print-only-all" id="printAll"></div>
+    <button class="nav-arrow nav-next" id="btnNext" aria-label="صفحه بعد"><span class="ms">chevron_left</span></button>
+  </main>
+
+  <footer class="bottombar">
+    <div class="pager-info">
+      <button class="btn" id="btnPrevFoot"><span class="ms" style="font-size:16px;">chevron_right</span> قبلی</button>
+      <span id="pageLabel">جلد رو — ۱ از ۱۴</span>
+      <button class="btn" id="btnNextFoot">بعدی <span class="ms" style="font-size:16px;">chevron_left</span></button>
+    </div>
+    <div class="dots" id="dots"></div>
+    <div class="pager-info hide-mobile">
+      <span>کلیدهای ← و → یا کشیدن صفحه</span>
+    </div>
+  </footer>
+</div>
+
+<div class="toc-backdrop" id="tocModal">
+  <div class="toc-modal">
+    <div style="display:flex;align-items:center;justify-content:space-between;">
+      <b style="font-size:15px;display:flex;align-items:center;gap:6px;"><span class="ms" style="color:var(--primary);">menu_book</span> فهرست صفحات دفترچه FormaDock</b>
+      <button class="btn" id="btnCloseToc"><span class="ms" style="font-size:16px;">close</span> بستن</button>
+    </div>
+    <div class="toc-list" id="tocList"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast">لینک بروشور کپی شد!</div>
+
+<script>
+(function () {
+  'use strict';
+
+  const PAGES = [
+    {
+      id: 1,
+      title: 'جلد رو: سیستم‌عامل مربیگری',
+      isCover: true,
+      html: `
+        <div class="page-inner cover-page">
+          <div class="page-head">
+            <span class="badge badge-primary">نسخه ۱۸.۱ — معرفی رسمی مربیان</span>
+            <span class="badge-num" dir="ltr">01 / 14</span>
+          </div>
+          <div class="cover-hero">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div class="brand-mark" style="width:46px;height:46px;font-size:18px;">FD</div>
+                <div>
+                  <div style="font-family:var(--font-display);font-weight:700;font-size:22px;">FormaDock</div>
+                  <div style="font-size:12px;color:var(--secondary);font-weight:600;">Hybrid Athletic OS &amp; Gym Hub</div>
+                </div>
+              </div>
+              <span class="badge badge-secondary" dir="ltr">COACH EDITION</span>
+            </div>
+
+            <div class="card-elevated" style="flex-direction:row;align-items:center;justify-content:space-between;gap:14px;">
+              <div style="display:flex;flex-direction:column;gap:5px;">
+                <span style="font-size:11px;color:var(--secondary);font-weight:600;display:flex;align-items:center;gap:5px;">
+                  <span style="width:8px;height:8px;border-radius:50%;background:var(--secondary);display:inline-block;"></span>
+                  اکوسیستم زنده مربی و باشگاه
+                </span>
+                <div style="font-size:13px;font-weight:700;color:var(--on-surface);">طراحی تمرین + آنالیز دوربین + تغذیه + Strava</div>
+                <div dir="ltr" style="font-family:var(--font-mono);font-size:10.5px;color:var(--outline);">
+                  33-PT AI • INBODY OCR • PWA OFFLINE
+                </div>
+              </div>
+              <svg width="68" height="68" viewBox="0 0 80 80" fill="none" aria-hidden="true" style="flex-shrink:0;">
+                <circle cx="40" cy="40" r="35" stroke="#353439" stroke-width="1.5" stroke-dasharray="4 4"/>
+                <circle cx="40" cy="40" r="23" stroke="rgba(208,188,255,0.4)" stroke-width="1.5"/>
+                <path d="M40 14 L54 30 L48 52 L32 52 L26 30 Z" stroke="#9DDF2E" stroke-width="2" fill="rgba(157,223,46,0.10)"/>
+                <circle cx="40" cy="14" r="3" fill="#9DDF2E"/>
+                <circle cx="54" cy="30" r="3" fill="#D0BCFF"/>
+                <circle cx="26" cy="30" r="3" fill="#D0BCFF"/>
+                <circle cx="48" cy="52" r="3" fill="#9DDF2E"/>
+                <circle cx="32" cy="52" r="3" fill="#9DDF2E"/>
+              </svg>
+            </div>
+
+            <h1 class="cover-title">
+              سیستم‌عامل مربیگری هیبریدی؛<br>
+              <span>از آزمایشگاه بیومکانیک تا مدیریت باشگاه</span>
+            </h1>
+            <p class="page-lead">
+              اکوسیستم جامع طراحی تمرین، آنالیز زنده حرکت، مهندسی مکمل و پایش استقامت برای مربیانی که به نتیجه شاگردان متعهدند.
+            </p>
+            <div class="chip-row">
+              <span class="chip"><span class="ms" style="font-size:15px;color:var(--secondary);">fitness_center</span> بدنسازی و فیتنس</span>
+              <span class="chip"><span class="ms" style="font-size:15px;color:var(--primary);">videocam</span> آنالیز دوربین ۳۳ نقطه‌ای</span>
+              <span class="chip"><span class="ms" style="font-size:15px;color:var(--secondary);">medication</span> استودیو مکمل</span>
+              <span class="chip"><span class="ms" style="font-size:15px;color:var(--tertiary);">directions_run</span> هاب استقامت Strava</span>
+              <span class="chip"><span class="ms" style="font-size:15px;color:var(--primary);">apartment</span> باشگاه چندشعبه‌ای</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;margin-top:4px;">
+              <button class="btn btn-acc" data-action="next" style="padding:10px 18px;font-size:13px;">شروع مطالعه دفترچه <span class="ms" style="font-size:16px;">arrow_back</span></button>
+              <span style="font-size:11.5px;color:var(--outline);">۱۴ صفحه تعاملی</span>
+            </div>
+          </div>
+          <div class="page-foot">
+            <span>دفترچه ویژه مربیان و مدیران باشگاه</span>
+            <span>ورق بزنید</span>
+          </div>
+        </div>
+      `
+    },
+    {
+      id: 2,
+      title: 'چرا FormaDock؟ پایان پراکندگی ابزارها',
+      html: `
+        <div class="page-inner">
+          <div class="page-head">
+            <span class="badge badge-primary">فصل ۱ — تحول در علم مربیگری</span>
+            <span class="badge-num" dir="ltr">02 / 14</span>
+          </div>
+          <div class="page-body">
+            <h2 class="page-title">مربیگری داده‌محور؛ از حدس و گمان تا علم دقیق ورزش</h2>
+            <p class="page-lead">
+              مربیان پیشرو برای تصمیم‌گیری به فایل‌های پراکنده و پیگیری دستی متکی نیستند؛ FormaDock داده‌های تمرین، بیومکانیک، تغذیه و استقامت را در یک سیستم‌عامل واحد همگام می‌کند.
+            </p>
+            <div class="compare-grid">
+              <div class="compare-box bad">
+                <h4><span class="ms" style="font-size:16px;">cancel</span> مربیگری سنتی و پراکنده</h4>
+                <ul>
+                  <li>• نبود دید یکپارچه از تمرین، تغذیه و ریکاوری</li>
+                  <li>• دشواری تحلیل روند پیشرفت و بار تمرینی</li>
+                  <li>• اتلاف ۷۰٪ زمان مربی در کارهای تکرارشونده</li>
+                  <li>• ریزش شاگرد به دلیل نبود پیگیری هوشمند</li>
+                </ul>
+              </div>
+              <div class="compare-box good">
+                <h4><span class="ms" style="font-size:16px;">check_circle</span> مربیگری داده‌محور با FormaDock</h4>
+                <ul>
+                  <li>• پنل فرماندهی مربی + وب‌اپ زنده ورزشکار</li>
+                  <li>• تحلیل ۳۳ نقطه‌ای فرم، InBody و بار ACWR</li>
+                  <li>• ثبت آنی رکوردها، تایمر و چت اختصاصی</li>
+                  <li>• همگام‌سازی ابری + کارکرد کامل آفلاین</li>
+                </ul>
+              </div>
+            </div>
+            <div class="card-elevated">
+              <div class="card-elevated-head">
+                <h3><span class="ms" style="color:var(--secondary);">speed</span> بهره‌وری زمان مربی در هفته</h3>
+                <span class="badge badge-secondary">+۷۰٪ زمان آزاد بیشتر</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:7px;font-size:11.5px;">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span style="width:68px;color:var(--on-surface-variant);">روش سنتی</span>
+                  <div style="flex:1;height:7px;background:var(--surface-highest);border-radius:99px;overflow:hidden;">
+                    <div style="width:82%;height:100%;background:var(--error);"></div>
+                  </div>
+                  <span style="font-family:var(--font-mono);color:var(--error);">۱۲ ساعت</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span style="width:68px;color:var(--secondary);font-weight:700;">FormaDock</span>
+                  <div style="flex:1;height:7px;background:var(--surface-highest);border-radius:99px;overflow:hidden;">
+                    <div style="width:26%;height:100%;background:var(--secondary);"></div>
+                  </div>
+                  <span style="font-family:var(--font-mono);color:var(--secondary);">۳.۵ ساعت</span>
+                </div>
+              </div>
+            </div>
+            <div class="kpi-row">
+              <div class="kpi-tile"><strong>۷۰٪</strong><small>صرفه‌جویی زمان</small></div>
+              <div class="kpi-tile"><strong>۱ ثانیه</strong><small>نصب وب‌اپ PWA</small></div>
+              <div class="kpi-tile"><strong>۱۰۰٪</strong><small>حفظ تاریخچه</small></div>
+            </div>
+          </div>
+          <div class="page-foot">
+            <span>FormaDock Coach OS</span>
+            <span dir="ltr" style="font-family:var(--font-mono);">Problem &amp; Solution</span>
+          </div>
+        </div>
+      `
+    },
+    {
+      id: 3,
+      title: 'مرکز فرماندهی مربی (Command Center)',
+      html: `
+        <div class="page-inner">
+          <div class="page-head">
+            <span class="badge badge-primary">فصل ۲ — هسته طراحی تمرین</span>
+            <span class="badge-num" dir="ltr">03 / 14</span>
+          </div>
+          <div class="page-body">
+            <h2 class="page-title">طراحی برنامه تمرینی در ثانیه‌ها، نه ساعت‌ها</h2>
+            <div class="card-elevated">
+              <div class="card-elevated-head">
+                <h3><span class="ms" style="color:var(--primary);">fitness_center</span> Workout Builder</h3>
+                <span class="badge-num" dir="ltr">JOIN: FD-8492</span>
+              </div>
+              <div class="sched-row">
+                <span><b>۱. اسکات هالتر</b> <small style="color:var(--outline);">— تمپو 3-1-1</small></span>
+                <span class="time" dir="ltr" style="color:var(--secondary);">4×8 · RPE 8</span>
+              </div>
+              <div class="sched-row">
+                <span><b>۲. سوپرست بالاسینه + فلای</b></span>
+                <span class="time" dir="ltr" style="color:var(--primary);">3×12 · 60s</span>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="card-outlined">
+                <span class="ms" style="color:var(--secondary);">bolt</span>
+                <div>
+                  <h4>تمرین‌ساز فوق‌سریع</h4>
+                  <p>سوپرست، تری‌ست، دراپ‌ست، تمپو، RPE، درصد ۱RM و تایمر استراحت.</p>
+                </div>
+              </div>
+              <div class="card-outlined">
+                <span class="ms" style="color:var(--primary);">library_books</span>
+                <div>
+                  <h4>بانک حرکات و الگوها</h4>
+                  <p>ذخیره برنامه‌های موفق به عنوان تمپلیت و اعمال با یک کلیک.</p>
+                </div>
+              </div>
+              <div class="card-outlined">
+                <span class="ms" style="color:var(--tertiary);">calendar_month</span>
+                <div>
+                  <h4>تقویم و مسابقات (.ics)</h4>
+                  <p>زمان‌بندی بلوک‌های تمرینی و خروجی تقویم روی گوشی شاگرد.</p>
+                </div>
+              </div>
+              <div class="card-outlined">
+                <span class="ms" style="color:var(--secondary);">key</span>
+                <div>
+                  <h4>اتصال با Join Code</h4>
+                  <p>ورود فوری شاگرد با کد ۴ تا ۱۲ کاراکتری بدون ثبت‌نام پیچیده.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="page-foot">
+            <span>پنل مدیریت دسکتاپ و موبایل</span>
+            <span dir="ltr" style="font-family:var(--font-mono);">Command Center</span>
+          </div>
+        </div>
+      `
+    },
+    {
+      id: 4,
+      title: 'بینایی ماشین و آنالیز دوربین ۳۳ نقطه‌ای',
+      html: `
+        <div class="page-inner">
+          <div class="page-head">
+            <span class="badge badge-primary">فصل ۳ — آزمایشگاه بیومکانیک AI</span>
+            <span class="badge-num" dir="ltr">04 / 14</span>
+          </div>
+          <div class="page-body">
+            <h2 class="page-title">آنالیز فرم حرکت با دوربین گوشی، بدون سنسور!</h2>
+            <div class="card-elevated" style="flex-direction:row;align-items:center;gap:14px;">
+              <svg width="92" height="102" viewBox="0 0 100 110" fill="none" aria-hidden="true" style="flex-shrink:0;background:var(--surface-low);border-radius:8px;border:1px solid var(--outline-variant);">
+                <circle cx="50" cy="18" r="7" stroke="#D0BCFF" stroke-width="2"/>
+                <line x1="50" y1="25" x2="50" y2="54" stroke="#D0BCFF" stroke-width="2.5"/>
+                <line x1="50" y1="32" x2="28" y2="42" stroke="#9DDF2E" stroke-width="2"/>
+                <line x1="50" y1="32" x2="72" y2="42" stroke="#9DDF2E" stroke-width="2"/>
+                <line x1="50" y1="54" x2="32" y2="74" stroke="#9DDF2E" stroke-width="2.5"/>
+                <line x1="32" y1="74" x2="34" y2="98" stroke="#38BDF8" stroke-width="2.5"/>
+                <line x1="50" y1="54" x2="68" y2="74" stroke="#9DDF2E" stroke-width="2.5"/>
+                <line x1="68" y1="74" x2="66" y2="98" stroke="#38BDF8" stroke-width="2.5"/>
+                <circle cx="32" cy="74" r="3.5" fill="#9DDF2E"/>
+                <circle cx="68" cy="74" r="3.5" fill="#9DDF2E"/>
+                <circle cx="50" cy="54" r="3.5" fill="#D0BCFF"/>
+                <text x="15" y="76" fill="#9DDF2E" font-size="9" font-family="monospace">92°</text>
+              </svg>
+              <div style="flex:1;display:flex;flex-direction:column;gap:7px;font-size:12px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <b>اسکن اسکات زنده</b>
+                  <span class="badge-num" dir="ltr">33 KEYPOINTS</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;color:var(--on-surface-variant);">
+                  <span>عمق اسکات: <b style="color:var(--secondary);">عالی (92°)</b></span>
+                  <span>تکرار: <b dir="ltr" style="font-family:var(--font-mono);color:var(--primary);">8 / 10</b></span>
+                </div>
+                <div class="badge badge-secondary" style="border-radius:6px;justify-content:center;">
+                  <span class="ms" style="font-size:14px;">check_circle</span> تقارن زانو ۹۸٪ — بدون والگوس
+                </div>
+              </div>
+            </div>
+            <div class="stack">
+              <div class="card-outlined">
+                <span class="ms" style="color:var(--primary);">center_focus_strong</span>
+                <div>
+                  <h4>تشخیص خطای والگوس زانو و عمق اسکات</h4>
+                  <p>اندازه‌گیری دقیق زوایای مفاصل زانو، لگن و ستون فقرات با هشدار فوری هنگام افت فرم.</p>
+                </div>
+              </div>
+              <div class="card-outlined">
+                <span class="ms" style="color:var(--secondary);">smart_toy</span>
+                <div>
+                  <h4>تشخیص خودکار حرکت بدون لمس صفحه (Zero-Touch AI)</h4>
+                  <p>شناسایی خودکار نوع حرکت، شمارش تکرار و تولید نقشه حرارتی مفاصل (Heatmap SVG) بدون نیاز به لمس گوشی.</p>
+                </div>
+              </div>
+            </div>
+            <div class="kpi-row">
+              <div class="kpi-tile"><strong>33</strong><small>نقطه ردیابی اسکلت</small></div>
+              <div class="kpi-tile"><strong style="font-size:14px;">Real-Time</strong><small>پردازش زنده مرورگر</small></div>
+              <div class="kpi-tile"><strong style="font-family:var(--font-body)">رایگان</strong><small>نیاز به سخت‌افزار</small></div>
+            </div>
+          </div>
+          <div class="page-foot">
+            <span>Camera Form Check Lab</span>
+            <span dir="ltr" style="font-family:var(--font-mono);">Biomechanics AI</span>
+          </div>
+        </div>
+      `
+    },
+    {
+      id: 5,
+      title: 'باشگاه هوشمند و اسکن خودکار InBody',
+      html: `
+        <div class="page-inner">
+          <div class="page-head">
+            <span class="badge badge-secondary">فصل ۴ — Smart Gym &amp; InBody OCR</span>
+            <span class="badge-num" dir="ltr">05 / 14</span>
+          </div>
+          <div class="page-body">
+            <h2 class="page-title">اسکن برگه InBody + اتصال هوشمند به دستگاه‌های باشگاه</h2>
+            <div class="card-elevated">
+              <div class="card-elevated-head">
+                <h3><span class="ms" style="color:var(--secondary);">document_scanner</span> InBody OCR &amp; Smart Machine</h3>
+                <span class="badge-num" dir="ltr">LP-01 MATRIX</span>
+              </div>
+              <div class="grid-2">
+                <div style="padding:8px 10px;border-radius:6px;background:var(--surface-low);border:1px solid var(--outline-variant);">
+                  <span style="font-size:11px;color:var(--outline);display:block;">توده عضلانی (SMM)</span>
+                  <b dir="ltr" style="display:inline-block;font-family:var(--font-mono);font-size:13px;color:var(--secondary);">38.4 kg (+2.1)</b>
+                </div>
+                <div style="padding:8px 10px;border-radius:6px;background:var(--surface-low);border:1px solid var(--outline-variant);">
+                  <span style="font-size:11px;color:var(--outline);display:block;">درصد چربی (PBF)</span>
+                  <b dir="ltr" style="display:inline-block;font-family:var(--font-mono);font-size:13px;color:var(--primary);">13.2% (-2.8%)</b>
+                </div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;padding-top:4px;border-top:1px solid var(--outline-variant);">
+                <span style="color:var(--on-surface-variant);">گرم‌کردن پیشنهادی پرس پا:</span>
+                <span dir="ltr" style="font-family:var(--font-mono);color:var(--secondary);">60kg → 100kg → 140kg</span>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="card-outlined">
+                <span class="ms" style="color:var(--secondary);">qr_code_scanner</span>
+                <div>
+                  <h4>اسکنر InBody OCR</h4>
+                  <p>استخراج خودکار وزن، عضله، چربی و BMR از برگه بدون تایپ دستی.</p>
+                </div>
+              </div>
+              <div class="card-outlined">
+                <span class="ms" style="color:var(--primary);">trending_up</span>
+                <div>
+                  <h4>نمودار تغییرات بیومتریک</h4>
+                  <p>محاسبه دلتای بین اسکن‌ها برای اثبات ملموس نتیجه مربیگری.</p>
+                </div>
+              </div>
+              <div class="card-outlined">
+                <span class="ms" style="color:var(--tertiary);">precision_manufacturing</span>
+                <div>
+                  <h4>رجیستری دستگاه‌های باشگاه</h4>
+                  <p>تعریف کد اختصاصی و QR برای دستگاه‌های Matrix و Technogym.</p>
+                </div>
+              </div>
+              <div class="card-outlined">
+                <span class="ms" style="color:var(--secondary);">local_fire_department</span>
+                <div>
+                  <h4>ست گرم‌کردن خودکار</h4>
+                  <p>محاسبه هوشمند وزنه‌های Warmup بر اساس رکورد ثبت‌شده شاگرد.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="page-foot">
+            <span>Smart Machines &amp; Biometric Tracking</span>
+            <span dir="ltr" style="font-family:var(--font-mono);">Smart Gym</span>
+          </div>
+        </div>
+      `
+    },
+    {
+      id: 6,
+      title: 'تغذیه بالینی و استودیو مکمل (Supplement Studio)',
+      html: `
+        <div class="page-inner">
+          <div class="page-head">
+            <span class="badge badge-primary">فصل ۵ — تغذیه و استودیو مکمل</span>
+            <span class="badge-num" dir="ltr">06 / 14</span>
+          </div>
+          <div class="page-body">
+            <h2 class="page-title">مهندسی متابولیسم و پروتکل زمان‌بندی مکمل</h2>
+            <div class="card-elevated">
+              <div class="card-elevated-head">
+                <h3><span class="ms" style="color:var(--primary);">schedule</span> تایم‌لاین مکمل امروز</h3>
+                <span class="badge badge-secondary" dir="ltr"><span class="ms" style="font-size:14px;">check_circle</span> STACK SAFE</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:14px;">
+                <div style="position:relative;width:74px;height:74px;flex-shrink:0;">
+                  <svg viewBox="0 0 100 100" style="width:100%;height:100%;transform:rotate(-90deg);" aria-hidden="true">
+                    <circle cx="50" cy="50" r="40" fill="none" stroke="#303034" stroke-width="10"/>
+                    <circle cx="50" cy="50" r="40" fill="none" stroke="#8B5CF6" stroke-width="10" stroke-dasharray="115 251" stroke-dashoffset="0"/>
+                    <circle cx="50" cy="50" r="40" fill="none" stroke="#A3E635" stroke-width="10" stroke-dasharray="85 251" stroke-dashoffset="-118"/>
+                    <circle cx="50" cy="50" r="40" fill="none" stroke="#38BDF8" stroke-width="10" stroke-dasharray="45 251" stroke-dashoffset="-206"/>
+                  </svg>
+                  <div style="position:absolute;inset:0;display:grid;place-items:center;font-family:var(--font-mono);font-size:13px;font-weight:700;" dir="ltr">2650</div>
+                </div>
+                <div style="flex:1;display:flex;flex-direction:column;gap:4px;">
+                  <div style="display:flex;justify-content:space-between;font-size:12px;">
+                    <span style="color:var(--on-surface-variant);">پایبندی پروتکل</span>
+                    <span style="font-family:var(--font-mono);font-weight:700;color:var(--secondary);">۹۵٪</span>
+                  </div>
+                  <p style="font-size:11.5px;color:var(--outline);">تداخل دارویی و مکملی بررسی شد</p>
+                </div>
+              </div>
+              <div style="border-top:1px solid var(--outline-variant);padding-top:6px;">
+                <div class="sched-row">
+                  <span style="display:flex;align-items:center;gap:6px;"><span class="ms" style="font-size:16px;color:var(--tertiary);">wb_sunny</span> امگا۳ + D3</span>
+                  <span class="time" dir="ltr">08:00</span>
+                </div>
+                <div class="sched-row">
+                  <span style="display:flex;align-items:center;gap:6px;"><span class="ms" style="font-size:16px;color:var(--secondary);">bolt</span> کراتین 5g</span>
+                  <span class="time" dir="ltr">16:30</span>
+                </div>
+                <div class="sched-row">
+                  <span style="display:flex;align-items:center;gap:6px;"><span class="ms" style="font-size:16px;color:var(--primary);">bedtime</span> منیزیم بیس‌گلیسینات</span>
+                  <span class="time" dir="ltr">22:00</span>
+                </div>
+              </div>
+            </div>
+            <div class="stack">
+              <div class="card-outlined">
+                <span class="ms" style="color:var(--primary);">pie_chart</span>
+                <div>
+                  <h4>تفکیک ماکروها و کالری روز تمرین / استراحت</h4>
+                  <p>تنظیم دقیق پروتئین، کربوهیدرات، چربی و الگوهای غذایی متناسب با فاز کات یا حجم.</p>
+                </div>
+              </div>
+              <div class="card-outlined">
+                <span class="ms" style="color:var(--secondary);">medication</span>
+                <div>
+                  <h4>فیلتر ایمنی بالینی و استودیو مکمل</h4>
+                  <p>هشدار خودکار الگوهای پرخطر غذایی + دوز متفاوت روز تمرین/استراحت و تحلیل تداخل‌ها.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="page-foot">
+            <span>تغذیه و متابولیسم</span>
+            <span dir="ltr" style="font-family:var(--font-mono);">Nutrition Studio</span>
+          </div>
+        </div>
+      `
+    },
+    {
+      id: 7,
+      title: 'هاب ورزش‌های استقامتی و اتصال Strava',
+      html: `
+        <div class="page-inner">
+          <div class="page-head">
+            <span class="badge badge-tertiary">فصل ۶ — Endurance Hub</span>
+            <span class="badge-num" dir="ltr">07 / 14</span>
+          </div>
+          <div class="page-body">
+            <h2 class="page-title">هاب اختصاصی دوندگان، دوچرخه‌سواران و تری‌اتلت‌ها</h2>
+            <div class="card-elevated">
+              <div class="card-elevated-head">
+                <h3 style="color:var(--strava-orange);"><span style="width:9px;height:9px;border-radius:50%;background:var(--strava-orange);display:inline-block;"></span> Strava Live Sync</h3>
+                <span class="badge badge-secondary" dir="ltr">ACWR: 1.12 OPTIMAL</span>
+              </div>
+              <div class="kpi-row">
+                <div class="kpi-tile"><strong dir="ltr" style="color:var(--on-surface);font-size:14px;">12.4 km</strong><small>مسافت امروز</small></div>
+                <div class="kpi-tile"><strong dir="ltr" style="color:var(--secondary);font-size:14px;">4:32 /km</strong><small>میانگین پیس</small></div>
+                <div class="kpi-tile"><strong dir="ltr" style="color:var(--error);font-size:14px;">158 bpm</strong><small>ضربان قلب</small></div>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;font-size:11px;padding-top:4px;">
+                <span style="color:var(--on-surface-variant);display:flex;align-items:center;gap:4px;"><span class="ms" style="font-size:15px;color:var(--tertiary);">footprint</span> کفش:</span>
+                <div style="flex:1;height:6px;background:var(--surface-highest);border-radius:99px;overflow:hidden;">
+                  <div style="width:58%;height:100%;background:var(--tertiary);"></div>
+                </div>
+                <span dir="ltr" style="font-family:var(--font-mono);color:var(--tertiary);">340 / 600 km</span>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="card-outlined">
+                <span class="ms" style="color:var(--strava-orange);">sync</span>
+                <div>
+                  <h4>همگام‌سازی دوطرفه Strava</h4>
+                  <p>دریافت خودکار مسافت، ضربان قلب، پیس، ارتفاع و توان از حساب ورزشکار.</p>
+                </div>
+              </div>
+              <div class="card-outlined">
+                <span class="ms" style="color:var(--secondary);">analytics</span>
+                <div>
+                  <h4>محاسبه علمی ACWR</h4>
+                  <p>پایش نسبت بار حاد به مزمن برای پیشگیری از بیش‌تمرینی و آسیب.</p>
+                </div>
+              </div>
+              <div class="card-outlined">
+                <span class="ms" style="color:var(--primary);">footprint</span>
+                <div>
+                  <h4>پایش استهلاک کفش</h4>
+                  <p>ثبت کیلومتر کارکرد هر جفت کفش و هشدار زمان تعویض قبل از آسیب.</p>
+                </div>
+              </div>
+              <div class="card-outlined">
+                <span class="ms" style="color:var(--tertiary);">flag</span>
+                <div>
+                  <h4>تقویم فصل و مسابقات</h4>
+                  <p>برنامه‌ریزی مسابقات هدف و تیپرینگ (Tapering) دقیق تا روز مسابقه.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="page-foot">
+            <span>ورزش‌های استقامتی</span>
+            <span dir="ltr" style="font-family:var(--font-mono);">Endurance Hub</span>
+          </div>
+        </div>
+      `
+    },
+    {
+      id: 8,
+      title: 'دستیار هوش مصنوعی مربی (AI Copilot)',
+      html: `
+        <div class="page-inner">
+          <div class="page-head">
+            <span class="badge badge-primary">فصل ۷ — هوش مصنوعی کاربردی</span>
+            <span class="badge-num" dir="ltr">08 / 14</span>
+          </div>
+          <div class="page-body">
+            <h2 class="page-title">فلسفه ما: «هوش مصنوعی پیشنهاد می‌دهد، مربی تصمیم می‌گیرد»</h2>
+            <div class="card-elevated">
+              <div class="card-elevated-head">
+                <h3><span class="ms" style="color:var(--primary);">auto_awesome</span> FormaDock AI Copilot</h3>
+                <span class="badge badge-secondary" dir="ltr">FALLBACK READY</span>
+              </div>
+              <div style="padding:8px 10px;border-radius:6px;background:var(--surface-low);font-size:11.5px;color:var(--on-surface-variant);">
+                «برنامه ۴ روزه هایپرتروفی برای شاگرد با سابقه دیسک کمر و دسترسی به باشگاه کامل بنویس»
+              </div>
+              <div style="padding:8px 10px;border-radius:6px;background:var(--secondary-container);color:var(--on-secondary-container);display:flex;justify-content:space-between;align-items:center;font-size:11.5px;">
+                <span>✓ پیش‌نویس ایمن آماده شد</span>
+                <span style="font-weight:700;">تایید و ارسال مربی</span>
+              </div>
+            </div>
+            <div class="stack">
+              <div class="card-outlined">
+                <span class="ms" style="color:var(--secondary);">bolt</span>
+                <div>
+                  <h4>تولید پیش‌نویس برنامه تمرینی و تغذیه در ثانیه</h4>
+                  <p>بر اساس سن، سابقه، آسیب‌ها، تجهیزات و هدف شاگرد، پیش‌نویس ساختاریافته می‌سازد تا شما بازبینی کنید.</p>
+                </div>
+              </div>
+              <div class="card-outlined">
+                <span class="ms" style="color:var(--primary);">fact_check</span>
+                <div>
+                  <h4>تحلیل هوشمند فرم‌های ارزیابی شاگردان</h4>
+                  <p>خلاصه‌سازی نقاط ضعف، محدودیت‌های حرکتی و نکات کلیدی پرسش‌نامه ورودی ورزشکار.</p>
+                </div>
+              </div>
+              <div class="card-outlined">
+                <span class="ms" style="color:var(--tertiary);">hub</span>
+                <div>
+                  <h4>معماری چندمدلی پایدار (Fallback Chain)</h4>
+                  <p>اتصال هوشمند به مدل‌های پیشرفته با زنجیره جایگزینی خودکار و بدون هزینه API پنهان برای مربی.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="page-foot">
+            <span>دستیار هوشمند</span>
+            <span dir="ltr" style="font-family:var(--font-mono);">AI Copilot</span>
+          </div>
+        </div>
+      `
+    },
+    {
+      id: 9,
+      title: 'اپلیکیشن شاگرد، چت و کارت‌های وایرال',
+      html: `
+        <div class="page-inner">
+          <div class="page-head">
+            <span class="badge badge-secondary">فصل ۸ — تجربه شاگرد و برندینگ مربی</span>
+            <span class="badge-num" dir="ltr">09 / 14</span>
+          </div>
+          <div class="page-body">
+            <h2 class="page-title">وب‌اپ فوق‌سبک آفلاین + موتور جذب شاگرد در اینستاگرام</h2>
+            <div class="card-elevated" style="flex-direction:row;align-items:center;gap:14px;">
+              <div style="width:82px;height:110px;border-radius:10px;border:2px solid var(--secondary);background:var(--surface-low);padding:7px;display:flex;flex-direction:column;justify-content:space-between;flex-shrink:0;text-align:center;">
+                <span dir="ltr" style="font-family:var(--font-mono);font-size:8px;color:var(--secondary);">1080×1920</span>
+                <div>
+                  <strong style="font-family:var(--font-mono);font-size:16px;color:var(--on-surface);display:block;">PR!</strong>
+                  <small style="font-size:9px;color:var(--primary);">اسکات ۱۴۰ کیلو</small>
+                </div>
+                <span style="font-size:8px;background:var(--secondary);color:var(--on-secondary);border-radius:4px;padding:2px;font-weight:700;">Coach Brand</span>
+              </div>
+              <div style="flex:1;display:flex;flex-direction:column;gap:6px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <b style="font-size:13px;">پلیر زنده تمرین شاگرد</b>
+                  <span class="badge-num" dir="ltr">⏱ 01:15</span>
+                </div>
+                <p style="font-size:11.6px;color:var(--on-surface-variant);line-height:1.6;">
+                  شاگرد بدون نیاز به اپ‌استور با یک لمس اپ را نصب می‌کند، آفلاین تمرین را ثبت می‌کند و پایان جلسه استوری برند شما را به اشتراک می‌گذارد!
+                </p>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="card-outlined">
+                <span class="ms" style="color:var(--secondary);">timer</span>
+                <div>
+                  <h4>پلیر زنده + تایمر صوتی</h4>
+                  <p>ثبت ست به ست وزنه‌ها و آلارم صوتی پایان استراحت.</p>
+                </div>
+              </div>
+              <div class="card-outlined">
+                <span class="ms" style="color:var(--primary);">chat</span>
+                <div>
+                  <h4>چت مستقیم و Web Push</h4>
+                  <p>گفتگوی اختصاصی و اعلان فوری بدون شلوغی پیام‌رسان‌ها.</p>
+                </div>
+              </div>
+              <div class="card-outlined">
+                <span class="ms" style="color:var(--tertiary);">photo_camera</span>
+                <div>
+                  <h4>کارت استوری ۱۰۸۰×۱۹۲۰</h4>
+                  <p>ساخت خودکار کارت رکورد با برند مربی برای تبلیغ ارگانیک.</p>
+                </div>
+              </div>
+              <div class="card-outlined">
+                <span class="ms" style="color:var(--secondary);">wifi_off</span>
+                <div>
+                  <h4>آفلاین کامل (Offline-First)</h4>
+                  <p>اجرا در زیرزمین باشگاه بدون اینترنت و همگام‌سازی خودکار.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="page-foot">
+            <span>وب‌اپلیکیشن شاگرد</span>
+            <span dir="ltr" style="font-family:var(--font-mono);">PWA Athlete App</span>
+          </div>
+        </div>
+      `
+    },
+    {
+      id: 10,
+      title: 'مدیریت باشگاه‌ها، شعب و تیم مربیان',
+      html: `
+        <div class="page-inner">
+          <div class="page-head">
+            <span class="badge badge-secondary">فصل ۹ — سازمان‌ها و باشگاه‌های چندشعبه‌ای</span>
+            <span class="badge-num" dir="ltr">10 / 14</span>
+          </div>
+          <div class="page-body">
+            <h2 class="page-title">مقیاس‌پذیر از مربی تکی تا هولدینگ باشگاهی</h2>
+            <div class="card-elevated">
+              <div class="card-elevated-head">
+                <h3><span class="ms" style="color:var(--secondary);">apartment</span> ساختار سازمانی و شعب (RBAC)</h3>
+                <span class="badge-num" dir="ltr">UP TO 25 BRANCHES</span>
+              </div>
+              <div class="kpi-row">
+                <div class="kpi-tile"><strong style="font-family:var(--font-body);font-size:13px;color:var(--secondary);">مدیر مجموعه</strong><small>کنترل کل شعب</small></div>
+                <div class="kpi-tile"><strong style="font-family:var(--font-body);font-size:13px;color:var(--primary);">تیم مربیان</strong><small>تا ۱۰۰ مربی</small></div>
+                <div class="kpi-tile"><strong style="font-family:var(--font-body);font-size:13px;color:var(--tertiary);">پذیرش (Desk)</strong><small>ثبت‌نام و حضور</small></div>
+              </div>
+            </div>
+            <div class="stack">
+              <div class="card-outlined">
+                <span class="ms" style="color:var(--secondary);">store</span>
+                <div>
+                  <h4>مدیریت شعب متعدد (Multi-Branch)</h4>
+                  <p>تعریف تا ۲۵ شعبه مجزا با تفکیک اعضا، مربیان و ظرفیت‌ها در یک داشبورد مرکزی.</p>
+                </div>
+              </div>
+              <div class="card-outlined">
+                <span class="ms" style="color:var(--primary);">admin_panel_settings</span>
+                <div>
+                  <h4>سطوح دسترسی دقیق (RBAC) و امنیت سازمانی</h4>
+                  <p>تفکیک نقش مدیر، مربی، پذیرش و پشتیبانی با رمزنگاری PBKDF2 و دیتابیس SQLite / PostgreSQL.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="page-foot">
+            <span>مدیریت باشگاه‌ها</span>
+            <span dir="ltr" style="font-family:var(--font-mono);">Multi-Branch Gym</span>
+          </div>
+        </div>
+      `
+    },
+    {
+      id: 11,
+      title: 'چالش‌ها، چک‌این هفتگی، پرونده و خروجی رسمی',
+      html: `
+        <div class="page-inner">
+          <div class="page-head">
+            <span class="badge badge-primary">فصل ۱۰ — تعامل، پرونده و برندینگ مربی</span>
+            <span class="badge-num" dir="ltr">11 / 14</span>
+          </div>
+          <div class="page-body">
+            <h2 class="page-title">چالش‌های گروهی، چک‌این هفتگی و خروجی چاپی با QR اختصاصی</h2>
+            <div class="card-elevated">
+              <div class="card-elevated-head">
+                <h3><span class="ms" style="color:var(--primary);">emoji_events</span> چالش ۳۰ روزه ثبات + چک‌این</h3>
+                <span class="badge badge-secondary" dir="ltr">HEALTH GRADE: A+</span>
+              </div>
+              <div class="grid-2">
+                <div style="padding:8px 10px;border-radius:6px;background:var(--surface-low);border:1px solid var(--outline-variant);">
+                  <b style="font-size:12px;display:block;color:var(--on-surface);">مقایسه قبل و بعد</b>
+                  <small style="font-size:11px;color:var(--outline);">ثبت تصاویر هفته ۱ تا ۱۲ در پرونده</small>
+                </div>
+                <div style="padding:8px 10px;border-radius:6px;background:var(--surface-low);border:1px solid var(--outline-variant);">
+                  <b style="font-size:12px;display:block;color:var(--secondary);">چاپ رسمی + QR کد</b>
+                  <small style="font-size:11px;color:var(--outline);">خروجی PDF تمرینی/تغذیه + واتساپ</small>
+                </div>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="card-outlined">
+                <span class="ms" style="color:var(--primary);">military_tech</span>
+                <div>
+                  <h4>چالش‌ها و امتیاز سلامت</h4>
+                  <p>ساخت چالش‌های انگیزشی، نمایش Health Grade و حفظ استریک هفتگی.</p>
+                </div>
+              </div>
+              <div class="card-outlined">
+                <span class="ms" style="color:var(--secondary);">straighten</span>
+                <div>
+                  <h4>چک‌این هفتگی و سایز بدن</h4>
+                  <p>ثبت وزن و اندازه‌گیری‌ها توسط شاگرد با نوتیفیکیشن آنی برای مربی.</p>
+                </div>
+              </div>
+              <div class="card-outlined">
+                <span class="ms" style="color:var(--tertiary);">folder_open</span>
+                <div>
+                  <h4>بایگانی اسناد و فایل‌ها</h4>
+                  <p>آپلود و نگهداری آزمایش‌ها، PDFها و مدارک پزشکی در پرونده شاگرد.</p>
+                </div>
+              </div>
+              <div class="card-outlined">
+                <span class="ms" style="color:var(--primary);">translate</span>
+                <div>
+                  <h4>چندزبانه‌بودن بومی</h4>
+                  <p>پشتیبانی کامل از فارسی، انگلیسی و زبان‌های بین‌المللی.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="page-foot">
+            <span>پرونده و تعامل شاگرد</span>
+            <span dir="ltr" style="font-family:var(--font-mono);">Check-ins &amp; Exports</span>
+          </div>
+        </div>
+      `
+    },
+    {
+      id: 12,
+      title: 'پلن‌ها، کیف پول، پک ظرفیت و پشتیبانی ۲۴/۷',
+      html: `
+        <div class="page-inner">
+          <div class="page-head">
+            <span class="badge badge-tertiary">فصل ۱۱ — اشتراک، کیف پول و پشتیبانی</span>
+            <span class="badge-num" dir="ltr">12 / 14</span>
+          </div>
+          <div class="page-body">
+            <h2 class="page-title">۱۴ روز تست رایگان + کیف پول تومانی و پک‌های انعطاف‌پذیر</h2>
+            <div class="grid-2">
+              <div class="plan-card">
+                <b>Basic / Trial <em>تا ۵ شاگرد</em></b>
+                <span>شروع سریع مربیان، ۱ مربی، ۱۰۰ مگابایت فضا، تمرین‌ساز و وب‌اپ شاگرد.</span>
+              </div>
+              <div class="plan-card featured">
+                <b>Professional ★ <em>تا ۳۰ شاگرد</em></b>
+                <span>محبوب‌ترین پلن مربیان تکی؛ ۲ گیگابایت فضا، AI Copilot، تغذیه و استودیو مکمل.</span>
+              </div>
+              <div class="plan-card">
+                <b>Elite &amp; Passes <em>تا ۵۰۰ شاگرد</em></b>
+                <span>مخصوص مربیان پرمخاطب (پاس‌های ۳، ۶ و ۱۲ ماهه)، ۵ گیگابایت فضا و امکانات کامل.</span>
+              </div>
+              <div class="plan-card featured">
+                <b>Gym Studio / Chain <em>۱۵۰ تا ۳۰۰۰ عضو</em></b>
+                <span>تا ۲۵ شعبه و ۱۰۰ مربی، پنل پذیرش، دستگاه‌های هوشمند و فضای ابری اختصاصی.</span>
+              </div>
+            </div>
+            <div class="stack">
+              <div class="card-outlined">
+                <span class="ms" style="color:var(--tertiary);">account_balance_wallet</span>
+                <div>
+                  <h4>کیف پول تومانی، پک ظرفیت (Seat Packs) و پاس ۳۰ روزه شاگرد</h4>
+                  <p>امکان شارژ کیف پول، خرید پک‌های ۵تایی ظرفیت شاگرد، فعال‌سازی ۳۰ روزه تک‌شاگرد و کد لایسنس.</p>
+                </div>
+              </div>
+              <div class="card-outlined">
+                <span class="ms" style="color:var(--secondary);">support_agent</span>
+                <div>
+                  <h4>مرکز پشتیبانی ۲۴/۷ هوشمند + تیکت انسانی و آکادمی</h4>
+                  <p>پاسخگویی فوری AI و تیکت با کد پیگیری در <span dir="ltr" style="font-family:var(--font-mono);">/support</span> و آموزش در <span dir="ltr" style="font-family:var(--font-mono);">/guide</span></p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="page-foot">
+            <span>پلن‌ها و پشتیبانی</span>
+            <span dir="ltr" style="font-family:var(--font-mono);">Billing &amp; Support</span>
+          </div>
+        </div>
+      `
+    },
+    {
+      id: 13,
+      title: 'معماری فنی، امنیت و اعتماد سازمانی',
+      html: `
+        <div class="page-inner">
+          <div class="page-head">
+            <span class="badge badge-primary">فصل ۱۲ — زیرساخت و امنیت داده</span>
+            <span class="badge-num" dir="ltr">13 / 14</span>
+          </div>
+          <div class="page-body">
+            <h2 class="page-title">سریع، سبک، رمزنگاری‌شده و آماده مقیاس جهانی</h2>
+            <p class="page-lead">
+              اطلاعات شاگردان و برنامه‌های اختصاصی شما سرمایه حرفه‌ای شماست. FormaDock با معماری مدرن بدون سربار برای سرعت و امنیت حداکثری ساخته شده است.
+            </p>
+            <div class="grid-2">
+              <div class="card-outlined">
+                <span class="ms" style="color:var(--secondary);">bolt</span>
+                <div>
+                  <h4>سرعت و پایداری فوق‌العاده</h4>
+                  <p>هسته بهینه بدون وابستگی‌های سنگین، لود آنی روی موبایل و مصرف ناچیز اینترنت.</p>
+                </div>
+              </div>
+              <div class="card-outlined">
+                <span class="ms" style="color:var(--primary);">lock</span>
+                <div>
+                  <h4>امنیت حساب و نشست‌ها</h4>
+                  <p>هش رمزعبور با PBKDF2، کنترل نشست‌های فعال، ابطال دسترسی سایر دستگاه‌ها و CSP سخت‌گیرانه.</p>
+                </div>
+              </div>
+              <div class="card-outlined">
+                <span class="ms" style="color:var(--tertiary);">storage</span>
+                <div>
+                  <h4>بکاپ خودکار و دیتابیس دوگانه</h4>
+                  <p>پشتیبانی از SQLite، PostgreSQL و Cloudflare D1 با اسنپ‌شات خودکار هر ۶ ساعت.</p>
+                </div>
+              </div>
+              <div class="card-outlined">
+                <span class="ms" style="color:var(--secondary);">install_mobile</span>
+                <div>
+                  <h4>PWA + اپلیکیشن اندروید (TWA)</h4>
+                  <p>قابل اجرا روی وب، نصب فوری روی iOS/Android و آماده انتشار در فروشگاه‌ها.</p>
+                </div>
+              </div>
+            </div>
+            <div class="kpi-row">
+              <div class="kpi-tile"><strong dir="ltr">PBKDF2</strong><small>امنیت رمزنگاری</small></div>
+              <div class="kpi-tile"><strong dir="ltr">6h</strong><small>بکاپ خودکار ابری</small></div>
+              <div class="kpi-tile"><strong dir="ltr">99.9%</strong><small>پایداری سرویس</small></div>
+            </div>
+          </div>
+          <div class="page-foot">
+            <span>زیرساخت و امنیت</span>
+            <span dir="ltr" style="font-family:var(--font-mono);">Security &amp; Scale</span>
+          </div>
+        </div>
+      `
+    },
+    {
+      id: 14,
+      title: 'جلد پشت: همین حالا شروع کنید',
+      isCover: true,
+      html: `
+        <div class="page-inner cover-page">
+          <div class="page-head">
+            <span class="badge badge-secondary">گام بعدی شما</span>
+            <span class="badge-num" dir="ltr">14 / 14</span>
+          </div>
+          <div class="cover-hero">
+            <h2 class="cover-title">
+              آماده‌اید مربیگری خود را<br>
+              <span>به سطح بعدی ببرید؟</span>
+            </h2>
+            <p class="page-lead">
+              همین الان با ۱۴ روز تست رایگان وارد محیط واقعی FormaDock شوید، اولین برنامه را بسازید یا راهنمای گام‌به‌گام را ببینید.
+            </p>
+            <div class="grid-2" style="width:100%;">
+              <a class="btn btn-acc" href="/app" style="justify-content:center;padding:12px;"><span class="ms">rocket_launch</span> ورود به اپلیکیشن</a>
+              <a class="btn btn-primary" href="/shop" style="justify-content:center;padding:12px;"><span class="ms">shopping_cart</span> مشاهده فروشگاه و پلن‌ها</a>
+              <a class="btn" href="/guide" style="justify-content:center;padding:11px;"><span class="ms">menu_book</span> راهنمای گام‌به‌گام</a>
+              <a class="btn" href="/support" style="justify-content:center;padding:11px;"><span class="ms">support_agent</span> پشتیبانی ۲۴ ساعته</a>
+            </div>
+            <div class="card-elevated" style="flex-direction:row;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;width:100%;">
+              <div>
+                <b style="font-size:12.5px;display:block;">ارسال این دفترچه برای همکاران</b>
+                <span style="font-size:11px;color:var(--outline);" id="shareUrlLabel"></span>
+              </div>
+              <button class="btn btn-acc" data-action="copy" style="padding:8px 14px;"><span class="ms" style="font-size:16px;">link</span> کپی لینک بروشور</button>
+            </div>
+          </div>
+          <div class="page-foot">
+            <span>FormaDock — Hybrid Athletic OS</span>
+            <button class="btn" data-action="restart" style="padding:4px 10px;font-size:11px;"><span class="ms" style="font-size:14px;">restart_alt</span> بازگشت به جلد اول</button>
+          </div>
+        </div>
+      `
+    }
+  ];
+
+  let spreadIndex = 0;
+  let soundEnabled = true;
+  let isAnimating = false;
+  let audioCtx = null;
+
+  const bookEl = document.getElementById('book');
+  const pageLabelEl = document.getElementById('pageLabel');
+  const dotsEl = document.getElementById('dots');
+  const btnPrev = document.getElementById('btnPrev');
+  const btnNext = document.getElementById('btnNext');
+  const btnPrevFoot = document.getElementById('btnPrevFoot');
+  const btnNextFoot = document.getElementById('btnNextFoot');
+  const btnSound = document.getElementById('btnSound');
+  const soundIcon = document.getElementById('soundIcon');
+  const btnShare = document.getElementById('btnShare');
+  const btnPrint = document.getElementById('btnPrint');
+  const btnToc = document.getElementById('btnToc');
+  const btnCloseToc = document.getElementById('btnCloseToc');
+  const tocModal = document.getElementById('tocModal');
+  const tocList = document.getElementById('tocList');
+  const toastEl = document.getElementById('toast');
+  const printAllEl = document.getElementById('printAll');
+  const stageEl = document.getElementById('stage');
+
+  const isMobile = () => window.innerWidth <= 960;
+
+  function getSpreads() {
+    return [[0], [1, 2], [3, 4], [5, 6], [7, 8], [9, 10], [11, 12], [13]];
+  }
+
+  function maxIndex() {
+    return isMobile() ? PAGES.length - 1 : getSpreads().length - 1;
+  }
+
+  function pageIndexToViewIndex(pageIdx) {
+    if (isMobile()) return Math.max(0, Math.min(PAGES.length - 1, pageIdx));
+    const spreads = getSpreads();
+    for (let i = 0; i < spreads.length; i++) {
+      if (spreads[i].includes(pageIdx)) return i;
+    }
+    return 0;
+  }
+
+  function currentFirstPageIdx() {
+    return isMobile() ? spreadIndex : getSpreads()[spreadIndex][0];
+  }
+
+  function playFlipSound() {
+    if (!soundEnabled) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      const duration = 0.14;
+      const bufSize = Math.floor(audioCtx.sampleRate * duration);
+      const buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < bufSize; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.sin((i / bufSize) * Math.PI) * 0.08;
+      }
+      const src = audioCtx.createBufferSource();
+      src.buffer = buf;
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.value = 1400;
+      src.connect(filter);
+      filter.connect(audioCtx.destination);
+      src.start();
+    } catch {}
+  }
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => toastEl.classList.remove('show'), 2400);
+  }
+
+  function copyBrochureLink() {
+    const cleanUrl = window.location.origin + window.location.pathname;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(cleanUrl).then(() => {
+        showToast('لینک بروشور کپی شد: ' + cleanUrl);
+      }).catch(() => fallbackCopy(cleanUrl));
+    } else {
+      fallbackCopy(cleanUrl);
+    }
+  }
+
+  function fallbackCopy(txt) {
+    const ta = document.createElement('textarea');
+    ta.value = txt;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); showToast('لینک بروشور کپی شد!'); } catch {}
+    document.body.removeChild(ta);
+  }
+
+  function renderBook() {
+    const mobile = isMobile();
+    const totalViews = maxIndex() + 1;
+    spreadIndex = Math.max(0, Math.min(maxIndex(), spreadIndex));
+
+    bookEl.innerHTML = '';
+    if (mobile) {
+      bookEl.classList.add('single-cover');
+      const slot = document.createElement('div');
+      slot.className = 'page-slot';
+      slot.innerHTML = PAGES[spreadIndex].html;
+      bookEl.appendChild(slot);
+      pageLabelEl.textContent = `صفحه ${spreadIndex + 1} از ${PAGES.length}`;
+    } else {
+      const pair = getSpreads()[spreadIndex];
+      bookEl.classList.toggle('single-cover', pair.length === 1);
+      pair.forEach((pIdx) => {
+        const slot = document.createElement('div');
+        slot.className = 'page-slot';
+        slot.innerHTML = PAGES[pIdx].html;
+        bookEl.appendChild(slot);
+      });
+      if (pair.length === 1) {
+        pageLabelEl.textContent = pair[0] === 0 ? `جلد رو — ۱ از ${PAGES.length}` : `جلد پشت — ${PAGES.length} از ${PAGES.length}`;
+      } else {
+        pageLabelEl.textContent = `صفحه ${pair[0] + 1} و ${pair[1] + 1} از ${PAGES.length}`;
+      }
+    }
+
+    const urlLbl = bookEl.querySelector('#shareUrlLabel');
+    if (urlLbl) urlLbl.textContent = window.location.origin + window.location.pathname;
+
+    const atStart = spreadIndex === 0;
+    const atEnd = spreadIndex === maxIndex();
+    btnPrev.disabled = atStart;
+    btnPrevFoot.disabled = atStart;
+    btnNext.disabled = atEnd;
+    btnNextFoot.disabled = atEnd;
+
+    dotsEl.innerHTML = '';
+    for (let i = 0; i < totalViews; i++) {
+      const d = document.createElement('button');
+      d.className = 'dot' + (i === spreadIndex ? ' active' : '');
+      d.setAttribute('aria-label', `رفتن به بخش ${i + 1}`);
+      d.addEventListener('click', () => goTo(i));
+      dotsEl.appendChild(d);
+    }
+
+    const activePageNum = currentFirstPageIdx() + 1;
+    try { history.replaceState(null, '', '#page-' + activePageNum); } catch {}
+  }
+
+  function animateFlip(direction, targetIdx) {
+    if (isAnimating || targetIdx === spreadIndex) return;
+    isAnimating = true;
+    playFlipSound();
+
+    const mobile = isMobile();
+    const overlay = document.createElement('div');
+    overlay.className = 'flip-overlay' + (mobile ? ' single-mode' : '');
+
+    const frontFace = document.createElement('div');
+    frontFace.className = 'flip-face';
+    const backFace = document.createElement('div');
+    backFace.className = 'flip-face flip-face-back';
+
+    if (mobile) {
+      frontFace.innerHTML = PAGES[spreadIndex].html;
+      backFace.innerHTML = PAGES[targetIdx].html;
+      overlay.style.left = '0';
+      overlay.style.transformOrigin = direction === 'next' ? 'right center' : 'left center';
+    } else {
+      const curPair = getSpreads()[spreadIndex];
+      const tgtPair = getSpreads()[targetIdx];
+      if (direction === 'next') {
+        frontFace.innerHTML = PAGES[curPair[curPair.length - 1]].html;
+        backFace.innerHTML = PAGES[tgtPair[0]].html;
+        overlay.style.left = '0';
+        overlay.style.transformOrigin = 'right center';
+      } else {
+        frontFace.innerHTML = PAGES[curPair[0]].html;
+        backFace.innerHTML = PAGES[tgtPair[tgtPair.length - 1]].html;
+        overlay.style.right = '0';
+        overlay.style.transformOrigin = 'left center';
+      }
+    }
+
+    overlay.appendChild(frontFace);
+    overlay.appendChild(backFace);
+
+    spreadIndex = targetIdx;
+    renderBook();
+    bookEl.appendChild(overlay);
+
+    const endDeg = direction === 'next' ? 180 : -180;
+    const anim = overlay.animate(
+      [{ transform: 'rotateY(0deg)' }, { transform: `rotateY(${endDeg}deg)` }],
+      { duration: 420, easing: 'cubic-bezier(0.2, 0, 0, 1)' }
+    );
+    anim.onfinish = () => {
+      overlay.remove();
+      isAnimating = false;
+    };
+  }
+
+  function goNext() { if (spreadIndex < maxIndex()) animateFlip('next', spreadIndex + 1); }
+  function goPrev() { if (spreadIndex > 0) animateFlip('prev', spreadIndex - 1); }
+  function goTo(targetViewIdx) {
+    if (targetViewIdx === spreadIndex) return;
+    animateFlip(targetViewIdx > spreadIndex ? 'next' : 'prev', Math.max(0, Math.min(maxIndex(), targetViewIdx)));
+  }
+
+  btnNext.addEventListener('click', goNext);
+  btnNextFoot.addEventListener('click', goNext);
+  btnPrev.addEventListener('click', goPrev);
+  btnPrevFoot.addEventListener('click', goPrev);
+
+  bookEl.addEventListener('click', (e) => {
+    const act = e.target.closest('[data-action]');
+    if (!act) return;
+    const action = act.getAttribute('data-action');
+    if (action === 'next') goNext();
+    else if (action === 'copy') copyBrochureLink();
+    else if (action === 'restart') goTo(0);
+  });
+
+  btnSound.addEventListener('click', () => {
+    soundEnabled = !soundEnabled;
+    soundIcon.textContent = soundEnabled ? 'volume_up' : 'volume_off';
+    showToast(soundEnabled ? 'صدای ورق زدن فعال شد' : 'صدای ورق زدن بی‌صدا شد');
+  });
+
+  btnShare.addEventListener('click', copyBrochureLink);
+
+  btnPrint.addEventListener('click', () => {
+    printAllEl.innerHTML = PAGES.map((p) => `<div class="print-page">${p.html}</div>`).join('');
+    window.print();
+  });
+
+  function openToc() {
+    const curFirst = currentFirstPageIdx();
+    tocList.innerHTML = PAGES.map((p, idx) => `
+      <button class="toc-item ${idx === curFirst ? 'current' : ''}" data-page="${idx}">
+        <small>صفحه ${idx + 1}</small>
+        <b>${p.title}</b>
+      </button>
+    `).join('');
+    tocModal.classList.add('open');
+  }
+
+  btnToc.addEventListener('click', openToc);
+  btnCloseToc.addEventListener('click', () => tocModal.classList.remove('open'));
+  tocModal.addEventListener('click', (e) => {
+    if (e.target === tocModal) tocModal.classList.remove('open');
+    const item = e.target.closest('.toc-item');
+    if (item) {
+      const pIdx = Number(item.getAttribute('data-page'));
+      tocModal.classList.remove('open');
+      goTo(pageIndexToViewIndex(pIdx));
+    }
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); goNext(); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); goPrev(); }
+    else if (e.key === 'Escape') { tocModal.classList.remove('open'); }
+  });
+
+  let touchX = null;
+  stageEl.addEventListener('touchstart', (e) => {
+    if (e.touches.length === 1) touchX = e.touches[0].clientX;
+  }, { passive: true });
+  stageEl.addEventListener('touchend', (e) => {
+    if (touchX === null || e.changedTouches.length !== 1) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    touchX = null;
+    if (Math.abs(dx) < 42) return;
+    if (dx > 0) goNext();
+    else goPrev();
+  }, { passive: true });
+
+  let lastMobile = isMobile();
+  window.addEventListener('resize', () => {
+    const nowMobile = isMobile();
+    if (nowMobile !== lastMobile) {
+      const p = currentFirstPageIdx();
+      lastMobile = nowMobile;
+      spreadIndex = pageIndexToViewIndex(p);
+      renderBook();
+    }
+  });
+
+  const m = (window.location.hash || '').match(/page-(\d+)/);
+  if (m) {
+    const pNum = Math.max(1, Math.min(PAGES.length, Number(m[1]))) - 1;
+    spreadIndex = pageIndexToViewIndex(pNum);
+  }
+
+  renderBook();
+})();
+</script>
+</body>
+</html>

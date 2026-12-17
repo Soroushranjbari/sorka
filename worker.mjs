@@ -183,6 +183,12 @@ export default {
       if (pathname === '/guide' || pathname === '/guide/') {
         return await serveRewrittenAsset(request, env, '/guide.html', { csp: CSP, noCache: true });
       }
+      if (pathname === '/brochure' || pathname === '/brochure/') {
+        return await serveRewrittenAsset(request, env, '/brochure.html', { csp: CSP, noCache: true });
+      }
+      if (pathname === '/articles' || pathname === '/articles/' || pathname === '/resources' || pathname === '/resources/') {
+        return await serveRewrittenAsset(request, env, '/articles.html', { csp: CSP, noCache: true });
+      }
       if (pathname === '/' || pathname === '/shop' || pathname === '/shop/') {
         return await serveRewrittenAsset(request, env, '/shop/index.html', { csp: CSP_SHOP, noCache: true });
       }
