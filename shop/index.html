@@ -4400,12 +4400,29 @@ function boot(){
       ctx.strokeStyle='rgba('+ACC+',.09)';ctx.lineWidth=1;ctx.beginPath();
       for(var i=0;i<=lanes;i++){var y=hy+trackH*Math.pow(i/lanes,1.45);ctx.moveTo(0,y);ctx.lineTo(W,y);}
       ctx.stroke();
-      // Moving track distance & lane markers
-      var step=140,off=((sy*.6)+now*.035)%step;
+      // Moving track distance & lane markers (100M, 200M, 300M, 400M + checkered finish)
+      var step=140, totalOff=(sy*.6)+now*.035, off=totalOff%step, baseIdx=Math.floor(totalOff/step);
+      var DISTS=['100M','200M','300M','400M'];
       ctx.strokeStyle='rgba('+ACC+',.07)';ctx.setLineDash([4,4]);ctx.beginPath();
-      for(var x=-step;x<=W+step;x+=step){
+      for(var idx=-1, x=-step;x<=W+step;x+=step, idx++){
         var tx=x-off, s=(tx-W/2)/W;
         ctx.moveTo(tx+s*60,hy);ctx.lineTo(tx+s*180,H);
+        var dIdx=(((baseIdx+idx)%4)+4)%4;
+        if(W>640){
+          ctx.fillStyle='rgba('+ACC+','+(dIdx===3?.30:.16)+')';
+          ctx.font='700 8px Inter,sans-serif';ctx.textAlign='center';
+          ctx.fillText(DISTS[dIdx],tx+s*72,hy+12);
+        }
+        if(dIdx===3){
+          // Subtle checkered finish line at 400M
+          for(var r=0;r<12;r++){
+            var fy=hy+trackH*(r/12), fh=trackH/12, fx=tx+s*(60+120*(r/12));
+            ctx.fillStyle='rgba('+ACC+','+(r%2===0?.11:.03)+')';
+            ctx.fillRect(fx-3,fy,3,fh);
+            ctx.fillStyle='rgba('+ACC+','+(r%2===1?.11:.03)+')';
+            ctx.fillRect(fx,fy,3,fh);
+          }
+        }
       }
       ctx.stroke();ctx.setLineDash([]);
       if(W>640){
