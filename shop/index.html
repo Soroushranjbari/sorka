@@ -4411,9 +4411,18 @@ function boot(){
         var active=clock>=s.t&&clock<s.t+s.d,done=clock>=s.t+s.d;
         if(active)training++;
         var a=active?.85:done?.14:.32;
-        ctx.fillStyle='rgba('+ACC+','+(active?.07:.03)+')';
-        ctx.fillRect(x-bw/2,hy-6,bw,12);
-        ctx.strokeStyle='rgba('+ACC+','+a+')';ctx.strokeRect(x-bw/2+.5,hy-5.5,bw-1,11);
+        // Barbell session block
+        ctx.fillStyle='rgba('+ACC+','+(active?.22:.07)+')';
+        ctx.strokeStyle='rgba('+ACC+','+a+')';
+        ctx.lineWidth=1.2;
+        // Center bar
+        ctx.fillRect(x-bw/2,hy-1.5,bw,3);
+        ctx.strokeRect(x-bw/2,hy-1.5,bw,3);
+        // Weight plates on left & right ends
+        ctx.fillRect(x-bw/2+4,hy-7,4,14);ctx.strokeRect(x-bw/2+4,hy-7,4,14);
+        ctx.fillRect(x-bw/2+9.5,hy-5,3,10);ctx.strokeRect(x-bw/2+9.5,hy-5,3,10);
+        ctx.fillRect(x+bw/2-8,hy-7,4,14);ctx.strokeRect(x+bw/2-8,hy-7,4,14);
+        ctx.fillRect(x+bw/2-12.5,hy-5,3,10);ctx.strokeRect(x+bw/2-12.5,hy-5,3,10);
         if(!done){if(showLabels){ctx.fillStyle='rgba('+ACC+','+(active?.9:.4)+')';ctx.font=(active?'700 ':'600 ')+'8px Inter,sans-serif';
           ctx.fillText(s.n,x,hy+18);}
           if(active){var p=(now/700)%1;ctx.fillStyle='rgba('+ACC+','+(0.5*(1-p))+')';ctx.beginPath();ctx.arc(x,hy,6+p*16,0,6.283);ctx.fill();}}
