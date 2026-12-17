@@ -4415,6 +4415,23 @@ function boot(){
           ctx.fillText('0'+(ln+1),18,ym+3);
         }
       }
+      // Track pace runners with motion trails (speed boosts with scroll)
+      if(!REDUCED){
+        var RUNNERS=[{ln:1,spd:.075,ph:.1},{ln:3,spd:.11,ph:.45},{ln:5,spd:.09,ph:.78},{ln:6,spd:.065,ph:.25}];
+        RUNNERS.forEach(function(r){
+          var ym=hy+trackH*((Math.pow(r.ln/lanes,1.45)+Math.pow((r.ln+1)/lanes,1.45))/2);
+          var prog=((now*.00009*r.spd*10)+(sy*.00035)+r.ph)%1.2;
+          var rx=(prog-.1)*W;
+          var trailLen=44+r.spd*240;
+          var g=ctx.createLinearGradient(rx-trailLen,ym,rx,ym);
+          g.addColorStop(0,'rgba('+ACC+',0)');
+          g.addColorStop(1,'rgba('+ACC+',.55)');
+          ctx.strokeStyle=g;ctx.lineWidth=2.2;
+          ctx.beginPath();ctx.moveTo(rx-trailLen,ym);ctx.lineTo(rx,ym);ctx.stroke();
+          ctx.fillStyle='rgba('+ACC+',.92)';
+          ctx.beginPath();ctx.arc(rx,ym,2.4,0,6.283);ctx.fill();
+        });
+      }
       // horizon timeline
       ctx.strokeStyle='rgba('+ACC+',.28)';ctx.beginPath();ctx.moveTo(0,hy);ctx.lineTo(W,hy);ctx.stroke();
       var showLabels=W>640;
