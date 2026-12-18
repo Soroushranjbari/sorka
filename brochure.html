@@ -417,21 +417,51 @@ html[dir="rtl"] .page-curl { left: 0; transform: scaleX(-1); border-bottom-left-
 @media (max-width: 960px) {
   .stage { padding: 10px 12px; }
   .nav-arrow { width: 34px; height: 34px; opacity: 0.92; }
-  .book-wrap { max-height: calc(100dvh - 130px); }
-  .book, .book.single-cover { max-width: 560px; }
+  .book-wrap { max-height: min(760px, calc(100dvh - 124px)); }
+  .book, .book.single-cover { max-width: 600px; }
   .book:not(.single-cover)::after { display: none; }
   .book::before { inset: 3px -4px -3px; }
   .book:not(.single-cover) .page-slot:first-child { border-radius: 16px; border-left: none; border-right: none; }
-  .page-head { padding: 11px 15px; }
-  .page-body { padding: 13px 15px; gap: 10px; justify-content: flex-start; }
-  .cover-hero { padding: 14px 16px; justify-content: space-between; }
-  .page-foot { padding: 8px 15px; }
+  .page-head { padding: 12px 16px; }
+  .page-body { padding: 14px 18px; gap: 11px; justify-content: space-between; }
+  .cover-hero { padding: 16px 18px; justify-content: space-between; }
+  .page-foot { padding: 9px 16px; }
   .hide-mobile { display: none !important; }
   .toc-list { grid-template-columns: 1fr; }
 }
+@media (max-width: 700px) {
+  .nav-arrow { display: none !important; }
+  .stage { padding: 8px 10px; }
+  .book-wrap { max-height: calc(100dvh - 116px); }
+  .page-body { padding: 12px 14px; gap: 9px; justify-content: flex-start; }
+}
+@media (max-width: 640px) {
+  .topbar { height: 50px; padding: 0 10px; gap: 6px; }
+  .brand-mark { width: 30px; height: 30px; font-size: 12px; }
+  .brand-info b { font-size: 13.5px; }
+  .brand-info span { display: none; }
+  .top-actions { gap: 5px; }
+  .top-actions .btn { padding: 6px 8px; font-size: 11.5px; }
+  .lang-btn { padding: 5px 8px; font-size: 11.5px; gap: 4px; }
+  #btnShare { display: none; }
+  .bottombar { height: 50px; padding: 0 10px; gap: 8px; justify-content: center; }
+  .bottombar .dots { display: none; }
+  .pager-info { width: 100%; justify-content: space-between; gap: 6px; font-size: 11.5px; }
+  #pageLabel { white-space: nowrap; }
+}
+.show-xs { display: none; }
+@media (max-width: 460px) {
+  .brand { gap: 6px; }
+  .brand-mark { width: 28px; height: 28px; font-size: 11px; }
+  .brand-info b { font-size: 12.5px; }
+  .hide-xs { display: none; }
+  .show-xs { display: inline; font-family: var(--font-mono); font-size: 11px; }
+  .top-actions { gap: 4px; }
+  .top-actions .btn { padding: 5px 7px; font-size: 11px; }
+  .lang-btn { padding: 5px 7px; }
+}
 @media (max-width: 520px) {
   .grid-2, .compare-grid { grid-template-columns: 1fr; }
-  .topbar { padding: 0 12px; }
 }
 
 @media print {
@@ -463,7 +493,7 @@ html[dir="rtl"] .page-curl { left: 0; transform: scaleX(-1); border-bottom-left-
       <div class="lang-picker" id="langPicker">
         <button class="lang-btn" id="langToggle" type="button">
           <svg class="ic" style="color:var(--secondary)" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20M12 2a14.5 14.5 0 0 1 0 20M2 12h20"/></svg>
-          <span id="curLangName">English</span>
+          <span id="curLangName" class="hide-xs">English</span><span id="curLangCode" class="show-xs">EN</span>
           <svg class="ic" style="width:12px;height:12px" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
         <div class="lang-menu" id="langMenu"></div>
@@ -1422,7 +1452,12 @@ html[dir="rtl"] .page-curl { left: 0; transform: scaleX(-1); border-bottom-left-
     for (let i = 0; i < spreads.length; i++) if (spreads[i].includes(pageIdx)) return i;
     return 0;
   }
-  function currentFirstPageIdx() { return isMobile() ? spreadIndex : getSpreads()[spreadIndex][0]; }
+  function currentFirstPageIdx() {
+    if (isMobile()) return Math.max(0, Math.min(PAGES.length - 1, spreadIndex));
+    const spreads = getSpreads();
+    const s = spreads[Math.max(0, Math.min(spreads.length - 1, spreadIndex))];
+    return s ? s[0] : 0;
+  }
 
   function applyChrome() {
     const t = UI[lang] || UI.en;
@@ -1430,6 +1465,8 @@ html[dir="rtl"] .page-curl { left: 0; transform: scaleX(-1); border-bottom-left-
     document.documentElement.lang = meta.code;
     document.documentElement.dir = meta.dir;
     curLangName.textContent = meta.name;
+    const codeEl = document.getElementById('curLangCode');
+    if (codeEl) codeEl.textContent = meta.code.toUpperCase();
     document.getElementById('brandSub').textContent = t.brandSub;
     document.getElementById('lblToc').textContent = t.toc;
     document.getElementById('lblShare').textContent = t.share;
@@ -1805,6 +1842,13 @@ html[dir="rtl"] .page-curl { left: 0; transform: scaleX(-1); border-bottom-left-
 
   const m = (window.location.hash || '').match(/page-(\d+)/);
   if (m) spreadIndex = pageIndexToViewIndex(Math.max(1, Math.min(PAGES.length, Number(m[1]))) - 1);
+
+  window.addEventListener('hashchange', () => {
+    const hm = (window.location.hash || '').match(/page-(\d+)/);
+    if (!hm) return;
+    const target = pageIndexToViewIndex(Math.max(1, Math.min(PAGES.length, Number(hm[1]))) - 1);
+    if (target !== spreadIndex) { spreadIndex = target; renderBook(); }
+  });
 
   applyChrome();
   renderBook();
