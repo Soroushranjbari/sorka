@@ -258,7 +258,7 @@ html[dir="rtl"] .page-curl { left: 0; transform: scaleX(-1); border-bottom-left-
   position: relative; z-index: 3;
   height: 100%; width: 100%; padding: 0;
   display: flex; flex-direction: column;
-  overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--surface-high) transparent;
+  overflow: hidden;
 }
 .page-inner[data-theme="cyan"] { --ch-accent: #22d3ee; --ch-soft: rgba(6, 182, 212, 0.16); }
 .page-inner[data-theme="purple"] { --ch-accent: #c084fc; --ch-soft: rgba(168, 85, 247, 0.16); }
@@ -321,9 +321,19 @@ html[dir="rtl"] .page-title { letter-spacing: 0; }
 }
 
 .page-body {
-  flex: 1; padding: 15px 20px 14px;
-  display: flex; flex-direction: column; justify-content: space-evenly; gap: 11px; min-height: 0;
+  flex: 1 1 0%; padding: 14px 20px 12px;
+  display: flex; flex-direction: column; justify-content: flex-start; gap: 10px;
+  min-height: 0; overflow-y: auto;
+  scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.16) transparent;
 }
+.page-body::-webkit-scrollbar { width: 4px; }
+.page-body::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.18); border-radius: 99px; }
+.page-body:has(.mag-photo) { gap: 8px; padding: 11px 18px 10px; }
+.page-body:has(.mag-photo) .mag-photo { height: 112px; }
+.page-body:has(.mag-photo) .card-elevated { padding: 10px 13px; gap: 6px; }
+.page-body:has(.mag-photo) .card-outlined { padding: 8px 11px; }
+.page-body:has(.mag-photo) .sched-row { padding: 4px 0; font-size: 11.5px; }
+.page-body:has(.mag-photo) .page-title { font-size: clamp(16.5px, 1.8vw, 20px); }
 .page-title {
   font-family: var(--font-display); font-size: clamp(18px, 2.2vw, 22.5px); font-weight: 800; line-height: 1.28; color: #ffffff;
 }
