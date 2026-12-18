@@ -1022,6 +1022,17 @@ html[dir="rtl"] .sc-head::after,html[dir="rtl"] #probHead::after,html[dir="rtl"]
 @media(max-width:768px){
   .gym-pods-grid{grid-template-columns: 1fr;}
 }
+@media(max-width:960px){
+  #bg3d{opacity:.55}
+  #s16{padding:84px 0 56px}
+  #s17{height:110vh}
+  #tplStage{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;min-height:auto;padding-bottom:0}
+  .tpl{position:static!important;width:100%!important;height:auto!important;min-height:106px;transform:none!important;opacity:1!important}
+  #dupToast{position:static;transform:none!important;opacity:1!important;grid-column:1 / -1;justify-self:center;margin-top:6px}
+  #s8 .pn-head,#s8 .pn-tabs,#s8 .app-head{flex-wrap:wrap;gap:8px}
+  #s8 .pn-body,#s8 .app-main{overflow-x:auto}
+  footer{padding-bottom:84px}
+}
 @media(max-width:640px){
   #bg3d{opacity:.55}
   #s1{height:125vh}
@@ -1142,8 +1153,8 @@ html[dir="rtl"] .sc-head::after,html[dir="rtl"] #probHead::after,html[dir="rtl"]
   text-decoration:none;transition:color .2s;
 }
 .pcard-sublink:hover{color:var(--acc)}
-#pgrid-solo{grid-template-columns:repeat(4,1fr)}
-#pgrid-gym{grid-template-columns:repeat(4,1fr)}
+#pgrid-solo,#pgrid-gym,#pgrid-ir{grid-template-columns:repeat(4,1fr)}
+#pgrid-ir{gap:14px}
 .nav-portals{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.04);padding:3px;border-radius:99px;border:1px solid var(--line)}
 .nav-portal-pill{font-size:11.5px;font-weight:600;padding:5px 12px;border-radius:99px;color:var(--mut);text-decoration:none;transition:all .2s ease}
 .nav-portal-pill:hover{color:#fff;background:rgba(255,255,255,.08)}
@@ -1181,8 +1192,8 @@ html[dir="rtl"] .pcard::before{right:auto;left:22px}
 .pcard li .ic{width:14px;height:14px;color:var(--acc);margin-top:2px}
 .pcard .btn{margin-top:auto;justify-content:center;width:100%;padding:14px}
 .pfoot{margin-top:22px;font-size:12px;color:var(--dim)}
-@media(max-width:1100px){.pgrid,#pgrid-solo,#pgrid-gym{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:640px){.pgrid,#pgrid-solo,#pgrid-gym{grid-template-columns:1fr}}
+@media(max-width:1100px){.pgrid,#pgrid-solo,#pgrid-gym,#pgrid-ir{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.pgrid,#pgrid-solo,#pgrid-gym,#pgrid-ir{grid-template-columns:1fr}}
 #s17{height:180vh}
 #s17 .frame{align-items:center;text-align:center;justify-content:center}
 #s17 .display{font-size:clamp(32px,5.4vw,80px)}
@@ -3454,7 +3465,7 @@ html.fx-fallback :is(.f1,.f2,.f-cta,.f-brand,#nutNote,#weekPlan,.statement,.call
           <p style="margin:0;font-size:13px;color:var(--dim)">حق ورود برای دسترسی کامل به فضای کاری مربی است. پس از ورود، پورتال هر شاگرد فعال ماهانه ۲۰۰,۰۰۰ تومان از داخل داشبورد (تکی، کیف پول یا بسته اعتباری) فعال می‌شود.</p>
         </div>
       </div>
-      <div class="pgrid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px">
+      <div class="pgrid" id="pgrid-ir">
         <div class="pcard" style="padding:18px">
           <h3 style="font-size:16px">۱۴ روز رایگان</h3><p class="for">شروع بدون پرداخت</p>
           <div class="price"><span class="num" style="font-size:26px">رایگان</span><span class="per">/ ۱۴ روز</span></div>
