@@ -55,18 +55,19 @@ html[dir="rtl"] body { font-family: 'Vazirmatn', var(--font-body); }
 html[dir="rtl"] .page-title, html[dir="rtl"] .cover-title { font-family: 'Vazirmatn', var(--font-display); }
 
 a { color: inherit; text-decoration: none; }
-button { font-family: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+button { font-family: inherit; color: inherit; cursor: pointer; border: 0; background: none; touch-action: manipulation; }
 svg.ic { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
 
 .shell { display: flex; flex-direction: column; height: 100dvh; width: 100vw; }
 
 /* Top Bar */
 .topbar {
-  height: 58px; padding: 0 20px;
+  height: 54px; padding: 0 20px;
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  background: rgba(11, 13, 18, 0.92); backdrop-filter: blur(14px);
+  background: rgba(11, 13, 18, 0.90); backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--outline-variant);
   z-index: 40; flex-shrink: 0;
+  transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1), transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .brand { display: flex; align-items: center; gap: 10px; }
 .brand-mark {
@@ -83,13 +84,24 @@ svg.ic { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-wid
   display: inline-flex; align-items: center; gap: 6px;
   padding: 7px 12px; border-radius: 9px; font-size: 12px; font-weight: 600;
   border: 1px solid var(--outline-variant); background: var(--surface-high); color: var(--on-surface);
-  transition: all 0.16s ease; white-space: nowrap;
+  transition: transform 120ms cubic-bezier(0.25, 0.46, 0.45, 0.94), background-color 160ms ease, border-color 160ms ease;
+  white-space: nowrap;
 }
 .btn:hover { border-color: rgba(255, 255, 255, 0.28); background: #2c3241; }
+.btn:active { transform: scale(0.97); }
 .btn-acc { background: var(--secondary); color: var(--on-secondary); border-color: var(--secondary); font-weight: 700; }
 .btn-acc:hover { filter: brightness(1.06); }
 .btn-primary { background: var(--primary-container); color: var(--on-primary-container); border-color: var(--primary-container); }
 .btn-icon { padding: 7px 9px; }
+
+/* Fullscreen Immersion */
+:fullscreen .book-wrap, :-webkit-full-screen .book-wrap {
+  max-width: 1320px;
+  max-height: calc(100dvh - 118px);
+}
+:fullscreen .stage, :-webkit-full-screen .stage {
+  padding: 10px 64px;
+}
 
 /* Language Picker */
 .lang-picker { position: relative; display: inline-block; z-index: 60; }
@@ -116,7 +128,7 @@ html[dir="rtl"] .lang-menu { right: auto; left: 0; }
 /* Stage & Book */
 .stage {
   flex: 1; position: relative; display: flex; align-items: center; justify-content: center;
-  padding: 14px 56px; perspective: 2600px; overflow: hidden; min-height: 0;
+  padding: 14px 56px; perspective: 2600px; overflow: hidden; min-height: 0; touch-action: pan-y;
 }
 
 .nav-arrow {
@@ -187,17 +199,38 @@ html[dir="rtl"] .book:not(.single-cover) .page-slot:first-child { border-radius:
 html[dir="rtl"] .book:not(.single-cover) .page-slot:last-child { border-radius: 16px 0 0 16px; }
 .book.single-cover .page-slot { border-radius: 16px; }
 
-/* Animated 3D Flip Layer */
+/* Animated 3D Flip Layer with Dynamic Paper Lighting & Cast Shadow */
 .flip-overlay {
   position: absolute; top: 0; bottom: 0; width: 50%; z-index: 25;
-  transform-style: preserve-3d; pointer-events: none;
+  transform-style: preserve-3d; pointer-events: none; will-change: transform;
 }
 .flip-overlay.single-mode { width: 100%; }
 .flip-face {
   position: absolute; inset: 0; backface-visibility: hidden; overflow: hidden;
-  background: linear-gradient(165deg, #161b26 0%, #0f131b 100%); box-shadow: 0 16px 48px rgba(0, 0, 0, 0.78);
+  background: linear-gradient(165deg, #161b26 0%, #0f131b 100%);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.78);
 }
 .flip-face-back { transform: rotateY(180deg); }
+.flip-shade {
+  position: absolute; inset: 0; pointer-events: none; z-index: 12;
+  background: linear-gradient(90deg, rgba(0,0,0,0.55) 0%, rgba(255,255,255,0.08) 48%, rgba(0,0,0,0.35) 100%);
+  opacity: var(--flip-shade, 0);
+}
+.flip-cast {
+  position: absolute; top: 0; bottom: 0; width: 50%; pointer-events: none; z-index: 22;
+  background: linear-gradient(90deg, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.18) 45%, transparent 100%);
+  opacity: var(--flip-cast, 0);
+}
+.flip-cast.single-mode { width: 100%; }
+
+/* Subtle Corner Page-Curl Cue */
+.page-curl {
+  position: absolute; bottom: 0; width: 26px; height: 26px; z-index: 14; pointer-events: none;
+  background: linear-gradient(135deg, transparent 48%, rgba(255,255,255,0.10) 50%, rgba(198,241,78,0.28) 54%, rgba(0,0,0,0.35) 100%);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+html[dir="ltr"] .page-curl { right: 0; border-bottom-right-radius: 16px; }
+html[dir="rtl"] .page-curl { left: 0; transform: scaleX(-1); border-bottom-left-radius: 16px; }
 
 /* Page Inner — Rich, Zero-Gap Magazine Layout */
 .page-inner {
@@ -449,6 +482,9 @@ html[dir="rtl"] .book:not(.single-cover) .page-slot:last-child { border-radius: 
       <button class="btn" id="btnShare">
         <svg class="ic" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
         <span class="hide-mobile" id="lblShare">Copy Link</span>
+      </button>
+      <button class="btn btn-icon" id="btnFullscreen" title="Fullscreen (F)" aria-label="Toggle Fullscreen">
+        <svg class="ic" id="fsSvg" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
       </button>
       <a class="btn btn-acc" href="/app" id="lblOpenApp">Open App</a>
     </div>
@@ -1360,6 +1396,8 @@ html[dir="rtl"] .book:not(.single-cover) .page-slot:last-child { border-radius: 
   const btnSound = document.getElementById('btnSound');
   const soundSvg = document.getElementById('soundSvg');
   const btnShare = document.getElementById('btnShare');
+  const btnFullscreen = document.getElementById('btnFullscreen');
+  const fsSvg = document.getElementById('fsSvg');
   const btnPrint = document.getElementById('btnPrint');
   const btnToc = document.getElementById('btnToc');
   const btnCloseToc = document.getElementById('btnCloseToc');
@@ -1436,10 +1474,52 @@ html[dir="rtl"] .book:not(.single-cover) .page-slot:last-child { border-radius: 
   function copyBrochureLink() {
     const t = UI[lang] || UI.en;
     const cleanUrl = window.location.origin + window.location.pathname;
+    const confirmInPlace = () => {
+      const lbl = document.getElementById('lblShare');
+      if (lbl) {
+        const orig = lbl.textContent;
+        lbl.textContent = '✓ ' + (lang === 'fa' ? 'کپی شد' : 'Copied');
+        clearTimeout(copyBrochureLink._t);
+        copyBrochureLink._t = setTimeout(() => { lbl.textContent = UI[lang]?.share || orig; }, 1800);
+      }
+      showToast(t.copied);
+    };
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(cleanUrl).then(() => showToast(t.copied)).catch(() => fallbackCopy(cleanUrl, t.copied));
-    } else fallbackCopy(cleanUrl, t.copied);
+      navigator.clipboard.writeText(cleanUrl).then(confirmInPlace).catch(() => { fallbackCopy(cleanUrl, t.copied); confirmInPlace(); });
+    } else { fallbackCopy(cleanUrl, t.copied); confirmInPlace(); }
   }
+
+  let autoFsDone = false;
+  function enterFullscreenOnce() {
+    if (autoFsDone || document.fullscreenElement || document.webkitFullscreenElement) return;
+    autoFsDone = true;
+    const el = document.documentElement;
+    const fn = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (fn) try { Promise.resolve(fn.call(el)).catch(() => {}); } catch {}
+  }
+
+  function toggleFullscreen() {
+    autoFsDone = true;
+    const active = document.fullscreenElement || document.webkitFullscreenElement;
+    if (active) {
+      const ex = document.exitFullscreen || document.webkitExitFullscreen;
+      if (ex) try { Promise.resolve(ex.call(document)).catch(() => {}); } catch {}
+    } else {
+      const el = document.documentElement;
+      const fn = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (fn) try { Promise.resolve(fn.call(el)).catch(() => {}); } catch {}
+    }
+  }
+
+  function syncFsIcon() {
+    const active = !!(document.fullscreenElement || document.webkitFullscreenElement);
+    fsSvg.innerHTML = active
+      ? '<path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/>'
+      : '<path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>';
+  }
+  document.addEventListener('fullscreenchange', syncFsIcon);
+  document.addEventListener('webkitfullscreenchange', syncFsIcon);
+  btnFullscreen.addEventListener('click', toggleFullscreen);
 
   function fallbackCopy(txt, msg) {
     const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select();
@@ -1470,13 +1550,18 @@ html[dir="rtl"] .book:not(.single-cover) .page-slot:last-child { border-radius: 
       else pageLabelEl.textContent = t.pagesFmt(pair[0] + 1, pair[1] + 1, PAGES.length);
     }
 
-    // Color-code each page's top chapter strip for a vibrant glossy magazine feel
+    // Color-code each page's top chapter strip + add corner curl cue on forward pages
     const THEMES = ['lime', 'lime', 'lime', 'cyan', 'cyan', 'purple', 'amber', 'purple', 'cyan', 'lime', 'purple', 'amber', 'cyan', 'lime'];
     bookEl.querySelectorAll('.page-inner').forEach((el, i) => {
       const pair = isMobile() ? [spreadIndex] : getSpreads()[spreadIndex];
       const pIdx = pair[i] ?? spreadIndex;
       el.setAttribute('data-theme', THEMES[pIdx] || 'lime');
     });
+    if (spreadIndex < maxIndex()) {
+      const curl = document.createElement('div');
+      curl.className = 'page-curl';
+      bookEl.appendChild(curl);
+    }
 
     const urlLbl = bookEl.querySelector('#shareUrlLabel');
     if (urlLbl) urlLbl.textContent = window.location.origin + window.location.pathname;
@@ -1495,23 +1580,24 @@ html[dir="rtl"] .book:not(.single-cover) .page-slot:last-child { border-radius: 
     try { history.replaceState(null, '', '#page-' + (currentFirstPageIdx() + 1)); } catch {}
   }
 
-  function animateFlip(direction, targetIdx) {
-    if (isAnimating || targetIdx === spreadIndex) return;
-    isAnimating = true;
-    playFlipSound();
-
+  function buildFlipLayers(direction, fromIdx, targetIdx) {
     const mobile = isMobile();
     const rtl = isRtl();
     const overlay = document.createElement('div');
     overlay.className = 'flip-overlay' + (mobile ? ' single-mode' : '');
     const frontFace = document.createElement('div'); frontFace.className = 'flip-face';
+    const frontShade = document.createElement('div'); frontShade.className = 'flip-shade';
     const backFace = document.createElement('div'); backFace.className = 'flip-face flip-face-back';
+    const backShade = document.createElement('div'); backShade.className = 'flip-shade';
+    const cast = document.createElement('div');
+    cast.className = 'flip-cast' + (mobile ? ' single-mode' : '');
 
     let endDeg;
     if (mobile) {
-      frontFace.innerHTML = PAGES[spreadIndex].html;
+      frontFace.innerHTML = PAGES[fromIdx].html;
       backFace.innerHTML = PAGES[targetIdx].html;
       overlay.style.left = '0';
+      cast.style.left = '0';
       if (rtl) {
         overlay.style.transformOrigin = direction === 'next' ? 'right center' : 'left center';
         endDeg = direction === 'next' ? 180 : -180;
@@ -1520,40 +1606,68 @@ html[dir="rtl"] .book:not(.single-cover) .page-slot:last-child { border-radius: 
         endDeg = direction === 'next' ? -180 : 180;
       }
     } else {
-      const curPair = getSpreads()[spreadIndex], tgtPair = getSpreads()[targetIdx];
+      const curPair = getSpreads()[fromIdx], tgtPair = getSpreads()[targetIdx];
       if (rtl) {
         if (direction === 'next') {
           frontFace.innerHTML = PAGES[curPair[curPair.length - 1]].html;
           backFace.innerHTML = PAGES[tgtPair[0]].html;
           overlay.style.left = '0'; overlay.style.transformOrigin = 'right center'; endDeg = 180;
+          cast.style.right = '0';
         } else {
           frontFace.innerHTML = PAGES[curPair[0]].html;
           backFace.innerHTML = PAGES[tgtPair[tgtPair.length - 1]].html;
           overlay.style.right = '0'; overlay.style.transformOrigin = 'left center'; endDeg = -180;
+          cast.style.left = '0';
         }
       } else {
         if (direction === 'next') {
           frontFace.innerHTML = PAGES[curPair[curPair.length - 1]].html;
           backFace.innerHTML = PAGES[tgtPair[0]].html;
           overlay.style.right = '0'; overlay.style.transformOrigin = 'left center'; endDeg = -180;
+          cast.style.left = '0';
         } else {
           frontFace.innerHTML = PAGES[curPair[0]].html;
           backFace.innerHTML = PAGES[tgtPair[tgtPair.length - 1]].html;
           overlay.style.left = '0'; overlay.style.transformOrigin = 'right center'; endDeg = 180;
+          cast.style.right = '0';
         }
       }
     }
+    frontFace.appendChild(frontShade);
+    backFace.appendChild(backShade);
+    overlay.appendChild(frontFace);
+    overlay.appendChild(backFace);
+    return { overlay, frontShade, backShade, cast, endDeg };
+  }
 
-    overlay.appendChild(frontFace); overlay.appendChild(backFace);
+  function animateFlip(direction, targetIdx, startProgress = 0) {
+    if (isAnimating || targetIdx === spreadIndex) return;
+    isAnimating = true;
+    enterFullscreenOnce();
+    playFlipSound();
+
+    const fromIdx = spreadIndex;
+    const { overlay, frontShade, backShade, cast, endDeg } = buildFlipLayers(direction, fromIdx, targetIdx);
+
     spreadIndex = targetIdx;
     renderBook();
+    bookEl.appendChild(cast);
     bookEl.appendChild(overlay);
 
+    const startDeg = endDeg * startProgress;
+    const duration = Math.max(180, Math.round(440 * (1 - startProgress)));
     const anim = overlay.animate(
-      [{ transform: 'rotateY(0deg)' }, { transform: `rotateY(${endDeg}deg)` }],
-      { duration: 380, easing: 'cubic-bezier(0.2, 0, 0, 1)' }
+      [
+        { transform: `perspective(2600px) rotateY(${startDeg}deg)` },
+        { transform: `perspective(2600px) rotateY(${endDeg * 0.5}deg) translateZ(18px)`, offset: 0.5 },
+        { transform: `perspective(2600px) rotateY(${endDeg}deg)` }
+      ],
+      { duration, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
     );
-    anim.onfinish = () => { overlay.remove(); isAnimating = false; };
+    frontShade.animate([{ opacity: startProgress * 0.65 }, { opacity: 0.68 }, { opacity: 0 }], { duration });
+    backShade.animate([{ opacity: 0.65 }, { opacity: 0.35 }, { opacity: 0 }], { duration });
+    cast.animate([{ opacity: 0.1 }, { opacity: 0.72 }, { opacity: 0 }], { duration });
+    anim.onfinish = () => { overlay.remove(); cast.remove(); isAnimating = false; };
   }
 
   function goNext() { if (spreadIndex < maxIndex()) animateFlip('next', spreadIndex + 1); }
@@ -1626,6 +1740,7 @@ html[dir="rtl"] .book:not(.single-cover) .page-slot:last-child { border-radius: 
 
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') { tocModal.classList.remove('open'); return; }
+    if (e.key === 'f' || e.key === 'F') { e.preventDefault(); toggleFullscreen(); return; }
     if (isRtl()) {
       if (e.key === 'ArrowLeft') { e.preventDefault(); goNext(); }
       else if (e.key === 'ArrowRight') { e.preventDefault(); goPrev(); }
@@ -1635,15 +1750,49 @@ html[dir="rtl"] .book:not(.single-cover) .page-slot:last-child { border-radius: 
     }
   });
 
-  let touchX = null;
-  stageEl.addEventListener('touchstart', (e) => { if (e.touches.length === 1) touchX = e.touches[0].clientX; }, { passive: true });
-  stageEl.addEventListener('touchend', (e) => {
-    if (touchX === null || e.changedTouches.length !== 1) return;
-    const dx = e.changedTouches[0].clientX - touchX; touchX = null;
-    if (Math.abs(dx) < 42) return;
-    if (isRtl()) { if (dx > 0) goNext(); else goPrev(); }
-    else { if (dx < 0) goNext(); else goPrev(); }
-  }, { passive: true });
+  // Live Interactive Drag-to-Flip (Mouse & Touch)
+  let dragState = null;
+  stageEl.addEventListener('pointerdown', (e) => {
+    if (isAnimating || e.button > 0) return;
+    if (e.target.closest('button, a, .nav-arrow')) return;
+    dragState = { x0: e.clientX, y0: e.clientY, dir: null, layer: null, prog: 0, active: false };
+  });
+  stageEl.addEventListener('pointermove', (e) => {
+    if (!dragState) return;
+    const dx = e.clientX - dragState.x0;
+    const dy = e.clientY - dragState.y0;
+    if (!dragState.active) {
+      if (Math.abs(dx) < 14 || Math.abs(dy) > Math.abs(dx) * 1.2) return;
+      const rtl = isRtl();
+      const dir = rtl ? (dx > 0 ? 'next' : 'prev') : (dx < 0 ? 'next' : 'prev');
+      const targetIdx = dir === 'next' ? spreadIndex + 1 : spreadIndex - 1;
+      if (targetIdx < 0 || targetIdx > maxIndex()) { dragState = null; return; }
+      dragState.active = true;
+      dragState.dir = dir;
+      dragState.targetIdx = targetIdx;
+      dragState.layer = buildFlipLayers(dir, spreadIndex, targetIdx);
+      bookEl.appendChild(dragState.layer.cast);
+      bookEl.appendChild(dragState.layer.overlay);
+    }
+    const widthRef = Math.max(220, bookEl.clientWidth * 0.48);
+    const prog = Math.max(0, Math.min(0.96, Math.abs(dx) / widthRef));
+    dragState.prog = prog;
+    const deg = dragState.layer.endDeg * prog;
+    dragState.layer.overlay.style.transform = `perspective(2600px) rotateY(${deg}deg)`;
+    dragState.layer.frontShade.style.opacity = String(Math.sin(prog * Math.PI) * 0.65);
+    dragState.layer.cast.style.opacity = String(Math.sin(prog * Math.PI) * 0.68);
+  });
+  function endDrag() {
+    if (!dragState) return;
+    const st = dragState; dragState = null;
+    if (!st.active || !st.layer) return;
+    st.layer.overlay.remove(); st.layer.cast.remove();
+    if (st.prog >= 0.22) {
+      animateFlip(st.dir, st.targetIdx, st.prog);
+    }
+  }
+  stageEl.addEventListener('pointerup', endDrag);
+  stageEl.addEventListener('pointercancel', endDrag);
 
   let lastMobile = isMobile();
   window.addEventListener('resize', () => {
