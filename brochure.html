@@ -3,222 +3,130 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>FormaDock — Interactive Coach Brochure (Flipbook)</title>
-<meta name="description" content="FormaDock Interactive 14-Page Flipbook Brochure: Workout Builder, 33-Point Camera Form Check, InBody OCR, Supplement Studio, Endurance Hub & Strava, AI Copilot, and Multi-Branch Gym Management.">
+<title>FormaDock — Official Magazine Brochure (Issue 18.1)</title>
+<meta name="description" content="FormaDock Interactive 14-Page Editorial Magazine Brochure — designed in Canva, presented as a realistic 3D Flipbook.">
+<meta property="og:title" content="FormaDock — Official Magazine Brochure">
+<meta property="og:image" content="/shop/assets/brochure/canva/page-01.jpg">
 <link rel="icon" type="image/svg+xml" href="/icons/formadock-mark.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=Vazirmatn:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Space+Grotesk:wght@600;700&family=Vazirmatn:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
   --bg: #07080a;
-  --surface: #111318;
-  --surface-low: #171a21;
-  --surface-card: #1b1f28;
-  --surface-high: #232834;
-  --outline: #8d96a5;
-  --outline-variant: rgba(255, 255, 255, 0.10);
-  --on-surface: #eef1f4;
-  --on-surface-variant: #b8c0cc;
-  --primary: #D0BCFF;
-  --primary-container: #5516BE;
-  --on-primary-container: #E9DDFF;
-  --secondary: #C6F14E;
-  --on-secondary: #161c04;
-  --secondary-container: rgba(198, 241, 78, 0.14);
-  --on-secondary-container: #D4FF93;
-  --tertiary: #FFB869;
-  --tertiary-container: rgba(255, 184, 105, 0.14);
-  --on-tertiary-container: #FFDCBB;
-  --error: #FFB4AB;
-  --strava: #FC4C02;
-  --font-display: 'Space Grotesk', 'Vazirmatn', system-ui, sans-serif;
-  --font-body: 'Inter', 'Vazirmatn', system-ui, sans-serif;
-  --font-mono: 'Space Mono', monospace;
+  --bar: rgba(11, 13, 18, 0.92);
+  --line: rgba(255, 255, 255, 0.10);
+  --btn: #1f2430;
+  --btn-hi: #2b3142;
+  --txt: #f1f5f9;
+  --mut: #94a3b8;
+  --acc: #C6F14E;
+  --acc-ink: #141a03;
+  --font: 'Inter', 'Vazirmatn', system-ui, sans-serif;
+  --disp: 'Space Grotesk', 'Vazirmatn', system-ui, sans-serif;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
-
 html, body {
-  height: 100%;
-  width: 100%;
-  overflow: hidden;
-  background: var(--bg);
-  color: var(--on-surface);
-  font-family: var(--font-body);
+  width: 100%; height: 100%; overflow: hidden;
+  background: var(--bg); color: var(--txt); font-family: var(--font);
   background-image:
-    radial-gradient(ellipse 60% 45% at 50% 0%, rgba(198, 241, 78, 0.08), transparent 70%),
-    radial-gradient(circle at 15% 88%, rgba(139, 92, 246, 0.08), transparent 45%);
+    radial-gradient(ellipse 65% 45% at 50% 0%, rgba(198, 241, 78, 0.08), transparent 70%),
+    radial-gradient(circle at 50% 100%, rgba(255, 255, 255, 0.03), transparent 55%);
 }
-
-html[dir="rtl"] body { font-family: 'Vazirmatn', var(--font-body); }
-html[dir="rtl"] .page-title, html[dir="rtl"] .cover-title { font-family: 'Vazirmatn', var(--font-display); }
-
 a { color: inherit; text-decoration: none; }
-button { font-family: inherit; color: inherit; cursor: pointer; border: 0; background: none; touch-action: manipulation; }
+button { font-family: inherit; color: inherit; border: 0; background: none; cursor: pointer; touch-action: manipulation; }
 svg.ic { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
 
 .shell { display: flex; flex-direction: column; height: 100dvh; width: 100vw; }
 
 /* Top Bar */
 .topbar {
-  position: relative;
-  height: 54px; padding: 0 20px;
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  background: rgba(11, 13, 18, 0.90); backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--outline-variant);
+  position: relative; height: 52px; padding: 0 18px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  background: var(--bar); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line);
   z-index: 40; flex-shrink: 0;
-  transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1), transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-/* Chapter-synced continuous reading progress rail */
-.progress-rail {
-  position: absolute; bottom: -1px; left: 0; right: 0; height: 2px;
-  background: rgba(255, 255, 255, 0.06); pointer-events: none;
-}
-.progress-fill {
-  height: 100%; width: 7%;
-  background: var(--secondary);
-  box-shadow: 0 0 10px rgba(198, 241, 78, 0.45);
-  transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1), background-color 240ms ease;
-}
-/* Accessible keyboard focus ring */
-button:focus-visible, a:focus-visible {
-  outline: 2px solid var(--secondary);
-  outline-offset: 2px;
-}
-.brand { display: flex; align-items: center; gap: 10px; }
-.brand-mark {
-  width: 34px; height: 34px; border-radius: 9px;
-  background: var(--secondary); color: var(--on-secondary);
-  display: grid; place-items: center;
-  font-family: var(--font-mono); font-weight: 700; font-size: 14px;
-}
-.brand-info b { display: block; font-family: var(--font-display); font-size: 15px; }
-.brand-info span { display: block; font-size: 11px; color: var(--outline); }
+.progress-rail { position: absolute; bottom: -1px; left: 0; right: 0; height: 2px; background: rgba(255,255,255,0.06); pointer-events: none; }
+.progress-fill { height: 100%; width: 7%; background: var(--acc); transition: width 300ms cubic-bezier(0.22, 1, 0.36, 1); }
 
-.top-actions { display: flex; align-items: center; gap: 8px; }
+.brand { display: flex; align-items: center; gap: 9px; }
+.brand-mark {
+  width: 32px; height: 32px; border-radius: 8px;
+  background: var(--acc); color: var(--acc-ink);
+  display: grid; place-items: center; font-family: var(--disp); font-weight: 800; font-size: 13px;
+}
+.brand b { font-family: var(--disp); font-size: 14.5px; display: block; line-height: 1.1; }
+.brand span { font-size: 10.5px; color: var(--mut); display: block; }
+
+.actions { display: flex; align-items: center; gap: 7px; }
 .btn {
   display: inline-flex; align-items: center; gap: 6px;
-  padding: 7px 12px; border-radius: 9px; font-size: 12px; font-weight: 600;
-  border: 1px solid var(--outline-variant); background: var(--surface-high); color: var(--on-surface);
-  transition: transform 120ms cubic-bezier(0.25, 0.46, 0.45, 0.94), background-color 160ms ease, border-color 160ms ease;
+  padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 600;
+  border: 1px solid var(--line); background: var(--btn); color: var(--txt);
+  transition: transform 120ms ease, background-color 150ms ease, border-color 150ms ease;
   white-space: nowrap;
 }
-.btn:hover { border-color: rgba(255, 255, 255, 0.28); background: #2c3241; }
-.btn:active { transform: scale(0.97); }
-.btn-acc { background: var(--secondary); color: var(--on-secondary); border-color: var(--secondary); font-weight: 700; }
-.btn-acc:hover { filter: brightness(1.06); }
-.btn-primary { background: var(--primary-container); color: var(--on-primary-container); border-color: var(--primary-container); }
-.btn-icon { padding: 7px 9px; }
+.btn:hover { background: var(--btn-hi); border-color: rgba(255,255,255,0.24); }
+.btn:active { transform: scale(0.96); }
+.btn-acc { background: var(--acc); color: var(--acc-ink); border-color: var(--acc); font-weight: 700; }
+.btn-icon { padding: 6px 8px; }
 
-/* Fullscreen Immersion (Desktop only side-arrow padding; mobile stays full-width) */
-@media (min-width: 961px) {
-  :fullscreen .book-wrap, :-webkit-full-screen .book-wrap {
-    max-width: 1320px;
-    max-height: calc(100dvh - 118px);
-  }
-  :fullscreen .stage, :-webkit-full-screen .stage {
-    padding: 10px 64px;
-  }
-}
-
-/* Language Picker */
-.lang-picker { position: relative; display: inline-block; z-index: 60; }
-.lang-btn {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 7px 11px; border-radius: 999px; font-size: 12px; font-weight: 600;
-  border: 1px solid var(--outline-variant); background: var(--surface-high); color: var(--on-surface);
-}
-.lang-btn:hover { border-color: var(--secondary); }
-.lang-menu {
-  position: absolute; top: calc(100% + 8px); right: 0; width: 170px; padding: 6px;
-  background: #141720; border: 1px solid rgba(255,255,255,0.14); border-radius: 12px;
-  box-shadow: 0 18px 40px rgba(0,0,0,0.75); display: none; flex-direction: column; gap: 2px;
-}
-html[dir="rtl"] .lang-menu { right: auto; left: 0; }
-.lang-picker.open .lang-menu { display: flex; }
-.lang-opt {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 7px 10px; border-radius: 8px; font-size: 12px; text-align: start;
-}
-.lang-opt:hover { background: rgba(255,255,255,0.06); }
-.lang-opt.on { background: var(--secondary-container); color: var(--secondary); font-weight: 700; }
-
-/* Stage & Book */
+/* Stage */
 .stage {
-  flex: 1; position: relative; display: flex; align-items: center; justify-content: center;
-  padding: 14px 56px; perspective: 2600px; overflow: hidden; min-height: 0; touch-action: pan-y;
+  flex: 1; position: relative; min-height: 0;
+  display: flex; align-items: center; justify-content: center;
+  padding: 14px 58px; perspective: 2600px; overflow: hidden; touch-action: pan-y;
 }
 
 .nav-arrow {
   position: absolute; top: 50%; transform: translateY(-50%);
   width: 44px; height: 44px; border-radius: 999px;
-  background: rgba(24, 29, 40, 0.94); border: 1px solid rgba(255, 255, 255, 0.18); color: var(--on-surface);
-  display: grid; place-items: center; z-index: 45; transition: transform 140ms ease, border-color 160ms ease, color 160ms ease;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6); pointer-events: auto;
+  background: rgba(24, 29, 40, 0.92); border: 1px solid rgba(255,255,255,0.18); color: var(--txt);
+  display: grid; place-items: center; z-index: 45;
+  box-shadow: 0 10px 26px rgba(0,0,0,0.6);
+  transition: transform 140ms ease, border-color 150ms ease, color 150ms ease;
 }
-.nav-arrow:hover:not(:disabled) { border-color: var(--secondary); color: var(--secondary); transform: translateY(-50%) scale(1.06); }
+.nav-arrow:hover:not(:disabled) { border-color: var(--acc); color: var(--acc); transform: translateY(-50%) scale(1.06); }
 .nav-arrow:disabled { opacity: 0.22; cursor: not-allowed; }
-html[dir="ltr"] .nav-prev { left: 12px; }
-html[dir="ltr"] .nav-next { right: 12px; }
-html[dir="rtl"] .nav-prev { right: 12px; }
-html[dir="rtl"] .nav-next { left: 12px; }
+.nav-prev { left: 12px; }
+.nav-next { right: 12px; }
 
-.book-wrap {
-  position: relative; width: 100%; max-width: 1180px; height: 100%; max-height: 700px;
-  display: flex; align-items: center; justify-content: center; transform-style: preserve-3d;
-}
-
+/* Magazine Book Spread (Exact Canva Page Aspect Ratio ~ 0.707 A4 Portrait) */
 .book {
-  position: relative; width: 100%; height: 100%;
-  display: flex; flex-direction: row; border-radius: 16px;
-  box-shadow:
-    0 30px 80px rgba(0, 0, 0, 0.85),
-    0 0 0 1px rgba(255, 255, 255, 0.12),
-    0 0 50px rgba(198, 241, 78, 0.08);
-  background: #0a0c10; transition: max-width 0.35s cubic-bezier(0.2, 0, 0, 1); transform-style: preserve-3d;
+  position: relative;
+  height: 100%; max-height: calc(100dvh - 134px);
+  display: flex; flex-direction: row; align-items: stretch; justify-content: center;
+  border-radius: 10px;
+  box-shadow: 0 32px 85px rgba(0,0,0,0.88), 0 0 0 1px rgba(255,255,255,0.10);
+  background: #0c0e13;
+  transform-style: preserve-3d;
 }
-.book.single-cover { max-width: 560px; }
-
-/* Center Spine Shadow */
-.book:not(.single-cover)::after {
-  content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 44px; transform: translateX(-50%);
-  background: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.52) 44%, rgba(255,255,255,0.08) 50%, rgba(0,0,0,0.55) 56%, rgba(0,0,0,0) 100%);
+.book::before {
+  content: ''; position: absolute; inset: 4px -6px -4px; border-radius: 12px;
+  background: repeating-linear-gradient(90deg, rgba(255,255,255,0.08) 0 1px, #090b0f 1px 3px);
+  border: 1px solid rgba(255,255,255,0.08); z-index: -1; pointer-events: none;
+}
+.book.spread::after {
+  content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 42px; transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.5) 44%, rgba(255,255,255,0.07) 50%, rgba(0,0,0,0.52) 56%, transparent 100%);
   pointer-events: none; z-index: 15;
 }
 
-/* Stacked Paper Edges (visible on both desktop & mobile booklet) */
-.book::before {
-  content: ''; position: absolute; inset: 4px -6px -4px; border-radius: 18px;
-  background: repeating-linear-gradient(90deg, rgba(255,255,255,0.07) 0 1px, #090b0f 1px 3px);
-  border: 1px solid rgba(255, 255, 255, 0.08); z-index: -1; pointer-events: none;
-}
-
 .page-slot {
-  flex: 1; height: 100%; position: relative; overflow: hidden;
-  background: linear-gradient(165deg, #161b26 0%, #0f131b 100%);
-  display: flex; flex-direction: column;
+  height: 100%; position: relative; overflow: hidden;
+  background: #0c0e13; display: flex; align-items: center; justify-content: center;
 }
-/* Glossy Magazine Sheen */
-.page-slot::before {
-  content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 1;
-  background: linear-gradient(125deg, rgba(255,255,255,0.05) 0%, transparent 32%, transparent 68%, rgba(255,255,255,0.025) 100%);
+.page-slot img {
+  height: 100%; width: auto; max-width: 100%; object-fit: contain; display: block;
+  user-select: none; -webkit-user-drag: none;
 }
-/* Subtle Spine Binding Shadow on Mobile Single-Page */
-.book.single-cover .page-slot::after {
-  content: ''; position: absolute; top: 0; bottom: 0; width: 18px; pointer-events: none; z-index: 2;
-  background: linear-gradient(90deg, rgba(0,0,0,0.38), transparent);
-}
-html[dir="ltr"] .book.single-cover .page-slot::after { left: 0; }
-html[dir="rtl"] .book.single-cover .page-slot::after { right: 0; transform: scaleX(-1); }
+.book.single .page-slot { border-radius: 10px; }
+.book.spread .page-slot:first-child { border-radius: 10px 0 0 10px; }
+.book.spread .page-slot:last-child { border-radius: 0 10px 10px 0; }
 
-html[dir="ltr"] .book:not(.single-cover) .page-slot:first-child { border-radius: 16px 0 0 16px; border-right: 1px solid rgba(255,255,255,0.07); }
-html[dir="ltr"] .book:not(.single-cover) .page-slot:last-child { border-radius: 0 16px 16px 0; }
-html[dir="rtl"] .book:not(.single-cover) .page-slot:first-child { border-radius: 0 16px 16px 0; border-left: 1px solid rgba(255,255,255,0.07); }
-html[dir="rtl"] .book:not(.single-cover) .page-slot:last-child { border-radius: 16px 0 0 16px; }
-.book.single-cover .page-slot { border-radius: 16px; }
-
-/* Animated 3D Flip Layer with Dynamic Paper Lighting & Cast Shadow */
+/* 3D Flip Animation Layers */
 .flip-overlay {
   position: absolute; top: 0; bottom: 0; width: 50%; z-index: 25;
   transform-style: preserve-3d; pointer-events: none; will-change: transform;
@@ -226,437 +134,91 @@ html[dir="rtl"] .book:not(.single-cover) .page-slot:last-child { border-radius: 
 .flip-overlay.single-mode { width: 100%; }
 .flip-face {
   position: absolute; inset: 0; backface-visibility: hidden; overflow: hidden;
-  background: linear-gradient(165deg, #161b26 0%, #0f131b 100%);
-  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.78);
+  background: #0c0e13; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 18px 50px rgba(0,0,0,0.8);
 }
+.flip-face img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .flip-face-back { transform: rotateY(180deg); }
 .flip-shade {
-  position: absolute; inset: 0; pointer-events: none; z-index: 12;
-  background: linear-gradient(90deg, rgba(0,0,0,0.55) 0%, rgba(255,255,255,0.08) 48%, rgba(0,0,0,0.35) 100%);
-  opacity: var(--flip-shade, 0);
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, rgba(0,0,0,0.55), rgba(255,255,255,0.08) 50%, rgba(0,0,0,0.35));
+  opacity: 0;
 }
 .flip-cast {
   position: absolute; top: 0; bottom: 0; width: 50%; pointer-events: none; z-index: 22;
-  background: linear-gradient(90deg, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.18) 45%, transparent 100%);
-  opacity: var(--flip-cast, 0);
+  background: linear-gradient(90deg, rgba(0,0,0,0.6), rgba(0,0,0,0.16) 45%, transparent);
+  opacity: 0;
 }
 .flip-cast.single-mode { width: 100%; }
 
-/* Subtle Corner Page-Curl Cue */
-.page-curl {
-  position: absolute; bottom: 0; width: 26px; height: 26px; z-index: 14; pointer-events: none;
-  background: linear-gradient(135deg, transparent 48%, rgba(255,255,255,0.10) 50%, rgba(198,241,78,0.28) 54%, rgba(0,0,0,0.35) 100%);
-  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-html[dir="ltr"] .page-curl { right: 0; border-bottom-right-radius: 16px; }
-html[dir="rtl"] .page-curl { left: 0; transform: scaleX(-1); border-bottom-left-radius: 16px; }
-
-/* Page Inner — Rich, Zero-Gap Magazine Layout */
-.page-inner {
-  --ch-accent: #C6F14E;
-  --ch-soft: rgba(198, 241, 78, 0.14);
-  position: relative; z-index: 3;
-  height: 100%; width: 100%; padding: 0;
-  display: flex; flex-direction: column;
-  overflow: hidden;
-}
-.page-inner[data-theme="cyan"] { --ch-accent: #22d3ee; --ch-soft: rgba(6, 182, 212, 0.16); }
-.page-inner[data-theme="purple"] { --ch-accent: #c084fc; --ch-soft: rgba(168, 85, 247, 0.16); }
-.page-inner[data-theme="amber"] { --ch-accent: #fbbf24; --ch-soft: rgba(245, 158, 11, 0.16); }
-.page-inner::-webkit-scrollbar { width: 4px; }
-.page-inner::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.18); border-radius: 99px; }
-
-/* Editorial accent strip on outlined cards synced to chapter theme */
-.page-inner .card-outlined {
-  border-inline-start: 3px solid var(--ch-accent);
-  transition: border-color 180ms ease, background-color 180ms ease;
-}
-.page-inner .card-outlined:hover {
-  background: rgba(255, 255, 255, 0.06);
-}
-/* Chapter-synced KPI tiles */
-.page-inner .kpi-tile {
-  background: linear-gradient(160deg, var(--ch-soft), rgba(255, 255, 255, 0.02));
-  border-color: color-mix(in srgb, var(--ch-accent) 30%, transparent);
-}
-.page-inner .kpi-tile strong { color: var(--ch-accent); }
-/* Subtle editorial hairline beneath page titles */
-.page-title {
-  letter-spacing: -0.02em;
-}
-html[dir="rtl"] .page-title { letter-spacing: 0; }
-
-/* Vibrant Full-Bleed Chapter Header Strip */
-.page-head {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  padding: 13px 20px;
-  background: linear-gradient(135deg, rgba(198, 241, 78, 0.16) 0%, rgba(16, 185, 129, 0.08) 60%, rgba(255, 255, 255, 0.02) 100%);
-  border-bottom: 1px solid rgba(198, 241, 78, 0.22);
-  flex-shrink: 0;
-}
-.page-inner[data-theme="cyan"] .page-head,
-.page-inner[data-theme="purple"] .page-head,
-.page-inner[data-theme="amber"] .page-head {
-  background: linear-gradient(135deg, rgba(198, 241, 78, 0.12) 0%, rgba(255, 255, 255, 0.03) 65%, transparent 100%);
-  border-bottom-color: rgba(198, 241, 78, 0.20);
-}
-
-.badge {
-  display: inline-flex; align-items: center; gap: 5px;
-  padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
-}
-.badge-primary { background: rgba(168, 85, 247, 0.22); color: #e9d5ff; border: 1px solid rgba(168, 85, 247, 0.4); }
-.badge-secondary { background: rgba(198, 241, 78, 0.18); color: #d9f99d; border: 1px solid rgba(198, 241, 78, 0.38); }
-.badge-tertiary { background: rgba(245, 158, 11, 0.20); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.40); }
-.badge-num {
-  padding: 3px 9px; border-radius: 6px;
-  background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.14);
-  color: var(--on-surface); font-family: var(--font-mono); font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums;
-}
-
-.page-body {
-  flex: 1 1 0%; padding: 14px 20px 12px;
-  display: flex; flex-direction: column; justify-content: flex-start; gap: 10px;
-  min-height: 0; overflow-y: auto;
-  scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.16) transparent;
-}
-.page-body::-webkit-scrollbar { width: 4px; }
-.page-body::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.18); border-radius: 99px; }
-.page-body:has(.mag-photo) { gap: 8px; padding: 11px 18px 10px; }
-.page-body:has(.mag-photo) .mag-photo { height: 112px; }
-.page-body:has(.mag-photo) .card-elevated { padding: 10px 13px; gap: 6px; }
-.page-body:has(.mag-photo) .card-outlined { padding: 8px 11px; }
-.page-body:has(.mag-photo) .sched-row { padding: 4px 0; font-size: 11.5px; }
-.page-body:has(.mag-photo) .page-title { font-size: clamp(16.5px, 1.8vw, 20px); }
-.page-title {
-  font-family: var(--font-display); font-size: clamp(18px, 2.2vw, 22.5px); font-weight: 800; line-height: 1.28; color: #ffffff;
-}
-.page-lead { font-size: 12.6px; line-height: 1.65; color: #c7d0dd; }
-.page-foot {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 9px 20px; border-top: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(0, 0, 0, 0.24); font-size: 11px; color: var(--outline); flex-shrink: 0;
-}
-
-/* Glossy Cards & Widgets */
-.card-elevated {
-  border-radius: 12px;
-  background: linear-gradient(155deg, rgba(30, 36, 50, 0.92), rgba(18, 22, 32, 0.95));
-  border: 1px solid rgba(255, 255, 255, 0.13);
-  padding: 13px 15px; display: flex; flex-direction: column; gap: 9px;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.07);
-}
-.card-elevated-head {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  padding-bottom: 7px; border-bottom: 1px solid rgba(255, 255, 255, 0.09);
-}
-.card-elevated-head h3 { font-size: 13.5px; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 6px; }
-
-.card-outlined {
-  border-radius: 11px;
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
-  border: 1px solid rgba(255, 255, 255, 0.11);
-  padding: 11px 13px; display: flex; align-items: flex-start; gap: 10px;
-}
-.card-outlined h4 { font-size: 12.6px; font-weight: 700; color: #fff; margin-bottom: 3px; }
-.card-outlined p { font-size: 11.5px; line-height: 1.55; color: #b6c0cf; }
-
-.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
-.stack { display: flex; flex-direction: column; gap: 8px; }
-
-.kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.kpi-tile {
-  border-radius: 10px;
-  background: linear-gradient(160deg, rgba(198, 241, 78, 0.12), rgba(198, 241, 78, 0.03));
-  border: 1px solid rgba(198, 241, 78, 0.25);
-  padding: 9px 6px; text-align: center;
-}
-.kpi-tile strong { display: block; font-family: var(--font-mono); font-size: 15.5px; font-weight: 700; color: var(--secondary); font-variant-numeric: tabular-nums; }
-.kpi-tile small { font-size: 10.6px; color: #cbd5e1; }
-
-.sched-row {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 6px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.07); font-size: 12px;
-}
-.sched-row:last-child { border-bottom: 0; padding-bottom: 0; }
-.sched-row span.time { font-family: var(--font-mono); font-size: 11px; color: var(--secondary); }
-
-.compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
-.compare-box { border-radius: 11px; padding: 11px 12px; border: 1px solid var(--outline-variant); }
-.compare-box.bad { background: rgba(239, 68, 68, 0.09); border-color: rgba(239, 68, 68, 0.30); }
-.compare-box.good { background: rgba(198, 241, 78, 0.09); border-color: rgba(198, 241, 78, 0.35); }
-.compare-box h4 { font-size: 12.2px; margin-bottom: 6px; display: flex; align-items: center; gap: 5px; }
-.compare-box.bad h4 { color: #fca5a5; }
-.compare-box.good h4 { color: var(--secondary); }
-.compare-box ul { list-style: none; display: flex; flex-direction: column; gap: 5px; font-size: 11.4px; color: #cbd5e1; }
-
-/* Full-Bleed Magazine Photography & Cover Masthead */
-.mag-cover {
-  position: relative;
-  background: #07080a;
-  overflow: hidden;
-}
-.mag-cover-bg {
-  position: absolute; inset: 0; width: 100%; height: 100%;
-  object-fit: cover; object-position: center 22%;
-  z-index: 0;
-}
-.mag-cover-scrim {
-  position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background:
-    linear-gradient(180deg, rgba(7,8,10,0.62) 0%, rgba(7,8,10,0.12) 36%, rgba(7,8,10,0.72) 68%, rgba(7,8,10,0.96) 100%);
-}
-.mag-cover > .page-head, .mag-cover > .cover-hero, .mag-cover > .page-foot {
-  position: relative; z-index: 2;
-}
-.mag-cover > .page-head {
-  background: transparent;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
-}
-.mag-cover > .cover-hero {
-  justify-content: flex-end;
-  gap: 12px;
-}
-.mag-masthead {
-  font-family: var(--font-display);
-  font-size: clamp(32px, 5vw, 48px);
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  line-height: 0.95;
-  color: #fff;
-  text-transform: uppercase;
-  text-shadow: 0 6px 28px rgba(0, 0, 0, 0.65);
-}
-.mag-photo {
-  position: relative; width: 100%; height: 128px; border-radius: 11px;
-  overflow: hidden; flex-shrink: 0; border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
-}
-.mag-photo img {
-  width: 100%; height: 100%; object-fit: cover; display: block;
-}
-.mag-photo-hud {
-  position: absolute; inset: auto 8px 8px 8px;
-  display: flex; align-items: center; justify-content: space-between; gap: 6px;
-  padding: 6px 10px; border-radius: 8px;
-  background: rgba(7, 8, 10, 0.72); backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  font-size: 10.5px; color: #f8fafc; font-weight: 600;
-}
-@media (max-width: 700px) {
-  .mag-photo { height: 152px; }
-}
-
-/* Unified Editorial Sports-Magazine Palette (no jarring white/black jump)
-   Inspired by Nike Journal / Runner's World Special Editions:
-   Alternates Deep Obsidian (#0d1016) & Warm Graphite (#171b24) with ONE disciplined Electric Lime (#C6F14E) accent. */
-.page-inner {
-  --ch-accent: #C6F14E;
-  --ch-soft: rgba(198, 241, 78, 0.11);
-  position: relative; z-index: 3;
-  height: 100%; width: 100%; padding: 0;
-  display: flex; flex-direction: column;
-  background: linear-gradient(165deg, #10131a 0%, #0b0e14 100%);
-  overflow: hidden;
-}
-.page-inner[data-theme="cyan"],
-.page-inner[data-theme="purple"],
-.page-inner[data-theme="amber"] {
-  --ch-accent: #C6F14E;
-  --ch-soft: rgba(198, 241, 78, 0.10);
-}
-/* Subtle tonal variation on alternating editorial pages (cohesive warm graphite, never harsh white) */
-.page-inner[data-paper="light"] {
-  background: linear-gradient(165deg, #1a1f2a 0%, #141821 100%);
-  color: #eef2f6;
-}
-.page-inner[data-paper="light"] .page-head {
-  background: linear-gradient(90deg, rgba(198, 241, 78, 0.10), transparent 70%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-}
-.page-inner[data-paper="light"] .badge {
-  background: rgba(198, 241, 78, 0.14); color: #d9f99d; border: 1px solid rgba(198, 241, 78, 0.32);
-}
-.page-inner[data-paper="light"] .badge-num {
-  background: rgba(0, 0, 0, 0.28); color: #e2e8f0; border-color: rgba(255, 255, 255, 0.14);
-}
-.page-inner[data-paper="light"] .page-title { color: #ffffff; }
-.page-inner[data-paper="light"] .page-lead { color: #cbd5e1; }
-.page-inner[data-paper="light"] .card-elevated {
-  background: rgba(13, 16, 23, 0.85); border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35); color: #f1f5f9;
-}
-.page-inner[data-paper="light"] .card-elevated-head {
-  border-bottom-color: rgba(255, 255, 255, 0.09);
-}
-.page-inner[data-paper="light"] .card-elevated-head h3 { color: #ffffff; }
-.page-inner[data-paper="light"] .card-elevated b,
-.page-inner[data-paper="light"] .card-elevated span {
-  color: inherit;
-}
-.page-inner[data-paper="light"] .card-elevated > .grid-2 > div {
-  background: rgba(255, 255, 255, 0.04) !important; border-color: rgba(255, 255, 255, 0.10) !important;
-}
-.page-inner[data-paper="light"] .card-outlined {
-  background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.10);
-  border-inline-start: 3px solid var(--ch-accent);
-}
-.page-inner[data-paper="light"] .card-outlined h4 { color: #ffffff; }
-.page-inner[data-paper="light"] .card-outlined p { color: #b8c2d0; }
-.page-inner[data-paper="light"] .compare-box.bad { background: rgba(239, 68, 68, 0.08); border-color: rgba(239, 68, 68, 0.28); }
-.page-inner[data-paper="light"] .compare-box.good { background: rgba(198, 241, 78, 0.09); border-color: rgba(198, 241, 78, 0.34); }
-.page-inner[data-paper="light"] .compare-box.bad h4 { color: #fca5a5; }
-.page-inner[data-paper="light"] .compare-box.good h4 { color: #C6F14E; }
-.page-inner[data-paper="light"] .compare-box ul { color: #cbd5e1; }
-.page-inner[data-paper="light"] .kpi-tile {
-  background: rgba(198, 241, 78, 0.08); border-color: rgba(198, 241, 78, 0.28);
-}
-.page-inner[data-paper="light"] .kpi-tile strong { color: #C6F14E; }
-.page-inner[data-paper="light"] .kpi-tile small { color: #cbd5e1; }
-.page-inner[data-paper="light"] .page-foot {
-  background: rgba(0, 0, 0, 0.22); border-top-color: rgba(255, 255, 255, 0.08); color: #94a3b8;
-}
-
-/* Glossy Cover Pages */
-.cover-page {
-  background:
-    radial-gradient(circle at 18% 12%, rgba(198, 241, 78, 0.24), transparent 44%),
-    radial-gradient(circle at 86% 84%, rgba(6, 182, 212, 0.20), transparent 48%),
-    radial-gradient(circle at 50% 50%, rgba(168, 85, 247, 0.10), transparent 65%),
-    linear-gradient(155deg, #151c2c 0%, #0a0d14 100%);
-}
-.cover-hero {
-  flex: 1; padding: 16px 20px;
-  display: flex; flex-direction: column; justify-content: space-evenly; gap: 12px;
-}
-.cover-title { font-family: var(--font-display); font-size: clamp(22px, 2.6vw, 29px); font-weight: 800; line-height: 1.25; }
-.cover-title span {
-  background: linear-gradient(90deg, #C6F14E, #34d399, #38bdf8);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-}
-.chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
-.chip {
-  display: inline-flex; align-items: center; gap: 5px;
-  font-size: 11px; font-weight: 600; padding: 5px 10px; border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14); color: #f1f5f9;
-}
-
-/* Plan Cards */
-.plan-card { border-radius: 10px; padding: 10px 12px; background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.10); }
-.plan-card.featured { background: linear-gradient(155deg, rgba(198, 241, 78, 0.12), rgba(16, 185, 129, 0.05)); border-color: rgba(198, 241, 78, 0.38); }
-.plan-card b { display: flex; justify-content: space-between; font-size: 12.2px; color: #fff; margin-bottom: 4px; }
-.plan-card b em { font-style: normal; font-family: var(--font-mono); color: var(--secondary); font-size: 11px; }
-.plan-card span { font-size: 11px; color: #cbd5e1; line-height: 1.5; display: block; }
-
 /* Bottom Bar */
 .bottombar {
-  height: 54px; padding: 0 20px;
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  background: var(--surface-low); border-top: 1px solid var(--outline-variant);
-  z-index: 40; flex-shrink: 0;
+  height: 50px; padding: 0 18px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  background: var(--bar); border-top: 1px solid var(--line); z-index: 40; flex-shrink: 0;
 }
+.pager { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--mut); white-space: nowrap; }
 .dots { display: flex; align-items: center; gap: 6px; }
-.dot { width: 8px; height: 8px; border-radius: 999px; background: var(--surface-high); transition: all 0.16s ease; }
-.dot.active { width: 24px; background: var(--secondary); }
-.pager-info { font-size: 12px; color: var(--on-surface-variant); display: flex; align-items: center; gap: 10px; }
+.dot { width: 8px; height: 8px; border-radius: 999px; background: #262c3a; transition: width 160ms ease, background-color 160ms ease; }
+.dot.active { width: 22px; background: var(--acc); }
 
 /* TOC Modal */
-.toc-backdrop {
-  position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(6px);
-  z-index: 90; display: none; align-items: center; justify-content: center; padding: 16px;
+.toc-bg {
+  position: fixed; inset: 0; z-index: 90; background: rgba(0,0,0,0.8); backdrop-filter: blur(8px);
+  display: none; align-items: center; justify-content: center; padding: 16px;
 }
-.toc-backdrop.open { display: flex; }
-.toc-modal {
-  width: 100%; max-width: 580px; max-height: 82vh;
-  background: var(--surface); border: 1px solid var(--outline-variant); border-radius: 14px;
-  padding: 18px; display: flex; flex-direction: column; gap: 12px; overflow: hidden;
+.toc-bg.open { display: flex; }
+.toc-box {
+  width: 100%; max-width: 780px; max-height: 86vh; background: #12151d;
+  border: 1px solid var(--line); border-radius: 14px; padding: 16px;
+  display: flex; flex-direction: column; gap: 12px; overflow: hidden;
 }
-.toc-list { overflow-y: auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-.toc-item {
-  text-align: start; padding: 10px 12px; border-radius: 9px;
-  border: 1px solid var(--outline-variant); background: var(--surface-low); transition: all 0.14s ease;
+.toc-grid {
+  overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px;
 }
-.toc-item:hover, .toc-item.current { border-color: var(--secondary); background: var(--secondary-container); }
-.toc-item small { display: block; font-family: var(--font-mono); font-size: 10px; color: var(--secondary); }
-.toc-item b { font-size: 12px; color: var(--on-surface); }
+.toc-thumb {
+  border-radius: 8px; overflow: hidden; border: 2px solid transparent; background: #0a0c10;
+  display: flex; flex-direction: column; transition: border-color 140ms ease, transform 140ms ease;
+}
+.toc-thumb:hover, .toc-thumb.on { border-color: var(--acc); transform: translateY(-2px); }
+.toc-thumb img { width: 100%; aspect-ratio: 0.707; object-fit: cover; display: block; }
+.toc-thumb span { font-size: 10.5px; padding: 4px; color: var(--mut); text-align: center; }
 
-/* Toast */
 .toast {
-  position: fixed; bottom: 70px; left: 50%; transform: translateX(-50%) translateY(16px);
-  background: var(--secondary); color: var(--on-secondary);
-  font-size: 12.5px; font-weight: 700; padding: 8px 16px; border-radius: 999px;
-  opacity: 0; pointer-events: none; transition: all 0.22s ease; z-index: 100;
+  position: fixed; bottom: 64px; left: 50%; transform: translateX(-50%) translateY(12px);
+  background: var(--acc); color: var(--acc-ink); font-size: 12px; font-weight: 700;
+  padding: 7px 15px; border-radius: 999px; opacity: 0; pointer-events: none;
+  transition: opacity 200ms ease, transform 200ms ease; z-index: 100;
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-@media (max-width: 960px) {
-  .stage { padding: 10px 12px; }
-  .nav-arrow { width: 34px; height: 34px; opacity: 0.92; }
-  .book-wrap { max-height: min(760px, calc(100dvh - 124px)); }
-  .book, .book.single-cover { max-width: 600px; }
-  .book:not(.single-cover)::after { display: none; }
-  .book::before { inset: 3px -4px -3px; }
-  .book:not(.single-cover) .page-slot:first-child { border-radius: 16px; border-left: none; border-right: none; }
-  .page-head { padding: 12px 16px; }
-  .page-body { padding: 14px 18px; gap: 11px; justify-content: space-between; }
-  .cover-hero { padding: 16px 18px; justify-content: space-between; }
-  .page-foot { padding: 9px 16px; }
-  .hide-mobile { display: none !important; }
-  .toc-list { grid-template-columns: 1fr; }
+/* Mobile & Tablet */
+@media (max-width: 900px) {
+  .stage { padding: 10px 10px; }
+  .nav-arrow { display: none; }
+  .book { max-width: 100%; max-height: calc(100dvh - 122px); }
+  .page-slot img { width: 100%; height: auto; max-height: 100%; }
+  .hide-sm { display: none !important; }
+  .dots { display: none; }
+  .pager { width: 100%; justify-content: space-between; }
 }
-@media (max-width: 700px) {
-  .nav-arrow { display: none !important; }
-  .stage, :fullscreen .stage, :-webkit-full-screen .stage {
-    padding: 6px max(6px, env(safe-area-inset-left)) 6px max(6px, env(safe-area-inset-right));
-  }
-  .book-wrap, :fullscreen .book-wrap, :-webkit-full-screen .book-wrap {
-    max-width: 100%;
-    max-height: calc(100dvh - 108px);
-  }
-  .page-body { padding: 12px 14px; gap: 9px; justify-content: flex-start; }
-}
-@media (max-width: 640px) {
-  .topbar { height: 50px; padding: 0 10px; gap: 6px; }
-  .brand-mark { width: 30px; height: 30px; font-size: 12px; }
-  .brand-info b { font-size: 13.5px; }
-  .brand-info span { display: none; }
-  .top-actions { gap: 5px; }
-  .top-actions .btn { padding: 6px 8px; font-size: 11.5px; }
-  .lang-btn { padding: 5px 8px; font-size: 11.5px; gap: 4px; }
-  #btnShare { display: none; }
-  .bottombar { height: 50px; padding: 0 10px; gap: 8px; justify-content: center; }
-  .bottombar .dots { display: none; }
-  .pager-info { width: 100%; justify-content: space-between; gap: 6px; font-size: 11.5px; }
-  #pageLabel { white-space: nowrap; }
-}
-.show-xs { display: none; }
-@media (max-width: 460px) {
-  .brand { gap: 6px; }
-  .brand-mark { width: 28px; height: 28px; font-size: 11px; }
-  .brand-info b { font-size: 12.5px; }
-  .hide-xs { display: none; }
-  .show-xs { display: inline; font-family: var(--font-mono); font-size: 11px; }
-  .top-actions { gap: 4px; }
-  .top-actions .btn { padding: 5px 7px; font-size: 11px; }
-  .lang-btn { padding: 5px 7px; }
-}
-@media (max-width: 520px) {
-  .grid-2, .compare-grid { grid-template-columns: 1fr; }
+@media (max-width: 480px) {
+  .topbar { height: 48px; padding: 0 10px; }
+  .brand span { display: none; }
+  .actions { gap: 4px; }
+  .btn { padding: 5px 8px; font-size: 11px; }
+  .bottombar { height: 46px; padding: 0 10px; }
+  .stage, :fullscreen .stage, :-webkit-full-screen .stage { padding: 6px max(6px, env(safe-area-inset-left)) 6px max(6px, env(safe-area-inset-right)); }
+  .book, :fullscreen .book, :-webkit-full-screen .book { max-height: calc(100dvh - 106px); }
 }
 
 @media print {
-  html, body { overflow: visible; height: auto; background: var(--bg); }
-  .topbar, .bottombar, .nav-arrow, .toc-backdrop, .toast { display: none !important; }
-  .stage { padding: 0; overflow: visible; display: block; }
-  .book-wrap, .book { display: block; max-width: none; height: auto; box-shadow: none; }
-  .print-only-all { display: block !important; }
-  .interactive-book { display: none !important; }
-  .print-page {
-    page-break-after: always; break-after: page; min-height: 95vh;
-    border: 1px solid var(--outline-variant); border-radius: 12px; margin-bottom: 16px; background: var(--surface) !important;
-  }
+  html, body { overflow: visible; height: auto; background: #000; }
+  .topbar, .bottombar, .nav-arrow, .toc-bg, .toast, .interactive { display: none !important; }
+  .print-all { display: block !important; }
+  .print-all img { width: 100%; page-break-after: always; break-after: page; display: block; }
 }
-.print-only-all { display: none; }
+.print-all { display: none; }
 </style>
 </head>
 <body>
@@ -664,1022 +226,240 @@ html[dir="rtl"] .page-title { letter-spacing: 0; }
   <header class="topbar">
     <a class="brand" href="/">
       <div class="brand-mark">FD</div>
-      <div class="brand-info">
+      <div>
         <b>FormaDock</b>
-        <span id="brandSub">Interactive Coach Brochure</span>
+        <span>Official Magazine · Issue 18.1</span>
       </div>
     </a>
-    <div class="top-actions">
-      <div class="lang-picker" id="langPicker">
-        <button class="lang-btn" id="langToggle" type="button">
-          <svg class="ic" style="color:var(--secondary)" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20M12 2a14.5 14.5 0 0 1 0 20M2 12h20"/></svg>
-          <span id="curLangName" class="hide-xs">English</span><span id="curLangCode" class="show-xs">EN</span>
-          <svg class="ic" style="width:12px;height:12px" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="lang-menu" id="langMenu"></div>
-      </div>
-      <button class="btn" id="btnToc">
-        <svg class="ic" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
-        <span class="hide-mobile" id="lblToc">Contents</span>
+    <div class="actions">
+      <button class="btn" id="btnToc" title="All Pages">
+        <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        <span class="hide-sm">Pages</span>
       </button>
-      <button class="btn btn-icon" id="btnSound" aria-label="Toggle flip sound">
+      <button class="btn btn-icon" id="btnSound" aria-label="Sound">
         <svg class="ic" id="soundSvg" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
       </button>
-      <button class="btn hide-mobile" id="btnPrint">
+      <button class="btn hide-sm" id="btnPrint">
         <svg class="ic" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
         PDF
       </button>
-      <button class="btn" id="btnShare">
+      <button class="btn hide-sm" id="btnShare">
         <svg class="ic" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-        <span class="hide-mobile" id="lblShare">Copy Link</span>
+        <span id="lblShare">Copy Link</span>
       </button>
-      <button class="btn btn-icon" id="btnFullscreen" title="Fullscreen (F)" aria-label="Toggle Fullscreen">
+      <button class="btn btn-icon" id="btnFs" title="Fullscreen (F)" aria-label="Fullscreen">
         <svg class="ic" id="fsSvg" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
       </button>
-      <a class="btn btn-acc" href="/app" id="lblOpenApp">Open App</a>
+      <a class="btn btn-acc" href="/app">Open App →</a>
     </div>
-    <div class="progress-rail" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-rail"><div class="progress-fill" id="progressFill"></div></div>
   </header>
 
-  <main class="stage" id="stage">
-    <button class="nav-arrow nav-prev" id="btnPrev" aria-label="Previous page">
-      <svg class="ic" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-    </button>
-    <div class="book-wrap interactive-book" id="bookWrap">
-      <div class="book" id="book"></div>
-    </div>
-    <div class="print-only-all" id="printAll"></div>
-    <button class="nav-arrow nav-next" id="btnNext" aria-label="Next page">
-      <svg class="ic" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-    </button>
+  <main class="stage interactive" id="stage">
+    <button class="nav-arrow nav-prev" id="btnPrev" aria-label="Previous"><svg class="ic" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+    <div class="book single" id="book"></div>
+    <button class="nav-arrow nav-next" id="btnNext" aria-label="Next"><svg class="ic" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
   </main>
 
+  <div class="print-all" id="printAll"></div>
+
   <footer class="bottombar">
-    <div class="pager-info">
-      <button class="btn" id="btnPrevFoot"></button>
-      <span id="pageLabel"></span>
-      <button class="btn" id="btnNextFoot"></button>
+    <div class="pager">
+      <button class="btn" id="btnPrevFoot">← Prev</button>
+      <span id="pageLabel">Cover — 1 / 14</span>
+      <button class="btn" id="btnNextFoot">Next →</button>
     </div>
     <div class="dots" id="dots"></div>
-    <div class="pager-info hide-mobile">
-      <span id="lblHint">Use ← → keys or swipe</span>
-    </div>
+    <div class="pager hide-sm"><span>Use ← → keys or drag page</span></div>
   </footer>
 </div>
 
-<div class="toc-backdrop" id="tocModal">
-  <div class="toc-modal">
+<div class="toc-bg" id="tocModal">
+  <div class="toc-box">
     <div style="display:flex;align-items:center;justify-content:space-between;">
-      <b style="font-size:15px;" id="tocHeading">Table of Contents</b>
-      <button class="btn" id="btnCloseToc"></button>
+      <b style="font-size:15px;">FormaDock Magazine — 14 Pages</b>
+      <button class="btn" id="btnCloseToc">Close</button>
     </div>
-    <div class="toc-list" id="tocList"></div>
+    <div class="toc-grid" id="tocGrid"></div>
   </div>
 </div>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast">Link copied!</div>
 
 <script>
 (function () {
   'use strict';
 
-  const LANGS = [
-    { code: 'en', name: 'English', dir: 'ltr' },
-    { code: 'fa', name: 'فارسی', dir: 'rtl' },
-    { code: 'es', name: 'Español', dir: 'ltr' },
-    { code: 'de', name: 'Deutsch', dir: 'ltr' },
-    { code: 'fr', name: 'Français', dir: 'ltr' }
-  ];
+  const TOTAL = 14;
+  const IMGS = Array.from({ length: TOTAL }, (_, i) => `/shop/assets/brochure/canva/page-${String(i + 1).padStart(2, '0')}.jpg`);
+  const SPREADS = [[0], [1, 2], [3, 4], [5, 6], [7, 8], [9, 10], [11, 12], [13]];
 
-  const UI = {
-    en: {
-      brandSub: 'Interactive Coach Brochure',
-      toc: 'Contents', share: 'Copy Link', openApp: 'Open App →',
-      prev: '← Prev', next: 'Next →', close: 'Close',
-      hint: 'Use ← → keys or swipe',
-      tocTitle: 'FormaDock Brochure — Table of Contents',
-      coverFront: 'Front Cover — 1 of 14', coverBack: 'Back Cover — 14 of 14',
-      pagesFmt: (a, b, tot) => `Pages ${a} & ${b} of ${tot}`,
-      pageFmt: (a, tot) => `Page ${a} of ${tot}`,
-      pageWord: 'Page',
-      copied: 'Brochure link copied!',
-      soundOn: 'Flip sound enabled', soundOff: 'Flip sound muted'
-    },
-    fa: {
-      brandSub: 'بروشور تعاملی معرفی به مربیان',
-      toc: 'فهرست', share: 'کپی لینک', openApp: 'ورود به اپ ←',
-      prev: '→ قبلی', next: 'بعدی ←', close: 'بستن',
-      hint: 'کلیدهای ← و → یا کشیدن صفحه',
-      tocTitle: 'فهرست صفحات بروشور FormaDock',
-      coverFront: 'جلد رو — ۱ از ۱۴', coverBack: 'جلد پشت — ۱۴ از ۱۴',
-      pagesFmt: (a, b, tot) => `صفحه ${a} و ${b} از ${tot}`,
-      pageFmt: (a, tot) => `صفحه ${a} از ${tot}`,
-      pageWord: 'صفحه',
-      copied: 'لینک بروشور کپی شد!',
-      soundOn: 'صدای ورق زدن فعال شد', soundOff: 'صدای ورق زدن بی‌صدا شد'
-    },
-    es: {
-      brandSub: 'Folleto Interactivo para Entrenadores',
-      toc: 'Índice', share: 'Copiar enlace', openApp: 'Abrir App →',
-      prev: '← Anterior', next: 'Siguiente →', close: 'Cerrar',
-      hint: 'Usa ← → o desliza',
-      tocTitle: 'Índice del Folleto FormaDock',
-      coverFront: 'Portada — 1 de 14', coverBack: 'Contraportada — 14 de 14',
-      pagesFmt: (a, b, tot) => `Páginas ${a} y ${b} de ${tot}`,
-      pageFmt: (a, tot) => `Página ${a} de ${tot}`,
-      pageWord: 'Página',
-      copied: '¡Enlace copiado!',
-      soundOn: 'Sonido activado', soundOff: 'Sonido silenciado'
-    },
-    de: {
-      brandSub: 'Interaktive Trainer-Broschüre',
-      toc: 'Inhalt', share: 'Link kopieren', openApp: 'App öffnen →',
-      prev: '← Zurück', next: 'Weiter →', close: 'Schließen',
-      hint: 'Pfeiltasten ← → oder wischen',
-      tocTitle: 'FormaDock Broschüre — Inhalt',
-      coverFront: 'Titelseite — 1 von 14', coverBack: 'Rückseite — 14 von 14',
-      pagesFmt: (a, b, tot) => `Seiten ${a} & ${b} von ${tot}`,
-      pageFmt: (a, tot) => `Seite ${a} von ${tot}`,
-      pageWord: 'Seite',
-      copied: 'Link kopiert!',
-      soundOn: 'Ton aktiviert', soundOff: 'Ton stumm'
-    },
-    fr: {
-      brandSub: 'Brochure Interactive Coach',
-      toc: 'Sommaire', share: 'Copier le lien', openApp: 'Ouvrir l’App →',
-      prev: '← Précédent', next: 'Suivant →', close: 'Fermer',
-      hint: 'Flèches ← → ou glisser',
-      tocTitle: 'Sommaire de la Brochure FormaDock',
-      coverFront: 'Couverture — 1 sur 14', coverBack: 'Quatrième — 14 sur 14',
-      pagesFmt: (a, b, tot) => `Pages ${a} & ${b} sur ${tot}`,
-      pageFmt: (a, tot) => `Page ${a} sur ${tot}`,
-      pageWord: 'Page',
-      copied: 'Lien copié !',
-      soundOn: 'Son activé', soundOff: 'Son coupé'
-    }
-  };
+  // Preload all 14 magazine pages smoothly
+  IMGS.forEach((src) => { const im = new Image(); im.src = src; });
 
-  function getPages(L) {
-    const isFa = L === 'fa';
-    if (isFa) {
-      return [
-        {
-          id: 1, title: 'جلد رو: سیستم‌عامل مربیگری', isCover: true,
-          html: `
-            <div class="page-inner cover-page mag-cover">
-              <img class="mag-cover-bg" src="/shop/assets/brochure/cover.jpg" alt="FormaDock Athletic Magazine Cover">
-              <div class="mag-cover-scrim"></div>
-              <div class="page-head">
-                <span class="badge badge-secondary" dir="ltr">ISSUE 18.1</span>
-                <span class="badge-num" dir="ltr">01 / 14</span>
-              </div>
-              <div class="cover-hero">
-                <div class="mag-masthead" dir="ltr">FORMA<span style="color:var(--secondary)">DOCK</span></div>
-                <h1 class="cover-title">سیستم‌عامل مربیگری هیبریدی؛<br><span>از آزمایشگاه بیومکانیک تا مدیریت باشگاه</span></h1>
-                <p class="page-lead" style="color:#e2e8f0;">اکوسیستم جامع طراحی تمرین، آنالیز زنده حرکت، مهندسی مکمل و پایش استقامت برای مربیانی که به نتیجه شاگردان متعهدند.</p>
-                <div class="chip-row">
-                  <span class="chip">بدنسازی و فیتنس</span>
-                  <span class="chip">دوربین ۳۳ نقطه‌ای</span>
-                  <span class="chip">استودیو مکمل</span>
-                  <span class="chip">Strava و ACWR</span>
-                </div>
-                <div style="display:flex;align-items:center;gap:10px;margin-top:4px;">
-                  <button class="btn btn-acc" data-action="next" style="padding:10px 18px;font-size:13px;">شروع مطالعه مجله ←</button>
-                  <span style="font-size:11.5px;color:#cbd5e1;">۱۴ صفحه تعاملی</span>
-                </div>
-              </div>
-              <div class="page-foot" style="background:transparent;color:#cbd5e1;"><span>ویژه‌نامه مربیان و مدیران باشگاه</span><span>ورق بزنید ❮</span></div>
-            </div>`
-        },
-        {
-          id: 2, title: 'تحول در علم مربیگری',
-          html: `
-            <div class="page-inner">
-              <div class="page-head"><span class="badge badge-primary">فصل ۱ — تحول در علم مربیگری</span><span class="badge-num" dir="ltr">02 / 14</span></div>
-              <div class="page-body">
-                <h2 class="page-title">مربیگری داده‌محور؛ از حدس و گمان تا علم دقیق ورزش</h2>
-                <p class="page-lead">مربیان پیشرو برای تصمیم‌گیری به فایل‌های پراکنده و پیگیری دستی متکی نیستند؛ FormaDock داده‌های تمرین، بیومکانیک، تغذیه و استقامت را همگام می‌کند.</p>
-                <div class="compare-grid">
-                  <div class="compare-box bad"><h4>✕ مربیگری سنتی و پراکنده</h4><ul><li>• نبود دید یکپارچه از تمرین و ریکاوری</li><li>• دشواری تحلیل روند پیشرفت و بار تمرین</li><li>• اتلاف ۷۰٪ زمان مربی در کارهای تکراری</li><li>• ریزش شاگرد به دلیل نبود پیگیری هوشمند</li></ul></div>
-                  <div class="compare-box good"><h4>✓ مربیگری داده‌محور با FormaDock</h4><ul><li>• پنل فرماندهی مربی + وب‌اپ زنده ورزشکار</li><li>• تحلیل ۳۳ نقطه‌ای فرم، InBody و ACWR</li><li>• ثبت آنی رکوردها، تایمر و چت اختصاصی</li><li>• همگام‌سازی ابری + کارکرد کامل آفلاین</li></ul></div>
-                </div>
-                <div class="kpi-row">
-                  <div class="kpi-tile"><strong>۷۰٪</strong><small>صرفه‌جویی زمان</small></div>
-                  <div class="kpi-tile"><strong>۱ ثانیه</strong><small>نصب وب‌اپ PWA</small></div>
-                  <div class="kpi-tile"><strong>۱۰۰٪</strong><small>حفظ تاریخچه</small></div>
-                </div>
-              </div>
-              <div class="page-foot"><span>FormaDock Coach OS</span><span dir="ltr" style="font-family:var(--font-mono);">Problem &amp; Solution</span></div>
-            </div>`
-        },
-        {
-          id: 3, title: 'مرکز فرماندهی مربی',
-          html: `
-            <div class="page-inner">
-              <div class="page-head"><span class="badge badge-primary">فصل ۲ — هسته طراحی تمرین</span><span class="badge-num" dir="ltr">03 / 14</span></div>
-              <div class="page-body">
-                <h2 class="page-title">طراحی برنامه تمرینی در ثانیه‌ها، نه ساعت‌ها</h2>
-                <div class="card-elevated">
-                  <div class="card-elevated-head"><h3>Workout Builder</h3><span class="badge-num" dir="ltr">JOIN: FD-8492</span></div>
-                  <div class="sched-row"><span><b>۱. اسکات هالتر</b> <small style="color:var(--outline);">— تمپو 3-1-1</small></span><span class="time" dir="ltr" style="color:var(--secondary);">4×8 · RPE 8</span></div>
-                  <div class="sched-row"><span><b>۲. سوپرست بالاسینه + فلای</b></span><span class="time" dir="ltr" style="color:var(--primary);">3×12 · 60s</span></div>
-                </div>
-                <div class="grid-2">
-                  <div class="card-outlined"><div><h4>تمرین‌ساز فوق‌سریع</h4><p>سوپرست، تری‌ست، دراپ‌ست، تمپو، RPE، درصد ۱RM و تایمر استراحت.</p></div></div>
-                  <div class="card-outlined"><div><h4>بانک حرکات و الگوها</h4><p>ذخیره برنامه‌های موفق به عنوان تمپلیت و اعمال با یک کلیک.</p></div></div>
-                  <div class="card-outlined"><div><h4>تقویم و مسابقات (.ics)</h4><p>زمان‌بندی بلوک‌های تمرینی و خروجی تقویم روی گوشی شاگرد.</p></div></div>
-                  <div class="card-outlined"><div><h4>اتصال با Join Code</h4><p>ورود فوری شاگرد با کد ۴ تا ۱۲ کاراکتری بدون ثبت‌نام پیچیده.</p></div></div>
-                </div>
-              </div>
-              <div class="page-foot"><span>پنل مدیریت دسکتاپ و موبایل</span><span dir="ltr" style="font-family:var(--font-mono);">Command Center</span></div>
-            </div>`
-        },
-        {
-          id: 4, title: 'آنالیز دوربین ۳۳ نقطه‌ای',
-          html: `
-            <div class="page-inner">
-              <div class="page-head"><span class="badge badge-primary">فصل ۳ — آزمایشگاه بیومکانیک AI</span><span class="badge-num" dir="ltr">04 / 14</span></div>
-              <div class="page-body">
-                <h2 class="page-title">آنالیز فرم حرکت با دوربین گوشی، بدون سنسور!</h2>
-                <div class="card-elevated" style="flex-direction:row;align-items:center;gap:14px;">
-                  <svg width="88" height="96" viewBox="0 0 100 110" fill="none" style="flex-shrink:0;background:var(--surface-low);border-radius:8px;border:1px solid var(--outline-variant);">
-                    <circle cx="50" cy="18" r="7" stroke="#D0BCFF" stroke-width="2"/><line x1="50" y1="25" x2="50" y2="54" stroke="#D0BCFF" stroke-width="2.5"/>
-                    <line x1="50" y1="32" x2="28" y2="42" stroke="#C6F14E" stroke-width="2"/><line x1="50" y1="32" x2="72" y2="42" stroke="#C6F14E" stroke-width="2"/>
-                    <line x1="50" y1="54" x2="32" y2="74" stroke="#C6F14E" stroke-width="2.5"/><line x1="32" y1="74" x2="34" y2="98" stroke="#38BDF8" stroke-width="2.5"/>
-                    <line x1="50" y1="54" x2="68" y2="74" stroke="#C6F14E" stroke-width="2.5"/><line x1="68" y1="74" x2="66" y2="98" stroke="#38BDF8" stroke-width="2.5"/>
-                    <circle cx="32" cy="74" r="3.5" fill="#C6F14E"/><circle cx="68" cy="74" r="3.5" fill="#C6F14E"/><text x="15" y="76" fill="#C6F14E" font-size="9" font-family="monospace">92°</text>
-                  </svg>
-                  <div style="flex:1;display:flex;flex-direction:column;gap:6px;font-size:12px;">
-                    <div style="display:flex;justify-content:space-between;"><b>اسکن اسکات زنده</b><span class="badge-num" dir="ltr">33 KEYPOINTS</span></div>
-                    <div style="display:flex;justify-content:space-between;color:var(--on-surface-variant);"><span>عمق اسکات: <b style="color:var(--secondary);">عالی (92°)</b></span><span>تکرار: <b dir="ltr" style="font-family:var(--font-mono);">8 / 10</b></span></div>
-                    <div class="badge badge-secondary" style="border-radius:6px;justify-content:center;">✓ تقارن زانو ۹۸٪ — بدون والگوس</div>
-                  </div>
-                </div>
-                <div class="stack">
-                  <div class="card-outlined"><div><h4>تشخیص خطای والگوس زانو و عمق اسکات</h4><p>اندازه‌گیری دقیق زوایای مفاصل زانو، لگن و ستون فقرات با هشدار فوری.</p></div></div>
-                  <div class="card-outlined"><div><h4>تشخیص خودکار حرکت (Zero-Touch AI) + Heatmap</h4><p>شناسایی خودکار نوع حرکت، شمارش تکرار و نقشه حرارتی مفاصل بدون لمس گوشی.</p></div></div>
-                </div>
-                <div class="kpi-row">
-                  <div class="kpi-tile"><strong>33</strong><small>نقطه اسکلت</small></div>
-                  <div class="kpi-tile"><strong style="font-size:13px;">Real-Time</strong><small>پردازش زنده</small></div>
-                  <div class="kpi-tile"><strong style="font-family:var(--font-body)">رایگان</strong><small>بدون سخت‌افزار</small></div>
-                </div>
-              </div>
-              <div class="page-foot"><span>Camera Form Check Lab</span><span dir="ltr" style="font-family:var(--font-mono);">Biomechanics AI</span></div>
-            </div>`
-        },
-        {
-          id: 5, title: 'باشگاه هوشمند و InBody OCR',
-          html: `
-            <div class="page-inner">
-              <div class="page-head"><span class="badge badge-secondary">فصل ۴ — Smart Gym &amp; InBody OCR</span><span class="badge-num" dir="ltr">05 / 14</span></div>
-              <div class="page-body">
-                <h2 class="page-title">اسکن برگه InBody + اتصال هوشمند به دستگاه‌های باشگاه</h2>
-                <div class="card-elevated">
-                  <div class="card-elevated-head"><h3>InBody OCR &amp; Smart Machine</h3><span class="badge-num" dir="ltr">LP-01 MATRIX</span></div>
-                  <div class="grid-2">
-                    <div style="padding:8px 10px;border-radius:6px;background:var(--surface-low);border:1px solid var(--outline-variant);"><span style="font-size:11px;color:var(--outline);display:block;">توده عضلانی (SMM)</span><b dir="ltr" style="display:inline-block;font-family:var(--font-mono);font-size:13px;color:var(--secondary);">38.4 kg (+2.1)</b></div>
-                    <div style="padding:8px 10px;border-radius:6px;background:var(--surface-low);border:1px solid var(--outline-variant);"><span style="font-size:11px;color:var(--outline);display:block;">درصد چربی (PBF)</span><b dir="ltr" style="display:inline-block;font-family:var(--font-mono);font-size:13px;color:var(--primary);">13.2% (-2.8%)</b></div>
-                  </div>
-                  <div style="display:flex;justify-content:space-between;font-size:11.5px;padding-top:4px;border-top:1px solid var(--outline-variant);"><span>گرم‌کردن پیشنهادی پرس پا:</span><span dir="ltr" style="font-family:var(--font-mono);color:var(--secondary);">60kg → 100kg → 140kg</span></div>
-                </div>
-                <div class="grid-2">
-                  <div class="card-outlined"><div><h4>اسکنر InBody OCR</h4><p>استخراج خودکار وزن، عضله، چربی و BMR بدون تایپ دستی.</p></div></div>
-                  <div class="card-outlined"><div><h4>نمودار تغییرات بیومتریک</h4><p>محاسبه دلتای بین اسکن‌ها برای اثبات ملموس نتیجه مربیگری.</p></div></div>
-                  <div class="card-outlined"><div><h4>رجیستری دستگاه‌های باشگاه</h4><p>تعریف کد اختصاصی و QR برای دستگاه‌های Matrix و Technogym.</p></div></div>
-                  <div class="card-outlined"><div><h4>ست گرم‌کردن خودکار</h4><p>محاسبه هوشمند وزنه‌های Warmup بر اساس رکورد شاگرد.</p></div></div>
-                </div>
-              </div>
-              <div class="page-foot"><span>Smart Machines &amp; Biometric Tracking</span><span dir="ltr" style="font-family:var(--font-mono);">Smart Gym</span></div>
-            </div>`
-        },
-        {
-          id: 6, title: 'تغذیه و استودیو مکمل',
-          html: `
-            <div class="page-inner">
-              <div class="page-head"><span class="badge badge-primary">فصل ۵ — تغذیه و استودیو مکمل</span><span class="badge-num" dir="ltr">06 / 14</span></div>
-              <div class="page-body">
-                <h2 class="page-title">مهندسی متابولیسم و پروتکل زمان‌بندی مکمل</h2>
-                <div class="card-elevated">
-                  <div class="card-elevated-head"><h3>تایم‌لاین مکمل امروز</h3><span class="badge badge-secondary" dir="ltr">STACK SAFE ✓</span></div>
-                  <div style="display:flex;align-items:center;gap:14px;">
-                    <div style="position:relative;width:68px;height:68px;flex-shrink:0;">
-                      <svg viewBox="0 0 100 100" style="width:100%;height:100%;transform:rotate(-90deg);">
-                        <circle cx="50" cy="50" r="40" fill="none" stroke="#303034" stroke-width="10"/>
-                        <circle cx="50" cy="50" r="40" fill="none" stroke="#8B5CF6" stroke-width="10" stroke-dasharray="115 251" stroke-dashoffset="0"/>
-                        <circle cx="50" cy="50" r="40" fill="none" stroke="#C6F14E" stroke-width="10" stroke-dasharray="85 251" stroke-dashoffset="-118"/>
-                      </svg>
-                      <div style="position:absolute;inset:0;display:grid;place-items:center;font-family:var(--font-mono);font-size:12px;font-weight:700;" dir="ltr">2650</div>
-                    </div>
-                    <div style="flex:1;font-size:12px;">
-                      <div style="display:flex;justify-content:space-between;"><span>پایبندی پروتکل</span><b style="color:var(--secondary);">۹۵٪</b></div>
-                      <p style="font-size:11px;color:var(--outline);">تداخل دارویی و مکملی بررسی شد</p>
-                    </div>
-                  </div>
-                  <div style="border-top:1px solid var(--outline-variant);padding-top:4px;">
-                    <div class="sched-row"><span>امگا۳ + D3</span><span class="time" dir="ltr">08:00</span></div>
-                    <div class="sched-row"><span>کراتین 5g</span><span class="time" dir="ltr">16:30</span></div>
-                    <div class="sched-row"><span>منیزیم بیس‌گلیسینات</span><span class="time" dir="ltr">22:00</span></div>
-                  </div>
-                </div>
-                <div class="stack">
-                  <div class="card-outlined"><div><h4>تفکیک ماکروها و کالری روز تمرین / استراحت</h4><p>تنظیم دقیق پروتئین، کربوهیدرات، چربی و الگوهای غذایی متناسب با هدف.</p></div></div>
-                  <div class="card-outlined"><div><h4>فیلتر ایمنی بالینی و استودیو مکمل</h4><p>هشدار خودکار الگوهای پرخطر غذایی + زمان‌بندی و تحلیل تداخل مکمل‌ها.</p></div></div>
-                </div>
-              </div>
-              <div class="page-foot"><span>تغذیه و متابولیسم</span><span dir="ltr" style="font-family:var(--font-mono);">Nutrition Studio</span></div>
-            </div>`
-        },
-        {
-          id: 7, title: 'هاب استقامت و Strava',
-          html: `
-            <div class="page-inner">
-              <div class="page-head"><span class="badge badge-tertiary">فصل ۶ — Endurance Hub</span><span class="badge-num" dir="ltr">07 / 14</span></div>
-              <div class="page-body">
-                <h2 class="page-title">هاب اختصاصی دوندگان، دوچرخه‌سواران و تری‌اتلت‌ها</h2>
-                <div class="card-elevated">
-                  <div class="card-elevated-head"><h3 style="color:var(--strava);">● Strava Live Sync</h3><span class="badge badge-secondary" dir="ltr">ACWR: 1.12 OPTIMAL</span></div>
-                  <div class="kpi-row">
-                    <div class="kpi-tile"><strong dir="ltr" style="color:var(--on-surface);font-size:14px;">12.4 km</strong><small>مسافت</small></div>
-                    <div class="kpi-tile"><strong dir="ltr" style="color:var(--secondary);font-size:14px;">4:32 /km</strong><small>پیس</small></div>
-                    <div class="kpi-tile"><strong dir="ltr" style="color:var(--error);font-size:14px;">158 bpm</strong><small>ضربان</small></div>
-                  </div>
-                  <div style="display:flex;align-items:center;gap:8px;font-size:11px;">
-                    <span>کفش:</span>
-                    <div style="flex:1;height:6px;background:var(--surface-high);border-radius:99px;overflow:hidden;"><div style="width:58%;height:100%;background:var(--tertiary);"></div></div>
-                    <span dir="ltr" style="font-family:var(--font-mono);color:var(--tertiary);">340 / 600 km</span>
-                  </div>
-                </div>
-                <div class="grid-2">
-                  <div class="card-outlined"><div><h4>همگام‌سازی دوطرفه Strava</h4><p>دریافت خودکار مسافت، ضربان قلب، پیس، ارتفاع و توان.</p></div></div>
-                  <div class="card-outlined"><div><h4>محاسبه علمی ACWR</h4><p>پایش نسبت بار حاد به مزمن برای پیشگیری از بیش‌تمرینی.</p></div></div>
-                  <div class="card-outlined"><div><h4>پایش استهلاک کفش</h4><p>ثبت کیلومتر کارکرد هر جفت کفش و هشدار زمان تعویض.</p></div></div>
-                  <div class="card-outlined"><div><h4>تقویم فصل و مسابقات</h4><p>برنامه‌ریزی مسابقات هدف و تیپرینگ تا روز مسابقه.</p></div></div>
-                </div>
-              </div>
-              <div class="page-foot"><span>ورزش‌های استقامتی</span><span dir="ltr" style="font-family:var(--font-mono);">Endurance Hub</span></div>
-            </div>`
-        },
-        {
-          id: 8, title: 'دستیار هوش مصنوعی (AI Copilot)',
-          html: `
-            <div class="page-inner">
-              <div class="page-head"><span class="badge badge-primary">فصل ۷ — هوش مصنوعی کاربردی</span><span class="badge-num" dir="ltr">08 / 14</span></div>
-              <div class="page-body">
-                <h2 class="page-title">فلسفه ما: «هوش مصنوعی پیشنهاد می‌دهد، مربی تصمیم می‌گیرد»</h2>
-                <div class="card-elevated">
-                  <div class="card-elevated-head"><h3>FormaDock AI Copilot</h3><span class="badge badge-secondary" dir="ltr">FALLBACK READY</span></div>
-                  <div style="padding:8px 10px;border-radius:6px;background:var(--surface-low);font-size:11.5px;color:var(--on-surface-variant);">«برنامه ۴ روزه هایپرتروفی برای شاگرد با سابقه دیسک کمر و دسترسی به باشگاه کامل بنویس»</div>
-                  <div style="padding:8px 10px;border-radius:6px;background:var(--secondary-container);color:var(--on-secondary-container);display:flex;justify-content:space-between;font-size:11.5px;"><span>✓ پیش‌نویس ایمن آماده شد</span><b>تایید مربی</b></div>
-                </div>
-                <div class="stack">
-                  <div class="card-outlined"><div><h4>تولید پیش‌نویس برنامه تمرینی و تغذیه در ثانیه</h4><p>بر اساس سن، سابقه، آسیب‌ها و هدف شاگرد، پیش‌نویس ساختاریافته می‌سازد.</p></div></div>
-                  <div class="card-outlined"><div><h4>تحلیل هوشمند فرم‌های ارزیابی شاگردان</h4><p>خلاصه‌سازی نقاط ضعف، محدودیت‌های حرکتی و نکات کلیدی ورودی ورزشکار.</p></div></div>
-                  <div class="card-outlined"><div><h4>معماری چندمدلی پایدار (Fallback Chain)</h4><p>زنجیره جایگزینی خودکار بدون هزینه API پنهان برای مربی.</p></div></div>
-                </div>
-              </div>
-              <div class="page-foot"><span>دستیار هوشمند</span><span dir="ltr" style="font-family:var(--font-mono);">AI Copilot</span></div>
-            </div>`
-        },
-        {
-          id: 9, title: 'وب‌اپ شاگرد و کارت استوری',
-          html: `
-            <div class="page-inner">
-              <div class="page-head"><span class="badge badge-secondary">فصل ۸ — تجربه شاگرد و برندینگ مربی</span><span class="badge-num" dir="ltr">09 / 14</span></div>
-              <div class="page-body">
-                <h2 class="page-title">وب‌اپ فوق‌سبک آفلاین + موتور جذب شاگرد در اینستاگرام</h2>
-                <div class="card-elevated" style="flex-direction:row;align-items:center;gap:14px;">
-                  <div style="width:80px;height:104px;border-radius:10px;border:2px solid var(--secondary);background:var(--surface-low);padding:7px;display:flex;flex-direction:column;justify-content:space-between;flex-shrink:0;text-align:center;">
-                    <span dir="ltr" style="font-family:var(--font-mono);font-size:8px;color:var(--secondary);">1080×1920</span>
-                    <div><strong style="font-family:var(--font-mono);font-size:16px;display:block;">PR!</strong><small style="font-size:9px;color:var(--primary);">اسکات ۱۴۰ کیلو</small></div>
-                    <span style="font-size:8px;background:var(--secondary);color:var(--on-secondary);border-radius:4px;padding:2px;font-weight:700;">Coach Brand</span>
-                  </div>
-                  <div style="flex:1;display:flex;flex-direction:column;gap:6px;">
-                    <div style="display:flex;justify-content:space-between;align-items:center;"><b style="font-size:13px;">پلیر زنده تمرین</b><span class="badge-num" dir="ltr">01:15 REST</span></div>
-                    <p style="font-size:11.5px;color:var(--on-surface-variant);">شاگرد بدون اپ‌استور با یک لمس اپ را نصب می‌کند، آفلاین تمرین می‌زند و استوری برند شما را منتشر می‌کند.</p>
-                  </div>
-                </div>
-                <div class="grid-2">
-                  <div class="card-outlined"><div><h4>پلیر زنده + تایمر صوتی</h4><p>ثبت ست به ست وزنه‌ها و آلارم صوتی پایان استراحت.</p></div></div>
-                  <div class="card-outlined"><div><h4>چت مستقیم و Web Push</h4><p>گفتگوی اختصاصی و اعلان فوری بدون شلوغی پیام‌رسان‌ها.</p></div></div>
-                  <div class="card-outlined"><div><h4>کارت استوری ۱۰۸۰×۱۹۲۰</h4><p>ساخت خودکار کارت رکورد با برند مربی برای تبلیغ ارگانیک.</p></div></div>
-                  <div class="card-outlined"><div><h4>آفلاین کامل (Offline-First)</h4><p>اجرا در باشگاه بدون اینترنت و همگام‌سازی خودکار.</p></div></div>
-                </div>
-              </div>
-              <div class="page-foot"><span>وب‌اپلیکیشن شاگرد</span><span dir="ltr" style="font-family:var(--font-mono);">PWA Athlete App</span></div>
-            </div>`
-        },
-        {
-          id: 10, title: 'مدیریت باشگاه‌ها و شعب',
-          html: `
-            <div class="page-inner">
-              <div class="page-head"><span class="badge badge-secondary">فصل ۹ — باشگاه‌های چندشعبه‌ای</span><span class="badge-num" dir="ltr">10 / 14</span></div>
-              <div class="page-body">
-                <h2 class="page-title">مقیاس‌پذیر از مربی تکی تا هولدینگ باشگاهی</h2>
-                <div class="card-elevated">
-                  <div class="card-elevated-head"><h3>ساختار سازمانی و شعب (RBAC)</h3><span class="badge-num" dir="ltr">UP TO 25 BRANCHES</span></div>
-                  <div class="kpi-row">
-                    <div class="kpi-tile"><strong style="font-family:var(--font-body);font-size:13px;">مدیر مجموعه</strong><small>کنترل کل شعب</small></div>
-                    <div class="kpi-tile"><strong style="font-family:var(--font-body);font-size:13px;color:var(--primary);">تیم مربیان</strong><small>تا ۱۰۰ مربی</small></div>
-                    <div class="kpi-tile"><strong style="font-family:var(--font-body);font-size:13px;color:var(--tertiary);">پذیرش (Desk)</strong><small>ثبت‌نام و حضور</small></div>
-                  </div>
-                </div>
-                <div class="stack">
-                  <div class="card-outlined"><div><h4>مدیریت شعب متعدد (Multi-Branch)</h4><p>تعریف تا ۲۵ شعبه مجزا با تفکیک اعضا، مربیان و ظرفیت‌ها در یک داشبورد مرکزی.</p></div></div>
-                  <div class="card-outlined"><div><h4>سطوح دسترسی دقیق (RBAC) و امنیت سازمانی</h4><p>تفکیک نقش مدیر، مربی، پذیرش و پشتیبانی با رمزنگاری PBKDF2 و دیتابیس SQLite / PostgreSQL.</p></div></div>
-                </div>
-              </div>
-              <div class="page-foot"><span>مدیریت باشگاه‌ها</span><span dir="ltr" style="font-family:var(--font-mono);">Multi-Branch Gym</span></div>
-            </div>`
-        },
-        {
-          id: 11, title: 'چالش‌ها، چک‌این و خروجی QR',
-          html: `
-            <div class="page-inner">
-              <div class="page-head"><span class="badge badge-primary">فصل ۱۰ — تعامل، پرونده و برندینگ</span><span class="badge-num" dir="ltr">11 / 14</span></div>
-              <div class="page-body">
-                <h2 class="page-title">چالش‌های گروهی، چک‌این هفتگی و خروجی چاپی با QR اختصاصی</h2>
-                <div class="card-elevated">
-                  <div class="card-elevated-head"><h3>چالش ۳۰ روزه ثبات + چک‌این</h3><span class="badge badge-secondary" dir="ltr">HEALTH GRADE: A+</span></div>
-                  <div class="grid-2">
-                    <div style="padding:8px 10px;border-radius:6px;background:var(--surface-low);border:1px solid var(--outline-variant);"><b style="font-size:12px;display:block;">مقایسه قبل و بعد</b><small style="font-size:11px;color:var(--outline);">تصاویر هفته ۱ تا ۱۲</small></div>
-                    <div style="padding:8px 10px;border-radius:6px;background:var(--surface-low);border:1px solid var(--outline-variant);"><b style="font-size:12px;display:block;color:var(--secondary);">چاپ رسمی + QR کد</b><small style="font-size:11px;color:var(--outline);">PDF + ارسال واتساپ</small></div>
-                  </div>
-                </div>
-                <div class="grid-2">
-                  <div class="card-outlined"><div><h4>چالش‌ها و امتیاز سلامت</h4><p>چالش‌های انگیزشی، Health Grade و استریک هفتگی.</p></div></div>
-                  <div class="card-outlined"><div><h4>چک‌این هفتگی و سایز</h4><p>ثبت وزن و سایز بدن با نوتیفیکیشن آنی برای مربی.</p></div></div>
-                  <div class="card-outlined"><div><h4>بایگانی اسناد و فایل‌ها</h4><p>آپلود آزمایش‌ها، PDFها و مدارک در پرونده شاگرد.</p></div></div>
-                  <div class="card-outlined"><div><h4>چندزبانه‌بودن بومی</h4><p>پشتیبانی کامل از فارسی، انگلیسی و زبان‌های بین‌المللی.</p></div></div>
-                </div>
-              </div>
-              <div class="page-foot"><span>پرونده و تعامل شاگرد</span><span dir="ltr" style="font-family:var(--font-mono);">Check-ins &amp; Exports</span></div>
-            </div>`
-        },
-        {
-          id: 12, title: 'پلن‌ها، کیف پول و پشتیبانی ۲۴/۷',
-          html: `
-            <div class="page-inner">
-              <div class="page-head"><span class="badge badge-tertiary">فصل ۱۱ — اشتراک، کیف پول و پشتیبانی</span><span class="badge-num" dir="ltr">12 / 14</span></div>
-              <div class="page-body">
-                <h2 class="page-title">۱۴ روز تست رایگان + کیف پول تومانی و پک‌های انعطاف‌پذیر</h2>
-                <div class="grid-2">
-                  <div class="plan-card"><b>Basic / Trial <em>تا ۵ شاگرد</em></b><span>شروع سریع مربیان، ۱ مربی، تمرین‌ساز و وب‌اپ شاگرد.</span></div>
-                  <div class="plan-card featured"><b>Professional ★ <em>تا ۳۰ شاگرد</em></b><span>محبوب‌ترین پلن؛ AI Copilot، تغذیه و استودیو مکمل.</span></div>
-                  <div class="plan-card"><b>Elite &amp; Passes <em>تا ۵۰۰ شاگرد</em></b><span>پاس‌های ۳، ۶ و ۱۲ ماهه، ۵ گیگابایت فضا و امکانات کامل.</span></div>
-                  <div class="plan-card featured"><b>Gym Studio / Chain <em>۱۵۰ تا ۳۰۰۰ عضو</em></b><span>تا ۲۵ شعبه، ۱۰۰ مربی، پذیرش و دستگاه‌های هوشمند.</span></div>
-                </div>
-                <div class="stack">
-                  <div class="card-outlined"><div><h4>کیف پول تومانی، پک ظرفیت و پاس ۳۰ روزه شاگرد</h4><p>شارژ کیف پول، خرید پک‌های ۵تایی ظرفیت، فعال‌سازی ۳۰ روزه و کد لایسنس.</p></div></div>
-                  <div class="card-outlined"><div><h4>پشتیبانی ۲۴/۷ هوشمند + تیکت انسانی و آکادمی</h4><p>پاسخگویی فوری AI و تیکت با کد پیگیری در <span dir="ltr">/support</span> و آموزش در <span dir="ltr">/guide</span></p></div></div>
-                </div>
-              </div>
-              <div class="page-foot"><span>پلن‌ها و پشتیبانی</span><span dir="ltr" style="font-family:var(--font-mono);">Billing &amp; Support</span></div>
-            </div>`
-        },
-        {
-          id: 13, title: 'معماری فنی، امنیت و اعتماد',
-          html: `
-            <div class="page-inner">
-              <div class="page-head"><span class="badge badge-primary">فصل ۱۲ — زیرساخت و امنیت داده</span><span class="badge-num" dir="ltr">13 / 14</span></div>
-              <div class="page-body">
-                <h2 class="page-title">سریع، سبک، رمزنگاری‌شده و آماده مقیاس جهانی</h2>
-                <p class="page-lead">اطلاعات شاگردان و برنامه‌های اختصاصی شما سرمایه حرفه‌ای شماست. FormaDock با معماری مدرن بدون سربار برای سرعت و امنیت حداکثری ساخته شده است.</p>
-                <div class="grid-2">
-                  <div class="card-outlined"><div><h4>سرعت و پایداری فوق‌العاده</h4><p>هسته بهینه بدون وابستگی سنگین، لود آنی روی موبایل و مصرف کم اینترنت.</p></div></div>
-                  <div class="card-outlined"><div><h4>امنیت حساب و نشست‌ها</h4><p>هش رمزعبور PBKDF2، کنترل نشست‌های فعال و CSP سخت‌گیرانه.</p></div></div>
-                  <div class="card-outlined"><div><h4>بکاپ خودکار و دیتابیس چندگانه</h4><p>پشتیبانی از SQLite، PostgreSQL و Cloudflare D1 با اسنپ‌شات هر ۶ ساعت.</p></div></div>
-                  <div class="card-outlined"><div><h4>PWA + اپلیکیشن اندروید (TWA)</h4><p>اجرا روی وب، نصب فوری روی iOS/Android و آماده انتشار.</p></div></div>
-                </div>
-                <div class="kpi-row">
-                  <div class="kpi-tile"><strong dir="ltr">PBKDF2</strong><small>امنیت رمزنگاری</small></div>
-                  <div class="kpi-tile"><strong dir="ltr">6h</strong><small>بکاپ خودکار</small></div>
-                  <div class="kpi-tile"><strong dir="ltr">99.9%</strong><small>پایداری سرویس</small></div>
-                </div>
-              </div>
-              <div class="page-foot"><span>زیرساخت و امنیت</span><span dir="ltr" style="font-family:var(--font-mono);">Security &amp; Scale</span></div>
-            </div>`
-        },
-        {
-          id: 14, title: 'جلد پشت: همین حالا شروع کنید', isCover: true,
-          html: `
-            <div class="page-inner cover-page">
-              <div class="page-head"><span class="badge badge-secondary">گام بعدی شما</span><span class="badge-num" dir="ltr">14 / 14</span></div>
-              <div class="cover-hero">
-                <h2 class="cover-title">آماده‌اید مربیگری خود را<br><span>به سطح بعدی ببرید؟</span></h2>
-                <p class="page-lead">همین الان با ۱۴ روز تست رایگان وارد محیط واقعی FormaDock شوید، اولین برنامه را بسازید یا راهنمای گام‌به‌گام را ببینید.</p>
-                <div class="grid-2" style="width:100%;">
-                  <a class="btn btn-acc" href="/app" style="justify-content:center;padding:12px;">ورود به اپلیکیشن</a>
-                  <a class="btn btn-primary" href="/#pricing" style="justify-content:center;padding:12px;">فروشگاه و پلن‌ها</a>
-                  <a class="btn" href="/guide" style="justify-content:center;padding:11px;">راهنمای گام‌به‌گام</a>
-                  <a class="btn" href="/support" style="justify-content:center;padding:11px;">پشتیبانی ۲۴ ساعته</a>
-                </div>
-                <div class="card-elevated" style="flex-direction:row;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;width:100%;">
-                  <div><b style="font-size:12.5px;display:block;">ارسال این بروشور برای همکاران</b><span style="font-size:11px;color:var(--outline);" id="shareUrlLabel"></span></div>
-                  <button class="btn btn-acc" data-action="copy" style="padding:8px 14px;">کپی لینک بروشور</button>
-                </div>
-              </div>
-              <div class="page-foot"><span>FormaDock — Hybrid Athletic OS</span><button class="btn" data-action="restart" style="padding:4px 10px;font-size:11px;">بازگشت به جلد اول</button></div>
-            </div>`
-        }
-      ];
-    }
-
-    // English / International (en, es, de, fr share clean English/international technical copy with localized UI chrome)
-    return [
-      {
-        id: 1, title: 'Front Cover: Hybrid Athletic OS', isCover: true,
-        html: `
-          <div class="page-inner cover-page mag-cover">
-            <img class="mag-cover-bg" src="/shop/assets/brochure/cover.jpg" alt="FormaDock Athletic Magazine Cover">
-            <div class="mag-cover-scrim"></div>
-            <div class="page-head"><span class="badge badge-secondary">ISSUE 18.1</span><span class="badge-num">01 / 14</span></div>
-            <div class="cover-hero">
-              <div class="mag-masthead">FORMA<span style="color:var(--secondary)">DOCK</span></div>
-              <h1 class="cover-title">The Hybrid Coaching OS;<br><span>From Biomechanics Lab to Multi-Branch Gyms</span></h1>
-              <p class="page-lead" style="color:#e2e8f0;">A unified ecosystem for workout programming, live camera form analysis, supplement engineering, and endurance telemetry—built for coaches committed to results.</p>
-              <div class="chip-row">
-                <span class="chip">Strength</span><span class="chip">33-Pt Camera AI</span><span class="chip">Supplements</span><span class="chip">Strava &amp; ACWR</span>
-              </div>
-              <div style="display:flex;align-items:center;gap:10px;margin-top:4px;">
-                <button class="btn btn-acc" data-action="next" style="padding:10px 18px;font-size:13px;">Open Magazine →</button>
-                <span style="font-size:11.5px;color:#cbd5e1;">14 Interactive Pages</span>
-              </div>
-            </div>
-            <div class="page-foot" style="background:transparent;color:#cbd5e1;"><span>Coach &amp; Gym Edition</span><span>Flip page ❯</span></div>
-          </div>`
-      },
-      {
-        id: 2, title: 'Data-Driven Coaching OS',
-        html: `
-          <div class="page-inner">
-            <div class="page-head"><span class="badge badge-primary">Ch. 1 — Coaching Evolution</span><span class="badge-num">02 / 14</span></div>
-            <div class="page-body">
-              <h2 class="page-title">Data-Driven Coaching: From Guesswork to Sports Science</h2>
-              <p class="page-lead">Modern coaches don’t rely on scattered files or manual follow-ups. FormaDock unifies training, biomechanics, nutrition, and endurance telemetry in one OS.</p>
-              <div class="compare-grid">
-                <div class="compare-box bad"><h4>✕ Traditional &amp; Scattered</h4><ul><li>• No unified view of training &amp; recovery</li><li>• Hard to track workload &amp; progression</li><li>• 70% of coach time lost on admin</li><li>• Client churn due to weak follow-up</li></ul></div>
-                <div class="compare-box good"><h4>✓ FormaDock Ecosystem</h4><ul><li>• Coach Command Center + Athlete PWA</li><li>• 33-pt Form Check, InBody &amp; ACWR</li><li>• Live sets, rest timer &amp; direct chat</li><li>• Cloud sync + full offline mode</li></ul></div>
-              </div>
-              <div class="kpi-row">
-                <div class="kpi-tile"><strong>70%</strong><small>Time Saved</small></div>
-                <div class="kpi-tile"><strong>1 sec</strong><small>PWA Install</small></div>
-                <div class="kpi-tile"><strong>100%</strong><small>History Retained</small></div>
-              </div>
-            </div>
-            <div class="page-foot"><span>FormaDock Coach OS</span><span style="font-family:var(--font-mono);">Problem &amp; Solution</span></div>
-          </div>`
-      },
-      {
-        id: 3, title: 'Coach Command Center',
-        html: `
-          <div class="page-inner">
-            <div class="page-head"><span class="badge badge-primary">Ch. 2 — Workout Programming</span><span class="badge-num">03 / 14</span></div>
-            <div class="page-body">
-              <h2 class="page-title">Build Complete Training Programs in Seconds</h2>
-              <div class="card-elevated">
-                <div class="card-elevated-head"><h3>Workout Builder</h3><span class="badge-num">JOIN: FD-8492</span></div>
-                <div class="sched-row"><span><b>1. Barbell Back Squat</b> <small style="color:var(--outline);">— Tempo 3-1-1</small></span><span class="time" style="color:var(--secondary);">4×8 · RPE 8</span></div>
-                <div class="sched-row"><span><b>2. Incline Press + Fly Superset</b></span><span class="time" style="color:var(--primary);">3×12 · 60s</span></div>
-              </div>
-              <div class="grid-2">
-                <div class="card-outlined"><div><h4>Fast Workout Builder</h4><p>Supersets, trisets, dropsets, tempo, RPE, %1RM, and rest timers.</p></div></div>
-                <div class="card-outlined"><div><h4>Templates &amp; Library</h4><p>Save winning blocks as reusable templates and assign in one click.</p></div></div>
-                <div class="card-outlined"><div><h4>Periodization &amp; .ics</h4><p>Schedule mesocycles and export race calendars to athlete devices.</p></div></div>
-                <div class="card-outlined"><div><h4>Instant Join Code</h4><p>Athletes connect in seconds with a 4–12 character coach code.</p></div></div>
-              </div>
-            </div>
-            <div class="page-foot"><span>Desktop &amp; Mobile Command</span><span style="font-family:var(--font-mono);">Command Center</span></div>
-          </div>`
-      },
-      {
-        id: 4, title: '33-Point Camera Biomechanics',
-        html: `
-          <div class="page-inner">
-            <div class="page-head"><span class="badge badge-primary">Ch. 3 — Biomechanics AI Lab</span><span class="badge-num">04 / 14</span></div>
-            <div class="page-body">
-              <h2 class="page-title">Phone-Camera Form Analysis—Zero Extra Sensors</h2>
-              <div class="card-elevated" style="flex-direction:row;align-items:center;gap:14px;">
-                <svg width="88" height="96" viewBox="0 0 100 110" fill="none" style="flex-shrink:0;background:var(--surface-low);border-radius:8px;border:1px solid var(--outline-variant);">
-                  <circle cx="50" cy="18" r="7" stroke="#D0BCFF" stroke-width="2"/><line x1="50" y1="25" x2="50" y2="54" stroke="#D0BCFF" stroke-width="2.5"/>
-                  <line x1="50" y1="32" x2="28" y2="42" stroke="#C6F14E" stroke-width="2"/><line x1="50" y1="32" x2="72" y2="42" stroke="#C6F14E" stroke-width="2"/>
-                  <line x1="50" y1="54" x2="32" y2="74" stroke="#C6F14E" stroke-width="2.5"/><line x1="32" y1="74" x2="34" y2="98" stroke="#38BDF8" stroke-width="2.5"/>
-                  <line x1="50" y1="54" x2="68" y2="74" stroke="#C6F14E" stroke-width="2.5"/><line x1="68" y1="74" x2="66" y2="98" stroke="#38BDF8" stroke-width="2.5"/>
-                  <circle cx="32" cy="74" r="3.5" fill="#C6F14E"/><circle cx="68" cy="74" r="3.5" fill="#C6F14E"/><text x="15" y="76" fill="#C6F14E" font-size="9" font-family="monospace">92°</text>
-                </svg>
-                <div style="flex:1;display:flex;flex-direction:column;gap:6px;font-size:12px;">
-                  <div style="display:flex;justify-content:space-between;"><b>Live Squat Scan</b><span class="badge-num">33 KEYPOINTS</span></div>
-                  <div style="display:flex;justify-content:space-between;color:var(--on-surface-variant);"><span>Depth: <b style="color:var(--secondary);">Optimal (92°)</b></span><span>Reps: <b style="font-family:var(--font-mono);">8 / 10</b></span></div>
-                  <div class="badge badge-secondary" style="border-radius:6px;justify-content:center;">✓ 98% Knee Symmetry — No Valgus</div>
-                </div>
-              </div>
-              <div class="stack">
-                <div class="card-outlined"><div><h4>Knee Valgus &amp; Squat Depth Detection</h4><p>Real-time joint angle tracking across knees, hips, and spine with instant form alerts.</p></div></div>
-                <div class="card-outlined"><div><h4>Zero-Touch AI Auto-Detect &amp; Heatmap SVG</h4><p>Classifies exercises, counts reps hands-free, and exports joint-risk heatmaps.</p></div></div>
-              </div>
-              <div class="kpi-row">
-                <div class="kpi-tile"><strong>33</strong><small>Body Landmarks</small></div>
-                <div class="kpi-tile"><strong style="font-size:13px;">Real-Time</strong><small>In-Browser AI</small></div>
-                <div class="kpi-tile"><strong>$0</strong><small>Extra Hardware</small></div>
-              </div>
-            </div>
-            <div class="page-foot"><span>Camera Form Check Lab</span><span style="font-family:var(--font-mono);">Biomechanics AI</span></div>
-          </div>`
-      },
-      {
-        id: 5, title: 'Smart Gym & InBody OCR',
-        html: `
-          <div class="page-inner">
-            <div class="page-head"><span class="badge badge-secondary">Ch. 4 — Smart Gym &amp; InBody OCR</span><span class="badge-num">05 / 14</span></div>
-            <div class="page-body">
-              <h2 class="page-title">InBody OCR Scanner &amp; Smart Machine Registry</h2>
-              <div class="card-elevated">
-                <div class="card-elevated-head"><h3>InBody OCR &amp; Smart Machine</h3><span class="badge-num">LP-01 MATRIX</span></div>
-                <div class="grid-2">
-                  <div style="padding:8px 10px;border-radius:6px;background:var(--surface-low);border:1px solid var(--outline-variant);"><span style="font-size:11px;color:var(--outline);display:block;">Skeletal Muscle (SMM)</span><b style="font-family:var(--font-mono);font-size:13px;color:var(--secondary);">38.4 kg (+2.1)</b></div>
-                  <div style="padding:8px 10px;border-radius:6px;background:var(--surface-low);border:1px solid var(--outline-variant);"><span style="font-size:11px;color:var(--outline);display:block;">Body Fat (PBF)</span><b style="font-family:var(--font-mono);font-size:13px;color:var(--primary);">13.2% (-2.8%)</b></div>
-                </div>
-                <div style="display:flex;justify-content:space-between;font-size:11.5px;padding-top:4px;border-top:1px solid var(--outline-variant);"><span>Auto Warmup Progression:</span><span style="font-family:var(--font-mono);color:var(--secondary);">60kg → 100kg → 140kg</span></div>
-              </div>
-              <div class="grid-2">
-                <div class="card-outlined"><div><h4>InBody OCR Parser</h4><p>Extracts weight, SMM, PBF, body water, and BMR automatically.</p></div></div>
-                <div class="card-outlined"><div><h4>Biometric Trend Deltas</h4><p>Tracks multi-scan progress over months to prove coaching ROI.</p></div></div>
-                <div class="card-outlined"><div><h4>Machine QR Registry</h4><p>Assign codes/QR to Matrix &amp; Technogym gym stations.</p></div></div>
-                <div class="card-outlined"><div><h4>Auto Warmup Sets</h4><p>Calculates warmup loads from each athlete’s logged PRs.</p></div></div>
-              </div>
-            </div>
-            <div class="page-foot"><span>Smart Machines &amp; Biometrics</span><span style="font-family:var(--font-mono);">Smart Gym</span></div>
-          </div>`
-      },
-      {
-        id: 6, title: 'Nutrition & Supplement Studio',
-        html: `
-          <div class="page-inner">
-            <div class="page-head"><span class="badge badge-primary">Ch. 5 — Nutrition &amp; Supplements</span><span class="badge-num">06 / 14</span></div>
-            <div class="page-body">
-              <h2 class="page-title">Metabolic Engineering &amp; Supplement Protocols</h2>
-              <div class="card-elevated">
-                <div class="card-elevated-head"><h3>Today’s Supplement Timeline</h3><span class="badge badge-secondary">STACK SAFE ✓</span></div>
-                <div style="display:flex;align-items:center;gap:14px;">
-                  <div style="position:relative;width:68px;height:68px;flex-shrink:0;">
-                    <svg viewBox="0 0 100 100" style="width:100%;height:100%;transform:rotate(-90deg);">
-                      <circle cx="50" cy="50" r="40" fill="none" stroke="#303034" stroke-width="10"/>
-                      <circle cx="50" cy="50" r="40" fill="none" stroke="#8B5CF6" stroke-width="10" stroke-dasharray="115 251" stroke-dashoffset="0"/>
-                      <circle cx="50" cy="50" r="40" fill="none" stroke="#C6F14E" stroke-width="10" stroke-dasharray="85 251" stroke-dashoffset="-118"/>
-                    </svg>
-                    <div style="position:absolute;inset:0;display:grid;place-items:center;font-family:var(--font-mono);font-size:12px;font-weight:700;">2650</div>
-                  </div>
-                  <div style="flex:1;font-size:12px;">
-                    <div style="display:flex;justify-content:space-between;"><span>Protocol Adherence</span><b style="color:var(--secondary);">95%</b></div>
-                    <p style="font-size:11px;color:var(--outline);">Stack interactions verified</p>
-                  </div>
-                </div>
-                <div style="border-top:1px solid var(--outline-variant);padding-top:4px;">
-                  <div class="sched-row"><span>Omega-3 + Vitamin D3</span><span class="time">08:00</span></div>
-                  <div class="sched-row"><span>Creatine Monohydrate 5g</span><span class="time">16:30</span></div>
-                  <div class="sched-row"><span>Magnesium Bisglycinate</span><span class="time">22:00</span></div>
-                </div>
-              </div>
-              <div class="stack">
-                <div class="card-outlined"><div><h4>Training vs Rest-Day Macros</h4><p>Tailored protein, carb, fat, and weekly meal patterns for cut, bulk, or maintenance.</p></div></div>
-                <div class="card-outlined"><div><h4>Clinical Safety Filter &amp; Supplement Studio</h4><p>Screens disordered-eating risks and manages timed dosing + adherence tracking.</p></div></div>
-              </div>
-            </div>
-            <div class="page-foot"><span>Nutrition &amp; Metabolism</span><span style="font-family:var(--font-mono);">Nutrition Studio</span></div>
-          </div>`
-      },
-      {
-        id: 7, title: 'Endurance Hub & Strava',
-        html: `
-          <div class="page-inner">
-            <div class="page-head"><span class="badge badge-tertiary">Ch. 6 — Endurance Hub</span><span class="badge-num">07 / 14</span></div>
-            <div class="page-body">
-              <h2 class="page-title">Built for Runners, Cyclists &amp; Triathletes</h2>
-              <div class="card-elevated">
-                <div class="card-elevated-head"><h3 style="color:var(--strava);">● Strava Live Sync</h3><span class="badge badge-secondary">ACWR: 1.12 OPTIMAL</span></div>
-                <div class="kpi-row">
-                  <div class="kpi-tile"><strong style="color:var(--on-surface);font-size:14px;">12.4 km</strong><small>Distance</small></div>
-                  <div class="kpi-tile"><strong style="color:var(--secondary);font-size:14px;">4:32 /km</strong><small>Avg Pace</small></div>
-                  <div class="kpi-tile"><strong style="color:var(--error);font-size:14px;">158 bpm</strong><small>Heart Rate</small></div>
-                </div>
-                <div style="display:flex;align-items:center;gap:8px;font-size:11px;">
-                  <span>Shoe Wear:</span>
-                  <div style="flex:1;height:6px;background:var(--surface-high);border-radius:99px;overflow:hidden;"><div style="width:58%;height:100%;background:var(--tertiary);"></div></div>
-                  <span style="font-family:var(--font-mono);color:var(--tertiary);">340 / 600 km</span>
-                </div>
-              </div>
-              <div class="grid-2">
-                <div class="card-outlined"><div><h4>2-Way Strava Sync</h4><p>Imports distance, HR, pace, elevation, power, and splits.</p></div></div>
-                <div class="card-outlined"><div><h4>Scientific ACWR</h4><p>Monitors Acute:Chronic Workload Ratio to prevent overtraining.</p></div></div>
-                <div class="card-outlined"><div><h4>Shoe Mileage Alerts</h4><p>Tracks wear per pair and alerts before injury risk rises.</p></div></div>
-                <div class="card-outlined"><div><h4>Race &amp; Taper Calendar</h4><p>Structures season peaks and tapering toward race day.</p></div></div>
-              </div>
-            </div>
-            <div class="page-foot"><span>Endurance Telemetry</span><span style="font-family:var(--font-mono);">Endurance Hub</span></div>
-          </div>`
-      },
-      {
-        id: 8, title: 'AI Copilot for Coaches',
-        html: `
-          <div class="page-inner">
-            <div class="page-head"><span class="badge badge-primary">Ch. 7 — Practical AI</span><span class="badge-num">08 / 14</span></div>
-            <div class="page-body">
-              <h2 class="page-title">Our Philosophy: “AI Drafts, the Coach Decides”</h2>
-              <div class="card-elevated">
-                <div class="card-elevated-head"><h3>FormaDock AI Copilot</h3><span class="badge badge-secondary">FALLBACK READY</span></div>
-                <div style="padding:8px 10px;border-radius:6px;background:var(--surface-low);font-size:11.5px;color:var(--on-surface-variant);">“Draft a 4-day hypertrophy split for a client with lumbar disc history and full gym access.”</div>
-                <div style="padding:8px 10px;border-radius:6px;background:var(--secondary-container);color:var(--on-secondary-container);display:flex;justify-content:space-between;font-size:11.5px;"><span>✓ Spine-safe draft ready</span><b>Coach Approval</b></div>
-              </div>
-              <div class="stack">
-                <div class="card-outlined"><div><h4>Instant Workout &amp; Nutrition Drafts</h4><p>Generates structured plans from age, injuries, equipment, and goals in seconds.</p></div></div>
-                <div class="card-outlined"><div><h4>Smart Assessment Analysis</h4><p>Summarizes intake forms, movement limitations, and key coaching priorities.</p></div></div>
-                <div class="card-outlined"><div><h4>Resilient Fallback Chain</h4><p>Multi-model routing ensures high availability with zero hidden API costs.</p></div></div>
-              </div>
-            </div>
-            <div class="page-foot"><span>AI Copilot</span><span style="font-family:var(--font-mono);">Coach-First AI</span></div>
-          </div>`
-      },
-      {
-        id: 9, title: 'Athlete PWA & Story Cards',
-        html: `
-          <div class="page-inner">
-            <div class="page-head"><span class="badge badge-secondary">Ch. 8 — Athlete Experience</span><span class="badge-num">09 / 14</span></div>
-            <div class="page-body">
-              <h2 class="page-title">Offline-First Athlete App &amp; Viral Story Cards</h2>
-              <div class="card-elevated" style="flex-direction:row;align-items:center;gap:14px;">
-                <div style="width:80px;height:104px;border-radius:10px;border:2px solid var(--secondary);background:var(--surface-low);padding:7px;display:flex;flex-direction:column;justify-content:space-between;flex-shrink:0;text-align:center;">
-                  <span style="font-family:var(--font-mono);font-size:8px;color:var(--secondary);">1080×1920</span>
-                  <div><strong style="font-family:var(--font-mono);font-size:16px;display:block;">PR!</strong><small style="font-size:9px;color:var(--primary);">140kg Squat</small></div>
-                  <span style="font-size:8px;background:var(--secondary);color:var(--on-secondary);border-radius:4px;padding:2px;font-weight:700;">Coach Brand</span>
-                </div>
-                <div style="flex:1;display:flex;flex-direction:column;gap:6px;">
-                  <div style="display:flex;justify-content:space-between;align-items:center;"><b style="font-size:13px;">Live Workout Player</b><span class="badge-num">01:15 REST</span></div>
-                  <p style="font-size:11.5px;color:var(--on-surface-variant);">Installs in 1 second with no App Store friction, works offline in gym basements, and generates branded Instagram Story cards.</p>
-                </div>
-              </div>
-              <div class="grid-2">
-                <div class="card-outlined"><div><h4>Live Player + Voice Timer</h4><p>Set-by-set logging with audio rest countdowns.</p></div></div>
-                <div class="card-outlined"><div><h4>Direct Chat &amp; Web Push</h4><p>Dedicated coach-athlete messaging with instant alerts.</p></div></div>
-                <div class="card-outlined"><div><h4>1080×1920 Story Cards</h4><p>Organic Instagram marketing powered by athlete PRs.</p></div></div>
-                <div class="card-outlined"><div><h4>100% Offline-First</h4><p>Logs workouts offline and syncs automatically online.</p></div></div>
-              </div>
-            </div>
-            <div class="page-foot"><span>Athlete Web App</span><span style="font-family:var(--font-mono);">PWA Athlete App</span></div>
-          </div>`
-      },
-      {
-        id: 10, title: 'Multi-Branch Gyms & RBAC',
-        html: `
-          <div class="page-inner">
-            <div class="page-head"><span class="badge badge-secondary">Ch. 9 — Multi-Branch Gyms</span><span class="badge-num">10 / 14</span></div>
-            <div class="page-body">
-              <h2 class="page-title">Scales from Solo Coach to 25-Branch Gym Holdings</h2>
-              <div class="card-elevated">
-                <div class="card-elevated-head"><h3>Organization &amp; RBAC</h3><span class="badge-num">UP TO 25 BRANCHES</span></div>
-                <div class="kpi-row">
-                  <div class="kpi-tile"><strong style="font-size:13px;">Owner</strong><small>All Branches</small></div>
-                  <div class="kpi-tile"><strong style="font-size:13px;color:var(--primary);">Coaches</strong><small>Up to 100</small></div>
-                  <div class="kpi-tile"><strong style="font-size:13px;color:var(--tertiary);">Reception</strong><small>Front Desk</small></div>
-                </div>
-              </div>
-              <div class="stack">
-                <div class="card-outlined"><div><h4>Multi-Branch Management</h4><p>Manage up to 25 branches with isolated rosters, staff, and capacity in one hub.</p></div></div>
-                <div class="card-outlined"><div><h4>Role-Based Access Control (RBAC)</h4><p>Strict role separation for owners, coaches, reception, and support teams.</p></div></div>
-              </div>
-            </div>
-            <div class="page-foot"><span>Gym &amp; Club Operations</span><span style="font-family:var(--font-mono);">Multi-Branch Gym</span></div>
-          </div>`
-      },
-      {
-        id: 11, title: 'Challenges, Check-ins & QR PDF',
-        html: `
-          <div class="page-inner">
-            <div class="page-head"><span class="badge badge-primary">Ch. 10 — Engagement &amp; Exports</span><span class="badge-num">11 / 14</span></div>
-            <div class="page-body">
-              <h2 class="page-title">Group Challenges, Weekly Check-ins &amp; Branded QR Exports</h2>
-              <div class="card-elevated">
-                <div class="card-elevated-head"><h3>30-Day Consistency Challenge</h3><span class="badge badge-secondary">HEALTH GRADE: A+</span></div>
-                <div class="grid-2">
-                  <div style="padding:8px 10px;border-radius:6px;background:var(--surface-low);border:1px solid var(--outline-variant);"><b style="font-size:12px;display:block;">Before / After</b><small style="font-size:11px;color:var(--outline);">Week 1 to Week 12</small></div>
-                  <div style="padding:8px 10px;border-radius:6px;background:var(--surface-low);border:1px solid var(--outline-variant);"><b style="font-size:12px;display:block;color:var(--secondary);">Official QR PDF</b><small style="font-size:11px;color:var(--outline);">Print &amp; WhatsApp share</small></div>
-                </div>
-              </div>
-              <div class="grid-2">
-                <div class="card-outlined"><div><h4>Challenges &amp; Health Grade</h4><p>Gamified streaks and engagement metrics to cut churn.</p></div></div>
-                <div class="card-outlined"><div><h4>Weekly Check-ins</h4><p>Athletes log weight &amp; measurements with instant coach alerts.</p></div></div>
-                <div class="card-outlined"><div><h4>Document Vault</h4><p>Store lab results, PDFs, and medical notes per client.</p></div></div>
-                <div class="card-outlined"><div><h4>Native Multi-Language</h4><p>Built-in EN, FA, ES, DE, FR support for global coaching.</p></div></div>
-              </div>
-            </div>
-            <div class="page-foot"><span>Retention &amp; Branding</span><span dir="ltr" style="font-family:var(--font-mono);">Check-ins &amp; Exports</span></div>
-          </div>`
-      },
-      {
-        id: 12, title: 'Plans, Wallet & 24/7 Support',
-        html: `
-          <div class="page-inner">
-            <div class="page-head"><span class="badge badge-tertiary">Ch. 11 — Plans &amp; Support</span><span class="badge-num">12 / 14</span></div>
-            <div class="page-body">
-              <h2 class="page-title">14-Day Free Trial + Flexible Solo &amp; Gym Tiers</h2>
-              <div class="grid-2">
-                <div class="plan-card"><b>Basic / Trial <em>Up to 5 clients</em></b><span>Quick solo start, 1 coach, workout builder &amp; athlete app.</span></div>
-                <div class="plan-card featured"><b>Professional ★ <em>Up to 30 clients</em></b><span>Most popular; AI Copilot, nutrition &amp; Supplement Studio.</span></div>
-                <div class="plan-card"><b>Elite &amp; Passes <em>Up to 500 clients</em></b><span>3/6/12-month passes, 5 GB storage &amp; full feature suite.</span></div>
-                <div class="plan-card featured"><b>Gym Studio / Chain <em>150–3000 members</em></b><span>Up to 25 branches, 100 coaches, reception &amp; smart machines.</span></div>
-              </div>
-              <div class="stack">
-                <div class="card-outlined"><div><h4>Wallet, Seat Packs &amp; 30-Day Client Passes</h4><p>Flexible seat packs, activation coupons, and single-client 30-day passes.</p></div></div>
-                <div class="card-outlined"><div><h4>24/7 AI + Human Ticket Support</h4><p>Instant grounded AI help and tracked human tickets at /support &amp; /guide.</p></div></div>
-              </div>
-            </div>
-            <div class="page-foot"><span>Billing &amp; Support</span><span style="font-family:var(--font-mono);">Plans &amp; Support</span></div>
-          </div>`
-      },
-      {
-        id: 13, title: 'Security & Architecture',
-        html: `
-          <div class="page-inner">
-            <div class="page-head"><span class="badge badge-primary">Ch. 12 — Infrastructure &amp; Security</span><span class="badge-num">13 / 14</span></div>
-            <div class="page-body">
-              <h2 class="page-title">Fast, Lightweight, Encrypted &amp; Built for Global Scale</h2>
-              <p class="page-lead">Your athlete data and coaching IP are protected by a zero-bloat architecture engineered for speed, reliability, and strict security.</p>
-              <div class="grid-2">
-                <div class="card-outlined"><div><h4>Zero-Bloat Speed</h4><p>Lean ES-module core with instant mobile load times.</p></div></div>
-                <div class="card-outlined"><div><h4>Session &amp; Auth Security</h4><p>PBKDF2 password hashing, device session revocation &amp; strict CSP.</p></div></div>
-                <div class="card-outlined"><div><h4>Multi-Engine Database</h4><p>SQLite, PostgreSQL, and Cloudflare D1 with 6h auto-snapshots.</p></div></div>
-                <div class="card-outlined"><div><h4>PWA + Android TWA</h4><p>Runs on web, installs on iOS/Android, and ready for Play Store.</p></div></div>
-              </div>
-              <div class="kpi-row">
-                <div class="kpi-tile"><strong>PBKDF2</strong><small>Auth Hashing</small></div>
-                <div class="kpi-tile"><strong>6h</strong><small>Auto Backups</small></div>
-                <div class="kpi-tile"><strong>99.9%</strong><small>Reliability</small></div>
-              </div>
-            </div>
-            <div class="page-foot"><span>Enterprise Security</span><span style="font-family:var(--font-mono);">Security &amp; Scale</span></div>
-          </div>`
-      },
-      {
-        id: 14, title: 'Back Cover: Get Started', isCover: true,
-        html: `
-          <div class="page-inner cover-page">
-            <div class="page-head"><span class="badge badge-secondary">Your Next Step</span><span class="badge-num">14 / 14</span></div>
-            <div class="cover-hero">
-              <h2 class="cover-title">Ready to Elevate Your Coaching<br><span>to the Next Level?</span></h2>
-              <p class="page-lead">Start your 14-day free trial in FormaDock today, build your first program, or explore our interactive academy.</p>
-              <div class="grid-2" style="width:100%;">
-                <a class="btn btn-acc" href="/app" style="justify-content:center;padding:12px;">Launch App</a>
-                <a class="btn btn-primary" href="/#pricing" style="justify-content:center;padding:12px;">Plans &amp; Pricing</a>
-                <a class="btn" href="/guide" style="justify-content:center;padding:11px;">User Guide</a>
-                <a class="btn" href="/support" style="justify-content:center;padding:11px;">24/7 Support</a>
-              </div>
-              <div class="card-elevated" style="flex-direction:row;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;width:100%;">
-                <div><b style="font-size:12.5px;display:block;">Share this brochure with your team</b><span style="font-size:11px;color:var(--outline);" id="shareUrlLabel"></span></div>
-                <button class="btn btn-acc" data-action="copy" style="padding:8px 14px;">Copy Brochure Link</button>
-              </div>
-            </div>
-            <div class="page-foot"><span>FormaDock — Hybrid Athletic OS</span><button class="btn" data-action="restart" style="padding:4px 10px;font-size:11px;">Back to Cover</button></div>
-          </div>`
-      }
-    ];
-  }
-
-  let lang = (function () {
-    const u = new URLSearchParams(window.location.search).get('lang');
-    if (u && UI[u]) return u;
-    try {
-      const s = localStorage.getItem('co-lang') || localStorage.getItem('fd-support-lang') || localStorage.getItem('coach-os-locale');
-      if (s && UI[s]) return s;
-    } catch {}
-    return 'en';
-  })();
-
-  let PAGES = getPages(lang);
-  let spreadIndex = 0;
-  let soundEnabled = true;
+  let idx = 0;
   let isAnimating = false;
+  let soundOn = true;
   let audioCtx = null;
 
   const bookEl = document.getElementById('book');
-  const pageLabelEl = document.getElementById('pageLabel');
+  const stageEl = document.getElementById('stage');
+  const pageLabel = document.getElementById('pageLabel');
   const dotsEl = document.getElementById('dots');
+  const progressFill = document.getElementById('progressFill');
   const btnPrev = document.getElementById('btnPrev');
   const btnNext = document.getElementById('btnNext');
   const btnPrevFoot = document.getElementById('btnPrevFoot');
   const btnNextFoot = document.getElementById('btnNextFoot');
+  const btnFs = document.getElementById('btnFs');
+  const fsSvg = document.getElementById('fsSvg');
   const btnSound = document.getElementById('btnSound');
   const soundSvg = document.getElementById('soundSvg');
   const btnShare = document.getElementById('btnShare');
-  const btnFullscreen = document.getElementById('btnFullscreen');
-  const fsSvg = document.getElementById('fsSvg');
+  const lblShare = document.getElementById('lblShare');
   const btnPrint = document.getElementById('btnPrint');
+  const printAll = document.getElementById('printAll');
   const btnToc = document.getElementById('btnToc');
   const btnCloseToc = document.getElementById('btnCloseToc');
   const tocModal = document.getElementById('tocModal');
-  const tocList = document.getElementById('tocList');
+  const tocGrid = document.getElementById('tocGrid');
   const toastEl = document.getElementById('toast');
-  const printAllEl = document.getElementById('printAll');
-  const stageEl = document.getElementById('stage');
-  const langPicker = document.getElementById('langPicker');
-  const langToggle = document.getElementById('langToggle');
-  const langMenu = document.getElementById('langMenu');
-  const curLangName = document.getElementById('curLangName');
 
-  const isMobile = () => window.innerWidth <= 960;
-  const isRtl = () => (LANGS.find((l) => l.code === lang) || LANGS[0]).dir === 'rtl';
-
-  function getSpreads() { return [[0], [1, 2], [3, 4], [5, 6], [7, 8], [9, 10], [11, 12], [13]]; }
-  function maxIndex() { return isMobile() ? PAGES.length - 1 : getSpreads().length - 1; }
-  function pageIndexToViewIndex(pageIdx) {
-    if (isMobile()) return Math.max(0, Math.min(PAGES.length - 1, pageIdx));
-    const spreads = getSpreads();
-    for (let i = 0; i < spreads.length; i++) if (spreads[i].includes(pageIdx)) return i;
+  const isMobile = () => window.innerWidth <= 900;
+  const maxIdx = () => (isMobile() ? TOTAL - 1 : SPREADS.length - 1);
+  const pageToView = (p) => {
+    if (isMobile()) return Math.max(0, Math.min(TOTAL - 1, p));
+    for (let i = 0; i < SPREADS.length; i++) if (SPREADS[i].includes(p)) return i;
     return 0;
-  }
-  function currentFirstPageIdx() {
-    if (isMobile()) return Math.max(0, Math.min(PAGES.length - 1, spreadIndex));
-    const spreads = getSpreads();
-    const s = spreads[Math.max(0, Math.min(spreads.length - 1, spreadIndex))];
-    return s ? s[0] : 0;
-  }
+  };
+  const firstPageOf = (v) => (isMobile() ? Math.max(0, Math.min(TOTAL - 1, v)) : (SPREADS[Math.max(0, Math.min(SPREADS.length - 1, v))] || [0])[0]);
 
-  function applyChrome() {
-    const t = UI[lang] || UI.en;
-    const meta = LANGS.find((l) => l.code === lang) || LANGS[0];
-    document.documentElement.lang = meta.code;
-    document.documentElement.dir = meta.dir;
-    curLangName.textContent = meta.name;
-    const codeEl = document.getElementById('curLangCode');
-    if (codeEl) codeEl.textContent = meta.code.toUpperCase();
-    document.getElementById('brandSub').textContent = t.brandSub;
-    document.getElementById('lblToc').textContent = t.toc;
-    document.getElementById('lblShare').textContent = t.share;
-    document.getElementById('lblOpenApp').textContent = t.openApp;
-    document.getElementById('lblHint').textContent = t.hint;
-    document.getElementById('tocHeading').textContent = t.tocTitle;
-    btnPrevFoot.textContent = t.prev;
-    btnNextFoot.textContent = t.next;
-    btnCloseToc.textContent = t.close;
-
-    langMenu.innerHTML = LANGS.map((l) => `
-      <button type="button" class="lang-opt ${l.code === lang ? 'on' : ''}" data-lang="${l.code}">
-        <span>${l.name}</span><span style="font-size:10px;opacity:.7">${l.code.toUpperCase()}</span>
-      </button>
-    `).join('');
-  }
-
-  function playFlipSound() {
-    if (!soundEnabled) return;
+  function playFlip() {
+    if (!soundOn) return;
     try {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
       if (!audioCtx) audioCtx = new AC();
-      const bufSize = Math.floor(audioCtx.sampleRate * 0.14);
-      const buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
-      const data = buf.getChannelData(0);
-      for (let i = 0; i < bufSize; i++) data[i] = (Math.random() * 2 - 1) * Math.sin((i / bufSize) * Math.PI) * 0.08;
-      const src = audioCtx.createBufferSource();
-      src.buffer = buf;
-      const filter = audioCtx.createBiquadFilter();
-      filter.type = 'bandpass'; filter.frequency.value = 1400;
-      src.connect(filter); filter.connect(audioCtx.destination); src.start();
+      const buf = audioCtx.createBuffer(1, Math.floor(audioCtx.sampleRate * 0.14), audioCtx.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.sin((i / d.length) * Math.PI) * 0.08;
+      const src = audioCtx.createBufferSource(); src.buffer = buf;
+      const flt = audioCtx.createBiquadFilter(); flt.type = 'bandpass'; flt.frequency.value = 1400;
+      src.connect(flt); flt.connect(audioCtx.destination); src.start();
     } catch {}
   }
 
-  function showToast(msg) {
-    toastEl.textContent = msg; toastEl.classList.add('show');
-    clearTimeout(showToast._t);
-    showToast._t = setTimeout(() => toastEl.classList.remove('show'), 2400);
+  function render() {
+    const mobile = isMobile();
+    idx = Math.max(0, Math.min(maxIdx(), idx));
+    bookEl.innerHTML = '';
+
+    if (mobile) {
+      bookEl.className = 'book single';
+      const slot = document.createElement('div'); slot.className = 'page-slot';
+      slot.innerHTML = `<img src="${IMGS[idx]}" alt="FormaDock Page ${idx + 1}" draggable="false">`;
+      bookEl.appendChild(slot);
+      pageLabel.textContent = idx === 0 ? `Cover — 1 / ${TOTAL}` : idx === TOTAL - 1 ? `Back — ${TOTAL} / ${TOTAL}` : `Page ${idx + 1} / ${TOTAL}`;
+    } else {
+      const pair = SPREADS[idx];
+      bookEl.className = 'book ' + (pair.length === 1 ? 'single' : 'spread');
+      pair.forEach((p) => {
+        const slot = document.createElement('div'); slot.className = 'page-slot';
+        slot.innerHTML = `<img src="${IMGS[p]}" alt="FormaDock Page ${p + 1}" draggable="false">`;
+        bookEl.appendChild(slot);
+      });
+      pageLabel.textContent = pair.length === 1
+        ? (pair[0] === 0 ? `Cover — 1 / ${TOTAL}` : `Back — ${TOTAL} / ${TOTAL}`)
+        : `Pages ${pair[0] + 1}–${pair[1] + 1} / ${TOTAL}`;
+    }
+
+    const atStart = idx === 0, atEnd = idx === maxIdx();
+    btnPrev.disabled = atStart; btnPrevFoot.disabled = atStart;
+    btnNext.disabled = atEnd; btnNextFoot.disabled = atEnd;
+
+    progressFill.style.width = Math.max(7, Math.round((idx / Math.max(1, maxIdx())) * 100)) + '%';
+
+    dotsEl.innerHTML = '';
+    for (let i = 0; i <= maxIdx(); i++) {
+      const d = document.createElement('button');
+      d.className = 'dot' + (i === idx ? ' active' : '');
+      d.addEventListener('click', () => goTo(i));
+      dotsEl.appendChild(d);
+    }
+    try { history.replaceState(null, '', '#page-' + (firstPageOf(idx) + 1)); } catch {}
   }
 
-  function copyBrochureLink() {
-    const t = UI[lang] || UI.en;
-    const cleanUrl = window.location.origin + window.location.pathname;
-    const confirmInPlace = () => {
-      const lbl = document.getElementById('lblShare');
-      if (lbl) {
-        const orig = lbl.textContent;
-        lbl.textContent = '✓ ' + (lang === 'fa' ? 'کپی شد' : 'Copied');
-        clearTimeout(copyBrochureLink._t);
-        copyBrochureLink._t = setTimeout(() => { lbl.textContent = UI[lang]?.share || orig; }, 1800);
+  function buildLayers(dir, from, to) {
+    const mobile = isMobile();
+    const ov = document.createElement('div'); ov.className = 'flip-overlay' + (mobile ? ' single-mode' : '');
+    const front = document.createElement('div'); front.className = 'flip-face';
+    const fShade = document.createElement('div'); fShade.className = 'flip-shade';
+    const back = document.createElement('div'); back.className = 'flip-face flip-face-back';
+    const bShade = document.createElement('div'); bShade.className = 'flip-shade';
+    const cast = document.createElement('div'); cast.className = 'flip-cast' + (mobile ? ' single-mode' : '');
+
+    let endDeg;
+    if (mobile) {
+      front.innerHTML = `<img src="${IMGS[from]}" alt="">`;
+      back.innerHTML = `<img src="${IMGS[to]}" alt="">`;
+      ov.style.left = '0'; cast.style.left = '0';
+      ov.style.transformOrigin = dir === 'next' ? 'left center' : 'right center';
+      endDeg = dir === 'next' ? -180 : 180;
+    } else {
+      const c = SPREADS[from], t = SPREADS[to];
+      if (dir === 'next') {
+        front.innerHTML = `<img src="${IMGS[c[c.length - 1]]}" alt="">`;
+        back.innerHTML = `<img src="${IMGS[t[0]]}" alt="">`;
+        ov.style.right = '0'; ov.style.transformOrigin = 'left center'; endDeg = -180; cast.style.left = '0';
+      } else {
+        front.innerHTML = `<img src="${IMGS[c[0]]}" alt="">`;
+        back.innerHTML = `<img src="${IMGS[t[t.length - 1]]}" alt="">`;
+        ov.style.left = '0'; ov.style.transformOrigin = 'right center'; endDeg = 180; cast.style.right = '0';
       }
-      showToast(t.copied);
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(cleanUrl).then(confirmInPlace).catch(() => { fallbackCopy(cleanUrl, t.copied); confirmInPlace(); });
-    } else { fallbackCopy(cleanUrl, t.copied); confirmInPlace(); }
+    }
+    front.appendChild(fShade); back.appendChild(bShade);
+    ov.appendChild(front); ov.appendChild(back);
+    return { ov, fShade, bShade, cast, endDeg };
   }
 
-  let autoFsDone = false;
-  function enterFullscreenOnce() {
-    if (autoFsDone || document.fullscreenElement || document.webkitFullscreenElement) return;
-    autoFsDone = true;
-    const el = document.documentElement;
-    const fn = el.requestFullscreen || el.webkitRequestFullscreen;
-    if (fn) try { Promise.resolve(fn.call(el)).catch(() => {}); } catch {}
+  function flip(dir, target, startProg = 0) {
+    if (isAnimating || target === idx) return;
+    isAnimating = true;
+    playFlip();
+    const from = idx;
+    const { ov, fShade, bShade, cast, endDeg } = buildLayers(dir, from, target);
+    idx = target; render();
+    bookEl.appendChild(cast); bookEl.appendChild(ov);
+
+    const dur = Math.max(180, Math.round(420 * (1 - startProg)));
+    let done = false;
+    const clean = () => { if (done) return; done = true; try { ov.remove(); cast.remove(); } catch {} isAnimating = false; };
+    const timer = setTimeout(clean, dur + 90);
+    try {
+      const anim = ov.animate(
+        [
+          { transform: `perspective(2600px) rotateY(${endDeg * startProg}deg)` },
+          { transform: `perspective(2600px) rotateY(${endDeg * 0.5}deg) translateZ(18px)`, offset: 0.5 },
+          { transform: `perspective(2600px) rotateY(${endDeg}deg)` }
+        ],
+        { duration: dur, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+      );
+      fShade.animate([{ opacity: startProg * 0.6 }, { opacity: 0.65 }, { opacity: 0 }], { duration: dur });
+      bShade.animate([{ opacity: 0.6 }, { opacity: 0.3 }, { opacity: 0 }], { duration: dur });
+      cast.animate([{ opacity: 0.1 }, { opacity: 0.7 }, { opacity: 0 }], { duration: dur });
+      anim.onfinish = () => { clearTimeout(timer); clean(); };
+      anim.oncancel = () => { clearTimeout(timer); clean(); };
+    } catch { clearTimeout(timer); clean(); }
   }
 
-  function toggleFullscreen() {
-    autoFsDone = true;
+  const goNext = () => { if (idx < maxIdx()) flip('next', idx + 1); };
+  const goPrev = () => { if (idx > 0) flip('prev', idx - 1); };
+  const goTo = (v) => { if (v !== idx) flip(v > idx ? 'next' : 'prev', Math.max(0, Math.min(maxIdx(), v))); };
+
+  btnNext.addEventListener('click', goNext); btnNextFoot.addEventListener('click', goNext);
+  btnPrev.addEventListener('click', goPrev); btnPrevFoot.addEventListener('click', goPrev);
+
+  function toggleFs() {
     const active = document.fullscreenElement || document.webkitFullscreenElement;
     if (active) {
       const ex = document.exitFullscreen || document.webkitExitFullscreen;
@@ -1690,243 +470,45 @@ html[dir="rtl"] .page-title { letter-spacing: 0; }
       if (fn) try { Promise.resolve(fn.call(el)).catch(() => {}); } catch {}
     }
   }
-
-  function syncFsIcon() {
-    const active = !!(document.fullscreenElement || document.webkitFullscreenElement);
-    fsSvg.innerHTML = active
+  const syncFs = () => {
+    const on = !!(document.fullscreenElement || document.webkitFullscreenElement);
+    fsSvg.innerHTML = on
       ? '<path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/>'
       : '<path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>';
-  }
-  document.addEventListener('fullscreenchange', syncFsIcon);
-  document.addEventListener('webkitfullscreenchange', syncFsIcon);
-  btnFullscreen.addEventListener('click', toggleFullscreen);
-
-  function fallbackCopy(txt, msg) {
-    const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select();
-    try { document.execCommand('copy'); showToast(msg); } catch {}
-    document.body.removeChild(ta);
-  }
-
-  function renderBook() {
-    const t = UI[lang] || UI.en;
-    const mobile = isMobile();
-    const totalViews = maxIndex() + 1;
-    spreadIndex = Math.max(0, Math.min(maxIndex(), spreadIndex));
-
-    bookEl.innerHTML = '';
-    if (mobile) {
-      bookEl.classList.add('single-cover');
-      const slot = document.createElement('div'); slot.className = 'page-slot';
-      slot.innerHTML = PAGES[spreadIndex].html; bookEl.appendChild(slot);
-      pageLabelEl.textContent = t.pageFmt(spreadIndex + 1, PAGES.length);
-    } else {
-      const pair = getSpreads()[spreadIndex];
-      bookEl.classList.toggle('single-cover', pair.length === 1);
-      pair.forEach((pIdx) => {
-        const slot = document.createElement('div'); slot.className = 'page-slot';
-        slot.innerHTML = PAGES[pIdx].html; bookEl.appendChild(slot);
-      });
-      if (pair.length === 1) pageLabelEl.textContent = pair[0] === 0 ? t.coverFront : t.coverBack;
-      else pageLabelEl.textContent = t.pagesFmt(pair[0] + 1, pair[1] + 1, PAGES.length);
-    }
-
-    // Color-code each page's top chapter strip + alternate crisp light-paper pages for real magazine rhythm
-    const THEMES = ['lime', 'lime', 'lime', 'cyan', 'cyan', 'purple', 'amber', 'purple', 'cyan', 'lime', 'purple', 'amber', 'cyan', 'lime'];
-    const LIGHT_PAGES = new Set([1, 4, 7, 10, 12]);
-    const THEME_COLORS = { lime: '#C6F14E', cyan: '#C6F14E', purple: '#C6F14E', amber: '#C6F14E' };
-    let activeTheme = 'lime';
-    bookEl.querySelectorAll('.page-inner').forEach((el, i) => {
-      const pair = isMobile() ? [spreadIndex] : getSpreads()[spreadIndex];
-      const pIdx = pair[i] ?? spreadIndex;
-      const th = THEMES[pIdx] || 'lime';
-      el.setAttribute('data-theme', th);
-      if (LIGHT_PAGES.has(pIdx)) el.setAttribute('data-paper', 'light');
-      else el.removeAttribute('data-paper');
-      // Inject editorial chapter photographs on key spreads (Biomechanics pIdx=3, Nutrition pIdx=5, Track pIdx=6)
-      const body = el.querySelector('.page-body');
-      if (body && !body.querySelector('.mag-photo')) {
-        if (pIdx === 3) {
-          body.insertAdjacentHTML('afterbegin', '<div class="mag-photo"><img src="/shop/assets/brochure/squat.jpg" alt="Biomechanics Squat"><div class="mag-photo-hud" dir="ltr"><span>33 KEYPOINTS • DEPTH 92°</span><span style="color:#C6F14E;">✓ SYMMETRY 98%</span></div></div>');
-        } else if (pIdx === 5) {
-          body.insertAdjacentHTML('afterbegin', '<div class="mag-photo"><img src="/shop/assets/brochure/nutrition.jpg" alt="Nutrition & Supplements"><div class="mag-photo-hud" dir="ltr"><span>2,650 KCAL • MACRO SPLIT</span><span style="color:#c084fc;">STACK SAFE ✓</span></div></div>');
-        } else if (pIdx === 6) {
-          body.insertAdjacentHTML('afterbegin', '<div class="mag-photo"><img src="/shop/assets/brochure/track.jpg" alt="Athletics Running Track"><div class="mag-photo-hud" dir="ltr"><span>STRAVA LIVE • 12.4 KM</span><span style="color:#fbbf24;">ACWR 1.12</span></div></div>');
-        }
-      }
-      if (i === 0) activeTheme = th;
-    });
-    const pf = document.getElementById('progressFill');
-    if (pf) {
-      const pct = maxIndex() === 0 ? 100 : Math.round(((spreadIndex) / maxIndex()) * 100);
-      pf.style.width = Math.max(7, pct) + '%';
-      pf.style.backgroundColor = THEME_COLORS[activeTheme] || '#C6F14E';
-    }
-    if (spreadIndex < maxIndex()) {
-      const curl = document.createElement('div');
-      curl.className = 'page-curl';
-      bookEl.appendChild(curl);
-    }
-
-    const urlLbl = bookEl.querySelector('#shareUrlLabel');
-    if (urlLbl) urlLbl.textContent = window.location.origin + window.location.pathname;
-
-    const atStart = spreadIndex === 0, atEnd = spreadIndex === maxIndex();
-    btnPrev.disabled = atStart; btnPrevFoot.disabled = atStart;
-    btnNext.disabled = atEnd; btnNextFoot.disabled = atEnd;
-
-    dotsEl.innerHTML = '';
-    for (let i = 0; i < totalViews; i++) {
-      const d = document.createElement('button');
-      d.className = 'dot' + (i === spreadIndex ? ' active' : '');
-      d.addEventListener('click', () => goTo(i));
-      dotsEl.appendChild(d);
-    }
-    try { history.replaceState(null, '', '#page-' + (currentFirstPageIdx() + 1)); } catch {}
-  }
-
-  function buildFlipLayers(direction, fromIdx, targetIdx) {
-    const mobile = isMobile();
-    const rtl = isRtl();
-    const overlay = document.createElement('div');
-    overlay.className = 'flip-overlay' + (mobile ? ' single-mode' : '');
-    const frontFace = document.createElement('div'); frontFace.className = 'flip-face';
-    const frontShade = document.createElement('div'); frontShade.className = 'flip-shade';
-    const backFace = document.createElement('div'); backFace.className = 'flip-face flip-face-back';
-    const backShade = document.createElement('div'); backShade.className = 'flip-shade';
-    const cast = document.createElement('div');
-    cast.className = 'flip-cast' + (mobile ? ' single-mode' : '');
-
-    let endDeg;
-    if (mobile) {
-      frontFace.innerHTML = PAGES[fromIdx].html;
-      backFace.innerHTML = PAGES[targetIdx].html;
-      overlay.style.left = '0';
-      cast.style.left = '0';
-      if (rtl) {
-        overlay.style.transformOrigin = direction === 'next' ? 'right center' : 'left center';
-        endDeg = direction === 'next' ? 180 : -180;
-      } else {
-        overlay.style.transformOrigin = direction === 'next' ? 'left center' : 'right center';
-        endDeg = direction === 'next' ? -180 : 180;
-      }
-    } else {
-      const curPair = getSpreads()[fromIdx], tgtPair = getSpreads()[targetIdx];
-      if (rtl) {
-        if (direction === 'next') {
-          frontFace.innerHTML = PAGES[curPair[curPair.length - 1]].html;
-          backFace.innerHTML = PAGES[tgtPair[0]].html;
-          overlay.style.left = '0'; overlay.style.transformOrigin = 'right center'; endDeg = 180;
-          cast.style.right = '0';
-        } else {
-          frontFace.innerHTML = PAGES[curPair[0]].html;
-          backFace.innerHTML = PAGES[tgtPair[tgtPair.length - 1]].html;
-          overlay.style.right = '0'; overlay.style.transformOrigin = 'left center'; endDeg = -180;
-          cast.style.left = '0';
-        }
-      } else {
-        if (direction === 'next') {
-          frontFace.innerHTML = PAGES[curPair[curPair.length - 1]].html;
-          backFace.innerHTML = PAGES[tgtPair[0]].html;
-          overlay.style.right = '0'; overlay.style.transformOrigin = 'left center'; endDeg = -180;
-          cast.style.left = '0';
-        } else {
-          frontFace.innerHTML = PAGES[curPair[0]].html;
-          backFace.innerHTML = PAGES[tgtPair[tgtPair.length - 1]].html;
-          overlay.style.left = '0'; overlay.style.transformOrigin = 'right center'; endDeg = 180;
-          cast.style.right = '0';
-        }
-      }
-    }
-    frontFace.appendChild(frontShade);
-    backFace.appendChild(backShade);
-    overlay.appendChild(frontFace);
-    overlay.appendChild(backFace);
-    return { overlay, frontShade, backShade, cast, endDeg };
-  }
-
-  function animateFlip(direction, targetIdx, startProgress = 0) {
-    if (isAnimating || targetIdx === spreadIndex) return;
-    isAnimating = true;
-    playFlipSound();
-
-    const fromIdx = spreadIndex;
-    const { overlay, frontShade, backShade, cast, endDeg } = buildFlipLayers(direction, fromIdx, targetIdx);
-
-    spreadIndex = targetIdx;
-    renderBook();
-    bookEl.appendChild(cast);
-    bookEl.appendChild(overlay);
-
-    const startDeg = endDeg * startProgress;
-    const duration = Math.max(180, Math.round(420 * (1 - startProgress)));
-    let cleaned = false;
-    const cleanup = () => {
-      if (cleaned) return;
-      cleaned = true;
-      try { overlay.remove(); cast.remove(); } catch {}
-      isAnimating = false;
-    };
-    const safety = setTimeout(cleanup, duration + 90);
-    try {
-      const anim = overlay.animate(
-        [
-          { transform: `perspective(2600px) rotateY(${startDeg}deg)` },
-          { transform: `perspective(2600px) rotateY(${endDeg * 0.5}deg) translateZ(18px)`, offset: 0.5 },
-          { transform: `perspective(2600px) rotateY(${endDeg}deg)` }
-        ],
-        { duration, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
-      );
-      frontShade.animate([{ opacity: startProgress * 0.65 }, { opacity: 0.68 }, { opacity: 0 }], { duration });
-      backShade.animate([{ opacity: 0.65 }, { opacity: 0.35 }, { opacity: 0 }], { duration });
-      cast.animate([{ opacity: 0.1 }, { opacity: 0.72 }, { opacity: 0 }], { duration });
-      anim.onfinish = () => { clearTimeout(safety); cleanup(); };
-      anim.oncancel = () => { clearTimeout(safety); cleanup(); };
-    } catch {
-      clearTimeout(safety);
-      cleanup();
-    }
-  }
-
-  function goNext() { if (spreadIndex < maxIndex()) animateFlip('next', spreadIndex + 1); }
-  function goPrev() { if (spreadIndex > 0) animateFlip('prev', spreadIndex - 1); }
-  function goTo(targetViewIdx) {
-    if (targetViewIdx === spreadIndex) return;
-    animateFlip(targetViewIdx > spreadIndex ? 'next' : 'prev', Math.max(0, Math.min(maxIndex(), targetViewIdx)));
-  }
-
-  btnNext.addEventListener('click', goNext); btnNextFoot.addEventListener('click', goNext);
-  btnPrev.addEventListener('click', goPrev); btnPrevFoot.addEventListener('click', goPrev);
-
-  bookEl.addEventListener('click', (e) => {
-    const act = e.target.closest('[data-action]');
-    if (!act) return;
-    const action = act.getAttribute('data-action');
-    if (action === 'next') { enterFullscreenOnce(); goNext(); }
-    else if (action === 'copy') copyBrochureLink();
-    else if (action === 'restart') goTo(0);
-  });
+  };
+  document.addEventListener('fullscreenchange', syncFs);
+  document.addEventListener('webkitfullscreenchange', syncFs);
+  btnFs.addEventListener('click', toggleFs);
 
   btnSound.addEventListener('click', () => {
-    const t = UI[lang] || UI.en;
-    soundEnabled = !soundEnabled;
-    soundSvg.innerHTML = soundEnabled
+    soundOn = !soundOn;
+    soundSvg.innerHTML = soundOn
       ? '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>'
       : '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>';
-    showToast(soundEnabled ? t.soundOn : t.soundOff);
   });
 
-  btnShare.addEventListener('click', copyBrochureLink);
+  btnShare.addEventListener('click', () => {
+    const url = window.location.origin + window.location.pathname;
+    const done = () => {
+      lblShare.textContent = '✓ Copied';
+      toastEl.classList.add('show');
+      setTimeout(() => { toastEl.classList.remove('show'); lblShare.textContent = 'Copy Link'; }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done).catch(done);
+    else done();
+  });
+
   btnPrint.addEventListener('click', () => {
-    printAllEl.innerHTML = PAGES.map((p) => `<div class="print-page">${p.html}</div>`).join('');
+    printAll.innerHTML = IMGS.map((s) => `<img src="${s}" alt="">`).join('');
     window.print();
   });
 
   btnToc.addEventListener('click', () => {
-    const t = UI[lang] || UI.en;
-    const curFirst = currentFirstPageIdx();
-    tocList.innerHTML = PAGES.map((p, idx) => `
-      <button class="toc-item ${idx === curFirst ? 'current' : ''}" data-page="${idx}">
-        <small>${t.pageWord} ${idx + 1}</small><b>${p.title}</b>
+    const cur = firstPageOf(idx);
+    tocGrid.innerHTML = IMGS.map((s, i) => `
+      <button class="toc-thumb ${i === cur ? 'on' : ''}" data-p="${i}">
+        <img src="${s}" alt="Page ${i + 1}" loading="lazy">
+        <span>Page ${i + 1}</span>
       </button>
     `).join('');
     tocModal.classList.add('open');
@@ -1934,104 +516,65 @@ html[dir="rtl"] .page-title { letter-spacing: 0; }
   btnCloseToc.addEventListener('click', () => tocModal.classList.remove('open'));
   tocModal.addEventListener('click', (e) => {
     if (e.target === tocModal) tocModal.classList.remove('open');
-    const item = e.target.closest('.toc-item');
-    if (item) { tocModal.classList.remove('open'); goTo(pageIndexToViewIndex(Number(item.getAttribute('data-page')))); }
-  });
-
-  langToggle.addEventListener('click', (e) => { e.stopPropagation(); langPicker.classList.toggle('open'); });
-  document.addEventListener('click', () => langPicker.classList.remove('open'));
-  langMenu.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-lang]');
-    if (!btn) return;
-    lang = btn.getAttribute('data-lang');
-    try {
-      localStorage.setItem('co-lang', lang);
-      localStorage.setItem('fd-support-lang', lang);
-      localStorage.setItem('coach-os-locale', lang);
-    } catch {}
-    PAGES = getPages(lang);
-    langPicker.classList.remove('open');
-    applyChrome();
-    renderBook();
+    const th = e.target.closest('.toc-thumb');
+    if (th) { tocModal.classList.remove('open'); goTo(pageToView(Number(th.getAttribute('data-p')))); }
   });
 
   window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') { tocModal.classList.remove('open'); return; }
-    if (e.key === 'f' || e.key === 'F') { e.preventDefault(); toggleFullscreen(); return; }
-    if (isRtl()) {
-      if (e.key === 'ArrowLeft') { e.preventDefault(); goNext(); }
-      else if (e.key === 'ArrowRight') { e.preventDefault(); goPrev(); }
-    } else {
-      if (e.key === 'ArrowRight') { e.preventDefault(); goNext(); }
-      else if (e.key === 'ArrowLeft') { e.preventDefault(); goPrev(); }
-    }
+    if (e.key === 'Escape') tocModal.classList.remove('open');
+    else if (e.key === 'f' || e.key === 'F') { e.preventDefault(); toggleFs(); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); goNext(); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); goPrev(); }
   });
 
-  // Live Interactive Drag-to-Flip (Mouse & Touch)
-  let dragState = null;
+  // Drag-to-flip (mouse & touch)
+  let drag = null;
   stageEl.addEventListener('pointerdown', (e) => {
-    if (isAnimating || e.button > 0) return;
-    if (e.target.closest('button, a, .nav-arrow')) return;
-    dragState = { x0: e.clientX, y0: e.clientY, dir: null, layer: null, prog: 0, active: false };
+    if (isAnimating || e.button > 0 || e.target.closest('button, a')) return;
+    drag = { x0: e.clientX, y0: e.clientY, active: false, layer: null, dir: null, target: 0, prog: 0 };
   });
   stageEl.addEventListener('pointermove', (e) => {
-    if (!dragState) return;
-    const dx = e.clientX - dragState.x0;
-    const dy = e.clientY - dragState.y0;
-    if (!dragState.active) {
+    if (!drag) return;
+    const dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+    if (!drag.active) {
       if (Math.abs(dx) < 14 || Math.abs(dy) > Math.abs(dx) * 1.2) return;
-      const rtl = isRtl();
-      const dir = rtl ? (dx > 0 ? 'next' : 'prev') : (dx < 0 ? 'next' : 'prev');
-      const targetIdx = dir === 'next' ? spreadIndex + 1 : spreadIndex - 1;
-      if (targetIdx < 0 || targetIdx > maxIndex()) { dragState = null; return; }
-      dragState.active = true;
-      dragState.dir = dir;
-      dragState.targetIdx = targetIdx;
-      dragState.layer = buildFlipLayers(dir, spreadIndex, targetIdx);
-      bookEl.appendChild(dragState.layer.cast);
-      bookEl.appendChild(dragState.layer.overlay);
+      const dir = dx < 0 ? 'next' : 'prev';
+      const target = dir === 'next' ? idx + 1 : idx - 1;
+      if (target < 0 || target > maxIdx()) { drag = null; return; }
+      drag.active = true; drag.dir = dir; drag.target = target;
+      drag.layer = buildLayers(dir, idx, target);
+      bookEl.appendChild(drag.layer.cast); bookEl.appendChild(drag.layer.ov);
     }
-    const widthRef = Math.max(220, bookEl.clientWidth * 0.48);
-    const prog = Math.max(0, Math.min(0.96, Math.abs(dx) / widthRef));
-    dragState.prog = prog;
-    const deg = dragState.layer.endDeg * prog;
-    dragState.layer.overlay.style.transform = `perspective(2600px) rotateY(${deg}deg)`;
-    dragState.layer.frontShade.style.opacity = String(Math.sin(prog * Math.PI) * 0.65);
-    dragState.layer.cast.style.opacity = String(Math.sin(prog * Math.PI) * 0.68);
+    const prog = Math.max(0, Math.min(0.96, Math.abs(dx) / Math.max(200, bookEl.clientWidth * 0.48)));
+    drag.prog = prog;
+    drag.layer.ov.style.transform = `perspective(2600px) rotateY(${drag.layer.endDeg * prog}deg)`;
+    drag.layer.fShade.style.opacity = String(Math.sin(prog * Math.PI) * 0.65);
+    drag.layer.cast.style.opacity = String(Math.sin(prog * Math.PI) * 0.68);
   });
-  function endDrag() {
-    if (!dragState) return;
-    const st = dragState; dragState = null;
-    if (!st.active || !st.layer) return;
-    st.layer.overlay.remove(); st.layer.cast.remove();
-    if (st.prog >= 0.22) {
-      animateFlip(st.dir, st.targetIdx, st.prog);
-    }
-  }
+  const endDrag = () => {
+    if (!drag) return;
+    const d = drag; drag = null;
+    if (!d.active || !d.layer) return;
+    d.layer.ov.remove(); d.layer.cast.remove();
+    if (d.prog >= 0.2) flip(d.dir, d.target, d.prog);
+  };
   stageEl.addEventListener('pointerup', endDrag);
   stageEl.addEventListener('pointercancel', endDrag);
 
-  let lastMobile = isMobile();
+  let wasMobile = isMobile();
   window.addEventListener('resize', () => {
-    const nowMobile = isMobile();
-    if (nowMobile !== lastMobile) {
-      const p = currentFirstPageIdx(); lastMobile = nowMobile;
-      spreadIndex = pageIndexToViewIndex(p); renderBook();
-    }
+    const nowM = isMobile();
+    if (nowM !== wasMobile) { const p = firstPageOf(idx); wasMobile = nowM; idx = pageToView(p); render(); }
   });
-
-  const m = (window.location.hash || '').match(/page-(\d+)/);
-  if (m) spreadIndex = pageIndexToViewIndex(Math.max(1, Math.min(PAGES.length, Number(m[1]))) - 1);
 
   window.addEventListener('hashchange', () => {
     const hm = (window.location.hash || '').match(/page-(\d+)/);
-    if (!hm) return;
-    const target = pageIndexToViewIndex(Math.max(1, Math.min(PAGES.length, Number(hm[1]))) - 1);
-    if (target !== spreadIndex) { spreadIndex = target; renderBook(); }
+    if (hm) { const t = pageToView(Math.max(1, Math.min(TOTAL, Number(hm[1]))) - 1); if (t !== idx) { idx = t; render(); } }
   });
 
-  applyChrome();
-  renderBook();
+  const m = (window.location.hash || '').match(/page-(\d+)/);
+  if (m) idx = pageToView(Math.max(1, Math.min(TOTAL, Number(m[1]))) - 1);
+  render();
 })();
 </script>
 </body>
