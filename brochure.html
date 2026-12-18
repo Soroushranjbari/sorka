@@ -94,13 +94,15 @@ svg.ic { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-wid
 .btn-primary { background: var(--primary-container); color: var(--on-primary-container); border-color: var(--primary-container); }
 .btn-icon { padding: 7px 9px; }
 
-/* Fullscreen Immersion */
-:fullscreen .book-wrap, :-webkit-full-screen .book-wrap {
-  max-width: 1320px;
-  max-height: calc(100dvh - 118px);
-}
-:fullscreen .stage, :-webkit-full-screen .stage {
-  padding: 10px 64px;
+/* Fullscreen Immersion (Desktop only side-arrow padding; mobile stays full-width) */
+@media (min-width: 961px) {
+  :fullscreen .book-wrap, :-webkit-full-screen .book-wrap {
+    max-width: 1320px;
+    max-height: calc(100dvh - 118px);
+  }
+  :fullscreen .stage, :-webkit-full-screen .stage {
+    padding: 10px 64px;
+  }
 }
 
 /* Language Picker */
@@ -431,8 +433,13 @@ html[dir="rtl"] .page-curl { left: 0; transform: scaleX(-1); border-bottom-left-
 }
 @media (max-width: 700px) {
   .nav-arrow { display: none !important; }
-  .stage { padding: 8px 10px; }
-  .book-wrap { max-height: calc(100dvh - 116px); }
+  .stage, :fullscreen .stage, :-webkit-full-screen .stage {
+    padding: 6px max(6px, env(safe-area-inset-left)) 6px max(6px, env(safe-area-inset-right));
+  }
+  .book-wrap, :fullscreen .book-wrap, :-webkit-full-screen .book-wrap {
+    max-width: 100%;
+    max-height: calc(100dvh - 108px);
+  }
   .page-body { padding: 12px 14px; gap: 9px; justify-content: flex-start; }
 }
 @media (max-width: 640px) {
