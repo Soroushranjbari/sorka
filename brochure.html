@@ -386,6 +386,115 @@ html[dir="rtl"] .page-title { letter-spacing: 0; }
 .compare-box.good h4 { color: var(--secondary); }
 .compare-box ul { list-style: none; display: flex; flex-direction: column; gap: 5px; font-size: 11.4px; color: #cbd5e1; }
 
+/* Full-Bleed Magazine Photography & Cover Masthead */
+.mag-cover {
+  position: relative;
+  background: #07080a;
+  overflow: hidden;
+}
+.mag-cover-bg {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center 22%;
+  z-index: 0;
+}
+.mag-cover-scrim {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(7,8,10,0.62) 0%, rgba(7,8,10,0.12) 36%, rgba(7,8,10,0.72) 68%, rgba(7,8,10,0.96) 100%);
+}
+.mag-cover > .page-head, .mag-cover > .cover-hero, .mag-cover > .page-foot {
+  position: relative; z-index: 2;
+}
+.mag-cover > .page-head {
+  background: transparent;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+}
+.mag-cover > .cover-hero {
+  justify-content: flex-end;
+  gap: 12px;
+}
+.mag-masthead {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 0.95;
+  color: #fff;
+  text-transform: uppercase;
+  text-shadow: 0 6px 28px rgba(0, 0, 0, 0.65);
+}
+.mag-photo {
+  position: relative; width: 100%; height: 128px; border-radius: 11px;
+  overflow: hidden; flex-shrink: 0; border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
+}
+.mag-photo img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+}
+.mag-photo-hud {
+  position: absolute; inset: auto 8px 8px 8px;
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  padding: 6px 10px; border-radius: 8px;
+  background: rgba(7, 8, 10, 0.72); backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 10.5px; color: #f8fafc; font-weight: 600;
+}
+@media (max-width: 700px) {
+  .mag-photo { height: 152px; }
+}
+
+/* Crisp Editorial Light-Paper Spreads (real print magazine contrast) */
+.page-inner[data-paper="light"] {
+  background: linear-gradient(170deg, #faf8f4 0%, #f1ede4 100%);
+  color: #14171f;
+}
+.page-inner[data-paper="light"] .page-head {
+  background: linear-gradient(135deg, rgba(20, 23, 31, 0.06), transparent);
+  border-bottom: 1.5px solid rgba(20, 23, 31, 0.14);
+}
+.page-inner[data-paper="light"] .badge {
+  background: #14171f; color: #C6F14E; border-color: #14171f;
+}
+.page-inner[data-paper="light"] .badge-num {
+  background: rgba(20, 23, 31, 0.08); color: #14171f; border-color: rgba(20, 23, 31, 0.16);
+}
+.page-inner[data-paper="light"] .page-title { color: #0f172a; }
+.page-inner[data-paper="light"] .page-lead { color: #334155; }
+.page-inner[data-paper="light"] .card-elevated {
+  background: #ffffff; border: 1px solid rgba(15, 23, 42, 0.12);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06); color: #0f172a;
+}
+.page-inner[data-paper="light"] .card-elevated b,
+.page-inner[data-paper="light"] .card-elevated span {
+  color: #1e293b !important;
+}
+.page-inner[data-paper="light"] .card-elevated > .grid-2 > div {
+  background: #f8fafc !important; border-color: rgba(15, 23, 42, 0.12) !important;
+}
+.page-inner[data-paper="light"] .card-elevated-head {
+  border-bottom-color: rgba(15, 23, 42, 0.10);
+}
+.page-inner[data-paper="light"] .card-elevated-head h3 { color: #0f172a; }
+.page-inner[data-paper="light"] .card-outlined {
+  background: rgba(255, 255, 255, 0.72); border: 1px solid rgba(15, 23, 42, 0.10);
+  border-inline-start: 3px solid #14171f;
+}
+.page-inner[data-paper="light"] .card-outlined h4 { color: #0f172a; }
+.page-inner[data-paper="light"] .card-outlined p { color: #475569; }
+.page-inner[data-paper="light"] .compare-box.bad { background: rgba(239, 68, 68, 0.07); border-color: rgba(220, 38, 38, 0.25); }
+.page-inner[data-paper="light"] .compare-box.good { background: rgba(132, 204, 22, 0.14); border-color: rgba(101, 163, 13, 0.40); }
+.page-inner[data-paper="light"] .compare-box.bad h4 { color: #b91c1c; }
+.page-inner[data-paper="light"] .compare-box.good h4 { color: #3f6212; }
+.page-inner[data-paper="light"] .compare-box ul { color: #334155; }
+.page-inner[data-paper="light"] .kpi-tile {
+  background: #14171f; border-color: #14171f;
+}
+.page-inner[data-paper="light"] .kpi-tile strong { color: #C6F14E; }
+.page-inner[data-paper="light"] .kpi-tile small { color: #cbd5e1; }
+.page-inner[data-paper="light"] .page-foot {
+  background: rgba(20, 23, 31, 0.05); border-top-color: rgba(20, 23, 31, 0.12); color: #475569;
+}
+
 /* Glossy Cover Pages */
 .cover-page {
   background:
@@ -695,50 +804,29 @@ html[dir="rtl"] .page-title { letter-spacing: 0; }
         {
           id: 1, title: 'جلد رو: سیستم‌عامل مربیگری', isCover: true,
           html: `
-            <div class="page-inner cover-page">
+            <div class="page-inner cover-page mag-cover">
+              <img class="mag-cover-bg" src="/shop/assets/brochure/cover.jpg" alt="FormaDock Athletic Magazine Cover">
+              <div class="mag-cover-scrim"></div>
               <div class="page-head">
-                <span class="badge badge-primary">نسخه ۱۸.۱ — معرفی رسمی مربیان</span>
+                <span class="badge badge-secondary" dir="ltr">ISSUE 18.1</span>
                 <span class="badge-num" dir="ltr">01 / 14</span>
               </div>
               <div class="cover-hero">
-                <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
-                  <div style="display:flex;align-items:center;gap:12px;">
-                    <div class="brand-mark" style="width:46px;height:46px;font-size:18px;">FD</div>
-                    <div>
-                      <div style="font-family:var(--font-display);font-weight:700;font-size:21px;">FormaDock</div>
-                      <div style="font-size:12px;color:var(--secondary);font-weight:600;">Hybrid Athletic OS &amp; Gym Hub</div>
-                    </div>
-                  </div>
-                  <span class="badge badge-secondary" dir="ltr">COACH EDITION</span>
-                </div>
-                <div class="card-elevated" style="flex-direction:row;align-items:center;justify-content:space-between;gap:14px;">
-                  <div style="display:flex;flex-direction:column;gap:5px;">
-                    <span style="font-size:11px;color:var(--secondary);font-weight:600;">● اکوسیستم زنده مربی و باشگاه</span>
-                    <div style="font-size:12.5px;font-weight:700;">طراحی تمرین + آنالیز دوربین + تغذیه + Strava</div>
-                    <div dir="ltr" style="font-family:var(--font-mono);font-size:10px;color:var(--outline);">33-PT AI • INBODY OCR • PWA OFFLINE</div>
-                  </div>
-                  <svg width="64" height="64" viewBox="0 0 80 80" fill="none" style="flex-shrink:0;">
-                    <circle cx="40" cy="40" r="35" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" stroke-dasharray="4 4"/>
-                    <circle cx="40" cy="40" r="23" stroke="rgba(208,188,255,0.4)" stroke-width="1.5"/>
-                    <path d="M40 14 L54 30 L48 52 L32 52 L26 30 Z" stroke="#C6F14E" stroke-width="2" fill="rgba(198,241,78,0.10)"/>
-                    <circle cx="40" cy="14" r="3" fill="#C6F14E"/><circle cx="54" cy="30" r="3" fill="#D0BCFF"/><circle cx="26" cy="30" r="3" fill="#D0BCFF"/>
-                  </svg>
-                </div>
+                <div class="mag-masthead" dir="ltr">FORMA<span style="color:var(--secondary)">DOCK</span></div>
                 <h1 class="cover-title">سیستم‌عامل مربیگری هیبریدی؛<br><span>از آزمایشگاه بیومکانیک تا مدیریت باشگاه</span></h1>
-                <p class="page-lead">اکوسیستم جامع طراحی تمرین، آنالیز زنده حرکت، مهندسی مکمل و پایش استقامت برای مربیانی که به نتیجه شاگردان متعهدند.</p>
+                <p class="page-lead" style="color:#e2e8f0;">اکوسیستم جامع طراحی تمرین، آنالیز زنده حرکت، مهندسی مکمل و پایش استقامت برای مربیانی که به نتیجه شاگردان متعهدند.</p>
                 <div class="chip-row">
                   <span class="chip">بدنسازی و فیتنس</span>
-                  <span class="chip">آنالیز دوربین ۳۳ نقطه‌ای</span>
+                  <span class="chip">دوربین ۳۳ نقطه‌ای</span>
                   <span class="chip">استودیو مکمل</span>
-                  <span class="chip">هاب استقامت Strava</span>
-                  <span class="chip">باشگاه چندشعبه‌ای</span>
+                  <span class="chip">Strava و ACWR</span>
                 </div>
                 <div style="display:flex;align-items:center;gap:10px;margin-top:4px;">
-                  <button class="btn btn-acc" data-action="next" style="padding:10px 18px;font-size:13px;">شروع مطالعه بروشور ←</button>
-                  <span style="font-size:11.5px;color:var(--outline);">۱۴ صفحه تعاملی</span>
+                  <button class="btn btn-acc" data-action="next" style="padding:10px 18px;font-size:13px;">شروع مطالعه مجله ←</button>
+                  <span style="font-size:11.5px;color:#cbd5e1;">۱۴ صفحه تعاملی</span>
                 </div>
               </div>
-              <div class="page-foot"><span>دفترچه ویژه مربیان و مدیران باشگاه</span><span>ورق بزنید ❮</span></div>
+              <div class="page-foot" style="background:transparent;color:#cbd5e1;"><span>ویژه‌نامه مربیان و مدیران باشگاه</span><span>ورق بزنید ❮</span></div>
             </div>`
         },
         {
@@ -1080,40 +1168,23 @@ html[dir="rtl"] .page-title { letter-spacing: 0; }
       {
         id: 1, title: 'Front Cover: Hybrid Athletic OS', isCover: true,
         html: `
-          <div class="page-inner cover-page">
-            <div class="page-head"><span class="badge badge-primary">v18.1 — Official Coach Brochure</span><span class="badge-num">01 / 14</span></div>
+          <div class="page-inner cover-page mag-cover">
+            <img class="mag-cover-bg" src="/shop/assets/brochure/cover.jpg" alt="FormaDock Athletic Magazine Cover">
+            <div class="mag-cover-scrim"></div>
+            <div class="page-head"><span class="badge badge-secondary">ISSUE 18.1</span><span class="badge-num">01 / 14</span></div>
             <div class="cover-hero">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
-                <div style="display:flex;align-items:center;gap:12px;">
-                  <div class="brand-mark" style="width:46px;height:46px;font-size:18px;">FD</div>
-                  <div><div style="font-family:var(--font-display);font-weight:700;font-size:21px;">FormaDock</div><div style="font-size:12px;color:var(--secondary);font-weight:600;">Hybrid Athletic OS &amp; Gym Hub</div></div>
-                </div>
-                <span class="badge badge-secondary">COACH EDITION</span>
-              </div>
-              <div class="card-elevated" style="flex-direction:row;align-items:center;justify-content:space-between;gap:14px;">
-                <div style="display:flex;flex-direction:column;gap:5px;">
-                  <span style="font-size:11px;color:var(--secondary);font-weight:600;">● Live Coaching &amp; Gym Ecosystem</span>
-                  <div style="font-size:12.5px;font-weight:700;">Workouts + Camera AI + Nutrition + Strava</div>
-                  <div style="font-family:var(--font-mono);font-size:10px;color:var(--outline);">33-PT AI • INBODY OCR • PWA OFFLINE</div>
-                </div>
-                <svg width="64" height="64" viewBox="0 0 80 80" fill="none" style="flex-shrink:0;">
-                  <circle cx="40" cy="40" r="35" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" stroke-dasharray="4 4"/>
-                  <circle cx="40" cy="40" r="23" stroke="rgba(208,188,255,0.4)" stroke-width="1.5"/>
-                  <path d="M40 14 L54 30 L48 52 L32 52 L26 30 Z" stroke="#C6F14E" stroke-width="2" fill="rgba(198,241,78,0.10)"/>
-                  <circle cx="40" cy="14" r="3" fill="#C6F14E"/><circle cx="54" cy="30" r="3" fill="#D0BCFF"/><circle cx="26" cy="30" r="3" fill="#D0BCFF"/>
-                </svg>
-              </div>
+              <div class="mag-masthead">FORMA<span style="color:var(--secondary)">DOCK</span></div>
               <h1 class="cover-title">The Hybrid Coaching OS;<br><span>From Biomechanics Lab to Multi-Branch Gyms</span></h1>
-              <p class="page-lead">A unified ecosystem for workout programming, live camera form analysis, supplement engineering, and endurance telemetry—built for coaches committed to results.</p>
+              <p class="page-lead" style="color:#e2e8f0;">A unified ecosystem for workout programming, live camera form analysis, supplement engineering, and endurance telemetry—built for coaches committed to results.</p>
               <div class="chip-row">
-                <span class="chip">Strength &amp; Conditioning</span><span class="chip">33-Pt Camera AI</span><span class="chip">Supplement Studio</span><span class="chip">Strava &amp; ACWR</span><span class="chip">Multi-Branch Gyms</span>
+                <span class="chip">Strength</span><span class="chip">33-Pt Camera AI</span><span class="chip">Supplements</span><span class="chip">Strava &amp; ACWR</span>
               </div>
               <div style="display:flex;align-items:center;gap:10px;margin-top:4px;">
-                <button class="btn btn-acc" data-action="next" style="padding:10px 18px;font-size:13px;">Start Reading Brochure →</button>
-                <span style="font-size:11.5px;color:var(--outline);">14 Interactive Pages</span>
+                <button class="btn btn-acc" data-action="next" style="padding:10px 18px;font-size:13px;">Open Magazine →</button>
+                <span style="font-size:11.5px;color:#cbd5e1;">14 Interactive Pages</span>
               </div>
             </div>
-            <div class="page-foot"><span>Brochure for Coaches &amp; Gym Owners</span><span>Flip page ❯</span></div>
+            <div class="page-foot" style="background:transparent;color:#cbd5e1;"><span>Coach &amp; Gym Edition</span><span>Flip page ❯</span></div>
           </div>`
       },
       {
@@ -1637,8 +1708,9 @@ html[dir="rtl"] .page-title { letter-spacing: 0; }
       else pageLabelEl.textContent = t.pagesFmt(pair[0] + 1, pair[1] + 1, PAGES.length);
     }
 
-    // Color-code each page's top chapter strip + sync reading progress rail
+    // Color-code each page's top chapter strip + alternate crisp light-paper pages for real magazine rhythm
     const THEMES = ['lime', 'lime', 'lime', 'cyan', 'cyan', 'purple', 'amber', 'purple', 'cyan', 'lime', 'purple', 'amber', 'cyan', 'lime'];
+    const LIGHT_PAGES = new Set([1, 4, 7, 10, 12]);
     const THEME_COLORS = { lime: '#C6F14E', cyan: '#22d3ee', purple: '#c084fc', amber: '#fbbf24' };
     let activeTheme = 'lime';
     bookEl.querySelectorAll('.page-inner').forEach((el, i) => {
@@ -1646,6 +1718,19 @@ html[dir="rtl"] .page-title { letter-spacing: 0; }
       const pIdx = pair[i] ?? spreadIndex;
       const th = THEMES[pIdx] || 'lime';
       el.setAttribute('data-theme', th);
+      if (LIGHT_PAGES.has(pIdx)) el.setAttribute('data-paper', 'light');
+      else el.removeAttribute('data-paper');
+      // Inject editorial chapter photographs on key spreads (Biomechanics pIdx=3, Nutrition pIdx=5, Track pIdx=6)
+      const body = el.querySelector('.page-body');
+      if (body && !body.querySelector('.mag-photo')) {
+        if (pIdx === 3) {
+          body.insertAdjacentHTML('afterbegin', '<div class="mag-photo"><img src="/shop/assets/brochure/squat.jpg" alt="Biomechanics Squat"><div class="mag-photo-hud" dir="ltr"><span>33 KEYPOINTS • DEPTH 92°</span><span style="color:#C6F14E;">✓ SYMMETRY 98%</span></div></div>');
+        } else if (pIdx === 5) {
+          body.insertAdjacentHTML('afterbegin', '<div class="mag-photo"><img src="/shop/assets/brochure/nutrition.jpg" alt="Nutrition & Supplements"><div class="mag-photo-hud" dir="ltr"><span>2,650 KCAL • MACRO SPLIT</span><span style="color:#c084fc;">STACK SAFE ✓</span></div></div>');
+        } else if (pIdx === 6) {
+          body.insertAdjacentHTML('afterbegin', '<div class="mag-photo"><img src="/shop/assets/brochure/track.jpg" alt="Athletics Running Track"><div class="mag-photo-hud" dir="ltr"><span>STRAVA LIVE • 12.4 KM</span><span style="color:#fbbf24;">ACWR 1.12</span></div></div>');
+        }
+      }
       if (i === 0) activeTheme = th;
     });
     const pf = document.getElementById('progressFill');
