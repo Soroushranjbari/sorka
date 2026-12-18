@@ -62,12 +62,29 @@ svg.ic { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-wid
 
 /* Top Bar */
 .topbar {
+  position: relative;
   height: 54px; padding: 0 20px;
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   background: rgba(11, 13, 18, 0.90); backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--outline-variant);
   z-index: 40; flex-shrink: 0;
   transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1), transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Chapter-synced continuous reading progress rail */
+.progress-rail {
+  position: absolute; bottom: -1px; left: 0; right: 0; height: 2px;
+  background: rgba(255, 255, 255, 0.06); pointer-events: none;
+}
+.progress-fill {
+  height: 100%; width: 7%;
+  background: var(--secondary);
+  box-shadow: 0 0 10px rgba(198, 241, 78, 0.45);
+  transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1), background-color 240ms ease;
+}
+/* Accessible keyboard focus ring */
+button:focus-visible, a:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 2px;
 }
 .brand { display: flex; align-items: center; gap: 10px; }
 .brand-mark {
@@ -236,13 +253,38 @@ html[dir="rtl"] .page-curl { left: 0; transform: scaleX(-1); border-bottom-left-
 
 /* Page Inner — Rich, Zero-Gap Magazine Layout */
 .page-inner {
+  --ch-accent: #C6F14E;
+  --ch-soft: rgba(198, 241, 78, 0.14);
   position: relative; z-index: 3;
   height: 100%; width: 100%; padding: 0;
   display: flex; flex-direction: column;
   overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--surface-high) transparent;
 }
+.page-inner[data-theme="cyan"] { --ch-accent: #22d3ee; --ch-soft: rgba(6, 182, 212, 0.16); }
+.page-inner[data-theme="purple"] { --ch-accent: #c084fc; --ch-soft: rgba(168, 85, 247, 0.16); }
+.page-inner[data-theme="amber"] { --ch-accent: #fbbf24; --ch-soft: rgba(245, 158, 11, 0.16); }
 .page-inner::-webkit-scrollbar { width: 4px; }
 .page-inner::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.18); border-radius: 99px; }
+
+/* Editorial accent strip on outlined cards synced to chapter theme */
+.page-inner .card-outlined {
+  border-inline-start: 3px solid var(--ch-accent);
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+.page-inner .card-outlined:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+/* Chapter-synced KPI tiles */
+.page-inner .kpi-tile {
+  background: linear-gradient(160deg, var(--ch-soft), rgba(255, 255, 255, 0.02));
+  border-color: color-mix(in srgb, var(--ch-accent) 30%, transparent);
+}
+.page-inner .kpi-tile strong { color: var(--ch-accent); }
+/* Subtle editorial hairline beneath page titles */
+.page-title {
+  letter-spacing: -0.02em;
+}
+html[dir="rtl"] .page-title { letter-spacing: 0; }
 
 /* Vibrant Full-Bleed Chapter Header Strip */
 .page-head {
@@ -525,6 +567,7 @@ html[dir="rtl"] .page-curl { left: 0; transform: scaleX(-1); border-bottom-left-
       </button>
       <a class="btn btn-acc" href="/app" id="lblOpenApp">Open App</a>
     </div>
+    <div class="progress-rail" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
   </header>
 
   <main class="stage" id="stage">
@@ -1594,13 +1637,23 @@ html[dir="rtl"] .page-curl { left: 0; transform: scaleX(-1); border-bottom-left-
       else pageLabelEl.textContent = t.pagesFmt(pair[0] + 1, pair[1] + 1, PAGES.length);
     }
 
-    // Color-code each page's top chapter strip + add corner curl cue on forward pages
+    // Color-code each page's top chapter strip + sync reading progress rail
     const THEMES = ['lime', 'lime', 'lime', 'cyan', 'cyan', 'purple', 'amber', 'purple', 'cyan', 'lime', 'purple', 'amber', 'cyan', 'lime'];
+    const THEME_COLORS = { lime: '#C6F14E', cyan: '#22d3ee', purple: '#c084fc', amber: '#fbbf24' };
+    let activeTheme = 'lime';
     bookEl.querySelectorAll('.page-inner').forEach((el, i) => {
       const pair = isMobile() ? [spreadIndex] : getSpreads()[spreadIndex];
       const pIdx = pair[i] ?? spreadIndex;
-      el.setAttribute('data-theme', THEMES[pIdx] || 'lime');
+      const th = THEMES[pIdx] || 'lime';
+      el.setAttribute('data-theme', th);
+      if (i === 0) activeTheme = th;
     });
+    const pf = document.getElementById('progressFill');
+    if (pf) {
+      const pct = maxIndex() === 0 ? 100 : Math.round(((spreadIndex) / maxIndex()) * 100);
+      pf.style.width = Math.max(7, pct) + '%';
+      pf.style.backgroundColor = THEME_COLORS[activeTheme] || '#C6F14E';
+    }
     if (spreadIndex < maxIndex()) {
       const curl = document.createElement('div');
       curl.className = 'page-curl';
