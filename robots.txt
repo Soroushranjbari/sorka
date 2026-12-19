@@ -2,8 +2,12 @@ User-agent: *
 Allow: /
 Allow: /app
 Allow: /shop
+Allow: /resources
+Allow: /brochure
+Allow: /guide
+Allow: /support
 Disallow: /api/
 Disallow: /shop/api/
 Disallow: /shop/account.html
 Disallow: /shop/checkout.html
-Sitemap: /sitemap.xml
+Sitemap: https://formadock.com/sitemap.xml
