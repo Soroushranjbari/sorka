@@ -141,6 +141,25 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--acc); outline-o
 .book.spread .page-slot:first-child { border-radius: 10px 0 0 10px; }
 .book.spread .page-slot:last-child { border-radius: 0 10px 10px 0; }
 
+/* Interactive Hotspot Overlays (Back Cover Links) */
+.page-hotspots {
+  position: absolute; inset: 0; pointer-events: none; z-index: 10;
+}
+.page-hotspot {
+  position: absolute; display: block; pointer-events: auto;
+  border-radius: 8px; cursor: pointer;
+  transition: background-color 150ms ease, box-shadow 150ms ease;
+}
+.page-hotspot:hover, .page-hotspot:focus-visible {
+  background: rgba(198, 241, 78, 0.12);
+  box-shadow: 0 0 0 2px rgba(198, 241, 78, 0.65);
+  outline: none;
+}
+.page-hotspot.is-primary:hover, .page-hotspot.is-primary:focus-visible {
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.78);
+}
+
 /* 3D Flip Animation Layers */
 .flip-overlay {
   position: absolute; top: 0; bottom: 0; width: 50%; z-index: 25;
@@ -319,6 +338,23 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--acc); outline-o
   const IMGS = Array.from({ length: TOTAL }, (_, i) => `/shop/assets/brochure/canva/page-${String(i + 1).padStart(2, '0')}.jpg`);
   const SPREADS = [[0], [1, 2], [3, 4], [5, 6], [7, 8], [9, 10], [11, 12], [13]];
 
+  // Clickable hotspot overlays matching printed CTA rows on Page 14 (back cover)
+  const PAGE_HOTSPOTS = {
+    13: [
+      { href: '/app', label: 'Launch App — formadock.com/app', left: 6.7, top: 47.2, width: 86.6, height: 9.7, primary: true },
+      { href: '/#pricing', label: 'Plans & Pricing — Solo, Gym and wallet options', left: 6.7, top: 59.7, width: 86.6, height: 9.8 },
+      { href: '/guide', label: 'User Guide — formadock.com/guide', left: 6.7, top: 70.1, width: 86.6, height: 9.8 },
+      { href: '/support', label: '24/7 Support — formadock.com/support', left: 6.7, top: 80.5, width: 86.6, height: 9.8 }
+    ]
+  };
+  const hotspotsHtml = (p) => {
+    const items = PAGE_HOTSPOTS[p];
+    if (!items) return '';
+    return `<div class="page-hotspots">${items.map((h) =>
+      `<a class="page-hotspot${h.primary ? ' is-primary' : ''}" href="${h.href}" aria-label="${h.label}" title="${h.label}" style="left:${h.left}%;top:${h.top}%;width:${h.width}%;height:${h.height}%;"></a>`
+    ).join('')}</div>`;
+  };
+
   // Preload all 14 magazine pages smoothly
   IMGS.forEach((src) => { const im = new Image(); im.src = src; });
 
@@ -357,7 +393,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--acc); outline-o
     for (let i = 0; i < SPREADS.length; i++) if (SPREADS[i].includes(p)) return i;
     return 0;
   };
-  const firstPageOf = (v) => (isMobile() ? Math.max(0, Math.min(TOTAL - 1, v)) : (SPREADS[Math.max(0, Math.min(SPREADS.length - 1, v))] || [0])[0]);
+  const firstPageOf = (v, mobile = isMobile()) => (mobile ? Math.max(0, Math.min(TOTAL - 1, v)) : (SPREADS[Math.max(0, Math.min(SPREADS.length - 1, v))] || [0])[0]);
 
   function playFlip() {
     if (!soundOn) return;
@@ -382,7 +418,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--acc); outline-o
     if (mobile) {
       bookEl.className = 'book single';
       const slot = document.createElement('div'); slot.className = 'page-slot';
-      slot.innerHTML = `<img src="${IMGS[idx]}" alt="FormaDock Page ${idx + 1}" draggable="false">`;
+      slot.innerHTML = `<img src="${IMGS[idx]}" alt="FormaDock Page ${idx + 1}" draggable="false">${hotspotsHtml(idx)}`;
       bookEl.appendChild(slot);
       pageLabel.textContent = idx === 0 ? `Cover — 1 / ${TOTAL}` : idx === TOTAL - 1 ? `Back — ${TOTAL} / ${TOTAL}` : `Page ${idx + 1} / ${TOTAL}`;
     } else {
@@ -390,7 +426,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--acc); outline-o
       bookEl.className = 'book ' + (pair.length === 1 ? 'single' : 'spread');
       pair.forEach((p) => {
         const slot = document.createElement('div'); slot.className = 'page-slot';
-        slot.innerHTML = `<img src="${IMGS[p]}" alt="FormaDock Page ${p + 1}" draggable="false">`;
+        slot.innerHTML = `<img src="${IMGS[p]}" alt="FormaDock Page ${p + 1}" draggable="false">${hotspotsHtml(p)}`;
         bookEl.appendChild(slot);
       });
       pageLabel.textContent = pair.length === 1
@@ -589,7 +625,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--acc); outline-o
   let wasMobile = isMobile();
   window.addEventListener('resize', () => {
     const nowM = isMobile();
-    if (nowM !== wasMobile) { const p = firstPageOf(idx); wasMobile = nowM; idx = pageToView(p); render(); }
+    if (nowM !== wasMobile) { const p = firstPageOf(idx, wasMobile); wasMobile = nowM; idx = pageToView(p); render(); }
   });
 
   window.addEventListener('hashchange', () => {
