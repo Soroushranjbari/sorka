@@ -93,15 +93,29 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--acc); outline-o
 .nav-prev { left: 12px; }
 .nav-next { right: 12px; }
 
-/* Magazine Book Spread (Exact Canva Page Aspect Ratio ~ 0.707 A4 Portrait) */
+/* Magazine Book Spread (Exact Canva Page Aspect Ratio: 816×1056 = 0.7727 US Letter Portrait) */
 .book {
   position: relative;
-  height: 100%; max-height: calc(100dvh - 134px);
   display: flex; flex-direction: row; align-items: stretch; justify-content: center;
   border-radius: 10px;
   box-shadow: 0 32px 85px rgba(0,0,0,0.88), 0 0 0 1px rgba(255,255,255,0.10);
   background: #0c0e13;
   transform-style: preserve-3d;
+  flex-shrink: 0;
+}
+.book.single {
+  height: min(calc(100dvh - 134px), calc((100vw - 140px) * 1056 / 816));
+  aspect-ratio: 816 / 1056;
+  width: auto;
+  max-width: calc(100vw - 140px);
+  max-height: calc(100dvh - 134px);
+}
+.book.spread {
+  height: min(calc(100dvh - 134px), calc((100vw - 140px) * 1056 / 1632));
+  aspect-ratio: 1632 / 1056;
+  width: auto;
+  max-width: calc(100vw - 140px);
+  max-height: calc(100dvh - 134px);
 }
 .book::before {
   content: ''; position: absolute; inset: 4px -6px -4px; border-radius: 12px;
@@ -115,11 +129,12 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--acc); outline-o
 }
 
 .page-slot {
-  height: 100%; position: relative; overflow: hidden;
+  flex: 1 1 0%; min-width: 0; min-height: 0; height: 100%;
+  position: relative; overflow: hidden;
   background: #0c0e13; display: flex; align-items: center; justify-content: center;
 }
 .page-slot img {
-  height: 100%; width: auto; max-width: 100%; object-fit: contain; display: block;
+  width: 100%; height: 100%; object-fit: contain; display: block;
   user-select: none; -webkit-user-drag: none;
 }
 .book.single .page-slot { border-radius: 10px; }
@@ -181,7 +196,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--acc); outline-o
   display: flex; flex-direction: column; transition: border-color 140ms ease, transform 140ms ease;
 }
 .toc-thumb:hover, .toc-thumb.on { border-color: var(--acc); transform: translateY(-2px); }
-.toc-thumb img { width: 100%; aspect-ratio: 0.707; object-fit: cover; display: block; }
+.toc-thumb img { width: 100%; aspect-ratio: 816 / 1056; object-fit: cover; display: block; }
 .toc-thumb span { font-size: 10.5px; padding: 4px; color: var(--mut); text-align: center; }
 
 .toast {
@@ -196,8 +211,13 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--acc); outline-o
 @media (max-width: 900px) {
   .stage { padding: 10px 10px; }
   .nav-arrow { display: none; }
-  .book { max-width: 100%; max-height: calc(100dvh - 122px); }
-  .page-slot img { width: 100%; height: auto; max-height: 100%; }
+  .book.single, .book.spread {
+    height: min(calc(100dvh - 122px), calc((100vw - 24px) * 1056 / 816));
+    width: min(calc(100vw - 24px), calc((100dvh - 122px) * 816 / 1056));
+    aspect-ratio: 816 / 1056;
+    max-width: calc(100vw - 24px);
+    max-height: calc(100dvh - 122px);
+  }
   .hide-sm { display: none !important; }
   .dots { display: none; }
   .pager { width: 100%; justify-content: space-between; }
@@ -209,7 +229,12 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--acc); outline-o
   .btn { padding: 5px 8px; font-size: 11px; }
   .bottombar { height: 46px; padding: 0 10px; }
   .stage, :fullscreen .stage, :-webkit-full-screen .stage { padding: 6px max(6px, env(safe-area-inset-left)) 6px max(6px, env(safe-area-inset-right)); }
-  .book, :fullscreen .book, :-webkit-full-screen .book { max-height: calc(100dvh - 106px); }
+  .book.single, .book.spread, :fullscreen .book, :-webkit-full-screen .book {
+    height: min(calc(100dvh - 108px), calc((100vw - 16px) * 1056 / 816));
+    width: min(calc(100vw - 16px), calc((100dvh - 108px) * 816 / 1056));
+    max-width: calc(100vw - 16px);
+    max-height: calc(100dvh - 108px);
+  }
 }
 
 @media print {
